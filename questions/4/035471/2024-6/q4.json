@@ -1,0 +1,933 @@
+{
+ "level": 4,
+ "code": "035471",
+ "curriculum": "new",
+ "year": 2024,
+ "moed": 6,
+ "number": "4",
+ "page": 4,
+ "title": "טרפז ישר זווית במערכת צירים",
+ "type": "גאומטריה וטריגונומטריה",
+ "hasKey": true,
+ "intro": "$ABCD$ טרפז ישר זווית ($AB ∥ DC$, $∢D = 90°$). הקודקוד $B$ על ציר $y$, והקודקוד $C$ על החלק השלילי של ציר $x$. הבסיס $CD$ חותך את ציר $y$ בנקודה $H$. הנקודה $E(2, 7)$ על הבסיס $AB$, ומשוואת השוק $AD$ היא $y = -2x + 16$. $O$ ראשית הצירים.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "A",
+     "x": 4,
+     "y": 8,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 6,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": -6,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 5.2,
+     "y": 5.6,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 2,
+     "y": 7,
+     "c": null
+    },
+    {
+     "id": "H",
+     "x": 0,
+     "y": 3,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "O",
+     "B"
+    ],
+    [
+     "C",
+     "O"
+    ],
+    [
+     "C",
+     "E"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "מצאו את שיעורי הקודקוד $B$.",
+   "answer": "$B(0, 6)$",
+   "explain": "שיפוע $AD$ הוא $-2$. $AB ∥ DC$ ו-$AD ⊥ DC$, ולכן $AD ⊥ AB$ ושיפוע $AB$ הוא $\\frac{1}{2}$. הישר $AB$ עובר דרך $E(2, 7)$: $y = \\frac{1}{2}x + 6$. $B$ על ציר $y$, ולכן $B(0, 6)$.",
+   "editor": {
+    "text": "הנקודה E על הקטע AB. הנקודה H על הקטע CD, והנקודה H על הקטע OB. נתון: AB ∥ DC, ∢ADC = 90°, ∢BOC = 90°, E(2, 7), AD: y = −2x + 16, O(0, 0).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 4,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 5.2,
+       "y": 5.6,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 0,
+       "y": 3,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "C",
+       "O"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "B(0, 6)"
+   },
+   "solution": [
+    {
+     "text": "AD: y = −2x + 16",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "m_AD = −2",
+     "reason": "coord_slope",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢ADC = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB ∥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DAB + ∢ADC = 180°",
+     "reason": "cointerior",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "∢DAB = 90°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      5
+     ]
+    },
+    {
+     "text": "AD ⊥ AB",
+     "reason": "perp_def",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "m_AB = 1/2",
+     "reason": "slope_perp",
+     "refs": [
+      2,
+      7
+     ]
+    },
+    {
+     "text": "E(2, 7)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB: y = 1/2x + 6",
+     "reason": "line_eq",
+     "refs": [
+      8,
+      9
+     ]
+    },
+    {
+     "text": "B(0, 6)",
+     "reason": "line_point",
+     "refs": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "אורך השוק $BC$ הוא $\\sqrt{72}$. מצאו את שיעורי הקודקוד $C$.",
+   "answer": "$C(-6, 0)$",
+   "explain": "$OB = 6$, ובמשולש ישר הזווית $BOC$: $OC^2 = BC^2 - OB^2 = 72 - 36 = 36$, כלומר $OC = 6$. $C$ על החלק השלילי של ציר $x$, ולכן $C(-6, 0)$.",
+   "editor": {
+    "text": "הנקודה E על הקטע AB. הנקודה H על הקטע CD, והנקודה H על הקטע OB. נתון: AB ∥ DC, ∢ADC = 90°, ∢BOC = 90°, E(2, 7), AD: y = −2x + 16, O(0, 0), B(0, 6), BC = √72.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 4,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 5.2,
+       "y": 5.6,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 0,
+       "y": 3,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "C",
+       "O"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "C(−6, 0)"
+   },
+   "solution": [
+    {
+     "text": "B(0, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "O(0, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OB = 6",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "BC = √72",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BOC = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC² = OB² + OC²",
+     "reason": "pythagoras",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "OC = 6",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "text": "C(−6, 0)",
+     "reason": "line_point",
+     "refs": [
+      2,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "מצאו את גודל הזווית $CBO$.",
+   "answer": "$45°$",
+   "explain": "במשולש ישר הזווית $BOC$: $OB = OC = 6$, ולכן $\\tan∢CBO = \\frac{OC}{OB} = 1$ ו-$∢CBO = 45°$.",
+   "editor": {
+    "text": "הנקודה E על הקטע AB. הנקודה H על הקטע CD, והנקודה H על הקטע OB. נתון: AB ∥ DC, ∢ADC = 90°, ∢BOC = 90°, E(2, 7), AD: y = −2x + 16, O(0, 0), B(0, 6), C(−6, 0).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 4,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 5.2,
+       "y": 5.6,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 0,
+       "y": 3,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "C",
+       "O"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢CBO = 45°"
+   },
+   "solution": [
+    {
+     "text": "B(0, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "O(0, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(−6, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OB = 6",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "OC = 6",
+     "reason": "coord_calc",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "∢BOC = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢CBO = OC/OB",
+     "reason": "tan_def",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "∢CBO = 45°",
+     "reason": "algebra",
+     "refs": [
+      4,
+      5,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד(1)",
+   "stage": "L11",
+   "ask": "מצאו את משוואת הישר $CD$.",
+   "answer": "$y = 0.5x + 3$",
+   "explain": "שיפוע $AB$ (דרך $B(0, 6)$ ו-$E(2, 7)$) הוא $\\frac{1}{2}$. $CD ∥ AB$, ולכן גם שיפוע $CD$ הוא $\\frac{1}{2}$, והישר עובר דרך $C(-6, 0)$: $y = \\frac{1}{2}x + 3$.",
+   "editor": {
+    "text": "הנקודה E על הקטע AB. הנקודה H על הקטע CD, והנקודה H על הקטע OB. נתון: AB ∥ DC, ∢ADC = 90°, ∢BOC = 90°, E(2, 7), AD: y = −2x + 16, O(0, 0), B(0, 6), C(−6, 0).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 4,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 5.2,
+       "y": 5.6,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 0,
+       "y": 3,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "C",
+       "O"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "CD: y = 0.5x + 3"
+   },
+   "solution": [
+    {
+     "text": "B(0, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "E(2, 7)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "m_AB = 1/2",
+     "reason": "coord_slope",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "AB ∥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "m_CD = 1/2",
+     "reason": "slope_par",
+     "refs": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "C(−6, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD: y = 0.5x + 3",
+     "reason": "line_eq",
+     "refs": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד(2)",
+   "stage": "L11",
+   "ask": "מצאו את גודל הזווית $CHB$.",
+   "answer": "$∢CHB ≈ 116.57°$",
+   "explain": "$H$ היא נקודת החיתוך של $CD$ עם ציר $y$: $H(0, 3)$. במשולש ישר הזווית $COH$: $\\tan∢CHO = \\frac{OC}{OH} = \\frac{6}{3} = 2$, ולכן $∢CHO ≈ 63.43°$, והזווית הצמודה לה היא $∢CHB ≈ 116.57°$.",
+   "editor": {
+    "text": "הנקודה E על הקטע AB. הנקודה H על הקטע CD, והנקודה H על הקטע OB. נתון: AB ∥ DC, ∢ADC = 90°, ∢BOC = 90°, E(2, 7), AD: y = −2x + 16, O(0, 0), B(0, 6), C(−6, 0), CD: y = 0.5x + 3.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 4,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 5.2,
+       "y": 5.6,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 0,
+       "y": 3,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "C",
+       "O"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢CHB = 116.57°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "CD: y = 0.5x + 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "H(0, 3)",
+     "reason": "line_point",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "O(0, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(−6, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OH = 3",
+     "reason": "coord_calc",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "OC = 6",
+     "reason": "coord_calc",
+     "refs": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "∢BOC = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢HOC = 90°",
+     "reason": "algebra",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "tan∢CHO = OC/OH",
+     "reason": "tan_def",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "∢CHO + ∢CHB = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢CHB = 116.57°",
+     "reason": "algebra",
+     "refs": [
+      5,
+      6,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ה",
+   "stage": "L11",
+   "ask": "חשבו את שטח המשולש $CBE$.",
+   "answer": "$3$",
+   "explain": "מהשיעורים $C(-6, 0)$, $B(0, 6)$ ו-$E(2, 7)$: $BE = \\sqrt{5}$, והמרחק של $C$ מהישר $AB$ ($x - 2y + 12 = 0$) הוא $\\frac{6}{\\sqrt{5}}$. לכן השטח הוא $\\frac{1}{2}·\\sqrt{5}·\\frac{6}{\\sqrt{5}} = 3$.",
+   "editor": {
+    "text": "הנקודה E על הקטע AB. הנקודה H על הקטע CD, והנקודה H על הקטע OB. נתון: AB ∥ DC, ∢ADC = 90°, ∢BOC = 90°, E(2, 7), AD: y = −2x + 16, O(0, 0), B(0, 6), C(−6, 0).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 4,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 5.2,
+       "y": 5.6,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 0,
+       "y": 3,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "C",
+       "O"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△CBE = 3"
+   },
+   "solution": [
+    {
+     "text": "C(−6, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(0, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "E(2, 7)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△CBE = 3",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  }
+ ]
+}

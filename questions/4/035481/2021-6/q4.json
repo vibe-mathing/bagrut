@@ -1,0 +1,522 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2021,
+ "moed": 6,
+ "number": "4",
+ "page": 4,
+ "title": "קטעים נחתכים במלבן",
+ "type": "גאומטריה",
+ "hasKey": true,
+ "intro": "$ABCD$ מלבן. הנקודות $E$ ו-$F$ על הצלע $BC$ (בסדר $B$, $F$, $E$, $C$), והקטעים $AE$ ו-$DF$ נחתכים בנקודה $M$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 10,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 12,
+     "y": 10,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 12,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 12,
+     "y": 3,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 12,
+     "y": 7,
+     "c": null
+    },
+    {
+     "id": "M",
+     "x": 8.571428571,
+     "y": 5,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "A",
+     "E"
+    ],
+    [
+     "D",
+     "F"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L09",
+   "ask": "הוכיחו: $△AMD ∼ △EMF$.",
+   "answer": "הוכחה",
+   "explain": "במלבן $AD ∥ BC$. לכן $∢DAE = ∢AEB$ ו-$∢ADF = ∢DFC$ (זוויות מתחלפות), כלומר $∢MAD = ∢MEF$ ו-$∢MDA = ∢MFE$. המשולשים דומים לפי ז.ז.",
+   "editor": {
+    "text": "ABCD מלבן. הנקודות E ו-F נמצאות על הצלע BC. הקטעים AE ו-DF נחתכים בנקודה M. הוכיחו: △AMD ∼ △EMF.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 12,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 12,
+       "y": 3.5,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 12,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 8.275862069,
+       "y": 5.517241379,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "D",
+       "F"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD ∥ BC",
+     "reason": "para_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢DAE = ∢AEB",
+     "reason": "alt_angles",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢ADF = ∢DFC",
+     "reason": "alt_angles",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "△AMD ∼ △EMF",
+     "reason": "sim_aa",
+     "refs": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L06",
+   "ask": "נתון $AE = DF$. הוכיחו: $BF = EC$.",
+   "answer": "הוכחה",
+   "explain": "המשולשים $ABE$ ו-$DCF$ ישרי זווית ($∢B = ∢C = 90°$), $AB = DC$ (צלעות נגדיות במלבן) ו-$AE = DF$ (היתרים). לכן הם חופפים (צ.צ.ז, הזווית מול הצלע הגדולה), ו-$BE = CF$. מחסרים את הקטע המשותף $FE$ ומקבלים $BF = EC$.",
+   "editor": {
+    "text": "ABCD מלבן. הנקודות E ו-F נמצאות על הצלע BC. הקטעים AE ו-DF נחתכים בנקודה M. נתון: AE = DF. הוכיחו: BF = EC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 12,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 12,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 12,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 8.571428571,
+       "y": 5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "D",
+       "F"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢DCB = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = DC",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AE = DF",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABE = ∢DCF",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "△ABE ≅ △DCF",
+     "reason": "SSA",
+     "refs": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "text": "BE = CF",
+     "reason": "cpct_side",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "BF + FE = BE",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "CE + EF = CF",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BF = EC",
+     "reason": "algebra",
+     "refs": [
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L09",
+   "ask": "נתון $AD = 10$ ו-$FB = 3$. חשבו את היחס $\\frac{DF}{DM}$.",
+   "answer": "$\\frac{DF}{DM} = \\frac{7}{5}$",
+   "explain": "$BC = AD = 10$ ו-$EC = BF = 3$ (סעיף ב), ולכן $FE = 10 - 3 - 3 = 4$. מהדמיון בסעיף א: $\\frac{DM}{FM} = \\frac{AD}{EF} = \\frac{10}{4}$, ולכן $DF = DM + MF = DM + 0.4DM = 1.4DM$, כלומר $\\frac{DF}{DM} = \\frac{7}{5}$.",
+   "editor": {
+    "text": "ABCD מלבן. הנקודות E ו-F נמצאות על הצלע BC. הקטעים AE ו-DF נחתכים בנקודה M. נתון: AE = DF, △AMD ∼ △EMF, BF = EC, AD = 10, FB = 3.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 12,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 12,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 12,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 8.571428571,
+       "y": 5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "D",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DF/DM = 7/5"
+   },
+   "solution": [
+    {
+     "text": "△AMD ∼ △EMF",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD/EF = DM/FM",
+     "reason": "sim_parts",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BF = EC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "FB = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = BC",
+     "reason": "para_sides",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "BF + FC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "FE + EC = FC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "DM + MF = DF",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "DF/DM = 7/5",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  }
+ ]
+}

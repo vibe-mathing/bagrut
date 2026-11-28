@@ -1,0 +1,539 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2018,
+ "moed": 6,
+ "number": "4",
+ "page": 4,
+ "title": "קוטר, נקודה מחוץ למעגל וקטע אמצעים",
+ "type": "גאומטריה",
+ "intro": "$BC$ הוא קוטר של מעגל שמרכזו $M$ ורדיוסו $R$. מנקודה $D$ שמחוץ למעגל משרטטים את הקטע $DC$, והוא פוגש את המעגל גם בנקודה $A$. ידוע ש-$∢ABD$ שווה למחצית $∢AMC$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "M",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -3.830222216,
+     "y": 3.213938048,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 3.830222216,
+     "y": -3.213938048,
+     "c": null
+    },
+    {
+     "id": "A",
+     "x": 2.5,
+     "y": 4.330127019,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 1.169777784,
+     "y": 11.874192086,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "B",
+     "C"
+    ],
+    [
+     "D",
+     "B"
+    ],
+    [
+     "D",
+     "C"
+    ],
+    [
+     "B",
+     "A"
+    ],
+    [
+     "M",
+     "A"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "M",
+     "r": "B"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L10",
+   "ask": "הוכיחו ש-$BA$ חוצה את הזווית $DBC$ במשולש $DBC$.",
+   "answer": "הוכחה",
+   "explain": "הזווית ההיקפית $∢ABC$ והזווית המרכזית $∢AMC$ נשענות על אותה קשת $AC$, ולכן $∢ABC = \\frac{1}{2}∢AMC$. לפי הנתון גם $∢ABD = \\frac{1}{2}∢AMC$, ולכן $∢ABD = ∢ABC$.",
+   "editor": {
+    "text": "BC קוטר במעגל שמרכזו M, והנקודה A על המעגל. הנקודה A על הקטע DC. נתון: 2∢ABD = ∢AMC. הוכיחו: BA חוצה את זווית DBC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "M",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -3.830222216,
+       "y": 3.213938048,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 2.5,
+       "y": 4.330127019,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 1.169777784,
+       "y": 11.874192086,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "B",
+       "C"
+      ],
+      [
+       "D",
+       "B"
+      ],
+      [
+       "D",
+       "C"
+      ],
+      [
+       "B",
+       "A"
+      ],
+      [
+       "M",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "B"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "2∢ABC = ∢AMC",
+     "reason": "inscribed_central",
+     "refs": []
+    },
+    {
+     "text": "2∢ABD = ∢AMC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DBA = ∢ABC",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L09",
+   "ask": "הוכיחו: $△CBD ∼ △CMA$.",
+   "answer": "הוכחה",
+   "explain": "מסעיף א $∢DBC = 2∢ABC$, ו-$∢AMC = 2∢ABC$ (זווית מרכזית וזווית היקפית), ולכן $∢CBD = ∢CMA$. הזווית $∢C$ משותפת, והמשולשים דומים לפי ז.ז.",
+   "editor": {
+    "text": "BC קוטר במעגל שמרכזו M, והנקודה A על המעגל. הנקודה A על הקטע DC. נתון: 2∢ABD = ∢AMC, ∢DBA = ∢ABC. הוכיחו: △CBD ∼ △CMA.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "M",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -3.830222216,
+       "y": 3.213938048,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 2.5,
+       "y": 4.330127019,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 1.169777784,
+       "y": 11.874192086,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "B",
+       "C"
+      ],
+      [
+       "D",
+       "B"
+      ],
+      [
+       "D",
+       "C"
+      ],
+      [
+       "B",
+       "A"
+      ],
+      [
+       "M",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "B"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "2∢ABC = ∢AMC",
+     "reason": "inscribed_central",
+     "refs": []
+    },
+    {
+     "text": "∢DBA = ∢ABC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DBA + ∢ABC = ∢DBC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢CBD = ∢CMA",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "∢BCD = ∢MCA",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "△CBD ∼ △CMA",
+     "reason": "sim_aa",
+     "refs": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L09",
+   "ask": "הוכיחו ש-$MA$ קטע אמצעים במשולש $DBC$.",
+   "answer": "הוכחה",
+   "explain": "$M$ אמצע $BC$ (מרכז המעגל). מהדמיון שבסעיף ב: $\\frac{CA}{CD} = \\frac{CM}{CB} = \\frac{1}{2}$, ולכן $A$ אמצע $CD$, ו-$MA$ מחבר את אמצעי שתי הצלעות. בבודק המטרה היא $CA = AD$.",
+   "editor": {
+    "text": "BC קוטר במעגל שמרכזו M, והנקודה A על המעגל. הנקודה A על הקטע DC. נתון: 2∢ABD = ∢AMC, ∢DBA = ∢ABC, △CBD ∼ △CMA. הוכיחו: CA = AD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "M",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -3.830222216,
+       "y": 3.213938048,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 2.5,
+       "y": 4.330127019,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 1.169777784,
+       "y": 11.874192086,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "B",
+       "C"
+      ],
+      [
+       "D",
+       "B"
+      ],
+      [
+       "D",
+       "C"
+      ],
+      [
+       "B",
+       "A"
+      ],
+      [
+       "M",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "B"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "△CBD ∼ △CMA",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CB/CM = CD/CA",
+     "reason": "sim_parts",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "MB = MC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "BM + MC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "CA + AD = CD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "CA = AD",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "עכשיו $△ABM$ שווה צלעות. מהו שטח $△CBD$, כביטוי ברדיוס $R$?",
+   "answer": "$\\sqrt{3}R^2$",
+   "explain": "במשולש שווה הצלעות $ABM$: $∢ABM = 60°$, ומסעיף א $∢DBC = 2·60° = 120°$. מהדמיון שבסעיף ב: $\\frac{BD}{MA} = \\frac{BC}{MC} = 2$, ולכן $BD = 2R$, וגם $BC = 2R$. לכן $S_{△CBD} = \\frac{2R·2R·\\sin 120°}{2} = \\sqrt{3}R^2$.",
+   "editor": {
+    "text": "BC קוטר במעגל שמרכזו M, והנקודה A על המעגל. הנקודה A על הקטע DC. נתון: 2∢ABD = ∢AMC, ∢DBA = ∢ABC, △CBD ∼ △CMA, CA = AD, AB = BM, BM = MA.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "M",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -3.830222216,
+       "y": 3.213938048,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 0.868240888,
+       "y": 4.924038765,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -2.093740439,
+       "y": 13.062015579,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "B",
+       "C"
+      ],
+      [
+       "D",
+       "B"
+      ],
+      [
+       "D",
+       "C"
+      ],
+      [
+       "B",
+       "A"
+      ],
+      [
+       "M",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "B"
+      }
+     ]
+    },
+    "names": {
+     "R": "MB"
+    },
+    "goal": "S△CBD = √3*R²"
+   },
+   "solution": [
+    {
+     "text": "AB = BM",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BM = MA",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABM = 60°",
+     "reason": "equi_angles",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "∢DBA = ∢ABC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DBA + ∢ABC = ∢DBC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "△CBD ∼ △CMA",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD/MA = BC/MC",
+     "reason": "sim_parts",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "MB = MC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "BM + MC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "S△CBD = BD*BC*sin∢DBC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△CBD = √3*R²",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  }
+ ]
+}

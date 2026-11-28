@@ -1,0 +1,623 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2021,
+ "moed": 8,
+ "number": "4",
+ "page": 4,
+ "title": "מיתרים נחתכים וקוטר",
+ "type": "גאומטריה",
+ "hasKey": true,
+ "intro": "במעגל, המיתרים $AC$ ו-$BD$ נחתכים בנקודה $F$. (בשרטוט שלנו $O$ מרכז המעגל; את הנקודה הזאת הוספנו.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 4,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": -4,
+     "y": -3,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": -5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": -1,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 1,
+     "y": 2,
+     "c": null
+    },
+    {
+     "id": "G",
+     "x": 2,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "B"
+    ],
+    [
+     "D",
+     "C"
+    ],
+    [
+     "A",
+     "D"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "E",
+     "G"
+    ]
+   ],
+   "circs": []
+  },
+  "decor": {
+   "circles": [
+    {
+     "through": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L10",
+   "ask": "הוכיחו: $△AFB ∼ △DFC$.",
+   "answer": "הוכחה",
+   "explain": "$∢BAC = ∢BDC$, כי שתיהן זוויות היקפיות הנשענות על הקשת $BC$. $∢AFB = ∢DFC$ (זוויות קודקודיות). לכן המשולשים דומים לפי ז.ז.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. הקטעים AC ו-BD נחתכים בנקודה F. הוכיחו: △AFB ∼ △DFC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 2.5,
+       "y": 4.330127019,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 4.98097349,
+       "y": -0.435778714,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -4.924038765,
+       "y": 0.868240888,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -0.854434749,
+       "y": 0.332467355,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "D",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "∢BAC = ∢BDC",
+     "reason": "inscribed_same",
+     "refs": []
+    },
+    {
+     "text": "∢AFB = ∢DFC",
+     "reason": "vert_angles",
+     "refs": []
+    },
+    {
+     "text": "△AFB ∼ △DFC",
+     "reason": "sim_aa",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L10",
+   "ask": "נתון $∢DAB = ∢DCB$. הוכיחו ש-$BD$ קוטר במעגל.",
+   "answer": "הוכחה",
+   "explain": "המרובע $ABCD$ חסום במעגל, ולכן $∢DAB + ∢DCB = 180°$. הזוויות שוות, ולכן כל אחת מהן $90°$. זווית היקפית ישרה נשענת על קוטר, ולכן $BD$ קוטר. במשחק המטרה היא הטענה הנבדקת שמאחורי זה: $∢DAB = 90°$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. הקטעים AC ו-BD נחתכים בנקודה F. נתון: ∢DAB = ∢DCB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 3,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -4,
+       "y": -3,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -1,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "D",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "∢DAB = 90°"
+   },
+   "solution": [
+    {
+     "text": "∢DAB = ∢DCB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DAB + ∢DCB = 180°",
+     "reason": "cyclic_quad",
+     "refs": []
+    },
+    {
+     "text": "∢DAB = 90°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L10",
+   "ask": "נתון: $DF < BF$, $AF = \\sqrt{32}$, $FC = \\sqrt{18}$, ורדיוס המעגל 5. מצאו את $BF$.",
+   "answer": "$BF = 6$",
+   "explain": "מהדמיון בסעיף א: $\\frac{AF}{DF} = \\frac{BF}{FC}$, ולכן $BF·DF = AF·FC = \\sqrt{32·18} = 24$. $BD$ קוטר, ולכן $BF + DF = 10$. מכאן $BF(10 - BF) = 24$, כלומר $BF = 6$ או $BF = 4$, ומכיוון ש-$BF > DF$, $BF = 6$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. הקטעים AC ו-BD נחתכים בנקודה F, והנקודה O על הקטע BD. נתון: ∢DAB = ∢DCB, △AFB ∼ △DFC, BF > DF, AF = √32, FC = √18, OB = 5.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 3,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -4,
+       "y": -3,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -1,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "D",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "BF = 6"
+   },
+   "solution": [
+    {
+     "text": "△AFB ∼ △DFC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF/DF = FB/FC",
+     "reason": "sim_parts",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AF = √32",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "FC = √18",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BF + FD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BO + OD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OB = OD",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "OB = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BF = 6",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L07",
+   "ask": "הנקודה $E$ אמצע $AF$, הנקודה $G$ אמצע $FB$, ו-$DC = \\sqrt{10}$. מצאו את $EG$.",
+   "answer": "$EG = \\sqrt{5}$",
+   "explain": "$DF = 10 - 6 = 4$. מהדמיון בסעיף א: $\\frac{AB}{DC} = \\frac{AF}{DF}$, ולכן $AB = \\frac{\\sqrt{10}·\\sqrt{32}}{4} = 2\\sqrt{5}$. $EG$ קטע אמצעים במשולש $AFB$, ולכן $EG = \\frac{1}{2}AB = \\sqrt{5}$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. הקטעים AC ו-BD נחתכים בנקודה F, והנקודה O על הקטע BD. נתון: ∢DAB = ∢DCB, △AFB ∼ △DFC, BF > DF, AF = √32, FC = √18, OB = 5, BF = 6, E אמצע AF, G אמצע FB, DC = √10.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 3,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -4,
+       "y": -3,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -1,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 1,
+       "y": 2,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 2,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "D",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "E",
+       "G"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "EG = √5"
+   },
+   "solution": [
+    {
+     "text": "△AFB ∼ △DFC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF/DF = AB/DC",
+     "reason": "sim_parts",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BF = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BF + FD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BO + OD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OB = OD",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "OB = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF = √32",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DC = √10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = EF",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "FG = GB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 2EG",
+     "reason": "midseg_tri",
+     "refs": [
+      10,
+      11
+     ]
+    },
+    {
+     "text": "EG = √5",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12
+     ]
+    }
+   ]
+  }
+ ]
+}

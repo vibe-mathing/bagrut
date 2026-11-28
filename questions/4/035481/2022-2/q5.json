@@ -1,0 +1,469 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2022,
+ "moed": 2,
+ "number": "5",
+ "page": 4,
+ "title": "חוצה זווית במשולש",
+ "type": "טריגונומטריה",
+ "hasKey": false,
+ "intro": "במשולש $ABC$ הנקודה $D$ על הצלע $BC$, ו-$AD$ חוצה את $∢BAC$. נתון: $AC = 1.5·CD$ ו-$∢ADC = 75°$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 1.456032831,
+     "y": 5.433988502,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -6.329652529,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 4,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": -1.608630058,
+     "y": -6.003489105,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "A",
+     "D"
+    ],
+    [
+     "D",
+     "E"
+    ],
+    [
+     "B",
+     "E"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "מצאו את גודל הזווית $BAC$.",
+   "answer": "$∢BAC ≈ 80.18°$",
+   "explain": "לפי משפט הסינוסים במשולש $ADC$: $\\frac{AC}{\\sin 75°} = \\frac{CD}{\\sin∢DAC}$, ולכן $\\sin∢DAC = \\frac{\\sin 75°}{1.5} ≈ 0.644$ ו-$∢DAC ≈ 40.09°$ (הפתרון הקהה $139.91°$ לא מתאים, כי יחד עם $75°$ הוא יותר מ-$180°$). $AD$ חוצה את הזווית, ולכן $∢BAC = 2∢DAC ≈ 80.18°$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. נתון: AC = 1.5CD, AD חוצה את ∢BAC, ∢ADC = 75°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 1.456032831,
+       "y": 5.433988502,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -6.329652529,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢BAC = 80.18°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AC = 1.5CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 75°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC/sin∢ADC = CD/sin∢DAC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢BAD = ∢DAC",
+     "reason": "bisector_def",
+     "refs": []
+    },
+    {
+     "text": "∢BAD + ∢DAC = ∢BAC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = 80.18°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "נתון: $AC = 6$. מצאו את אורך הקטע $DB$.",
+   "answer": "$DB ≈ 6.33$",
+   "explain": "$CD = \\frac{6}{1.5} = 4$. במשולש $ADC$: $∢ACD = 180° - 75° - 40.09° ≈ 64.91°$, ולפי משפט הסינוסים $AD = \\frac{6\\sin∢ACD}{\\sin 75°} ≈ 5.63$. במשולש $ABD$: $∢ADB = 105°$ (צמודה ל-$75°$), $∢BAD ≈ 40.09°$ ולכן $∢ABD ≈ 34.91°$. לפי משפט הסינוסים $DB = \\frac{AD\\sin∢BAD}{\\sin∢ABD} ≈ 6.33$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. נתון: AC = 1.5CD, AD חוצה את ∢BAC, ∢ADC = 75°, AC = 6.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 1.456032831,
+       "y": 5.433988502,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -6.329652529,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DB = 6.33",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AC = 1.5CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 75°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC/sin∢ADC = CD/sin∢DAC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢BAD = ∢DAC",
+     "reason": "bisector_def",
+     "refs": []
+    },
+    {
+     "text": "∢ADB + ∢ADC = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢DAC + ∢ACD + ∢ADC = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "AD/sin∢ACD = AC/sin∢ADC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢BAD + ∢ABD + ∢ADB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "DB/sin∢BAD = AD/sin∢ABD",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "DB = 6.33",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "הנקודה $E$ על המשך הקטע $AD$ (מעבר ל-$D$), ושטח המשולש $BDE$ הוא 19. מצאו את אורך הצלע $BE$.",
+   "answer": "$BE ≈ 7.64$",
+   "explain": "$∢BDE = ∢ADC = 75°$ (זוויות קודקודיות). משטח המשולש: $19 = \\frac{1}{2}·DB·DE·\\sin 75°$, ולכן $DE ≈ 6.22$. לפי משפט הקוסינוסים במשולש $BDE$: $BE^2 = DB^2 + DE^2 - 2·DB·DE·\\cos 75°$, ו-$BE ≈ 7.64$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. נתון: S△BDE = 19, AC = 1.5CD, AD חוצה את ∢BAC, ∢ADC = 75°, AC = 6. הנקודה D על הקטע AE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 1.456032831,
+       "y": 5.433988502,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -6.329652529,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -1.608630058,
+       "y": -6.003489105,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "B",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BE = 7.64",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AC = 1.5CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 75°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC/sin∢ADC = CD/sin∢DAC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢BAD = ∢DAC",
+     "reason": "bisector_def",
+     "refs": []
+    },
+    {
+     "text": "∢ADB + ∢ADC = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢DAC + ∢ACD + ∢ADC = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "AD/sin∢ACD = AC/sin∢ADC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢BAD + ∢ABD + ∢ADB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "DB/sin∢BAD = AD/sin∢ABD",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢BDE = ∢ADC",
+     "reason": "vert_angles",
+     "refs": []
+    },
+    {
+     "text": "S△BDE = 19",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△BDE = BD*DE*sin∢BDE/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "BE² = BD² + DE² − 2BD*DE*cos∢BDE",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "BE = 7.64",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  }
+ ]
+}

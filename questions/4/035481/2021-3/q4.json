@@ -1,0 +1,1042 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2021,
+ "moed": 3,
+ "number": "4",
+ "page": 4,
+ "title": "קטע אמצעים במעוין",
+ "type": "גאומטריה",
+ "hasKey": true,
+ "intro": "$ABCD$ מעוין. $E$ אמצע הצלע $AB$, ו-$F$ אמצע הצלע $BC$. (בשרטוט שלנו $K$ נקודת המפגש של האלכסונים, ואת $M$, נקודת החיתוך של $BD$ ו-$EF$, אנחנו מסמנים כבר בסעיף ג.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": -3.5,
+     "y": 3.968626967,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 4.5,
+     "y": 3.968626967,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 3.5,
+     "y": -3.968626967,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": -4.5,
+     "y": -3.968626967,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 0.5,
+     "y": 3.968626967,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 4,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "K",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "M",
+     "x": 2.25,
+     "y": 1.984313483,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "E",
+     "F"
+    ],
+    [
+     "B",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L07",
+   "ask": "הוכיחו: $EF ∥ AC$.",
+   "answer": "הוכחה",
+   "explain": "$E$ ו-$F$ אמצעי הצלעות $AB$ ו-$BC$ במשולש $ABC$, ולכן $EF$ קטע אמצעים במשולש, והוא מקביל לצלע השלישית $AC$.",
+   "editor": {
+    "text": "ABCD מעוין. E אמצע AB, F אמצע BC. הוכיחו: EF ∥ AC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -3.5,
+       "y": 3.968626967,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 4.5,
+       "y": 3.968626967,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.5,
+       "y": -3.968626967,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -4.5,
+       "y": -3.968626967,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0.5,
+       "y": 3.968626967,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 4,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "E",
+       "F"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "AE = EB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BF = FC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EF ∥ AC",
+     "reason": "midseg_tri",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב(1)",
+   "stage": "L09",
+   "ask": "הוכיחו: $△EBF ∼ △ABC$.",
+   "answer": "הוכחה",
+   "explain": "$EF ∥ AC$ (סעיף א), ולכן $∢BEF = ∢BAC$ (זוויות מתאימות). הזווית $B$ משותפת, והמשולשים דומים לפי ז.ז.",
+   "editor": {
+    "text": "ABCD מעוין. E אמצע AB, F אמצע BC. נתון: EF ∥ AC. הוכיחו: △EBF ∼ △ABC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -3.5,
+       "y": 3.968626967,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 4.5,
+       "y": 3.968626967,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.5,
+       "y": -3.968626967,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -4.5,
+       "y": -3.968626967,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0.5,
+       "y": 3.968626967,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 4,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "E",
+       "F"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "EF ∥ AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BEF = ∢BAC",
+     "reason": "corr_angles",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢EBF = ∢ABC",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "△EBF ∼ △ABC",
+     "reason": "sim_aa",
+     "refs": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב(2)",
+   "stage": "L11",
+   "ask": "מצאו את היחס בין שטח $△EBF$ לשטח המעוין $ABCD$.",
+   "answer": "$\\frac{1}{8}$",
+   "explain": "יחס הדמיון בין $△EBF$ ל-$△ABC$ הוא $\\frac{EB}{AB} = \\frac{1}{2}$, ולכן $S△ABC = 4·S△EBF$. האלכסון $AC$ מחלק את המעוין לשני משולשים שווי שטח ($\\frac{1}{2}·AB·BC·\\sin B = \\frac{1}{2}·DA·DC·\\sin D$), ולכן $S_{ABCD} = 2·S△ABC = 8·S△EBF$, והיחס הוא $\\frac{1}{8}$.",
+   "editor": {
+    "text": "ABCD מעוין. E אמצע AB, F אמצע BC. נתון: EF ∥ AC, △EBF ∼ △ABC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -3.5,
+       "y": 3.968626967,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 4.5,
+       "y": 3.968626967,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.5,
+       "y": -3.968626967,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -4.5,
+       "y": -3.968626967,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0.5,
+       "y": 3.968626967,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 4,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "E",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△EBF/S□ABCD = 1/8"
+   },
+   "solution": [
+    {
+     "text": "△EBF ∼ △ABC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = EB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE + EB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AB = 2EB",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "S△ABC = 4S△EBF",
+     "reason": "sim_area",
+     "refs": [
+      1,
+      4
+     ]
+    },
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = ∢ADC",
+     "reason": "para_angles",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "AB = CD",
+     "reason": "para_sides",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "BC = DA",
+     "reason": "para_sides",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "S△ABC = BA*BC*sin∢ABC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△ADC = DA*DC*sin∢ADC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S□ABCD = S△ABC + S△ACD",
+     "reason": "quad_area",
+     "refs": []
+    },
+    {
+     "text": "S△EBF/S□ABCD = 1/8",
+     "reason": "algebra",
+     "refs": [
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L06",
+   "ask": "הוכיחו: $BD ⊥ EF$.",
+   "answer": "הוכחה",
+   "explain": "אלכסוני המעוין מאונכים זה לזה: $AC ⊥ BD$, כלומר $∢BKC = 90°$. $EF ∥ AC$, ולכן $∢BMF = ∢BKC = 90°$ (זוויות מתאימות), כלומר $BD ⊥ EF$.",
+   "editor": {
+    "text": "ABCD מעוין. E אמצע AB, F אמצע BC. הקטעים AC ו-BD נחתכים בנקודה K, והקטעים BD ו-EF נחתכים בנקודה M. נתון: EF ∥ AC. הוכיחו: BD ⊥ EF.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -3.5,
+       "y": 3.968626967,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 4.5,
+       "y": 3.968626967,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.5,
+       "y": -3.968626967,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -4.5,
+       "y": -3.968626967,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0.5,
+       "y": 3.968626967,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 2.25,
+       "y": 1.984313483,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC ⊥ BD",
+     "reason": "rhombus_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢BKC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "EF ∥ AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BMF = ∢BKC",
+     "reason": "corr_angles",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "∢BMF = 90°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      5
+     ]
+    },
+    {
+     "text": "BD ⊥ EF",
+     "reason": "perp_def",
+     "refs": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד(1)",
+   "stage": "L08",
+   "ask": "היקף המעוין 32, ו-$EF = 2\\sqrt{7}$. מצאו את $BM$.",
+   "answer": "$BM = 3$",
+   "explain": "צלע המעוין היא $\\frac{32}{4} = 8$, ולכן $BE = BF = 4$. במשולש שווה השוקיים $EBF$ הגובה $BM$ הוא גם תיכון, ולכן $EM = \\sqrt{7}$. לפי פיתגורס במשולש $BME$: $BM = \\sqrt{16 - 7} = 3$.",
+   "editor": {
+    "text": "ABCD מעוין. E אמצע AB, F אמצע BC. הקטעים AC ו-BD נחתכים בנקודה K, והקטעים BD ו-EF נחתכים בנקודה M. נתון: EF ∥ AC, BD ⊥ EF, AB + BC + CD + DA = 32, EF = 2√7.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -3.5,
+       "y": 3.968626967,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 4.5,
+       "y": 3.968626967,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.5,
+       "y": -3.968626967,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -4.5,
+       "y": -3.968626967,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0.5,
+       "y": 3.968626967,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 2.25,
+       "y": 1.984313483,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BM = 3"
+   },
+   "solution": [
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = BC",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC = CD",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "CD = DA",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB + BC + CD + DA = 32",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = EB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BF = FC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE + EB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BF + FC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BE = BF",
+     "reason": "algebra",
+     "refs": [
+      2,
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "text": "BD ⊥ EF",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EM = MF",
+     "reason": "iso_median",
+     "refs": [
+      10,
+      11
+     ]
+    },
+    {
+     "text": "EM + MF = EF",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "EF = 2√7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BME = 90°",
+     "reason": "perp_def",
+     "refs": [
+      11
+     ]
+    },
+    {
+     "text": "BM² + EM² = BE²",
+     "reason": "pythagoras",
+     "refs": [
+      15
+     ]
+    },
+    {
+     "text": "BM = 3",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      12,
+      13,
+      14,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד(2)",
+   "stage": "L08",
+   "ask": "מצאו את $MD$.",
+   "answer": "$MD = 9$",
+   "explain": "$EF$ קטע אמצעים, ולכן $AC = 2EF = 4\\sqrt{7}$ ו-$AK = 2\\sqrt{7}$. אלכסוני המעוין מאונכים וחוצים זה את זה, ולכן לפי פיתגורס במשולש $AKB$: $BK = \\sqrt{64 - 28} = 6$, ו-$BD = 12$. מכאן $MD = BD - BM = 12 - 3 = 9$.",
+   "editor": {
+    "text": "ABCD מעוין. E אמצע AB, F אמצע BC. הקטעים AC ו-BD נחתכים בנקודה K, והקטעים BD ו-EF נחתכים בנקודה M. נתון: EF ∥ AC, BD ⊥ EF, AB + BC + CD + DA = 32, EF = 2√7, BM = 3.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -3.5,
+       "y": 3.968626967,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 4.5,
+       "y": 3.968626967,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.5,
+       "y": -3.968626967,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -4.5,
+       "y": -3.968626967,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0.5,
+       "y": 3.968626967,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 2.25,
+       "y": 1.984313483,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "MD = 9"
+   },
+   "solution": [
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC ⊥ BD",
+     "reason": "rhombus_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢AKB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AK = KC",
+     "reason": "para_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BK = KD",
+     "reason": "para_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AE = EB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BF = FC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 2EF",
+     "reason": "midseg_tri",
+     "refs": [
+      6,
+      7
+     ]
+    },
+    {
+     "text": "EF = 2√7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = BC",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC = CD",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "CD = DA",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB + BC + CD + DA = 32",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AK + KC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AK² + BK² = AB²",
+     "reason": "pythagoras",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "BM = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BM + MD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BK + KD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "MD = 9",
+     "reason": "algebra",
+     "refs": [
+      4,
+      5,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,696 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2026,
+ "moed": 1,
+ "number": "5",
+ "page": 4,
+ "title": "משולש שווה צלעות בתוך משולש",
+ "type": "טריגונומטריה",
+ "intro": "במשולש $ABC$ הנקודה $D$ על הצלע $BC$, כך שהמשולש $ACD$ שווה צלעות. נתון: $AB = 2.8·AD$. (בשרטוט של סעיף ד, $O$ הוא מרכז המעגל החוסם את $△ABE$. מרכז המעגל החוסם את $△ACE$ הוא $D$, כי $DA = DC = DE$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -5.026199366,
+     "y": 23.680419471,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 8.64569719,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 4.322848595,
+     "y": 7.4873934,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 8.64569719,
+     "y": 14.9747868,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": -3.02738408,
+     "y": 11.731052214,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "A",
+     "E"
+    ],
+    [
+     "B",
+     "E"
+    ],
+    [
+     "C",
+     "E"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "A"
+    },
+    {
+     "o": "D",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "חשבו את $∢ABD$.",
+   "answer": "$∢ABD ≈ 18.017°$",
+   "explain": "$∢ADC = 60°$ (משולש שווה צלעות), ולכן $∢ADB = 120°$. לפי משפט הסינוסים במשולש $ABD$: $\\frac{AB}{\\sin 120°} = \\frac{AD}{\\sin∢ABD}$, ולכן $\\sin∢ABD = \\frac{\\sin 120°}{2.8}$ ו-$∢ABD ≈ 18.017°$ (זווית חדה, מול צלע קטנה).",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. המשולש ACD שווה צלעות. נתון: AB = 2.8AD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -5.026199366,
+       "y": 23.680419471,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.64569719,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4.322848595,
+       "y": 7.4873934,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ABD = 18.017°",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "AC = CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD = DA",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 60°",
+     "reason": "equi_angles",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "∢ADB + ∢ADC = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "AB/sin∢ADB = AD/sin∢ABD",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "AB = 2.8AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = 18.017°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "$S_{BAD} = 70$. חשבו את $AD$.",
+   "answer": "$AD ≈ 8.646$",
+   "explain": "$∢BAD = 180° − 120° − ∢ABD ≈ 41.98°$. שטח המשולש הוא $\\frac{1}{2}·AB·AD·\\sin∢BAD = 1.4·AD^2·\\sin∢BAD = 70$, ולכן $AD ≈ 8.646$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. המשולש ACD שווה צלעות. נתון: S△BAD = 70, AB = 2.8AD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -5.026199366,
+       "y": 23.680419471,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.64569719,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4.322848595,
+       "y": 7.4873934,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AD = 8.646",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "AC = CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD = DA",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 60°",
+     "reason": "equi_angles",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "∢ADB + ∢ADC = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "AB/sin∢ADB = AD/sin∢ABD",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "AB = 2.8AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAD + ∢ABD + ∢ADB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "S△BAD = AB*AD*sin∢BAD/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△BAD = 70",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = 8.646",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "$E$ על המשך $AD$ מעבר ל-$D$, ו-$DE = AD$. חשבו את $BE$.",
+   "answer": "$BE ≈ 16.208$",
+   "explain": "לפי משפט הסינוסים במשולש $ABD$: $BD = \\frac{AD·\\sin∢BAD}{\\sin∢ABD} ≈ 18.70$. $∢BDE = ∢ADC = 60°$ (זוויות קודקודיות) ו-$DE = AD$. לפי משפט הקוסינוסים במשולש $BDE$: $BE^2 = BD^2 + DE^2 − 2·BD·DE·\\cos 60°$, ולכן $BE ≈ 16.208$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. המשולש ACD שווה צלעות. הנקודה E על המשך AD. נתון: S△BAD = 70, AB = 2.8AD, AD = DE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -5.026199366,
+       "y": 23.680419471,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.64569719,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4.322848595,
+       "y": 7.4873934,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 8.64569719,
+       "y": 14.9747868,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "B",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BE = 16.208",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "AC = CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD = DA",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 60°",
+     "reason": "equi_angles",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "∢ADB + ∢ADC = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "AB/sin∢ADB = AD/sin∢ABD",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "AB = 2.8AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAD + ∢ABD + ∢ADB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "S△BAD = AB*AD*sin∢BAD/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△BAD = 70",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD/sin∢BAD = AD/sin∢ABD",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢BDE = ∢ADC",
+     "reason": "vert_angles",
+     "refs": []
+    },
+    {
+     "text": "BE² = BD² + DE² − 2BD*DE*cos∢BDE",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AD = DE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BE = 16.208",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "מהו היחס בין רדיוס המעגל החוסם את $△ABE$ לרדיוס המעגל החוסם את $△ACE$?",
+   "answer": "פי $≈ 1.401$",
+   "explain": "במשולש $ABE$: $2R = \\frac{BE}{\\sin∢BAE}$. במשולש $ACE$: $AE = 2AD$, $AC = AD$ ו-$∢CAE = 60°$, ולכן לפי משפט הקוסינוסים $CE = \\sqrt{3}AD$ ו-$2r = \\frac{CE}{\\sin 60°} = 2AD$. היחס הוא $\\frac{R}{r} ≈ \\frac{12.118}{8.646} ≈ 1.401$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. המשולש ACD שווה צלעות. הנקודה E על המשך AD. הנקודות A, B ו-E על המעגל שמרכזו O. הנקודות A, C ו-E על המעגל שמרכזו D. נתון: S△BAD = 70, AB = 2.8AD, AD = DE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -5.026199366,
+       "y": 23.680419471,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.64569719,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4.322848595,
+       "y": 7.4873934,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 8.64569719,
+       "y": 14.9747868,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": -3.02738408,
+       "y": 11.731052214,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      },
+      {
+       "o": "D",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "R": "OA",
+     "r": "DA"
+    },
+    "goal": "R/r = 1.401",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "AC = CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD = DA",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 60°",
+     "reason": "equi_angles",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "∢ADB + ∢ADC = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "AB/sin∢ADB = AD/sin∢ABD",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "AB = 2.8AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAD + ∢ABD + ∢ADB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "S△BAD = AB*AD*sin∢BAD/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△BAD = 70",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD/sin∢BAD = AD/sin∢ABD",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢BDE = ∢ADC",
+     "reason": "vert_angles",
+     "refs": []
+    },
+    {
+     "text": "BE² = BD² + DE² − 2BD*DE*cos∢BDE",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AD = DE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BE/sin∢BAE = 2R",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "CE/sin∢CAE = 2r",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "∢CAD = 60°",
+     "reason": "equi_angles",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "AD + DE = AE",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "CE² = AC² + AE² − 2AC*AE*cos∢CAE",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "R/r = 1.401",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    }
+   ]
+  }
+ ]
+}

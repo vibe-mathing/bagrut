@@ -1,0 +1,435 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2021,
+ "moed": 8,
+ "number": "5",
+ "page": 4,
+ "title": "תיכון במשולש קהה-זווית",
+ "type": "טריגונומטריה",
+ "hasKey": true,
+ "intro": "במשולש $ABC$: $\\frac{AC}{BC} = \\frac{2}{3}$ ו-$∢BAC = 120°$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 4.734013676,
+     "y": 3.347453173,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 12,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 6,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 5.367006838,
+     "y": 1.673726586,
+     "c": null
+    },
+    {
+     "id": "G",
+     "x": 2.848395593,
+     "y": 2.014119839,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "A",
+     "D"
+    ],
+    [
+     "G",
+     "F"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "חשבו את $∢ABC$.",
+   "answer": "$∢ABC ≈ 35.26°$",
+   "explain": "לפי משפט הסינוסים: $\\frac{AC}{\\sin∢ABC} = \\frac{BC}{\\sin 120°}$, ולכן $\\sin∢ABC = \\frac{2}{3}\\sin 120° ≈ 0.577$. הזווית $B$ חדה (במשולש יש כבר זווית קהה), ולכן $∢ABC ≈ 35.26°$.",
+   "editor": {
+    "text": "במשולש ABC נתון: AC/BC = 2/3, ∢BAC = 120°. חשבו את זווית ABC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 4.734013676,
+       "y": 3.347453173,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 6,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ABC = 35.26°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AC/sin∢ABC = BC/sin∢BAC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "AC/BC = 2/3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = 120°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 35.26°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "נתון $BC = 12$, ו-$AD$ התיכון לצלע $BC$. חשבו את $AD$.",
+   "answer": "$AD ≈ 3.58$",
+   "explain": "$AC = \\frac{2}{3}·12 = 8$ ו-$DC = 6$. מסכום הזוויות $∢ACB ≈ 180° - 120° - 35.26° = 24.74°$. לפי משפט הקוסינוסים במשולש $ADC$: $AD^2 = 8^2 + 6^2 - 2·8·6\\cos∢ACB ≈ 12.81$, ולכן $AD ≈ 3.58$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. נתון: AC/BC = 2/3, ∢BAC = 120°, BC = 12, AD תיכון לצלע BC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 4.734013676,
+       "y": 3.347453173,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 6,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AD = 3.58",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AC/sin∢ABC = BC/sin∢BAC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "AC/BC = 2/3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = 120°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC + ∢ABC + ∢ACB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "BD = DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD + DC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AD² = AC² + DC² − 2AC*DC*cos∢ACD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AD = 3.58",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "הנקודה $F$ אמצע $AD$, והנקודה $G$ על הצלע $AB$. שטח $△GAF$ הוא 2. חשבו את $AG$.",
+   "answer": "$AG ≈ 2.309$",
+   "explain": "לפי משפט הסינוסים במשולש $ABD$: $\\sin∢BAD = \\frac{BD\\sin∢ABC}{AD}$. לכן $S△GAF = \\frac{1}{2}·AG·\\frac{AD}{2}·\\sin∢BAD = \\frac{AG·BD·\\sin∢ABC}{4} = \\frac{AG·6·0.577}{4}$. מהשוויון לשטח 2 מקבלים $AG = \\frac{4\\sqrt{3}}{3} ≈ 2.309$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC, הנקודה F על הקטע AD, והנקודה G על הצלע AB. נתון: S△GAF = 2 ו-AC/BC = 2/3, ∢BAC = 120°, BC = 12, AD תיכון לצלע BC, F אמצע AD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 4.734013676,
+       "y": 3.347453173,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 5.367006838,
+       "y": 1.673726586,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 2.848395593,
+       "y": 2.014119839,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "G",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AG = 2.309",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AC/sin∢ABC = BC/sin∢BAC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "AC/BC = 2/3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = 120°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD + DC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BD/sin∢BAD = AD/sin∢ABD",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "AF = FD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF + FD = AD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "S△GAF = AG*AF*sin∢GAF/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△GAF = 2",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AG = 2.309",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  }
+ ]
+}

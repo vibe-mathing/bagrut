@@ -1,0 +1,728 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2024,
+ "moed": 6,
+ "number": "4",
+ "page": 4,
+ "title": "משולש על קוטר ושני משיקים",
+ "type": "גאומטריה",
+ "intro": "במעגל שמרכזו $O$ חסום המשולש $ABD$, ו-$AB$ קוטר. $CB$ ו-$CD$ משיקים למעגל ב-$B$ וב-$D$, ו-$E$ אמצע $AD$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": -5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 1.4,
+     "y": 4.8,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 5,
+     "y": 3.75,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": -1.8,
+     "y": 2.4,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "A",
+     "D"
+    ],
+    [
+     "D",
+     "B"
+    ],
+    [
+     "O",
+     "D"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "O",
+     "E"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L10",
+   "ask": "הוכיחו: $△AOD ∼ △BCD$.",
+   "answer": "הוכחה",
+   "explain": "לפי משפט הזווית בין משיק למיתר, $∢CBD = ∢BAD$ ו-$∢CDB = ∢DAB$. המשולש $AOD$ שווה שוקיים ($OA = OD$ רדיוסים), ולכן $∢ODA = ∢OAD = ∢CDB$. שתי זוויות שוות, והמשולשים דומים לפי ז.ז.",
+   "editor": {
+    "text": "הנקודות A, B ו-D על המעגל שמרכזו O. AB קוטר. CB משיק למעגל בנקודה B. CD משיק למעגל בנקודה D. E אמצע AD. הוכיחו: △AOD ∼ △BCD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 1.4,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5,
+       "y": 3.75,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -1.8,
+       "y": 2.4,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "D",
+       "B"
+      ],
+      [
+       "O",
+       "D"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "O",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "∢CBD = ∢BAD",
+     "reason": "tangent_chord",
+     "refs": []
+    },
+    {
+     "text": "∢CDB = ∢DAB",
+     "reason": "tangent_chord",
+     "refs": []
+    },
+    {
+     "text": "OA = OD",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "∢OAD = ∢ODA",
+     "reason": "iso_base",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "∢ODA = ∢CDB",
+     "reason": "algebra",
+     "refs": [
+      2,
+      4
+     ]
+    },
+    {
+     "text": "△AOD ∼ △BCD",
+     "reason": "sim_aa",
+     "refs": [
+      1,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L07",
+   "ask": "הוכיחו: $DB = 2EO$.",
+   "answer": "הוכחה",
+   "explain": "$O$ אמצע הקוטר $AB$ ו-$E$ אמצע $AD$, ולכן $EO$ קטע אמצעים במשולש $ABD$, ושווה למחצית הצלע $DB$.",
+   "editor": {
+    "text": "הנקודות A, B ו-D על המעגל שמרכזו O. AB קוטר. CB משיק למעגל בנקודה B. CD משיק למעגל בנקודה D. E אמצע AD. נתון: △AOD ∼ △BCD. הוכיחו: DB = 2EO.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 1.4,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5,
+       "y": 3.75,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -1.8,
+       "y": 2.4,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "D",
+       "B"
+      ],
+      [
+       "O",
+       "D"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "O",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "AE = ED",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OA = OB",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "DB = 2EO",
+     "reason": "midseg_tri",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "$S_{AOD} = \\frac{16}{9}S_{BCD}$. חשבו את $\\frac{AD}{EO}$.",
+   "answer": "$\\frac{AD}{EO} = \\frac{8}{3}$",
+   "explain": "יחס השטחים של המשולשים הדומים הוא ריבוע יחס הדמיון, ולכן $\\frac{AD}{BD} = \\frac{4}{3}$ ($AD$ ו-$BD$ צלעות מתאימות). מסעיף ב $BD = 2EO$, ולכן $\\frac{AD}{EO} = \\frac{8}{3}$.",
+   "editor": {
+    "text": "הנקודות A, B ו-D על המעגל שמרכזו O. AB קוטר. CB משיק למעגל בנקודה B. CD משיק למעגל בנקודה D. E אמצע AD. נתון: 9S△AOD = 16S△BCD, △AOD ∼ △BCD, DB = 2EO.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 1.4,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5,
+       "y": 3.75,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -1.8,
+       "y": 2.4,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "D",
+       "B"
+      ],
+      [
+       "O",
+       "D"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "O",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "AD/EO = 8/3"
+   },
+   "solution": [
+    {
+     "text": "△AOD ∼ △BCD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "9S△AOD = 16S△BCD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△AOD*BD² = S△BCD*AD²",
+     "reason": "sim_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "DB = 2EO",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD/EO = 8/3",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד(1)",
+   "stage": "L11",
+   "ask": "$EO = 3$. מהו השטח של $△AOD$?",
+   "answer": "$S_{AOD} = 12$",
+   "explain": "$DB = 2EO = 6$ ו-$AD = \\frac{8}{3}EO = 8$. $∢ADB = 90°$ (זווית היקפית על קוטר), ולכן $S_{ABD} = \\frac{8·6}{2} = 24$. $DO$ תיכון במשולש $ABD$, ולכן $S_{AOD} = \\frac{24}{2} = 12$.",
+   "editor": {
+    "text": "הנקודות A, B ו-D על המעגל שמרכזו O. AB קוטר. CB משיק למעגל בנקודה B. CD משיק למעגל בנקודה D. E אמצע AD. נתון: 9S△AOD = 16S△BCD, △AOD ∼ △BCD, DB = 2EO, 3AD = 8EO, EO = 3.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 1.4,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5,
+       "y": 3.75,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -1.8,
+       "y": 2.4,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "D",
+       "B"
+      ],
+      [
+       "O",
+       "D"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "O",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "S△AOD = 12"
+   },
+   "solution": [
+    {
+     "text": "EO = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DB = 2EO",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "3AD = 8EO",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADB = 90°",
+     "reason": "semicircle",
+     "refs": []
+    },
+    {
+     "text": "AD ⊥ DB",
+     "reason": "perp_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "S△ABD = AD*DB/2",
+     "reason": "tri_area",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "OA = OB",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "S△AOD = S△BOD",
+     "reason": "same_height",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "S△DAB = S△DAO + S△DOB",
+     "reason": "area_split",
+     "refs": []
+    },
+    {
+     "text": "S△AOD = 12",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      6,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד(2)",
+   "stage": "L11",
+   "ask": "מהו השטח של המרובע $ABCD$?",
+   "answer": "$S_{ABCD} = 30.75$",
+   "explain": "$S_{ABD} = 2·S_{AOD} = 24$, ומיחס השטחים $S_{BCD} = \\frac{9}{16}·12 = 6.75$. שטח המרובע הוא $S_{ABD} + S_{BCD} = 30.75$.",
+   "editor": {
+    "text": "הנקודות A, B ו-D על המעגל שמרכזו O. AB קוטר. CB משיק למעגל בנקודה B. CD משיק למעגל בנקודה D. E אמצע AD. נתון: 9S△AOD = 16S△BCD, △AOD ∼ △BCD, DB = 2EO, 3AD = 8EO, EO = 3, S△AOD = 12.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 1.4,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5,
+       "y": 3.75,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -1.8,
+       "y": 2.4,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "D",
+       "B"
+      ],
+      [
+       "O",
+       "D"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "O",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "S□ABCD = 30.75"
+   },
+   "solution": [
+    {
+     "text": "S□ABCD = S△ABD + S△BCD",
+     "reason": "quad_area",
+     "refs": []
+    },
+    {
+     "text": "S△AOD = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "9S△AOD = 16S△BCD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OA = OB",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "S△AOD = S△BOD",
+     "reason": "same_height",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "S△DAB = S△DAO + S△DOB",
+     "reason": "area_split",
+     "refs": []
+    },
+    {
+     "text": "S□ABCD = 30.75",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      5,
+      6
+     ]
+    }
+   ]
+  }
+ ]
+}

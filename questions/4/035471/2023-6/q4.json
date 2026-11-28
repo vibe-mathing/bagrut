@@ -1,0 +1,986 @@
+{
+ "level": 4,
+ "code": "035471",
+ "curriculum": "new",
+ "year": 2023,
+ "moed": 6,
+ "number": "4",
+ "page": 4,
+ "title": "טרפז שקודקודיו על הצירים",
+ "type": "גאומטריה וטריגונומטריה",
+ "hasKey": false,
+ "intro": "$ABCD$ טרפז ($AB ∥ CD$), וכל קודקודיו על הצירים: $A$ ו-$C$ על ציר $y$ ($A$ מעל הראשית ו-$C$ מתחתיה), $D$ ו-$B$ על ציר $x$ ($D$ משמאל לראשית ו-$B$ מימינה). ראשית הצירים $O$ היא נקודת המפגש של האלכסונים. נתון: $A(0, 6)$, $AO = OD$, ושטח המשולש $ABD$ הוא 45.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 6,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 9,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": -4,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": -6,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": -7.051546392,
+     "y": -7.134020619,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "C",
+     "E"
+    ],
+    [
+     "D",
+     "E"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א(1)",
+   "stage": "L11",
+   "ask": "מצאו את אורך $BD$.",
+   "answer": "$BD = 15$",
+   "explain": "$O$ ראשית הצירים ו-$A(0, 6)$, ולכן $AO = 6$. האלכסון $AC$ על ציר $y$ מאונך ל-$BD$ שעל ציר $x$, ולכן $AO$ גובה במשולש $ABD$: $S_{△ABD} = \\frac{BD·AO}{2} = 3BD = 45$, ומכאן $BD = 15$.",
+   "editor": {
+    "text": "האלכסונים AC ו-BD נחתכים בנקודה O. נתון: S△ABD = 45, AB ∥ CD, A(0, 6), O(0, 0), AO = OD, ∢AOB = 90°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": -4,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BD = 15"
+   },
+   "solution": [
+    {
+     "text": "A(0, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "O(0, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AO = 6",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "∢AOB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AO ⊥ BD",
+     "reason": "perp_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "S△ABD = BD*AO/2",
+     "reason": "tri_area",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "S△ABD = 45",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 15",
+     "reason": "algebra",
+     "refs": [
+      3,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "א(2)",
+   "stage": "L11",
+   "ask": "מצאו את שיעורי הקודקודים $D$ ו-$B$.",
+   "answer": "$D(-6, 0)$, $B(9, 0)$",
+   "explain": "$OD = AO = 6$ ו-$D$ על החלק השלילי של ציר $x$, ולכן $D(-6, 0)$. $OB = BD - OD = 15 - 6 = 9$ ו-$B$ על החלק החיובי, ולכן $B(9, 0)$. (המטרה בבודק היא $B(9, 0)$.)",
+   "editor": {
+    "text": "האלכסונים AC ו-BD נחתכים בנקודה O. נתון: S△ABD = 45, AB ∥ CD, A(0, 6), O(0, 0), AO = OD, ∢AOB = 90°, BD = 15.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": -4,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "B(9, 0)"
+   },
+   "solution": [
+    {
+     "text": "A(0, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "O(0, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AO = 6",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "AO = OD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 15",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DO + OB = DB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OB = 9",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "text": "OD = 6",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "D(−6, 0)",
+     "reason": "line_point",
+     "refs": [
+      2,
+      8
+     ]
+    },
+    {
+     "text": "B(9, 0)",
+     "reason": "line_point",
+     "refs": [
+      2,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "מצאו את משוואת הצלע $CD$.",
+   "answer": "$y = -\\frac{2}{3}x - 4$",
+   "explain": "שיפוע $AB$ הוא $\\frac{0 - 6}{9 - 0} = -\\frac{2}{3}$. $CD ∥ AB$, ולכן גם שיפוע $CD$ הוא $-\\frac{2}{3}$, והישר עובר דרך $D(-6, 0)$: $y = -\\frac{2}{3}(x + 6) = -\\frac{2}{3}x - 4$.",
+   "editor": {
+    "text": "האלכסונים AC ו-BD נחתכים בנקודה O. נתון: AB ∥ CD, A(0, 6), O(0, 0), B(9, 0), D(−6, 0), ∢AOB = 90°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": -4,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "CD: y = −2/3x − 4"
+   },
+   "solution": [
+    {
+     "text": "A(0, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(9, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "m_AB = −2/3",
+     "reason": "coord_slope",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "AB ∥ CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "m_CD = −2/3",
+     "reason": "slope_par",
+     "refs": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "D(−6, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD: y = −2/3x − 4",
+     "reason": "line_eq",
+     "refs": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(1)",
+   "stage": "L11",
+   "ask": "מצאו את גודל הזווית $OBC$.",
+   "answer": "$∢OBC ≈ 23.96°$",
+   "explain": "$C$ היא נקודת החיתוך של $CD$ עם ציר $y$: $C(0, -4)$, ולכן $OC = 4$. במשולש ישר הזווית $BOC$: $\\tan∢OBC = \\frac{OC}{OB} = \\frac{4}{9}$, ולכן $∢OBC ≈ 23.96°$.",
+   "editor": {
+    "text": "האלכסונים AC ו-BD נחתכים בנקודה O. נתון: AB ∥ CD, A(0, 6), O(0, 0), B(9, 0), D(−6, 0), CD: y = −2/3x − 4, ∢AOB = 90°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": -4,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢OBC = 23.96°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "CD: y = −2/3x − 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(0, −4)",
+     "reason": "line_point",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "O(0, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(9, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OC = 4",
+     "reason": "coord_calc",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "OB = 9",
+     "reason": "coord_calc",
+     "refs": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "∢AOB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AOB + ∢BOC = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢BOC = 90°",
+     "reason": "algebra",
+     "refs": [
+      7,
+      8
+     ]
+    },
+    {
+     "text": "tan∢OBC = OC/OB",
+     "reason": "tan_def",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "∢OBC = 23.96°",
+     "reason": "algebra",
+     "refs": [
+      5,
+      6,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(2)",
+   "stage": "L11",
+   "ask": "מצאו את גודל הזווית $ABC$.",
+   "answer": "$∢ABC ≈ 57.65°$",
+   "explain": "במשולש ישר הזווית $AOB$: $\\tan∢ABO = \\frac{6}{9}$, ולכן $∢ABO ≈ 33.69°$. עם סעיף ג(1): $∢ABC = ∢ABO + ∢OBC ≈ 33.69° + 23.96° ≈ 57.65°$.",
+   "editor": {
+    "text": "האלכסונים AC ו-BD נחתכים בנקודה O. נתון: AB ∥ CD, A(0, 6), O(0, 0), B(9, 0), D(−6, 0), CD: y = −2/3x − 4, ∢AOB = 90°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": -4,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ABC = 57.65°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "CD: y = −2/3x − 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(0, −4)",
+     "reason": "line_point",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "O(0, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(9, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "A(0, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OC = 4",
+     "reason": "coord_calc",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "OB = 9",
+     "reason": "coord_calc",
+     "refs": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "OA = 6",
+     "reason": "coord_calc",
+     "refs": [
+      3,
+      5
+     ]
+    },
+    {
+     "text": "∢AOB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AOB + ∢BOC = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢BOC = 90°",
+     "reason": "algebra",
+     "refs": [
+      9,
+      10
+     ]
+    },
+    {
+     "text": "tan∢OBC = OC/OB",
+     "reason": "tan_def",
+     "refs": [
+      11
+     ]
+    },
+    {
+     "text": "tan∢ABO = OA/OB",
+     "reason": "tan_def",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "∢ABO + ∢OBC = ∢ABC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 57.65°",
+     "reason": "algebra",
+     "refs": [
+      6,
+      7,
+      8,
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "הנקודה $E$ על המשך הצלע $BC$ (מעבר ל-$C$), ו-$DE = DC$. מצאו את היקף המשולש $CDE$.",
+   "answer": "$4\\sqrt{13} + \\frac{76}{\\sqrt{97}} ≈ 22.14$",
+   "explain": "$DC = \\sqrt{6^2 + 4^2} = \\sqrt{52}$, וגם $DE = \\sqrt{52}$. $∢DCE = ∢ABC$ (זוויות מתאימות, $AB ∥ DC$). $\\cos∢ABC$ מתקבל ממשפט הקוסינוסים במשולש $ABC$ ($AB = \\sqrt{117}$, $BC = \\sqrt{97}$, $AC = 10$): $\\cos∢ABC = \\frac{57}{\\sqrt{11349}}$. במשולש שווה השוקיים $CDE$: $CE = 2·DC·\\cos∢DCE = \\frac{76}{\\sqrt{97}} ≈ 7.72$. ההיקף: $2\\sqrt{52} + 7.72 ≈ 22.14$.",
+   "editor": {
+    "text": "האלכסונים AC ו-BD נחתכים בנקודה O. נתון: AB ∥ CD, A(0, 6), O(0, 0), B(9, 0), D(−6, 0), C(0, −4), CD: y = −2/3x − 4, ∢AOB = 90°. הנקודה C על הקטע BE. נתון: DE = DC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": -4,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -7.051546392,
+       "y": -7.134020619,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "C",
+       "E"
+      ],
+      [
+       "D",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DC + DE + CE = 22.14",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "A(0, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(9, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(0, −4)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "D(−6, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB ∥ CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = ∢DCE",
+     "reason": "corr_angles",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "AB = √117",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "BC = √97",
+     "reason": "coord_calc",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "AC = 10",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      3
+     ]
+    },
+    {
+     "text": "AC² = AB² + BC² − 2AB*BC*cos∢ABC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "DC = √52",
+     "reason": "coord_calc",
+     "refs": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "DE = DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DE² = DC² + CE² − 2DC*CE*cos∢DCE",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "DC + DE + CE = 22.14",
+     "reason": "algebra",
+     "refs": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ]
+    }
+   ]
+  }
+ ]
+}

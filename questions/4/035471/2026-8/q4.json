@@ -1,0 +1,852 @@
+{
+ "level": 4,
+ "code": "035471",
+ "curriculum": "new",
+ "year": 2026,
+ "moed": 8,
+ "number": "4",
+ "page": 5,
+ "title": "מעגל, משיק וקוטר במערכת צירים",
+ "type": "גאומטריה וטריגונומטריה",
+ "intro": "במערכת צירים מעגל שמרכזו $M$ על ציר ה-$x$, והנקודה $A$ על המעגל. המשך הקטע $MA$ פוגש את ציר ה-$y$ בנקודה $B$. נתון $B(0, 18)$ ו-$A(-16, 6)$. ($O$ ראשית הצירים.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "M",
+     "x": -24,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "A",
+     "x": -16,
+     "y": 6,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 18,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": -32,
+     "y": -6,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": -15.333333333,
+     "c": null
+    },
+    {
+     "id": "K",
+     "x": -10.4,
+     "y": -12.3,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "C",
+     "B"
+    ],
+    [
+     "M",
+     "O"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "D"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "M",
+     "K"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "M",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א(1)",
+   "stage": "L11",
+   "ask": "מצאו את משוואת הישר $AB$.",
+   "answer": "$y = 0.75x + 18$",
+   "explain": "שיפוע $AB$ הוא $\\frac{18 - 6}{0 + 16} = 0.75$, והישר פוגש את ציר ה-$y$ ב-18.",
+   "editor": {
+    "text": "נתון: A(-16, 6), B(0, 18).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "M",
+       "x": -24,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -16,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "M",
+       "B"
+      ],
+      [
+       "M",
+       "O"
+      ],
+      [
+       "O",
+       "B"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "AB: y = 0.75x + 18"
+   },
+   "solution": [
+    {
+     "text": "A(−16, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(0, 18)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB: y = 0.75x + 18",
+     "reason": "line_eq",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "א(2)",
+   "stage": "L11",
+   "ask": "מצאו את משוואת המעגל.",
+   "answer": "$(x + 24)^2 + y^2 = 100$",
+   "explain": "$M$ על הישר $AB$ ועל ציר ה-$x$: נציב $y = 0$ ונקבל $M(-24, 0)$. הרדיוס הוא $MA = \\sqrt{8^2 + 6^2} = 10$. (בבודק כותבים $(y − 0)^2$ במקום $y^2$.)",
+   "editor": {
+    "text": "הנקודה A על המעגל שמרכזו M. הנקודה A על הקטע MB. נתון: A(-16, 6), B(0, 18), AB: y = 0.75x + 18.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "M",
+       "x": -24,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -16,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "M",
+       "B"
+      ],
+      [
+       "M",
+       "O"
+      ],
+      [
+       "O",
+       "B"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "(x + 24)² + (y − 0)² = 100"
+   },
+   "solution": [
+    {
+     "text": "AB: y = 0.75x + 18",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "M(−24, 0)",
+     "reason": "line_point",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "A(−16, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "(x + 24)² + (y − 0)² = 100",
+     "reason": "circle_eq",
+     "refs": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "דרך $A$ עובר משיק למעגל, והוא חותך את ציר ה-$y$ בנקודה $D$. מצאו את שיעורי $D$.",
+   "answer": "$D(0, -15\\frac{1}{3})$",
+   "explain": "שיפוע הרדיוס $MA$ הוא $0.75$, והמשיק מאונך לו, ולכן שיפועו $-\\frac{4}{3}$. משוואת המשיק: $y = -\\frac{4}{3}x - \\frac{46}{3}$, ובנקודה $x = 0$ מקבלים $D(0, -\\frac{46}{3})$.",
+   "editor": {
+    "text": "הנקודה A על המעגל שמרכזו M. הנקודה A על הקטע MB. AD משיק למעגל בנקודה A. נתון: A(-16, 6), B(0, 18), M(-24, 0).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "M",
+       "x": -24,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -16,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": -15.333333333,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "M",
+       "B"
+      ],
+      [
+       "M",
+       "O"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "D(0, −46/3)"
+   },
+   "solution": [
+    {
+     "text": "A(−16, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(0, 18)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "m_AB = 3/4",
+     "reason": "coord_slope",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "∢MAD = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "MA ⊥ AD",
+     "reason": "perp_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "m_AD = −4/3",
+     "reason": "slope_perp",
+     "refs": [
+      3,
+      5
+     ]
+    },
+    {
+     "text": "AD: y = −4/3x − 46/3",
+     "reason": "line_eq",
+     "refs": [
+      6,
+      1
+     ]
+    },
+    {
+     "text": "D(0, −46/3)",
+     "reason": "line_point",
+     "refs": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L10",
+   "ask": "$C$ נקודה על המעגל כך ש-$AC$ קוטר. הראו: $BD = CD$.",
+   "answer": "הוכחה",
+   "explain": "$MA = 10$, ולכן $AC = 20$, וגם $AB = \\sqrt{16^2 + 12^2} = 20$. כלומר $A$ אמצע $BC$, ו-$DA ⊥ BC$ (משיק ורדיוס). לכן $△DAB ≅ △DAC$ (צ.ז.צ), ומכאן $BD = CD$.",
+   "editor": {
+    "text": "הנקודות A ו-C על המעגל שמרכזו M. AC קוטר. הנקודה A על הקטע MB. AD משיק למעגל בנקודה A. נתון: A(-16, 6), B(0, 18), M(-24, 0). הוכיחו: BD = CD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "M",
+       "x": -24,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -16,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -32,
+       "y": -6,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": -15.333333333,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "C",
+       "B"
+      ],
+      [
+       "M",
+       "O"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "A"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "A(−16, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(0, 18)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "M(−24, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 20",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "MA = 10",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      3
+     ]
+    },
+    {
+     "text": "MA = MC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "AM + MC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AB = AC",
+     "reason": "algebra",
+     "refs": [
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "text": "∢MAD = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "∢DAB + ∢MAD = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢DAC = ∢DAM",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "∢DAB = ∢DAC",
+     "reason": "algebra",
+     "refs": [
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "text": "DA = DA",
+     "reason": "common_side",
+     "refs": []
+    },
+    {
+     "text": "△DAB ≅ △DAC",
+     "reason": "SAS",
+     "refs": [
+      8,
+      12,
+      13
+     ]
+    },
+    {
+     "text": "BD = CD",
+     "reason": "cpct_side",
+     "refs": [
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "חשבו את $∢ABD$.",
+   "answer": "$∢ABD ≈ 53.13°$",
+   "explain": "$BD$ על ציר ה-$y$, ו-$\\vec{BA} = (-16, -12)$, ולכן $\\cos∢ABD = \\frac{12}{20} = 0.6$ ו-$∢ABD ≈ 53.13°$.",
+   "editor": {
+    "text": "הנקודה A על המעגל שמרכזו M. הנקודה A על הקטע MB. AD משיק למעגל בנקודה A. נתון: A(-16, 6), B(0, 18), D(0, -46/3).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "M",
+       "x": -24,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -16,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": -15.333333333,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "M",
+       "B"
+      ],
+      [
+       "M",
+       "O"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "∢ABD = 53.13°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "A(−16, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(0, 18)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "D(0, −46/3)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "cos∢ABD = 0.6",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "∢ABD = 53.13°",
+     "reason": "algebra",
+     "refs": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ה",
+   "stage": "L11",
+   "ask": "$K$ נקודה על הקטע $CD$, ושטח $△MCK$ הוא 90. מצאו את $CK$.",
+   "answer": "$CK = 22.5$",
+   "explain": "$AD = \\frac{80}{3}$ (לפי השיעורים) והוא הגובה מ-$D$ במשולש $MCD$ (כי $AD ⊥ AC$), ולכן $S_{MCD} = \\frac{10·\\frac{80}{3}}{2} = \\frac{400}{3}$. ל-$△MCK$ ול-$△MCD$ קודקוד משותף $M$ ובסיסים על $CD$, ולכן $\\frac{CK}{CD} = \\frac{90}{400/3}$. עם $CD = BD = \\frac{100}{3}$ מקבלים $CK = 22.5$.",
+   "editor": {
+    "text": "הנקודות A ו-C על המעגל שמרכזו M. AC קוטר. הנקודה A על הקטע MB. AD משיק למעגל בנקודה A. הנקודה K על הקטע CD. נתון: S△MCK = 90, A(-16, 6), B(0, 18), M(-24, 0), D(0, -46/3), BD = CD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "M",
+       "x": -24,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -16,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -32,
+       "y": -6,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": -15.333333333,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": -10.4,
+       "y": -12.3,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "C",
+       "B"
+      ],
+      [
+       "M",
+       "O"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "M",
+       "K"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "CK = 22.5"
+   },
+   "solution": [
+    {
+     "text": "S△MCK = 90",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△MCK*CD = S△MCD*CK",
+     "reason": "same_height",
+     "refs": []
+    },
+    {
+     "text": "BD = CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(0, 18)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "D(0, −46/3)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 100/3",
+     "reason": "coord_calc",
+     "refs": [
+      4,
+      5
+     ]
+    },
+    {
+     "text": "∢MAD = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "AD ⊥ MC",
+     "reason": "perp_def",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "S△MCD = MC*AD/2",
+     "reason": "tri_area",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "A(−16, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "M(−24, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = 80/3",
+     "reason": "coord_calc",
+     "refs": [
+      5,
+      10
+     ]
+    },
+    {
+     "text": "MA = 10",
+     "reason": "coord_calc",
+     "refs": [
+      10,
+      11
+     ]
+    },
+    {
+     "text": "MA = MC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "CK = 22.5",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      6,
+      9,
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  }
+ ]
+}

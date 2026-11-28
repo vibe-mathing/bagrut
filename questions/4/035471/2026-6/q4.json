@@ -1,0 +1,822 @@
+{
+ "level": 4,
+ "code": "035471",
+ "curriculum": "new",
+ "year": 2026,
+ "moed": 6,
+ "number": "4",
+ "page": 5,
+ "title": "משולש שווה שוקיים במערכת צירים",
+ "type": "טריגונומטריה",
+ "intro": "במערכת צירים המשולש $ABC$ שווה שוקיים ($AB = AC$). הקודקוד $B$ על החלק השלילי של ציר ה-$x$, והנקודה $D$ על ציר ה-$x$ כך ש-$CD ⊥ AC$. הנקודה $E(4, 15)$ היא אמצע הצלע $AC$, ומשוואת הישר $CD$ היא $y = -2x + 38$. ($O$ ראשית הצירים.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": -2,
+     "y": 12,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -8,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 10,
+     "y": 18,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 19,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 4,
+     "y": 15,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "C",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א(1)",
+   "stage": "L11",
+   "ask": "מצאו את משוואת הישר $AC$.",
+   "answer": "$y = \\frac{1}{2}x + 13$",
+   "explain": "שיפוע $CD$ הוא $-2$ ו-$AC ⊥ CD$, ולכן שיפוע $AC$ הוא $\\frac{1}{2}$. הישר עובר דרך $E(4, 15)$: $y = \\frac{1}{2}x + 13$.",
+   "editor": {
+    "text": "הנקודה E על הקטע AC. נתון: AC ⊥ CD, E(4, 15), CD: y = -2x + 38.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -2,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 19,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AC: y = 1/2x + 13"
+   },
+   "solution": [
+    {
+     "text": "CD: y = −2x + 38",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "m_CD = −2",
+     "reason": "coord_slope",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AC ⊥ CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "m_AC = 1/2",
+     "reason": "slope_perp",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "E(4, 15)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC: y = 1/2x + 13",
+     "reason": "line_eq",
+     "refs": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "א(2)",
+   "stage": "L11",
+   "ask": "מצאו את שיעורי הקודקוד $C$.",
+   "answer": "$C(10, 18)$",
+   "explain": "$C$ על שני הישרים: $\\frac{1}{2}x + 13 = -2x + 38$, ולכן $x = 10$ ו-$y = 18$.",
+   "editor": {
+    "text": "הנקודה E על הקטע AC. נתון: AC: y = 1/2x + 13, CD: y = -2x + 38.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -2,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 19,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "C(10, 18)"
+   },
+   "solution": [
+    {
+     "text": "AC: y = 1/2x + 13",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD: y = −2x + 38",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(10, 18)",
+     "reason": "line_point",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב(1)",
+   "stage": "L11",
+   "ask": "מצאו את אורך הצלע $AB$.",
+   "answer": "$AB = 6\\sqrt{5}$",
+   "explain": "$EC = \\sqrt{6^2 + 3^2} = 3\\sqrt{5}$, ו-$E$ אמצע $AC$, ולכן $AB = AC = 2·EC = 6\\sqrt{5}$.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. הנקודה E על הקטע AC. נתון: E אמצע AC, E(4, 15), C(10, 18).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -2,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 19,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB = 6√5"
+   },
+   "solution": [
+    {
+     "text": "E(4, 15)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(10, 18)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EC = 3√5",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "AE = EC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE + EC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AB = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 6√5",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב(2)",
+   "stage": "L11",
+   "ask": "מצאו את שיעורי הקודקוד $B$.",
+   "answer": "$B(-8, 0)$",
+   "explain": "$E$ אמצע $AC$, ולכן $A(2·4 - 10, 2·15 - 18) = A(-2, 12)$. $B(x, 0)$ על ציר ה-$x$, ו-$AB^2 = (x + 2)^2 + 144 = 180$, כלומר $x = -8$ או $x = 4$. $B$ על החלק השלילי, ולכן $B(-8, 0)$.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. הנקודה E על הקטע AC. נתון: E אמצע AC, E(4, 15), C(10, 18), AB = 6√5.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -2,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 19,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "B(−8, 0)"
+   },
+   "solution": [
+    {
+     "text": "E(4, 15)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(10, 18)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = EC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "A(−2, 12)",
+     "reason": "line_point",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "AB = 6√5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(−8, 0)",
+     "reason": "line_point",
+     "refs": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "מצאו את $∢ABD$ ואת $∢CBD$.",
+   "answer": "$∢ABD ≈ 63.43°$, $∢CBD = 45°$",
+   "explain": "שיפוע $BC$ הוא $\\frac{18}{18} = 1$, ולכן $∢CBD = 45°$. במשולש $EBC$ ידועות שלוש הצלעות ($EC = 3\\sqrt{5}$, $BC = 18\\sqrt{2}$, $EB = \\sqrt{369}$), ולפי משפט הקוסינוסים $\\cos∢ECB = \\frac{3}{\\sqrt{10}}$, כלומר $∢ACB ≈ 18.43°$. זוויות הבסיס שוות, ולכן $∢ABD = ∢ABC + ∢CBD ≈ 18.43° + 45° = 63.43°$ (וזה מתאים לשיפוע $AB$, שהוא 2).",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. הנקודה E על הקטע AC. נתון: B(-8, 0), C(10, 18), D(19, 0), E(4, 15).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -2,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 19,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ABD = 63.43°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "B(−8, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(10, 18)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "D(19, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "E(4, 15)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CBD = 45°",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "BC = 18√2",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "EC = 3√5",
+     "reason": "coord_calc",
+     "refs": [
+      2,
+      4
+     ]
+    },
+    {
+     "text": "EB = √369",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      4
+     ]
+    },
+    {
+     "text": "EB² = EC² + BC² − 2EC*BC*cos∢ECB",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "∢ACB = ∢ECB",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "AB = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = ∢ACB",
+     "reason": "iso_base",
+     "refs": [
+      11
+     ]
+    },
+    {
+     "text": "∢ABC + ∢CBD = ∢ABD",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = 63.43°",
+     "reason": "algebra",
+     "refs": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "חשבו את שטח $△ABC$.",
+   "answer": "54",
+   "explain": "$BE$ תיכון במשולש $ABC$, ולכן $S_{ABC} = 2S_{EBC}$. לפי השיעורים $S_{EBC} = 27$, ולכן $S_{ABC} = 54$.",
+   "editor": {
+    "text": "הנקודה E על הקטע AC. נתון: E אמצע AC, E(4, 15), C(10, 18), B(-8, 0).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -2,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 19,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "B",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△ABC = 54"
+   },
+   "solution": [
+    {
+     "text": "E(4, 15)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(10, 18)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(−8, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△EBC = 27",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "AE + EC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AE = EC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = 2S△EBC",
+     "reason": "same_height",
+     "refs": [
+      5,
+      6
+     ]
+    },
+    {
+     "text": "S△ABC = 54",
+     "reason": "algebra",
+     "refs": [
+      4,
+      7
+     ]
+    }
+   ]
+  }
+ ]
+}

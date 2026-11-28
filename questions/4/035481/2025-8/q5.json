@@ -1,0 +1,562 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2025,
+ "moed": 8,
+ "number": "5",
+ "page": 4,
+ "title": "חוצה זווית ונקודה על המשך צלע",
+ "type": "טריגונומטריה",
+ "intro": "במשולש $ABC$ הקטע $BM$ חוצה את הזווית $ABC$ ($M$ על $AC$). נתון: $AM = 8.5$, $BM = 10$, $AB = 14$. (בשרטוט של סעיף ג, $O$ הוא מרכז המעגל החוסם את $△MCD$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 3.880022321,
+     "y": 13.451595697,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 11.313131313,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "M",
+     "x": 7.991071429,
+     "y": 6.011886345,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 16.633714323,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 13.973422818,
+     "y": 5.393827408,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "M"
+    ],
+    [
+     "M",
+     "D"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "M"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א(1)",
+   "stage": "L11",
+   "ask": "חשבו את $∢BAM$.",
+   "answer": "$∢BAM ≈ 45.01°$",
+   "explain": "לפי משפט הקוסינוסים במשולש $ABM$: $10^2 = 14^2 + 8.5^2 − 2·14·8.5·\\cos∢BAM$, ולכן $\\cos∢BAM = \\frac{168.25}{238}$ ו-$∢BAM ≈ 45.01°$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה M על הצלע AC. BM חוצה את ∢ABC. נתון: AM = 8.5, BM = 10, AB = 14.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 3.880022321,
+       "y": 13.451595697,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 11.313131313,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 7.991071429,
+       "y": 6.011886345,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "M"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢BAM = 45.01°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "BM² = AB² + AM² − 2AB*AM*cos∢BAM",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AM = 8.5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BM = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAM = 45.01°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "א(2)",
+   "stage": "L11",
+   "ask": "חשבו את $∢ABM$.",
+   "answer": "$∢ABM ≈ 36.96°$",
+   "explain": "לפי משפט הקוסינוסים במשולש $ABM$: $8.5^2 = 14^2 + 10^2 − 2·14·10·\\cos∢ABM$, ולכן $\\cos∢ABM = \\frac{223.75}{280}$ ו-$∢ABM ≈ 36.96°$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה M על הצלע AC. BM חוצה את ∢ABC. נתון: AM = 8.5, BM = 10, AB = 14.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 3.880022321,
+       "y": 13.451595697,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 11.313131313,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 7.991071429,
+       "y": 6.011886345,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "M"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ABM = 36.96°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AM² = AB² + BM² − 2AB*BM*cos∢ABM",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AM = 8.5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BM = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABM = 36.96°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "$D$ על המשך $BC$ מעבר ל-$C$, ו-$S_{BMD} = 50$. חשבו את $BD$.",
+   "answer": "$BD ≈ 16.634$",
+   "explain": "$∢MBD = ∢MBC = ∢ABM ≈ 36.96°$. שטח המשולש $BMD$ הוא $\\frac{1}{2}·10·BD·\\sin∢MBD = 50$, ולכן $BD = \\frac{10}{\\sin∢MBD} ≈ 16.634$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה M על הצלע AC. BM חוצה את ∢ABC. הנקודה D על המשך BC. נתון: S△BMD = 50, AM = 8.5, BM = 10, AB = 14.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 3.880022321,
+       "y": 13.451595697,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 11.313131313,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 7.991071429,
+       "y": 6.011886345,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 16.633714323,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "M"
+      ],
+      [
+       "M",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BD = 16.634",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "AM² = AB² + BM² − 2AB*BM*cos∢ABM",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AM = 8.5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BM = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABM = ∢MBC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△BMD = BM*BD*sin∢MBD/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△BMD = 50",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 16.634",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "חשבו את רדיוס המעגל העובר דרך $M$, $C$ ו-$D$.",
+   "answer": "$R ≈ 6.014$",
+   "explain": "במשולש $BMD$, לפי משפט הקוסינוסים: $MD^2 = 10^2 + BD^2 − 2·10·BD·\\cos∢MBD ≈ 110.8$. במשולש $ABC$: $∢ACB = 180° − ∢BAC − 2∢ABM ≈ 61.07°$, ולכן $∢MCD = 180° − ∢ACB ≈ 118.93°$. לפי משפט הסינוסים במשולש $MCD$: $2R = \\frac{MD}{\\sin∢MCD}$, ומכאן $R ≈ 6.014$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה M על הצלע AC. BM חוצה את ∢ABC. הנקודה D על המשך BC. הנקודות M, C ו-D על המעגל שמרכזו O. נתון: S△BMD = 50, AM = 8.5, BM = 10, AB = 14.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 3.880022321,
+       "y": 13.451595697,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 11.313131313,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 7.991071429,
+       "y": 6.011886345,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 16.633714323,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 13.973422818,
+       "y": 5.393827408,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "M"
+      ],
+      [
+       "M",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "M"
+      }
+     ]
+    },
+    "names": {
+     "R": "OM"
+    },
+    "goal": "R = 6.014",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "AM² = AB² + BM² − 2AB*BM*cos∢ABM",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AM = 8.5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BM = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABM = ∢MBC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△BMD = BM*BD*sin∢MBD/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△BMD = 50",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BM² = AB² + AM² − 2AB*AM*cos∢BAM",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "∢ABM + ∢MBC = ∢ABC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢BAC + ∢ABC + ∢ACB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢ACB + ∢ACD = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "MD² = BM² + BD² − 2BM*BD*cos∢MBD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "MD/sin∢MCD = 2R",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "R = 6.014",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ]
+    }
+   ]
+  }
+ ]
+}

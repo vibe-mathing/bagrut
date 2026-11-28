@@ -1,0 +1,676 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2026,
+ "moed": 8,
+ "number": "5",
+ "page": 4,
+ "title": "משולש קהה זווית וריבוע על צלע",
+ "type": "טריגונומטריה",
+ "intro": "במשולש $ABC$ הצלע $BC$ ארוכה פי 2.3 מהצלע $AC$, ו-$∢BAC = 120°$. (בשרטוט של סעיף ד, $O$ הוא מרכז המעגל החוסם את $△BCD$, ו-$K$ הוא מרכז הריבוע $ACDE$, מרכז המעגל החוסם אותו.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -9.703097467,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 2.975082293,
+     "y": 5.152993688,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 8.128075981,
+     "y": 2.177911395,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 5.152993688,
+     "y": -2.975082293,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 0.059635892,
+     "y": -5.84687219,
+     "c": null
+    },
+    {
+     "id": "K",
+     "x": 4.06403799,
+     "y": 1.088955698,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "E"
+    ],
+    [
+     "E",
+     "A"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "D"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "B"
+    },
+    {
+     "o": "K",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "חשבו את $∢ABC$.",
+   "answer": "$∢ABC ≈ 22.12°$",
+   "explain": "לפי משפט הסינוסים: $\\frac{AC}{\\sin∢ABC} = \\frac{2.3AC}{\\sin 120°}$, ולכן $\\sin∢ABC = \\frac{\\sin 120°}{2.3} ≈ 0.3765$. במשולש שיש בו זווית קהה שאר הזוויות חדות, ולכן $∢ABC ≈ 22.12°$.",
+   "editor": {
+    "text": "במשולש ABC נתון: BC = 2.3AC, ∢BAC = 120°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -9.703097467,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2.975082293,
+       "y": 5.152993688,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ABC = 22.12°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AC/sin∢ABC = BC/sin∢BAC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "BC = 2.3AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = 120°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 22.12°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "בונים על $AC$ ריבוע $ACDE$ מחוץ למשולש, ו-$S_{ABC} = 25$. חשבו את שטח הריבוע.",
+   "answer": "$S_{ACDE} ≈ 35.404$",
+   "explain": "$∢ACB = 180° − 120° − ∢ABC ≈ 37.88°$. שטח המשולש הוא $\\frac{1}{2}·AC·BC·\\sin∢ACB = 1.15·AC^2\\sin∢ACB = 25$, ולכן שטח הריבוע הוא $AC^2 ≈ 35.404$.",
+   "editor": {
+    "text": "במשולש ABC ACDE ריבוע. נתון: S△ABC = 25, BC = 2.3AC, ∢BAC = 120°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -9.703097467,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2.975082293,
+       "y": 5.152993688,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 8.128075981,
+       "y": 2.177911395,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5.152993688,
+       "y": -2.975082293,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "E",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S□ACDE = 35.404",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "AC/sin∢ABC = BC/sin∢BAC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "BC = 2.3AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = 120°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC + ∢ABC + ∢ACB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AC*BC*sin∢ACB/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = 25",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ACDE ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□ACDE = AC²",
+     "reason": "quad_area",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "S□ACDE = 35.404",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "חשבו את $BD$.",
+   "answer": "$BD ≈ 17.964$",
+   "explain": "$∢BCD = ∢ACB + 90° ≈ 127.88°$, $CD = AC$ ו-$BC = 2.3AC$. לפי משפט הקוסינוסים במשולש $BCD$: $BD^2 = BC^2 + CD^2 − 2·BC·CD·\\cos∢BCD$, ולכן $BD ≈ 17.964$.",
+   "editor": {
+    "text": "במשולש ABC ACDE ריבוע. נתון: S△ABC = 25, BC = 2.3AC, ∢BAC = 120°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -9.703097467,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2.975082293,
+       "y": 5.152993688,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 8.128075981,
+       "y": 2.177911395,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5.152993688,
+       "y": -2.975082293,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "E",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BD = 17.964",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "AC/sin∢ABC = BC/sin∢BAC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "BC = 2.3AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = 120°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC + ∢ABC + ∢ACB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AC*BC*sin∢ACB/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = 25",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ACDE ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACD = 90°",
+     "reason": "quad_props",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "CD = AC",
+     "reason": "quad_props",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "∢BCA + ∢ACD = ∢BCD",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "BD² = BC² + CD² − 2BC*CD*cos∢BCD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "BD = 17.964",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "מהו היחס בין רדיוס המעגל החוסם את $△BCD$ לרדיוס המעגל החוסם את הריבוע $ACDE$?",
+   "answer": "פי $≈ 2.705$",
+   "explain": "לפי משפט הסינוסים במשולש $BCD$: $2R = \\frac{BD}{\\sin∢BCD}$, ולכן $R ≈ 11.38$. רדיוס המעגל החוסם את הריבוע הוא חצי האלכסון: $r = \\frac{AC\\sqrt{2}}{2} ≈ 4.207$. היחס הוא $\\frac{R}{r} ≈ 2.705$.",
+   "editor": {
+    "text": "במשולש ABC ACDE ריבוע. הנקודות B, C ו-D על המעגל שמרכזו O. הנקודות A, C, D ו-E על המעגל שמרכזו K. נתון: S△ABC = 25, BC = 2.3AC, ∢BAC = 120°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -9.703097467,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2.975082293,
+       "y": 5.152993688,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 8.128075981,
+       "y": 2.177911395,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5.152993688,
+       "y": -2.975082293,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0.059635892,
+       "y": -5.84687219,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 4.06403799,
+       "y": 1.088955698,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "E",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "B"
+      },
+      {
+       "o": "K",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "R": "OB",
+     "r": "KA"
+    },
+    "goal": "R/r = 2.705",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "AC/sin∢ABC = BC/sin∢BAC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "BC = 2.3AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = 120°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC + ∢ABC + ∢ACB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AC*BC*sin∢ACB/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = 25",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ACDE ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACD = 90°",
+     "reason": "quad_props",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "CD = AC",
+     "reason": "quad_props",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "∢BCA + ∢ACD = ∢BCD",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "BD² = BC² + CD² − 2BC*CD*cos∢BCD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "BD/sin∢BCD = 2R",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "AD/sin∢ACD = 2r",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "CA² + CD² = AD²",
+     "reason": "pythagoras",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "R/r = 2.705",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  }
+ ]
+}

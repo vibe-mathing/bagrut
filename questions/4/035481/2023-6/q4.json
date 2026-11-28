@@ -1,0 +1,590 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2023,
+ "moed": 6,
+ "number": "4",
+ "page": 4,
+ "title": "מלבן ומשולשים דומים",
+ "type": "גאומטריה",
+ "intro": "$ABCD$ מלבן. הנקודה $E$ על המשך הצלע $CB$ (מעבר ל-$B$), והקטע $DE$ חותך את הצלע $AB$ בנקודה $F$. (בשרטוט של סעיף ג(2) $O$ מרכז המעגל החוסם את $△DCE$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 12,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 16,
+     "y": 12,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 16,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 16,
+     "y": 16,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 12,
+     "y": 12,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "B",
+     "E"
+    ],
+    [
+     "D",
+     "E"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L09",
+   "ask": "הוכיחו: $△AFD ∼ △BFE$.",
+   "answer": "הוכחה",
+   "explain": "במלבן $AD ∥ BC$, ולכן הזוויות המתחלפות שוות: $∢ADF = ∢BEF$. גם $∢AFD = ∢BFE$ (זוויות קודקודיות), ולכן המשולשים דומים (ז.ז).",
+   "editor": {
+    "text": "ABCD מלבן. הנקודה B על הקטע CE. הקטעים DE ו-AB נחתכים בנקודה F. הוכיחו: △AFD ∼ △BFE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 15,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 15,
+       "y": 13,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 10.384615385,
+       "y": 9,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "D",
+       "E"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD ∥ BC",
+     "reason": "para_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢ADF = ∢BEF",
+     "reason": "alt_angles",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢AFD = ∢BFE",
+     "reason": "vert_angles",
+     "refs": []
+    },
+    {
+     "text": "△AFD ∼ △BFE",
+     "reason": "sim_aa",
+     "refs": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "שטח $△AFD$ גדול פי 9 משטח $△BFE$. מצאו את היחס $\\frac{AF}{FB}$.",
+   "answer": "$\\frac{AF}{FB} = 3$",
+   "explain": "יחס השטחים של משולשים דומים הוא ריבוע יחס הדמיון, ולכן יחס הדמיון הוא $\\sqrt{9} = 3$, ו-$\\frac{AF}{FB} = 3$.",
+   "editor": {
+    "text": "ABCD מלבן. הנקודה B על הקטע CE. הקטעים DE ו-AB נחתכים בנקודה F. נתון: S△AFD = 9S△BFE, △AFD ∼ △BFE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 15,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 15,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 11.25,
+       "y": 9,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "D",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AF/FB = 3"
+   },
+   "solution": [
+    {
+     "text": "△AFD ∼ △BFE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△AFD = 9S△BFE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF = 3BF",
+     "reason": "sim_area",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "AF/FB = 3",
+     "reason": "algebra",
+     "refs": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(1)",
+   "stage": "L09",
+   "ask": "נתון: $EB = 4$, ושטח המלבן $ABCD$ הוא 192. מצאו את אורך הצלע $CB$.",
+   "answer": "$CB = 12$",
+   "explain": "מהדמיון $\\frac{AD}{BE} = \\frac{AF}{BF} = 3$, ולכן $AD = 12$. במלבן $CB = AD = 12$.",
+   "editor": {
+    "text": "ABCD מלבן. הנקודה B על הקטע CE. הקטעים DE ו-AB נחתכים בנקודה F. נתון: S□ABCD = 192, △AFD ∼ △BFE, AF/FB = 3, EB = 4.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 16,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 16,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 16,
+       "y": 16,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 12,
+       "y": 12,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "D",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "CB = 12"
+   },
+   "solution": [
+    {
+     "text": "△AFD ∼ △BFE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF/FB = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF/BF = AD/BE",
+     "reason": "sim_parts",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = BC",
+     "reason": "para_sides",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "EB = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CB = 12",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(2)",
+   "stage": "L11",
+   "ask": "מצאו את אורך הרדיוס של המעגל החוסם את המשולש $DCE$.",
+   "answer": "$R = 8\\sqrt{2}$",
+   "explain": "$DC = AB = \\frac{192}{12} = 16$ ו-$CE = 12 + 4 = 16$. המשולש $DCE$ ישר זווית ב-$C$, ולכן $DE = \\sqrt{16^2 + 16^2} = 16\\sqrt{2}$. היתר הוא קוטר המעגל החוסם (לפי משפט הסינוסים $\\frac{DE}{\\sin 90°} = 2R$), ולכן $R = 8\\sqrt{2}$. (בשרטוט שלנו $O$ מרכז המעגל החוסם.)",
+   "editor": {
+    "text": "ABCD מלבן. הנקודה B על הקטע CE. הקטעים DE ו-AB נחתכים בנקודה F. הנקודות D, C ו-E על המעגל שמרכזו O. נתון: S□ABCD = 192, △AFD ∼ △BFE, AF/FB = 3, EB = 4, CB = 12.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 16,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 16,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 16,
+       "y": 16,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 12,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 8,
+       "y": 8,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "D",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "D"
+      }
+     ]
+    },
+    "names": {
+     "R": "OD"
+    },
+    "goal": "R = 8√2"
+   },
+   "solution": [
+    {
+     "text": "S□ABCD = 192",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□ABCD = AB*BC",
+     "reason": "quad_area",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "CB = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = CD",
+     "reason": "para_sides",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "CB + BE = CE",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "EB = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "quad_props",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "DE² = DC² + CE²",
+     "reason": "pythagoras",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "DE/sin∢DCE = 2R",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "R = 8√2",
+     "reason": "algebra",
+     "refs": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,872 @@
+{
+ "level": 4,
+ "code": "035471",
+ "curriculum": "new",
+ "year": 2026,
+ "moed": 1,
+ "number": "5",
+ "page": 5,
+ "title": "דלתון במערכת צירים",
+ "type": "גאומטריה וטריגונומטריה",
+ "intro": "במערכת צירים נתון הדלתון $ABCD$ ($AB = CB$, $AD = CD$). הקודקוד $C$ ברביע השני, והצלע $BC$ מקבילה לציר ה-$x$. נתון $B(0, 6)$ ו-$A(-3, 2)$. (בשרטוט שלנו $O$ ראשית הצירים ו-$L$ נקודה על ציר ה-$x$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": -3,
+     "y": 2,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 6,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": -5,
+     "y": 6,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": -18,
+     "y": -3,
+     "c": null
+    },
+    {
+     "id": "M",
+     "x": -4,
+     "y": 4,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": -11.5,
+     "y": 1.5,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "L",
+     "x": -20,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "E"
+    ],
+    [
+     "O",
+     "L"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א(1)",
+   "stage": "L11",
+   "ask": "מצאו את אורך הצלע $AB$.",
+   "answer": "$AB = 5$",
+   "explain": "לפי נוסחת המרחק $AB = \\sqrt{3^2 + 4^2} = 5$.",
+   "editor": {
+    "text": "נתון: A(-3, 2), B(0, 6).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -3,
+       "y": 2,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -5,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -18,
+       "y": -3,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "L",
+       "x": -20,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "O",
+       "L"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB = 5"
+   },
+   "solution": [
+    {
+     "text": "A(−3, 2)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(0, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 5",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "א(2)",
+   "stage": "L11",
+   "ask": "מצאו את שיעורי הקודקוד $C$.",
+   "answer": "$C(-5, 6)$",
+   "explain": "$CB = AB = 5$, ו-$BC$ מקביל לציר ה-$x$, ולכן ל-$C$ אותו שיעור $y$ כמו ל-$B$. $C$ ברביע השני, ולכן $C(-5, 6)$.",
+   "editor": {
+    "text": "נתון: AB = CB, AD = CD, BC ∥ OL, A(-3, 2), B(0, 6).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -3,
+       "y": 2,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -5,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -18,
+       "y": -3,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "L",
+       "x": -20,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "O",
+       "L"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "C(−5, 6)"
+   },
+   "solution": [
+    {
+     "text": "A(−3, 2)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(0, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 5",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "AB = CB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CB = 5",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "BC ∥ OL",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC: y = 6",
+     "reason": "line_eq",
+     "refs": [
+      6,
+      2
+     ]
+    },
+    {
+     "text": "C(−5, 6)",
+     "reason": "line_point",
+     "refs": [
+      7,
+      2,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "מצאו את משוואת האלכסון $DB$.",
+   "answer": "$y = \\frac{1}{2}x + 6$",
+   "explain": "בדלתון האלכסון הראשי $DB$ מאונך לאלכסון $AC$. שיפוע $AC$ הוא $\\frac{6 - 2}{-5 + 3} = -2$, ולכן שיפוע $DB$ הוא $\\frac{1}{2}$. הישר עובר דרך $B(0, 6)$: $y = \\frac{1}{2}x + 6$.",
+   "editor": {
+    "text": "נתון: AB = CB, AD = CD, A(-3, 2), B(0, 6), C(-5, 6).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -3,
+       "y": 2,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -5,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -18,
+       "y": -3,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "L",
+       "x": -20,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "O",
+       "L"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DB: y = 1/2x + 6"
+   },
+   "solution": [
+    {
+     "text": "AB = CB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BCDA דלתון",
+     "reason": "quad_test",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "AC ⊥ BD",
+     "reason": "kite_diag",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "A(−3, 2)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(−5, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "m_AC = −2",
+     "reason": "coord_slope",
+     "refs": [
+      5,
+      6
+     ]
+    },
+    {
+     "text": "m_DB = 1/2",
+     "reason": "slope_perp",
+     "refs": [
+      7,
+      4
+     ]
+    },
+    {
+     "text": "B(0, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DB: y = 1/2x + 6",
+     "reason": "line_eq",
+     "refs": [
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "משוואת הצלע $AD$ היא $y = \\frac{1}{3}x + 3$. מצאו את שיעורי הקודקוד $D$.",
+   "answer": "$D(-18, -3)$",
+   "explain": "$D$ על $AD$ ועל $DB$: $\\frac{1}{3}x + 3 = \\frac{1}{2}x + 6$, ולכן $x = -18$ ו-$y = -3$.",
+   "editor": {
+    "text": "נתון: A(-3, 2), B(0, 6), AD: y = 1/3x + 3, DB: y = 1/2x + 6.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -3,
+       "y": 2,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -5,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -18,
+       "y": -3,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "L",
+       "x": -20,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "O",
+       "L"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "D(−18, −3)"
+   },
+   "solution": [
+    {
+     "text": "AD: y = 1/3x + 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DB: y = 1/2x + 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "D(−18, −3)",
+     "reason": "line_point",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "$M$ היא נקודת המפגש של אלכסוני הדלתון. מצאו את $∢ADM$.",
+   "answer": "$∢ADM ≈ 8.13°$",
+   "explain": "$∢ADM$ היא הזווית בין $DA$ ל-$DB$. האלכסונים מאונכים ו-$M(-4, 4)$ אמצע $AC$, ולכן במשולש ישר הזווית $AMD$: $AM = \\sqrt{5}$, $DM = 7\\sqrt{5}$ ו-$\\tan∢ADM = \\frac{1}{7}$, כלומר $∢ADM ≈ 8.13°$. (בשורות: $\\tan∢ADB$ מחושב ישר מהשיעורים.)",
+   "editor": {
+    "text": "האלכסונים AC ו-BD נפגשים בנקודה M. נתון: A(-3, 2), B(0, 6), D(-18, -3).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -3,
+       "y": 2,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -5,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -18,
+       "y": -3,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": -4,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "L",
+       "x": -20,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "O",
+       "L"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ADM = 8.13°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "A(−3, 2)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "D(−18, −3)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(0, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢ADB = 1/7",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "∢ADM = ∢ADB",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "∢ADM = 8.13°",
+     "reason": "algebra",
+     "refs": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ה",
+   "stage": "L11",
+   "ask": "$E$ אמצע הצלע $DC$. חשבו את שטח $△ADE$.",
+   "answer": "17.5",
+   "explain": "$AE$ תיכון במשולש $ADC$, ולכן $S_{ADE} = \\frac{1}{2}S_{ADC}$. לפי השיעורים $S_{ADC} = 35$, ולכן $S_{ADE} = 17.5$.",
+   "editor": {
+    "text": "האלכסונים AC ו-BD נפגשים בנקודה M. הנקודה E על הקטע DC. נתון: E אמצע DC, A(-3, 2), C(-5, 6), D(-18, -3).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -3,
+       "y": 2,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -5,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -18,
+       "y": -3,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": -4,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -11.5,
+       "y": 1.5,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "L",
+       "x": -20,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "O",
+       "L"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△ADE = 17.5"
+   },
+   "solution": [
+    {
+     "text": "A(−3, 2)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(−5, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "D(−18, −3)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ADC = 35",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "DE + EC = DC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "DE = EC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ADC = 2S△ADE",
+     "reason": "same_height",
+     "refs": [
+      5,
+      6
+     ]
+    },
+    {
+     "text": "S△ADE = 17.5",
+     "reason": "algebra",
+     "refs": [
+      4,
+      7
+     ]
+    }
+   ]
+  }
+ ]
+}

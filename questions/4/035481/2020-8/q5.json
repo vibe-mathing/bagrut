@@ -1,0 +1,562 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2020,
+ "moed": 8,
+ "number": "5",
+ "page": 4,
+ "title": "משולש חסום ומשיק",
+ "type": "טריגונומטריה",
+ "intro": "המשולש $ABC$ חסום במעגל, ונתון $AB = 5$, $BC = 3$, $AC = 7$. (בשרטוט שלנו $O$ מרכז המעגל, ו-$Q$ מרכז המעגל החוסם את $△DBA$ שבסעיף ג; את הנקודות האלה הוספנו.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 5,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 2.598076211,
+     "y": -1.5,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 3.175426481,
+     "y": 2.5,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": -4.8,
+     "y": -1.096818843,
+     "c": null
+    },
+    {
+     "id": "Q",
+     "x": -3.096573519,
+     "y": 2.5,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "A",
+     "D"
+    ],
+    [
+     "D",
+     "B"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "A"
+    },
+    {
+     "o": "Q",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א(1)",
+   "stage": "L11",
+   "ask": "מצאו את גודל הזווית $∢ACB$.",
+   "answer": "$∢ACB ≈ 38.21°$",
+   "explain": "לפי משפט הקוסינוסים: $5^2 = 7^2 + 3^2 - 2·7·3\\cos∢ACB$, ולכן $\\cos∢ACB = \\frac{33}{42}$ ו-$∢ACB ≈ 38.21°$.",
+   "editor": {
+    "text": "הנקודות A, B ו-C על המעגל שמרכזו O. נתון: AB = 5, BC = 3, AC = 7.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2.598076211,
+       "y": -1.5,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 3.175426481,
+       "y": 2.5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "∢ACB = 38.21°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AB² = AC² + BC² − 2AC*BC*cos∢ACB",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACB = 38.21°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "א(2)",
+   "stage": "L11",
+   "ask": "מצאו את רדיוס המעגל החוסם את המשולש $ABC$.",
+   "answer": "$R ≈ 4.04$",
+   "explain": "לפי משפט הסינוסים: $2R = \\frac{AB}{\\sin∢ACB} = \\frac{5}{\\sin∢ACB}$, ולכן $R ≈ 4.04$.",
+   "editor": {
+    "text": "הנקודות A, B ו-C על המעגל שמרכזו O. נתון: AB = 5, BC = 3, AC = 7.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2.598076211,
+       "y": -1.5,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 3.175426481,
+       "y": 2.5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "OA = 4.04",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AB² = AC² + BC² − 2AC*BC*cos∢ACB",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB/sin∢ACB = 2OA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "OA = 4.04",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "בנקודה $A$ מעבירים משיק למעגל. הנקודה $D$ על המשיק (בצד של $AB$ שאין בו את $C$), ושטח המשולש $DBA$ הוא 12. מצאו את אורך הקטע $AD$.",
+   "answer": "$AD ≈ 7.76$",
+   "explain": "הזווית בין המשיק $AD$ למיתר $AB$ שווה לזווית ההיקפית $∢ACB$. מנוסחת השטח: $12 = \\frac{AD·5\\sin∢ACB}{2}$, ולכן $AD = \\frac{24}{5\\sin∢ACB} ≈ 7.76$.",
+   "editor": {
+    "text": "הנקודות A, B ו-C על המעגל שמרכזו O. AD משיק למעגל בנקודה A. נתון: S△DBA = 12, AB = 5, BC = 3, AC = 7.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2.598076211,
+       "y": -1.5,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 3.175426481,
+       "y": 2.5,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -4.8,
+       "y": -1.096818843,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "D",
+       "B"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "AD = 7.76",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AB² = AC² + BC² − 2AC*BC*cos∢ACB",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DAB = ∢ACB",
+     "reason": "tangent_chord",
+     "refs": []
+    },
+    {
+     "text": "S△DBA = AD*AB*sin∢DAB/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△DBA = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = 7.76",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "מצאו את היחס בין רדיוס המעגל החוסם את המשולש $DBA$ לבין רדיוס המעגל החוסם את המשולש $ABC$. (בשרטוט שלנו $Q$ מרכז המעגל החוסם את $△DBA$.)",
+   "answer": "$≈ 0.98$",
+   "explain": "לפי משפט הקוסינוסים במשולש $DBA$: $DB^2 = AD^2 + 5^2 - 2·AD·5\\cos∢DAB$, כלומר $DB ≈ 4.92$. לפי משפט הסינוסים בשני המשולשים, ומכיוון ש-$∢DAB = ∢ACB$, יחס הרדיוסים הוא $\\frac{DB}{AB} ≈ 0.98$.",
+   "editor": {
+    "text": "הנקודות A, B ו-C על המעגל שמרכזו O. AD משיק למעגל בנקודה A. הנקודות D, B ו-A על המעגל שמרכזו Q. נתון: S△DBA = 12, AB = 5, BC = 3, AC = 7.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2.598076211,
+       "y": -1.5,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 3.175426481,
+       "y": 2.5,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -4.8,
+       "y": -1.096818843,
+       "c": null
+      },
+      {
+       "id": "Q",
+       "x": -3.096573519,
+       "y": 2.5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "D",
+       "B"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      },
+      {
+       "o": "Q",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "QA/OA = 0.98",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AB² = AC² + BC² − 2AC*BC*cos∢ACB",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DAB = ∢ACB",
+     "reason": "tangent_chord",
+     "refs": []
+    },
+    {
+     "text": "S△DBA = AD*AB*sin∢DAB/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△DBA = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DB² = AD² + AB² − 2AD*AB*cos∢DAB",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "DB/sin∢DAB = 2QA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "AB/sin∢ACB = 2OA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "QA/OA = 0.98",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  }
+ ]
+}

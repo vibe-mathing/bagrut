@@ -1,0 +1,790 @@
+{
+ "level": 4,
+ "code": "035471",
+ "curriculum": "new",
+ "year": 2022,
+ "moed": 2,
+ "number": "4",
+ "page": 3,
+ "title": "קטע אמצעים במשולש במערכת צירים",
+ "type": "גאומטריה",
+ "hasKey": false,
+ "intro": "במשולש $ABC$ הקודקוד $B$ נמצא על ציר ה-$y$. משוואת הצלע $AB$ היא $y = -x + 4$, ושיעור ה-$y$ של הקודקוד $A$ הוא 10. $O$ ראשית הצירים. (בשרטוט העורך של סעיף א הוספנו את $K(0, 10)$, הנקודה על ציר ה-$y$ שבגובה $A$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "A",
+     "x": -6,
+     "y": 10,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 4,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 6,
+     "y": 4,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 7,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": -3,
+     "y": 7,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "D",
+     "E"
+    ],
+    [
+     "O",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "חשבו את אורך הצלע $AB$.",
+   "answer": "$AB = \\sqrt{72} = 6\\sqrt2 ≈ 8.49$",
+   "explain": "$B$ על ציר ה-$y$, ולכן $B(0, 4)$. נציב $y = 10$ במשוואת $AB$ ונקבל $A(-6, 10)$. לפי נוסחת המרחק $AB = \\sqrt{6^2 + 6^2} = \\sqrt{72} = 6\\sqrt2$.",
+   "editor": {
+    "text": "נתון: AB: y = -x + 4, AK: y = 10.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -6,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 0,
+       "y": 10,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "K"
+      ],
+      [
+       "O",
+       "K"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB = 6√2"
+   },
+   "solution": [
+    {
+     "text": "AB: y = −x + 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AK: y = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(0, 4)",
+     "reason": "line_point",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "A(−6, 10)",
+     "reason": "line_point",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "AB = 6√2",
+     "reason": "coord_calc",
+     "refs": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "הצלע $BC$ מקבילה לציר ה-$x$, ואורכה 6. מצאו את שיעורי הקודקוד $C$.",
+   "answer": "$C(6, 4)$",
+   "explain": "$BC$ מקבילה לציר ה-$x$ ועוברת דרך $B(0, 4)$, ולכן כל נקודותיה בגובה $y = 4$. $C$ מימין ל-$B$ (לפי השרטוט) במרחק 6, ולכן $C(6, 4)$. (בעורך: $BC$ מאונך לציר ה-$y$, כלומר ל-$OB$.)",
+   "editor": {
+    "text": "נתון: B(0, 4), BC ⊥ OB, BC = 6.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -6,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6,
+       "y": 4,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "O",
+       "B"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "C(6, 4)"
+   },
+   "solution": [
+    {
+     "text": "B(0, 4)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC ⊥ OB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC: y = 4",
+     "reason": "line_eq",
+     "refs": [
+      2,
+      1
+     ]
+    },
+    {
+     "text": "BC = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(6, 4)",
+     "reason": "line_point",
+     "refs": [
+      1,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "$D$ היא נקודת החיתוך של הישר $AC$ עם ציר ה-$y$. מצאו את שיעורי $D$.",
+   "answer": "$D(0, 7)$",
+   "explain": "שיפוע $AC$ הוא $\\frac{4 - 10}{6 + 6} = -\\frac12$, ולכן $AC$: $y = -\\frac12 x + 7$. בנקודת החיתוך עם ציר ה-$y$, $x = 0$, ולכן $D(0, 7)$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הקטע AC. נתון: A(-6, 10), C(6, 4).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -6,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 7,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "O",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "D(0, 7)"
+   },
+   "solution": [
+    {
+     "text": "A(−6, 10)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(6, 4)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC: y = −1/2x + 7",
+     "reason": "line_eq",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "D(0, 7)",
+     "reason": "line_point",
+     "refs": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד(1)",
+   "stage": "L09",
+   "ask": "דרך $D$ עובר ישר המקביל לציר ה-$x$, והוא חותך את הצלע $AB$ בנקודה $E$. הוכיחו ש-$DE$ קטע אמצעים במשולש $ABC$.",
+   "answer": "הוכחה",
+   "explain": "לפי השיעורים $D(0, 7)$ אמצע $AC$, כי $\\frac{-6 + 6}{2} = 0$ ו-$\\frac{10 + 4}{2} = 7$. $DE$ מקביל לציר ה-$x$ ולכן ל-$BC$, ולפי משפט תאלס $\\frac{AE}{EB} = \\frac{AD}{DC} = 1$. לכן $E$ אמצע $AB$, ו-$DE$ קטע אמצעים. (המטרה בעורך: $AE = EB$.)",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הקטע AC, והנקודה E על הקטע AB. נתון: A(-6, 10), C(6, 4), D(0, 7), DE ∥ BC. הוכיחו: AE = EB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -6,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -3,
+       "y": 7,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "D",
+       "E"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "A(−6, 10)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(6, 4)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "D(0, 7)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = DC",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "DE ∥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD/DC = AE/EB",
+     "reason": "thales",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "AE = EB",
+     "reason": "algebra",
+     "refs": [
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד(2)",
+   "stage": "L07",
+   "ask": "חשבו את אורך הקטע $DE$.",
+   "answer": "$DE = 3$",
+   "explain": "$DE$ קטע אמצעים, ולכן הוא שווה למחצית הצלע השלישית: $DE = \\frac{BC}{2} = 3$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הקטע AC, והנקודה E על הקטע AB. נתון: D אמצע AC, E אמצע AB, BC = 6.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -6,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -3,
+       "y": 7,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "D",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DE = 3"
+   },
+   "solution": [
+    {
+     "text": "AD = DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = EB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "2DE = BC",
+     "reason": "midseg_tri",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "BC = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DE = 3",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ה",
+   "stage": "L11",
+   "ask": "חשבו את גודלי הזוויות $∢EBD$ ו-$∢ABC$.",
+   "answer": "$∢EBD = 45°$, $∢ABC = 135°$",
+   "explain": "שיפוע $AB$ הוא $-1$, ולכן הישר $AB$ יוצר זווית של $45°$ עם ציר ה-$y$, כלומר $∢EBD = 45°$. $BC$ מקביל לציר ה-$x$ ו-$BD$ על ציר ה-$y$, ולכן $∢DBC = 90°$ ו-$∢ABC = 45° + 90° = 135°$.",
+   "editor": {
+    "text": "נתון: A(-6, 10), B(0, 4), C(6, 4), D(0, 7), E(-3, 7).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -6,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -3,
+       "y": 7,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ABC = 135°"
+   },
+   "solution": [
+    {
+     "text": "A(−6, 10)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(0, 4)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(6, 4)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "D(0, 7)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "E(−3, 7)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢EBD = 45°",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "text": "∢ABC = 135°",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ו",
+   "stage": "L11",
+   "ask": "פי כמה גדול שטח המשולש $ABC$ משטח הטרפז $EDCB$?",
+   "answer": "פי $\\frac43$",
+   "explain": "$S_{△ABC} = \\frac{BC · h}{2} = \\frac{6 · 6}{2} = 18$, כי הגובה מ-$A$ לישר $y = 4$ הוא 6. המשולש $AED$ דומה למשולש $ABC$ ביחס $\\frac12$, ולכן שטחו $\\frac14 · 18 = 4.5$, ושטח הטרפז $18 - 4.5 = 13.5$. היחס הוא $\\frac{18}{13.5} = \\frac43$.",
+   "editor": {
+    "text": "נתון: A(-6, 10), B(0, 4), C(6, 4), D(0, 7), E(-3, 7).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -6,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -3,
+       "y": 7,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "D",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "3S△ABC = 4S□EDCB"
+   },
+   "solution": [
+    {
+     "text": "A(−6, 10)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(0, 4)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(6, 4)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "D(0, 7)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "E(−3, 7)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = 18",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "S□EDCB = 13.5",
+     "reason": "coord_calc",
+     "refs": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "text": "3S△ABC = 4S□EDCB",
+     "reason": "algebra",
+     "refs": [
+      6,
+      7
+     ]
+    }
+   ]
+  }
+ ]
+}

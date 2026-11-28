@@ -1,0 +1,405 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2021,
+ "moed": 3,
+ "number": "5",
+ "page": 4,
+ "title": "תיכון במשולש חד-זווית",
+ "type": "טריגונומטריה",
+ "hasKey": true,
+ "intro": "המשולש $ABC$ חד-זווית, ו-$BD$ התיכון לצלע $AC$. נתון: $∢ABD = 28°$, $AB = 1.5a$, $DB = a$. (בסעיף ב נסמן ב-$O$ את מרכז המעגל החוסם את $△ABD$; את הנקודה הזאת הוספנו.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": -1.964376529,
+     "y": 4.26398636,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 6.055015465,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 1.964376529,
+     "y": -4.26398636,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "B",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "הביעו את $AD$ באמצעות $a$.",
+   "answer": "$AD ≈ 0.775a$",
+   "explain": "לפי משפט הקוסינוסים במשולש $ABD$: $AD^2 = (1.5a)^2 + a^2 - 2·1.5a·a·\\cos 28° = (3.25 - 3\\cos 28°)a^2 ≈ 0.601a^2$, ולכן $AD ≈ 0.775a$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע AC. נתון: BD תיכון לצלע AC, ∢ABD = 28°, AB = 1.5DB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -1.964376529,
+       "y": 4.26398636,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 6.055015465,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 1.964376529,
+       "y": -4.26398636,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "names": {
+     "a": "DB"
+    },
+    "goal": "AD/a = 0.775",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AD² = AB² + DB² − 2AB*DB*cos∢ABD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB = 1.5a",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = 28°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD/a = 0.775",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "רדיוס המעגל החוסם את $△ABD$ הוא 5. מצאו את $a$.",
+   "answer": "$a ≈ 6.055$",
+   "explain": "לפי משפט הסינוסים במשולש $ABD$: $\\frac{AD}{\\sin 28°} = 2·5 = 10$, ולכן $AD = 10\\sin 28° ≈ 4.695$. מסעיף א $AD ≈ 0.775a$, ומכאן $a ≈ 6.055$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע AC. נתון: BD תיכון לצלע AC, ∢ABD = 28°, AB = 1.5DB, OA = 5. הנקודות A, B ו-D על המעגל שמרכזו O.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -1.964376529,
+       "y": 4.26398636,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 6.055015465,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 1.964376529,
+       "y": -4.26398636,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 3.027507733,
+       "y": 3.979220643,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "a": "DB"
+    },
+    "goal": "a = 6.055",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AD/sin∢ABD = 2OA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "OA = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD² = AB² + DB² − 2AB*DB*cos∢ABD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB = 1.5a",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = 28°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "a = 6.055",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "חשבו את שטח $△ABC$.",
+   "answer": "$S△ABC ≈ 25.819$",
+   "explain": "$S△ABD = \\frac{1}{2}·1.5a·a·\\sin 28° ≈ 12.909$. התיכון $BD$ מחלק את המשולש $ABC$ לשני משולשים שווי שטח, ולכן $S△ABC = 2·S△ABD ≈ 25.819$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע AC. נתון: BD תיכון לצלע AC, ∢ABD = 28°, AB = 1.5DB, OA = 5. הנקודות A, B ו-D על המעגל שמרכזו O.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -1.964376529,
+       "y": 4.26398636,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 6.055015465,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 1.964376529,
+       "y": -4.26398636,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 3.027507733,
+       "y": 3.979220643,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "a": "DB"
+    },
+    "goal": "S△ABC = 25.819",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AD/sin∢ABD = 2OA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "OA = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD² = AB² + DB² − 2AB*DB*cos∢ABD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB = 1.5a",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = 28°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABD = BA*BD*sin∢ABD/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "AD = DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD + DC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = 2S△ABD",
+     "reason": "same_height",
+     "refs": [
+      7,
+      8
+     ]
+    },
+    {
+     "text": "S△ABC = 25.819",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9
+     ]
+    }
+   ]
+  }
+ ]
+}

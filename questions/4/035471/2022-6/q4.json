@@ -1,0 +1,799 @@
+{
+ "level": 4,
+ "code": "035471",
+ "curriculum": "new",
+ "year": 2022,
+ "moed": 6,
+ "number": "4",
+ "page": 4,
+ "title": "מרובע חסום וקוטר על ציר ה-y",
+ "type": "גאומטריה",
+ "hasKey": false,
+ "intro": "המרובע $ABCD$ חסום במעגל, ו-$∢A = ∢C$. (בשרטוט שלנו $M$ מרכז המעגל.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": -4.8,
+     "y": 8.4,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 12,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 4,
+     "y": 10,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 2,
+     "c": null
+    },
+    {
+     "id": "M",
+     "x": 0,
+     "y": 7,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 2,
+     "y": 6,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "B",
+     "E"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "M",
+     "r": "B"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L10",
+   "ask": "הוכיחו ש-$BD$ קוטר במעגל.",
+   "answer": "הוכחה",
+   "explain": "במרובע חסום סכום זוויות נגדיות הוא $180°$, ו-$∢A = ∢C$, ולכן $∢A = ∢C = 90°$. זווית היקפית ישרה נשענת על קוטר, ולכן $BD$ קוטר. (המטרה בעורך: $∢DAB = 90°$.)",
+   "editor": {
+    "text": "ABCD בר חסימה. נתון: ∢DAB = ∢BCD. הוכיחו: ∢DAB = 90°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -4.8,
+       "y": 8.4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 2,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD בר חסימה",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DAB + ∢BCD = 180°",
+     "reason": "cyclic_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢DAB = ∢BCD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DAB = 90°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "נתון $B(0, 12)$ ו-$D(0, 2)$. מצאו את משוואת המעגל.",
+   "answer": "$x^2 + (y - 7)^2 = 25$",
+   "explain": "$BD$ קוטר, ולכן מרכז המעגל הוא אמצע $BD$: $M(0, 7)$, והרדיוס $\\frac{BD}{2} = 5$. משוואת המעגל: $x^2 + (y - 7)^2 = 25$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו M. הנקודה M על הקטע BD. נתון: B(0, 12), D(0, 2).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -4.8,
+       "y": 8.4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 2,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 0,
+       "y": 7,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "B"
+      }
+     ]
+    },
+    "goal": "x² + (y − 7)² = 25"
+   },
+   "solution": [
+    {
+     "text": "B(0, 12)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "D(0, 2)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "MB = MD",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "M(0, 7)",
+     "reason": "coord_mid",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "x² + (y − 7)² = 25",
+     "reason": "circle_eq",
+     "refs": [
+      4,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(1)",
+   "stage": "L11",
+   "ask": "שיפוע הצלע $BC$ הוא $-\\frac12$. מצאו את משוואת הצלע $DC$.",
+   "answer": "$y = 2x + 2$",
+   "explain": "$∢BCD = 90°$ (סעיף א), ולכן $DC \\perp BC$ ושיפוע $DC$ הוא $2$. הישר עובר דרך $D(0, 2)$: $y = 2x + 2$.",
+   "editor": {
+    "text": "נתון: m_BC = -1/2, D(0, 2), ∢BCD = 90°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -4.8,
+       "y": 8.4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 2,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DC: y = 2x + 2"
+   },
+   "solution": [
+    {
+     "text": "m_BC = −1/2",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC ⊥ DC",
+     "reason": "perp_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "m_DC = 2",
+     "reason": "slope_perp",
+     "refs": [
+      1,
+      3
+     ]
+    },
+    {
+     "text": "D(0, 2)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DC: y = 2x + 2",
+     "reason": "line_eq",
+     "refs": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(2)",
+   "stage": "L11",
+   "ask": "מצאו את שיעורי הנקודה $C$.",
+   "answer": "$C(4, 10)$",
+   "explain": "הישר $BC$ עובר דרך $B(0, 12)$ ושיפועו $-\\frac12$: $y = -\\frac12 x + 12$. החיתוך עם $DC$: $-\\frac12 x + 12 = 2x + 2$, ולכן $x = 4$ ו-$C(4, 10)$.",
+   "editor": {
+    "text": "נתון: m_BC = -1/2, B(0, 12), DC: y = 2x + 2.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -4.8,
+       "y": 8.4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 2,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "C(4, 10)"
+   },
+   "solution": [
+    {
+     "text": "m_BC = −1/2",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(0, 12)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC: y = −1/2x + 12",
+     "reason": "line_eq",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "DC: y = 2x + 2",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(4, 10)",
+     "reason": "line_point",
+     "refs": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "הנקודה $E$ היא אמצע הצלע $DC$. חשבו את שטח המשולש $BCE$.",
+   "answer": "10",
+   "explain": "$E(2, 6)$ אמצע $DC$. $∢BCE = 90°$, $BC = \\sqrt{20}$ ו-$CE = \\sqrt{20}$, ולכן $S_{△BCE} = \\frac{\\sqrt{20} · \\sqrt{20}}{2} = 10$.",
+   "editor": {
+    "text": "הנקודה E על הקטע DC. נתון: B(0, 12), C(4, 10), D(0, 2), E אמצע DC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -4.8,
+       "y": 8.4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 2,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2,
+       "y": 6,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "B",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△BCE = 10"
+   },
+   "solution": [
+    {
+     "text": "B(0, 12)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(4, 10)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "D(0, 2)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DE = EC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "E(2, 6)",
+     "reason": "coord_mid",
+     "refs": [
+      3,
+      2,
+      4
+     ]
+    },
+    {
+     "text": "S△BCE = 10",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ה(1)",
+   "stage": "L11",
+   "ask": "חשבו את גודל הזווית $∢BEC$.",
+   "answer": "$∢BEC = 45°$",
+   "explain": "במשולש $BCE$ הזווית $∢BCE$ ישרה ו-$BC = CE = \\sqrt{20}$, ולכן הוא משולש ישר זווית שווה שוקיים ו-$∢BEC = 45°$.",
+   "editor": {
+    "text": "נתון: B(0, 12), C(4, 10), E(2, 6).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -4.8,
+       "y": 8.4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 2,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2,
+       "y": 6,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "B",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢BEC = 45°"
+   },
+   "solution": [
+    {
+     "text": "B(0, 12)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(4, 10)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "E(2, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BEC = 45°",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ה(2)",
+   "stage": "L11",
+   "ask": "חשבו את גודל הזווית $∢DBE$.",
+   "answer": "$∢DBE ≈ 18.43°$",
+   "explain": "במשולש $BCD$: $\\tan∢DBC = \\frac{DC}{BC} = \\frac{\\sqrt{80}}{\\sqrt{20}} = 2$, ולכן $∢DBC ≈ 63.43°$. $∢EBC = 45°$ (כמו $∢BEC$), ולכן $∢DBE ≈ 63.43° - 45° = 18.43°$. (בעורך: $\\tan∢DBE = \\frac13$.)",
+   "editor": {
+    "text": "נתון: B(0, 12), D(0, 2), E(2, 6).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -4.8,
+       "y": 8.4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 2,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2,
+       "y": 6,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "B",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢DBE = 18.43°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "B(0, 12)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "D(0, 2)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "E(2, 6)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢DBE = 1/3",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "∢DBE = 18.43°",
+     "reason": "algebra",
+     "refs": [
+      4
+     ]
+    }
+   ]
+  }
+ ]
+}

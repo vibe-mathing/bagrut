@@ -1,0 +1,1000 @@
+{
+ "level": 4,
+ "code": "035471",
+ "curriculum": "new",
+ "year": 2022,
+ "moed": 6,
+ "number": "5",
+ "page": 4,
+ "title": "ריבוע ומשולשים דומים במערכת צירים",
+ "type": "גאומטריה",
+ "hasKey": false,
+ "intro": "$ABCD$ ריבוע. הצלע $AB$ עוברת דרך ראשית הצירים $O$, הצלע $AD$ חותכת את ציר ה-$y$ בנקודה $E$, והקודקוד $C$ על החלק החיובי של ציר ה-$x$. $O$ בין $A$ ל-$B$, ו-$E$ בין $A$ ל-$D$. (הצירים מאונכים, ולכן $∢EOC = 90°$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "A",
+     "x": -2,
+     "y": -4,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 4,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 10,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 6,
+     "y": -8,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 0,
+     "y": -5,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "O",
+     "E"
+    ],
+    [
+     "O",
+     "C"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א(1)",
+   "stage": "L04",
+   "ask": "הוכיחו: $∢AEO = ∢BOC$.",
+   "answer": "הוכחה",
+   "explain": "במשולש $AOE$ הזווית $∢A$ ישרה (זווית הריבוע), ולכן $∢AEO = 90° - ∢AOE$. $A$, $O$ ו-$B$ על ישר אחד ו-$∢EOC = 90°$, ולכן $∢AOE + ∢BOC = 180° - 90° = 90°$, כלומר $∢BOC = 90° - ∢AOE = ∢AEO$.",
+   "editor": {
+    "text": "ABCD ריבוע. הנקודה O על הקטע AB, והנקודה E על הקטע AD. נתון: ∢EOC = 90°. הוכיחו: ∢AEO = ∢BOC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -2,
+       "y": -4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 2,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 6,
+       "y": -8,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": -5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "O",
+       "E"
+      ],
+      [
+       "O",
+       "C"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DAB = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢EAO = ∢DAB",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "∢AEO + ∢EOA + ∢OAE = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢EOC = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AOE + ∢EOB = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢EOC + ∢COB = ∢EOB",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢AEO = ∢BOC",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "א(2)",
+   "stage": "L09",
+   "ask": "הוכיחו: $△OAE ∼ △CBO$.",
+   "answer": "הוכחה",
+   "explain": "$∢OAE = ∢CBO = 90°$ (זוויות הריבוע), ו-$∢AEO = ∢BOC$ (סעיף א(1)). לכן המשולשים דומים לפי ז.ז.",
+   "editor": {
+    "text": "ABCD ריבוע. הנקודה O על הקטע AB, והנקודה E על הקטע AD. נתון: ∢EOC = 90°, ∢AEO = ∢BOC. הוכיחו: △OAE ∼ △CBO.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -2,
+       "y": -4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 2,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 6,
+       "y": -8,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": -5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "O",
+       "E"
+      ],
+      [
+       "O",
+       "C"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DAB = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢ABC = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢OAE = ∢DAB",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "∢CBO = ∢ABC",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "∢OAE = ∢CBO",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "text": "∢AEO = ∢BOC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "△OAE ∼ △CBO",
+     "reason": "sim_aa",
+     "refs": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L09",
+   "ask": "נתון: $O$ אמצע הצלע $AB$. מצאו את היחס $\\frac{BO}{AE}$.",
+   "answer": "$\\frac{BO}{AE} = 2$",
+   "explain": "מהדמיון $\\frac{AE}{BO} = \\frac{OA}{CB}$. $O$ אמצע $AB$ ו-$CB = AB$ (צלעות הריבוע), ולכן $\\frac{OA}{CB} = \\frac12$ ו-$\\frac{BO}{AE} = 2$.",
+   "editor": {
+    "text": "ABCD ריבוע. הנקודה O על הקטע AB, והנקודה E על הקטע AD. נתון: △OAE ∼ △CBO, O אמצע AB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -2,
+       "y": -4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 2,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 6,
+       "y": -8,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": -5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "O",
+       "E"
+      ],
+      [
+       "O",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BO = 2AE"
+   },
+   "solution": [
+    {
+     "text": "△OAE ∼ △CBO",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OA/CB = AE/BO",
+     "reason": "sim_parts",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = BC",
+     "reason": "quad_props",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "AO = OB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AO + OB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BO = 2AE",
+     "reason": "algebra",
+     "refs": [
+      2,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "נתון $E(0, -5)$. מצאו את אורך הקטע $OC$ ואת שיעורי הנקודה $C$.",
+   "answer": "$OC = 10$, $C(10, 0)$",
+   "explain": "$OE = 5$. מהדמיון $\\frac{OE}{CO} = \\frac{OA}{CB} = \\frac12$, ולכן $OC = 10$. $C$ על החלק החיובי של ציר ה-$x$, ולכן $C(10, 0)$.",
+   "editor": {
+    "text": "ABCD ריבוע. הנקודה O על הקטע AB, והנקודה E על הקטע AD. נתון: △OAE ∼ △CBO, O אמצע AB, O(0, 0), E(0, -5).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -2,
+       "y": -4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 2,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 6,
+       "y": -8,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": -5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "O",
+       "E"
+      ],
+      [
+       "O",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "C(10, 0)"
+   },
+   "solution": [
+    {
+     "text": "O(0, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "E(0, −5)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OE = 5",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "△OAE ∼ △CBO",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OA/CB = OE/CO",
+     "reason": "sim_parts",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = BC",
+     "reason": "quad_props",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "AO = OB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AO + OB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OC = 10",
+     "reason": "algebra",
+     "refs": [
+      3,
+      5,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "text": "C(10, 0)",
+     "reason": "line_point",
+     "refs": [
+      1,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "שיפוע הצלע $BC$ הוא $-\\frac12$. מצאו את שיעורי הנקודה $B$.",
+   "answer": "$B(2, 4)$",
+   "explain": "הישר $BC$ עובר דרך $C(10, 0)$ ושיפועו $-\\frac12$: $y = -\\frac12 x + 5$. $OB \\perp BC$ (זווית הריבוע), ולכן שיפוע $OB$ הוא 2 ו-$OB$: $y = 2x$. החיתוך: $2x = -\\frac12 x + 5$, כלומר $B(2, 4)$.",
+   "editor": {
+    "text": "ABCD ריבוע. הנקודה O על הקטע AB. נתון: m_BC = -1/2, O(0, 0), C(10, 0).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -2,
+       "y": -4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 2,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 6,
+       "y": -8,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "O",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "B(2, 4)"
+   },
+   "solution": [
+    {
+     "text": "m_BC = −1/2",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(10, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC: y = −1/2x + 5",
+     "reason": "line_eq",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 90°",
+     "reason": "quad_props",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "AB ⊥ BC",
+     "reason": "perp_def",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "m_OB = 2",
+     "reason": "slope_perp",
+     "refs": [
+      1,
+      6
+     ]
+    },
+    {
+     "text": "O(0, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OB: y = 2x",
+     "reason": "line_eq",
+     "refs": [
+      7,
+      8
+     ]
+    },
+    {
+     "text": "B(2, 4)",
+     "reason": "line_point",
+     "refs": [
+      3,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ה",
+   "stage": "L11",
+   "ask": "מצאו את שטח הריבוע $ABCD$.",
+   "answer": "80",
+   "explain": "$BC = \\sqrt{(10 - 2)^2 + (0 - 4)^2} = \\sqrt{80}$, ולכן שטח הריבוע הוא $BC^2 = 80$.",
+   "editor": {
+    "text": "ABCD ריבוע. נתון: B(2, 4), C(10, 0).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -2,
+       "y": -4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 2,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 6,
+       "y": -8,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S□ABCD = 80"
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□ABCD = AB²",
+     "reason": "quad_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = BC",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "B(2, 4)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(10, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = √80",
+     "reason": "coord_calc",
+     "refs": [
+      4,
+      5
+     ]
+    },
+    {
+     "text": "S□ABCD = 80",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ו",
+   "stage": "L11",
+   "ask": "האם $∢BCO = ∢OCE$? נמקו.",
+   "answer": "כן",
+   "explain": "במשולש ישר הזווית $EOC$: $\\tan∢OCE = \\frac{OE}{OC} = \\frac{5}{10} = \\frac12$. במשולש ישר הזווית $OBC$: $\\tan∢BCO = \\frac{OB}{BC} = \\frac{\\sqrt{20}}{\\sqrt{80}} = \\frac12$. לשתי הזוויות החדות אותו טנגנס, ולכן הן שוות.",
+   "editor": {
+    "text": "נתון: B(2, 4), C(10, 0), O(0, 0), E(0, -5).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -2,
+       "y": -4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 2,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 6,
+       "y": -8,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": -5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "O",
+       "E"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "C",
+       "E"
+      ],
+      [
+       "O",
+       "B"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢BCO = ∢OCE"
+   },
+   "solution": [
+    {
+     "text": "B(2, 4)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(10, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "O(0, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "E(0, −5)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢OCE = 1/2",
+     "reason": "coord_calc",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "text": "tan∢BCO = 1/2",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "∢BCO = ∢OCE",
+     "reason": "algebra",
+     "refs": [
+      5,
+      6
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,550 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2025,
+ "moed": 6,
+ "number": "5",
+ "page": 4,
+ "title": "משולש ונקודה על צלע",
+ "type": "טריגונומטריה",
+ "intro": "במשולש $ABC$: $BC = 25$, $AC = 20$, $AB = 12$. הנקודה $E$ על הצלע $AC$, והקטע $BE$ משורטט. (בשרטוט שלנו $O$ הוא מרכז המעגל החוסם את $△ABE$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 7.38,
+     "y": 9.462325296,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 25,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 14.251801209,
+     "y": 5.772017781,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 7.620000549,
+     "y": 1.666017121,
+     "c": null
+    },
+    {
+     "id": "K",
+     "x": 13.912023069,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "B",
+     "E"
+    ],
+    [
+     "E",
+     "K"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "חשבו את $∢BAC$.",
+   "answer": "$∢BAC ≈ 99.72°$",
+   "explain": "לפי משפט הקוסינוסים: $25^2 = 12^2 + 20^2 − 2·12·20·\\cos∢BAC$, ולכן $\\cos∢BAC = −\\frac{81}{480}$ ו-$∢BAC ≈ 99.72°$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה E על הצלע AC. נתון: BC = 25, AC = 20, AB = 12.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 7.38,
+       "y": 9.462325296,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 25,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 14.251801209,
+       "y": 5.772017781,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢BAC = 99.72°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "BC² = AB² + AC² − 2AB*AC*cos∢BAC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "BC = 25",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 20",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = 99.72°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "רדיוס המעגל החוסם את $△ABE$ שווה ל-$AE$. חשבו את $∢ABE$.",
+   "answer": "$∢ABE = 30°$",
+   "explain": "לפי משפט הסינוסים במשולש $ABE$: $\\frac{AE}{\\sin∢ABE} = 2R = 2AE$, ולכן $\\sin∢ABE = \\frac{1}{2}$. הזווית $∢ABE$ קטנה מ-$180° − 99.72°$, ולכן $∢ABE = 30°$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה E על הצלע AC. הנקודות A, B ו-E על המעגל שמרכזו O. נתון: BC = 25, AC = 20, AB = 12, AE = OA.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 7.38,
+       "y": 9.462325296,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 25,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 14.251801209,
+       "y": 5.772017781,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 7.620000549,
+       "y": 1.666017121,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "∢ABE = 30°"
+   },
+   "solution": [
+    {
+     "text": "AE/sin∢ABE = 2OA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "AE = OA",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABE = 30°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "חשבו את $EC$.",
+   "answer": "$EC ≈ 12.2$",
+   "explain": "במשולש $ABE$: $∢AEB = 180° − 99.72° − 30° ≈ 50.28°$. לפי משפט הסינוסים $AE = \\frac{12·\\sin 30°}{\\sin∢AEB} ≈ 7.8$, ולכן $EC = 20 − AE ≈ 12.2$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה E על הצלע AC. הנקודות A, B ו-E על המעגל שמרכזו O. נתון: BC = 25, AC = 20, AB = 12, AE = OA, ∢ABE = 30°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 7.38,
+       "y": 9.462325296,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 25,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 14.251801209,
+       "y": 5.772017781,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 7.620000549,
+       "y": 1.666017121,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "EC = 12.2",
+    "rounding": {
+     "min": 1
+    }
+   },
+   "solution": [
+    {
+     "text": "BC² = AB² + AC² − 2AB*AC*cos∢BAC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "BC = 25",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 20",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABE = 30°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAE + ∢ABE + ∢AEB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "AE/sin∢ABE = AB/sin∢AEB",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "AE + EC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "EC = 12.2",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "$K$ על $BC$ ו-$S_{ECK} = 32$. חשבו את $CK$.",
+   "answer": "$CK ≈ 11.09$",
+   "explain": "לפי משפט הקוסינוסים: $\\cos∢ACB = \\frac{20^2 + 25^2 − 12^2}{2·20·25} = 0.881$. שטח המשולש $ECK$ הוא $\\frac{1}{2}·EC·CK·\\sin∢ACB = 32$, ועם $EC ≈ 12.2$ מקבלים $CK ≈ 11.09$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה E על הצלע AC. הנקודה K על הצלע BC. הנקודות A, B ו-E על המעגל שמרכזו O. נתון: S△ECK = 32, BC = 25, AC = 20, AB = 12, AE = OA, ∢ABE = 30°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 7.38,
+       "y": 9.462325296,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 25,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 14.251801209,
+       "y": 5.772017781,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 7.620000549,
+       "y": 1.666017121,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 13.912023069,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "E",
+       "K"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "CK = 11.09",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "BC² = AB² + AC² − 2AB*AC*cos∢BAC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "BC = 25",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 20",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABE = 30°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAE + ∢ABE + ∢AEB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "AE/sin∢ABE = AB/sin∢AEB",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "AE + EC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AB² = AC² + BC² − 2AC*BC*cos∢ACB",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "S△ECK = EC*CK*sin∢ECK/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△ECK = 32",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CK = 11.09",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  }
+ ]
+}

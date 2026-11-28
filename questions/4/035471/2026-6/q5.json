@@ -1,0 +1,999 @@
+{
+ "level": 4,
+ "code": "035471",
+ "curriculum": "new",
+ "year": 2026,
+ "moed": 6,
+ "number": "5",
+ "page": 5,
+ "title": "קוטר, משיק ומשולשים דומים במערכת צירים",
+ "type": "גאומטריה",
+ "intro": "במערכת צירים המשולש $ABC$ חסום במעגל, ו-$CB$ קוטר. הצלע $AB$ מקבילה לציר ה-$y$. המשך $CB$ פוגש את ציר ה-$x$ ב-$D$, והמשיק למעגל ב-$C$ פוגש את ציר ה-$x$ ב-$F$. (בשרטוט שלנו $M$ מרכז המעגל, $O$ ראשית הצירים, $K$ נקודה על ציר ה-$y$, ו-$L$ הנקודה שבה המשך $AB$ פוגש את ציר ה-$x$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": -4,
+     "y": 15,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -4,
+     "y": 9,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": -12,
+     "y": 15,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 8,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": -23.25,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "M",
+     "x": -8,
+     "y": 12,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "K",
+     "x": 0,
+     "y": 18,
+     "c": null
+    },
+    {
+     "id": "L",
+     "x": -4,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "F",
+     "D"
+    ],
+    [
+     "O",
+     "K"
+    ],
+    [
+     "A",
+     "L"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "C",
+     "F"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "M",
+     "r": "C"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א(1)",
+   "stage": "L10",
+   "ask": "הסבירו מדוע הצלע $AC$ מקבילה לציר ה-$x$.",
+   "answer": "הסבר",
+   "explain": "$CB$ קוטר, ולכן $∢CAB = 90°$. $AB$ מקבילה לציר ה-$y$, שמאונך לציר ה-$x$, ולכן גם $AL ⊥$ ציר ה-$x$. כך $∢CAL + ∢ALF = 180°$, ו-$AC$ מקבילה לציר ה-$x$ (זוויות חד-צדדיות). בבודק המטרה היא $AC ∥ FD$, כי $FD$ על ציר ה-$x$.",
+   "editor": {
+    "text": "הנקודות A, B ו-C על המעגל שמרכזו M. CB קוטר. הנקודה B על הקטע AL, והנקודות L ו-O על הקטע FD. נתון: AB ∥ OK, OK ⊥ FD. הוכיחו: AC ∥ FD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -4,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -4,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -12,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -23.25,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": -8,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 0,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "L",
+       "x": -4,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "F",
+       "D"
+      ],
+      [
+       "O",
+       "K"
+      ],
+      [
+       "A",
+       "L"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "C",
+       "F"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "C"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "AB ∥ OK",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ALD = ∢KOD",
+     "reason": "corr_angles",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "OK ⊥ FD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢KOD = 90°",
+     "reason": "perp_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "∢CAB = 90°",
+     "reason": "semicircle",
+     "refs": []
+    },
+    {
+     "text": "∢CAB = ∢CAL",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "∢ALF + ∢ALD = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢CAL + ∢ALF = 180°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "text": "AC ∥ FD",
+     "reason": "par_converse",
+     "refs": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "א(2)",
+   "stage": "L10",
+   "ask": "הוכיחו: $△ABC ∼ △CFD$.",
+   "answer": "הוכחה",
+   "explain": "$∢BAC = 90°$ (זווית היקפית על קוטר) ו-$∢FCD = 90°$ (המשיק מאונך לקוטר בנקודת ההשקה). $AC ∥ FD$, ולכן $∢ACB = ∢CDF$ (זוויות מתחלפות). המשולשים דומים לפי ז.ז.",
+   "editor": {
+    "text": "הנקודות A, B ו-C על המעגל שמרכזו M. CB קוטר. CF משיק למעגל בנקודה C. נתון: AC ∥ FD. הוכיחו: △ABC ∼ △CFD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -4,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -4,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -12,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -23.25,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": -8,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 0,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "L",
+       "x": -4,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "F",
+       "D"
+      ],
+      [
+       "O",
+       "K"
+      ],
+      [
+       "A",
+       "L"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "C",
+       "F"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "C"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "∢BAC = 90°",
+     "reason": "semicircle",
+     "refs": []
+    },
+    {
+     "text": "∢MCF = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "∢FCD = ∢FCM",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = ∢FCD",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "AC ∥ FD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACB = ∢CDF",
+     "reason": "alt_angles",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "△ABC ∼ △CFD",
+     "reason": "sim_aa",
+     "refs": [
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "נתון $D(8, 0)$, ומשוואת המשיק $CF$ היא $y = \\frac{4}{3}x + 31$. מצאו את $FD$.",
+   "answer": "$FD = 31.25$",
+   "explain": "נציב $y = 0$ במשוואת המשיק ונקבל $F(-23.25, 0)$, ולכן $FD = 8 + 23.25 = 31.25$.",
+   "editor": {
+    "text": "נתון: D(8, 0), CF: y = 4/3x + 31.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -4,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -4,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -12,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -23.25,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": -8,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 0,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "L",
+       "x": -4,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "F",
+       "D"
+      ],
+      [
+       "O",
+       "K"
+      ],
+      [
+       "A",
+       "L"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "C",
+       "F"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "C"
+      }
+     ]
+    },
+    "goal": "FD = 31.25"
+   },
+   "solution": [
+    {
+     "text": "CF: y = 4/3x + 31",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "F(−23.25, 0)",
+     "reason": "line_point",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "D(8, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "FD = 31.25",
+     "reason": "coord_calc",
+     "refs": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(1)",
+   "stage": "L11",
+   "ask": "מצאו את משוואת הצלע $CD$.",
+   "answer": "$y = -\\frac{3}{4}x + 6$",
+   "explain": "$CD$ (על הקוטר) מאונך למשיק $CF$, ששיפועו $\\frac{4}{3}$, ולכן שיפוע $CD$ הוא $-\\frac{3}{4}$. הישר עובר דרך $D(8, 0)$: $y = -\\frac{3}{4}x + 6$.",
+   "editor": {
+    "text": "הנקודות A, B ו-C על המעגל שמרכזו M. CB קוטר. CF משיק למעגל בנקודה C. נתון: D(8, 0), CF: y = 4/3x + 31.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -4,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -4,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -12,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -23.25,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": -8,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 0,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "L",
+       "x": -4,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "F",
+       "D"
+      ],
+      [
+       "O",
+       "K"
+      ],
+      [
+       "A",
+       "L"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "C",
+       "F"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "C"
+      }
+     ]
+    },
+    "goal": "CD: y = −3/4x + 6"
+   },
+   "solution": [
+    {
+     "text": "CF: y = 4/3x + 31",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "m_CF = 4/3",
+     "reason": "coord_slope",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢MCF = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "MC ⊥ CF",
+     "reason": "perp_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "m_CD = −3/4",
+     "reason": "slope_perp",
+     "refs": [
+      2,
+      4
+     ]
+    },
+    {
+     "text": "D(8, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD: y = −3/4x + 6",
+     "reason": "line_eq",
+     "refs": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(2)",
+   "stage": "L11",
+   "ask": "מצאו את אורך הצלע $CD$.",
+   "answer": "$CD = 25$",
+   "explain": "$C$ היא נקודת החיתוך של $CF$ ו-$CD$: $\\frac{4}{3}x + 31 = -\\frac{3}{4}x + 6$, ולכן $C(-12, 15)$ ו-$CD = \\sqrt{20^2 + 15^2} = 25$.",
+   "editor": {
+    "text": "נתון: D(8, 0), CF: y = 4/3x + 31, CD: y = -3/4x + 6.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -4,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -4,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -12,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -23.25,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": -8,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 0,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "L",
+       "x": -4,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "F",
+       "D"
+      ],
+      [
+       "O",
+       "K"
+      ],
+      [
+       "A",
+       "L"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "C",
+       "F"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "C"
+      }
+     ]
+    },
+    "goal": "CD = 25"
+   },
+   "solution": [
+    {
+     "text": "CF: y = 4/3x + 31",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD: y = −3/4x + 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(−12, 15)",
+     "reason": "line_point",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "D(8, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD = 25",
+     "reason": "coord_calc",
+     "refs": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "יחס הדמיון בין $△ABC$ ל-$△CFD$ הוא $\\frac{8}{25}$. חשבו את היקף $△ABC$.",
+   "answer": "24",
+   "explain": "$CF = \\sqrt{11.25^2 + 15^2} = 18.75$, ולכן היקף $△CFD$ הוא $18.75 + 31.25 + 25 = 75$. היקף $△ABC$ הוא $\\frac{8}{25}·75 = 24$.",
+   "editor": {
+    "text": "נתון: △ABC ∼ △CFD, 25AB = 8CF, C(-12, 15), D(8, 0), F(-23.25, 0).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -4,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -4,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -12,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -23.25,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": -8,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 0,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "L",
+       "x": -4,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "F",
+       "D"
+      ],
+      [
+       "O",
+       "K"
+      ],
+      [
+       "A",
+       "L"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "C",
+       "F"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "C"
+      }
+     ]
+    },
+    "goal": "AB + BC + CA = 24"
+   },
+   "solution": [
+    {
+     "text": "△ABC ∼ △CFD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB/CF = BC/FD",
+     "reason": "sim_parts",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB/CF = CA/DC",
+     "reason": "sim_parts",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "25AB = 8CF",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(−12, 15)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "D(8, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "F(−23.25, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CF = 18.75",
+     "reason": "coord_calc",
+     "refs": [
+      5,
+      7
+     ]
+    },
+    {
+     "text": "FD = 31.25",
+     "reason": "coord_calc",
+     "refs": [
+      6,
+      7
+     ]
+    },
+    {
+     "text": "CD = 25",
+     "reason": "coord_calc",
+     "refs": [
+      5,
+      6
+     ]
+    },
+    {
+     "text": "AB + BC + CA = 24",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  }
+ ]
+}

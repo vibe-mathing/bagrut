@@ -1,0 +1,598 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2026,
+ "moed": 6,
+ "number": "5",
+ "page": 4,
+ "title": "טרפז ואלכסון",
+ "type": "טריגונומטריה",
+ "intro": "המרובע $ABCD$ הוא טרפז ($BC ∥ AD$), והאלכסון $AC$ משורטט. נתון: $AB = 8$, $BC = 10$, $AC = 14$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 1.6,
+     "y": 7.838367177,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 11.6,
+     "y": 7.838367177,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 17.095397163,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 14.074178409,
+     "y": 4.309319456,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "A",
+     "E"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "חשבו את $∢ACB$.",
+   "answer": "$∢ACB ≈ 34.05°$",
+   "explain": "לפי משפט הקוסינוסים במשולש $ABC$: $8^2 = 14^2 + 10^2 − 2·14·10·\\cos∢ACB$, ולכן $\\cos∢ACB = \\frac{232}{280}$ ו-$∢ACB ≈ 34.05°$.",
+   "editor": {
+    "text": "במרובע ABCD, BC ∥ AD. נתון: AB = 8, BC = 10, AC = 14.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 1.6,
+       "y": 7.838367177,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 11.6,
+       "y": 7.838367177,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 17.095397163,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ACB = 34.05°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AB² = AC² + BC² − 2AC*BC*cos∢ACB",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACB = 34.05°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "$S_{ACD} = 67$. חשבו את $AD$.",
+   "answer": "$AD ≈ 17.1$",
+   "explain": "$∢CAD = ∢ACB$ (זוויות מתחלפות, $BC ∥ AD$). שטח המשולש $ACD$ הוא $\\frac{1}{2}·14·AD·\\sin∢CAD = 67$, ולכן $AD ≈ 17.1$.",
+   "editor": {
+    "text": "במרובע ABCD, BC ∥ AD. נתון: S△ACD = 67, AB = 8, BC = 10, AC = 14.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 1.6,
+       "y": 7.838367177,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 11.6,
+       "y": 7.838367177,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 17.095397163,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AD = 17.1",
+    "rounding": {
+     "min": 1
+    }
+   },
+   "solution": [
+    {
+     "text": "AB² = AC² + BC² − 2AC*BC*cos∢ACB",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC ∥ AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACB = ∢CAD",
+     "reason": "alt_angles",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "S△ACD = AC*AD*sin∢CAD/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△ACD = 67",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = 17.1",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "חשבו את $∢ADC$.",
+   "answer": "$∢ADC ≈ 54.97°$",
+   "explain": "לפי משפט הקוסינוסים במשולש $ACD$: $CD^2 = 14^2 + AD^2 − 2·14·AD·\\cos∢CAD$, ומכאן $CD ≈ 9.57$. לפי משפט הסינוסים: $\\sin∢ADC = \\frac{14·\\sin∢CAD}{CD}$, והזווית חדה (היא אינה הזווית הגדולה במשולש), ולכן $∢ADC ≈ 54.97°$.",
+   "editor": {
+    "text": "במרובע ABCD, BC ∥ AD. נתון: S△ACD = 67, AB = 8, BC = 10, AC = 14.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 1.6,
+       "y": 7.838367177,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 11.6,
+       "y": 7.838367177,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 17.095397163,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ADC = 54.97°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AB² = AC² + BC² − 2AC*BC*cos∢ACB",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC ∥ AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACB = ∢CAD",
+     "reason": "alt_angles",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "S△ACD = AC*AD*sin∢CAD/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△ACD = 67",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD² = AC² + AD² − 2AC*AD*cos∢CAD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AC/sin∢ADC = CD/sin∢CAD",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 54.97°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "$E$ על $CD$, ו-$AE$ חוצה את $∢CAD$. חשבו את $AE$.",
+   "answer": "$AE ≈ 14.72$",
+   "explain": "$∢EAD = \\frac{1}{2}∢CAD ≈ 17.03°$, ולכן במשולש $AED$: $∢AED = 180° − ∢EAD − ∢ADE ≈ 108°$. לפי משפט הסינוסים: $AE = \\frac{AD·\\sin∢ADE}{\\sin∢AED} ≈ 14.72$.",
+   "editor": {
+    "text": "במרובע ABCD, BC ∥ AD. הנקודה E על הצלע CD. AE חוצה את ∢CAD. נתון: S△ACD = 67, AB = 8, BC = 10, AC = 14.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 1.6,
+       "y": 7.838367177,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 11.6,
+       "y": 7.838367177,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 17.095397163,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 14.074178409,
+       "y": 4.309319456,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AE = 14.72",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AB² = AC² + BC² − 2AC*BC*cos∢ACB",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC ∥ AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACB = ∢CAD",
+     "reason": "alt_angles",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "S△ACD = AC*AD*sin∢CAD/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△ACD = 67",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD² = AC² + AD² − 2AC*AD*cos∢CAD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AC/sin∢ADC = CD/sin∢CAD",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢CAE = ∢EAD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CAE + ∢EAD = ∢CAD",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢EAD + ∢ADE + ∢AED = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "AD/sin∢AED = AE/sin∢ADE",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "AE = 14.72",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  }
+ ]
+}

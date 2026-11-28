@@ -1,0 +1,711 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2023,
+ "moed": 1,
+ "number": "4",
+ "page": 4,
+ "title": "טרפז חסום במעגל ומשיק",
+ "type": "גאומטריה",
+ "intro": "המרובע $ABCD$ הוא טרפז ($AB ∥ DC$, ו-$AB$ הבסיס הקצר) החסום במעגל. המשיק למעגל בנקודה $A$ חותך את המשך הצלע $CD$ בנקודה $E$ ($D$ בין $E$ ל-$C$). (בשרטוט שלנו $O$ מרכז המעגל.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": -10,
+     "y": 8,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 10,
+     "y": 8,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 16,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": -16,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": -21,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 0,
+     "y": -5.75,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "E",
+     "C"
+    ],
+    [
+     "A",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "A",
+     "E"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L10",
+   "ask": "הוכיחו ש-$ABCD$ טרפז שווה שוקיים.",
+   "answer": "הוכחה",
+   "explain": "במרובע חסום $∢DAB + ∢BCD = 180°$. מ-$AB ∥ DC$ הזוויות החד-צדדיות משלימות: $∢DAB + ∢ADC = 180°$. לכן $∢ADC = ∢BCD$: זוויות הבסיס שוות, והטרפז שווה שוקיים.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. הנקודה D על הקטע EC. EA משיק למעגל בנקודה A. נתון: AB ∥ DC. הוכיחו: ABCD טרפז שווה שוקיים.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -7,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 7,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -16.357142857,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": -4.916666667,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "E",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "AB ∥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DAB + ∢BCD = 180°",
+     "reason": "cyclic_quad",
+     "refs": []
+    },
+    {
+     "text": "∢DAB + ∢ADC = 180°",
+     "reason": "cointerior",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢ADC = ∢BCD",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "ABCD טרפז שווה שוקיים",
+     "reason": "quad_test",
+     "refs": [
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L10",
+   "ask": "הוכיחו: $∢ABC = ∢ADE$.",
+   "answer": "הוכחה",
+   "explain": "במרובע החסום $∢ABC + ∢ADC = 180°$, וגם $∢ADE + ∢ADC = 180°$ (זוויות צמודות). לכן $∢ABC = ∢ADE$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. הנקודה D על הקטע EC. EA משיק למעגל בנקודה A. נתון: AB ∥ DC, ABCD טרפז שווה שוקיים. הוכיחו: ∢ABC = ∢ADE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -7,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 7,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -16.357142857,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": -4.916666667,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "E",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ABC + ∢ADC = 180°",
+     "reason": "cyclic_quad",
+     "refs": []
+    },
+    {
+     "text": "∢ADE + ∢ADC = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = ∢ADE",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L10",
+   "ask": "הוכיחו: $△ABC ∼ △ADE$.",
+   "answer": "הוכחה",
+   "explain": "הזווית בין המשיק $AE$ למיתר $AD$ שווה לזווית ההיקפית $∢ACD$, ו-$∢ACD = ∢CAB$ (זוויות מתחלפות, $AB ∥ DC$). לכן $∢DAE = ∢BAC$, ויחד עם $∢ADE = ∢ABC$ מסעיף ב המשולשים דומים (ז.ז).",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. הנקודה D על הקטע EC. EA משיק למעגל בנקודה A. נתון: AB ∥ DC, ABCD טרפז שווה שוקיים, ∢ABC = ∢ADE. הוכיחו: △ABC ∼ △ADE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -7,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 7,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -16.357142857,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": -4.916666667,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "E",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ABC = ∢ADE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢EAD = ∢ACD",
+     "reason": "tangent_chord",
+     "refs": []
+    },
+    {
+     "text": "AB ∥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = ∢ACD",
+     "reason": "alt_angles",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "∢BAC = ∢DAE",
+     "reason": "algebra",
+     "refs": [
+      2,
+      4
+     ]
+    },
+    {
+     "text": "△ABC ∼ △ADE",
+     "reason": "sim_aa",
+     "refs": [
+      1,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד(1)",
+   "stage": "L11",
+   "ask": "שטח $△ABC$ גדול פי 4 משטח $△ADE$, ו-$BC + ED = 15$. מצאו את אורך הצלע $ED$.",
+   "answer": "$ED = 5$",
+   "explain": "יחס השטחים של המשולשים הדומים הוא 4, ולכן יחס הדמיון הוא 2: $BC = 2·DE$. מ-$BC + ED = 15$ נקבל $3·ED = 15$, כלומר $ED = 5$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. הנקודה D על הקטע EC. EA משיק למעגל בנקודה A. נתון: S△ABC = 4S△ADE, AB ∥ DC, BC + ED = 15, ABCD טרפז שווה שוקיים, ∢ABC = ∢ADE, △ABC ∼ △ADE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -10,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 10,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 16,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -16,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -21,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": -5.75,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "E",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "ED = 5"
+   },
+   "solution": [
+    {
+     "text": "△ABC ∼ △ADE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = 4S△ADE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 2DE",
+     "reason": "sim_area",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "BC + ED = 15",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ED = 5",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד(2)",
+   "stage": "L11",
+   "ask": "מצאו את אורך הצלע $AB$.",
+   "answer": "$AB = 20$",
+   "explain": "מיחס הדמיון $AB = 2·AD$ ו-$BC = 2·ED = 10$. הטרפז שווה שוקיים, ולכן $AD = BC = 10$, ומכאן $AB = 20$. (במשחק את שוויון השוקיים מקבלים מחפיפת $△ABC$ ו-$△BAD$ לפי צ.צ.ז: $AB$ משותפת, האלכסונים $AC = BD$ שווים, ו-$∢ABC = ∢BAD$.)",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. הנקודה D על הקטע EC. EA משיק למעגל בנקודה A. נתון: S△ABC = 4S△ADE, AB ∥ DC, BC + ED = 15, ABCD טרפז שווה שוקיים, ∢ABC = ∢ADE, △ABC ∼ △ADE, ED = 5.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -10,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 10,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 16,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -16,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -21,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": -5.75,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "E",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "AB = 20"
+   },
+   "solution": [
+    {
+     "text": "△ABC ∼ △ADE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = 4S△ADE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 2AD",
+     "reason": "sim_area",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "BC = 2DE",
+     "reason": "sim_area",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "ABCD טרפז שווה שוקיים",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAD = ∢ABC",
+     "reason": "trap_iso",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "AC = BD",
+     "reason": "trap_iso",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "AB = BA",
+     "reason": "common_side",
+     "refs": []
+    },
+    {
+     "text": "△ABC ≅ △BAD",
+     "reason": "SSA",
+     "refs": [
+      8,
+      7,
+      6
+     ]
+    },
+    {
+     "text": "BC = AD",
+     "reason": "cpct_side",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "ED = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 20",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      10,
+      11
+     ]
+    }
+   ]
+  }
+ ]
+}

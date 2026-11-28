@@ -145,3 +145,10 @@ When done, reply with one line per file: its path, its parts with SOLVED or gap 
 - "PT משיק למעגל שמרכזו O בנקודה T" names the circle.
 - Givens keep exact constants.
 - Two area givens: join them with "ו-" in one נתון sentence ("נתון: S△ADC = 24 ו-S△ADB = 12").
+
+- Analytic geometry (added during the 4-unit build):
+  - line_point now finds a point from every cited condition: line equations, an axis it lies on (read off the drawing), a distance row ("OD = 16") from a cited point, a circle equation row, or a midpoint row ("AE = EF" with A and E cited, which gives F). The drawing's point picks the branch.
+  - line_eq gives vertical and horizontal lines from a ⊥ or ∥ row to a horizontal or vertical line, plus a cited point.
+  - coord_slope reads m off a cited line equation.
+  - The editor text reads "m_BC = 1", "AB: y = −2/3x + 4", "AF: x = 4" and "(x − 3)² + (y − 5)² = 25".
+- An isosceles trapezoid's equal legs come from quad_props.

@@ -1,0 +1,566 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2021,
+ "moed": 9,
+ "number": "5",
+ "page": 4,
+ "title": "ישר דרך אמצע צלע במשולש שווה שוקיים",
+ "type": "טריגונומטריה",
+ "hasKey": false,
+ "intro": "המשולש $ABC$ שווה שוקיים: $AB = 12$, $CA = CB = 8$. מסעיף ב: $F$ אמצע הצלע $AC$, וישר דרך $F$ חותך את הצלע $AB$ בנקודה $E$, כך ששטח $△EAF$ הוא 10.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 9,
+     "y": 7.937253933,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 8,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 5.669467095,
+     "y": 5,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 4,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "E",
+     "F"
+    ],
+    [
+     "E",
+     "C"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "מצאו את $∢BAC$.",
+   "answer": "$∢BAC ≈ 41.41°$",
+   "explain": "לפי משפט הקוסינוסים: $8^2 = 12^2 + 8^2 - 2·12·8\\cos∢BAC$, ולכן $\\cos∢BAC = \\frac{144}{192} = 0.75$ ו-$∢BAC ≈ 41.41°$. (אפשר גם בעזרת הגובה לבסיס, שחוצה אותו: $\\cos∢BAC = \\frac{6}{8}$.)",
+   "editor": {
+    "text": "במשולש ABC נתון: CA = CB, AB = 12, CB = 8. חשבו את זווית BAC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9,
+       "y": 7.937253933,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢BAC = 41.41°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "BC² = AB² + AC² − 2AB*AC*cos∢BAC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CA = CB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CB = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = 41.41°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "הנקודה $F$ אמצע $AC$, והישר דרכה חותך את $AB$ ב-$E$. שטח $△EAF$ הוא 10. מצאו את $AE$.",
+   "answer": "$AE = \\frac{20}{\\sqrt{7}} ≈ 7.56$",
+   "explain": "$AF = 4$. שטח המשולש $EAF$ הוא $\\frac{1}{2}·AE·AF·\\sin∢BAC = 2·AE·\\sin∢BAC = 10$, ו-$\\sin∢BAC = \\frac{\\sqrt{7}}{4} ≈ 0.661$, ולכן $AE = \\frac{5}{\\sin∢BAC} ≈ 7.56$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה F על הצלע AC, והנקודה E על הצלע AB. נתון: S△EAF = 10 ו-CA = CB, AB = 12, CB = 8, F אמצע AC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9,
+       "y": 7.937253933,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5.669467095,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 4,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "E",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AE = 7.56",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "BC² = AB² + AC² − 2AB*AC*cos∢BAC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CA = CB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CB = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF = FC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF + FC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "S△EAF = AE*AF*sin∢EAF/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△EAF = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = 7.56",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "חשבו את $∢ECB$.",
+   "answer": "$∢ECB ≈ 32.17°$",
+   "explain": "$EB = 12 - AE ≈ 4.44$, ו-$∢EBC = ∢BAC ≈ 41.41°$ (זוויות בסיס). לפי משפט הקוסינוסים במשולש $EBC$: $EC^2 = EB^2 + 8^2 - 2·EB·8\\cos∢EBC$, כלומר $EC ≈ 5.52$. לפי משפט הסינוסים: $\\sin∢ECB = \\frac{EB\\sin∢EBC}{EC}$, והזווית חדה (מולה הצלע הקצרה במשולש), ולכן $∢ECB ≈ 32.17°$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה F על הצלע AC, והנקודה E על הצלע AB. נתון: S△EAF = 10 ו-CA = CB, AB = 12, CB = 8, F אמצע AC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9,
+       "y": 7.937253933,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5.669467095,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 4,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "E",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ECB = 32.17°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "BC² = AB² + AC² − 2AB*AC*cos∢BAC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CA = CB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CB = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF = FC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF + FC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "S△EAF = AE*AF*sin∢EAF/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△EAF = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE + EB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "∢CAB = ∢CBA",
+     "reason": "iso_base",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "EC² = EB² + BC² − 2EB*BC*cos∢EBC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "EB/sin∢ECB = EC/sin∢EBC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢ECB = 32.17°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "חשבו את שטח המרובע $EBCF$.",
+   "answer": "$S_{EBCF} = 12\\sqrt{7} - 10 ≈ 21.75$",
+   "explain": "שטח המשולש $ABC$ הוא $\\frac{1}{2}·12·8·\\sin∢BAC = 48·\\frac{\\sqrt{7}}{4} = 12\\sqrt{7} ≈ 31.75$. המרובע $EBCF$ הוא המשולש $ABC$ בלי המשולש $EAF$, ולכן שטחו $12\\sqrt{7} - 10 ≈ 21.75$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה F על הצלע AC, והנקודה E על הצלע AB. נתון: S△EAF = 10 ו-CA = CB, AB = 12, CB = 8, F אמצע AC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9,
+       "y": 7.937253933,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5.669467095,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 4,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "E",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S□EBCF = 21.75",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "BC² = AB² + AC² − 2AB*AC*cos∢BAC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CA = CB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CB = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AB*AC*sin∢BAC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△CAB = S△CAE + S△CEB",
+     "reason": "area_split",
+     "refs": []
+    },
+    {
+     "text": "S△EAC = S△EAF + S△EFC",
+     "reason": "area_split",
+     "refs": []
+    },
+    {
+     "text": "S□EBCF = S△EBC + S△ECF",
+     "reason": "quad_area",
+     "refs": []
+    },
+    {
+     "text": "S△EAF = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□EBCF = 21.75",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  }
+ ]
+}

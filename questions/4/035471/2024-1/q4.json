@@ -1,0 +1,947 @@
+{
+ "level": 4,
+ "code": "035471",
+ "curriculum": "new",
+ "year": 2024,
+ "moed": 1,
+ "number": "4",
+ "page": 4,
+ "title": "טרפז ישר זווית עם אלכסונים מאונכים",
+ "type": "גאומטריה וטריגונומטריה",
+ "hasKey": true,
+ "intro": "$ABCD$ טרפז ישר זווית ($AD ⊥ AB$, $AB ∥ DC$). הקודקודים $A$ ו-$B$ על ציר $x$ ($A$ מימין לראשית ו-$B$ משמאלה), והבסיס $DC$ מעל ציר $x$. אלכסוני הטרפז נפגשים בנקודה $M$ שעל ציר $y$, ו-$AC ⊥ BD$. משוואת האלכסון $AC$ היא $y = -2x + 8$. (בשרטוט שלנו $O$ ראשית הצירים.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "A",
+     "x": 4,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -16,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": -1,
+     "y": 10,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 4,
+     "y": 10,
+     "c": null
+    },
+    {
+     "id": "M",
+     "x": 0,
+     "y": 8,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 9,
+     "y": 10,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "O",
+     "M"
+    ],
+    [
+     "D",
+     "F"
+    ],
+    [
+     "B",
+     "F"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "מצאו את משוואת הישר $BD$.",
+   "answer": "$y = \\frac{1}{2}x + 8$",
+   "explain": "האלכסון $AC$ ($y = -2x + 8$) חותך את ציר $x$ ב-$A(4, 0)$ ואת ציר $y$ ב-$M(0, 8)$, ושיפועו $-2$. $BD ⊥ AC$, ולכן שיפוע $BD$ הוא $\\frac{1}{2}$, והוא עובר דרך $M(0, 8)$: $y = \\frac{1}{2}x + 8$.",
+   "editor": {
+    "text": "האלכסונים AC ו-BD נחתכים בנקודה M. הנקודה O על הקטע AB. נתון: AD ⊥ AB, AB ∥ DC, AC ⊥ BD, AC: y = −2x + 8.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -16,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -1,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 0,
+       "y": 8,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "O",
+       "M"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BD: y = 1/2x + 8"
+   },
+   "solution": [
+    {
+     "text": "AC: y = −2x + 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "A(4, 0)",
+     "reason": "line_point",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "M(0, 8)",
+     "reason": "line_point",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "m_AC = −2",
+     "reason": "coord_slope",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "AC ⊥ BD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "m_BD = 1/2",
+     "reason": "slope_perp",
+     "refs": [
+      4,
+      5
+     ]
+    },
+    {
+     "text": "BD: y = 1/2x + 8",
+     "reason": "line_eq",
+     "refs": [
+      6,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "מצאו את שיעורי הקודקודים $A$, $B$, $C$ ו-$D$.",
+   "answer": "$A(4, 0)$, $B(-16, 0)$, $C(-1, 10)$, $D(4, 10)$",
+   "explain": "$A(4, 0)$ על $AC$ ועל ציר $x$, ו-$B(-16, 0)$ על $BD$ ועל ציר $x$. $AD ⊥ AB$, כלומר $AD$ מאונך לציר $x$, ולכן משוואתו $x = 4$, ובחיתוך עם $BD$: $D(4, 10)$. $DC ∥ AB$, ולכן $DC$: $y = 10$, ובחיתוך עם $AC$: $C(-1, 10)$. (המטרה בבודק היא $C(-1, 10)$.)",
+   "editor": {
+    "text": "האלכסונים AC ו-BD נחתכים בנקודה M. הנקודה O על הקטע AB. נתון: AD ⊥ AB, AB ∥ DC, AC ⊥ BD, AC: y = −2x + 8, BD: y = 1/2x + 8.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -16,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -1,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 0,
+       "y": 8,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "O",
+       "M"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "C(−1, 10)"
+   },
+   "solution": [
+    {
+     "text": "AC: y = −2x + 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "A(4, 0)",
+     "reason": "line_point",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BD: y = 1/2x + 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(−16, 0)",
+     "reason": "line_point",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "AD ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD: x = 4",
+     "reason": "line_eq",
+     "refs": [
+      2,
+      5
+     ]
+    },
+    {
+     "text": "D(4, 10)",
+     "reason": "line_point",
+     "refs": [
+      3,
+      6
+     ]
+    },
+    {
+     "text": "m_AB = 0",
+     "reason": "coord_slope",
+     "refs": [
+      2,
+      4
+     ]
+    },
+    {
+     "text": "AB ∥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "m_DC = 0",
+     "reason": "slope_par",
+     "refs": [
+      8,
+      9
+     ]
+    },
+    {
+     "text": "DC: y = 10",
+     "reason": "line_eq",
+     "refs": [
+      10,
+      7
+     ]
+    },
+    {
+     "text": "C(−1, 10)",
+     "reason": "line_point",
+     "refs": [
+      1,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(1)",
+   "stage": "L11",
+   "ask": "חשבו את גודל הזווית $ABD$.",
+   "answer": "$∢ABD ≈ 26.57°$",
+   "explain": "במשולש ישר הזווית $BAD$: $AB = 20$ ו-$AD = 10$, ולכן $\\tan∢ABD = \\frac{10}{20} = \\frac{1}{2}$ ו-$∢ABD ≈ 26.57°$.",
+   "editor": {
+    "text": "האלכסונים AC ו-BD נחתכים בנקודה M. הנקודה O על הקטע AB. נתון: AD ⊥ AB, AB ∥ DC, AC ⊥ BD, AC: y = −2x + 8, A(4, 0), B(−16, 0), C(−1, 10), D(4, 10).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -16,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -1,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 0,
+       "y": 8,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "O",
+       "M"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ABD = 26.57°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "A(4, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "B(−16, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "D(4, 10)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 20",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "AD = 10",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      3
+     ]
+    },
+    {
+     "text": "AD ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DAB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "tan∢ABD = AD/AB",
+     "reason": "tan_def",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "∢ABD = 26.57°",
+     "reason": "algebra",
+     "refs": [
+      4,
+      5,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(2)",
+   "stage": "L11",
+   "ask": "חשבו את גודל הזווית $BCD$.",
+   "answer": "$∢BCD ≈ 146.3°$",
+   "explain": "מהשיעורים: $BC = \\sqrt{325}$, $CD = 5$, $BD = \\sqrt{500}$. לפי משפט הקוסינוסים במשולש $BCD$: $\\cos∢BCD = \\frac{325 + 25 - 500}{2·5\\sqrt{325}} = -\\frac{15}{\\sqrt{325}}$, ולכן $∢BCD ≈ 146.3°$.",
+   "editor": {
+    "text": "האלכסונים AC ו-BD נחתכים בנקודה M. הנקודה O על הקטע AB. נתון: AD ⊥ AB, AB ∥ DC, AC ⊥ BD, AC: y = −2x + 8, A(4, 0), B(−16, 0), C(−1, 10), D(4, 10).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -16,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -1,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 0,
+       "y": 8,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "O",
+       "M"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢BCD = 146.3°",
+    "rounding": {
+     "min": 1
+    }
+   },
+   "solution": [
+    {
+     "text": "B(−16, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(−1, 10)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "D(4, 10)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = √325",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "CD = 5",
+     "reason": "coord_calc",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "BD = √500",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      3
+     ]
+    },
+    {
+     "text": "BD² = BC² + CD² − 2BC*CD*cos∢BCD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 146.3°",
+     "reason": "algebra",
+     "refs": [
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "מצאו את שטח המשולש $BCD$.",
+   "answer": "$25$",
+   "explain": "הבסיס $CD = 5$ מקביל לציר $x$, והגובה אליו הוא המרחק של $B$ מהישר $y = 10$, כלומר $10$. לכן $S_{△BCD} = \\frac{5·10}{2} = 25$.",
+   "editor": {
+    "text": "האלכסונים AC ו-BD נחתכים בנקודה M. הנקודה O על הקטע AB. נתון: AD ⊥ AB, AB ∥ DC, AC ⊥ BD, AC: y = −2x + 8, A(4, 0), B(−16, 0), C(−1, 10), D(4, 10).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -16,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -1,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 0,
+       "y": 8,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "O",
+       "M"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△BCD = 25"
+   },
+   "solution": [
+    {
+     "text": "B(−16, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(−1, 10)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "D(4, 10)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△BCD = 25",
+     "reason": "coord_calc",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ה",
+   "stage": "L11",
+   "ask": "הנקודה $F$ על המשך הצלע $CD$, כך ששטח המשולש $BFC$ גדול פי 2 משטח המשולש $BCD$. מצאו את שיעורי $F$ (אחת משתי האפשרויות).",
+   "answer": "$F(9, 10)$ או $F(-11, 10)$",
+   "explain": "למשולשים $BFC$ ו-$BCD$ יש גובה משותף מ-$B$ לישר $CD$, ולכן יחס השטחים שווה ליחס הבסיסים: $CF = 2·CD = 10$. $F$ על הישר $y = 10$ במרחק 10 מ-$C(-1, 10)$: $F(9, 10)$ (מעבר ל-$D$) או $F(-11, 10)$ (מעבר ל-$C$). בשרטוט שלנו $F(9, 10)$.",
+   "editor": {
+    "text": "האלכסונים AC ו-BD נחתכים בנקודה M. הנקודה O על הקטע AB. הנקודה D על הקטע CF. נתון: S△BFC = 2S△BCD, AD ⊥ AB, AB ∥ DC, AC ⊥ BD, A(4, 0), B(−16, 0), C(−1, 10), D(4, 10).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -16,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -1,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 0,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 9,
+       "y": 10,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "O",
+       "M"
+      ],
+      [
+       "D",
+       "F"
+      ],
+      [
+       "B",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "F(9, 10)"
+   },
+   "solution": [
+    {
+     "text": "S△BFC = 2S△BCD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△BCF/S△BCD = CF/CD",
+     "reason": "same_height",
+     "refs": []
+    },
+    {
+     "text": "C(−1, 10)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "D(4, 10)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD = 5",
+     "reason": "coord_calc",
+     "refs": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "CF = 10",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "text": "CD: y = 10",
+     "reason": "line_eq",
+     "refs": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "F(9, 10)",
+     "reason": "line_point",
+     "refs": [
+      7,
+      3,
+      6
+     ]
+    }
+   ]
+  }
+ ]
+}

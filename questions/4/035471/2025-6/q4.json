@@ -1,0 +1,695 @@
+{
+ "level": 4,
+ "code": "035471",
+ "curriculum": "new",
+ "year": 2025,
+ "moed": 6,
+ "number": "4",
+ "page": 4,
+ "title": "משולש ישר זווית ותיכון במערכת צירים",
+ "type": "טריגונומטריה",
+ "intro": "במערכת צירים המשולש $ABC$ ישר זווית ($∢ACB = 90°$). הקודקוד $B$ על ציר ה-$y$, $A(-16, 0)$, ומשוואת הצלע $CB$ היא $y = -\\frac{2}{5}x + 11$. ($O$ ראשית הצירים.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": -16,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 11,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": -10,
+     "y": 15,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": -13,
+     "y": 7.5,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "K",
+     "x": -7.620689655,
+     "y": 8.948275862,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "O"
+    ],
+    [
+     "O",
+     "B"
+    ],
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "B",
+     "E"
+    ],
+    [
+     "A",
+     "K"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "מצאו את משוואת הצלע $AC$.",
+   "answer": "$y = 2.5x + 40$",
+   "explain": "$AC ⊥ CB$ ושיפוע $CB$ הוא $-\\frac{2}{5}$, ולכן שיפוע $AC$ הוא $\\frac{5}{2}$. הישר עובר דרך $A(-16, 0)$: $y = 2.5x + 40$.",
+   "editor": {
+    "text": "נתון: ∢ACB = 90°, A(-16, 0), CB: y = -2/5x + 11.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -16,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 11,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -10,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "O"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AC: y = 2.5x + 40"
+   },
+   "solution": [
+    {
+     "text": "CB: y = −2/5x + 11",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "m_CB = −2/5",
+     "reason": "coord_slope",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢ACB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC ⊥ CB",
+     "reason": "perp_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "m_AC = 5/2",
+     "reason": "slope_perp",
+     "refs": [
+      2,
+      4
+     ]
+    },
+    {
+     "text": "A(−16, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC: y = 2.5x + 40",
+     "reason": "line_eq",
+     "refs": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "מצאו את שיעורי הקודקוד $C$.",
+   "answer": "$C(-10, 15)$",
+   "explain": "$C$ על שני הישרים: $2.5x + 40 = -\\frac{2}{5}x + 11$, ולכן $x = -10$ ו-$y = 15$.",
+   "editor": {
+    "text": "נתון: AC: y = 2.5x + 40, CB: y = -2/5x + 11.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -16,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 11,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -10,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "O"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "C(−10, 15)"
+   },
+   "solution": [
+    {
+     "text": "AC: y = 2.5x + 40",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CB: y = −2/5x + 11",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(−10, 15)",
+     "reason": "line_point",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(1)",
+   "stage": "L11",
+   "ask": "$BE$ תיכון לצלע $AC$. מצאו את $EC$.",
+   "answer": "$EC = 1.5\\sqrt{29} ≈ 8.078$",
+   "explain": "$E$ אמצע $AC$: $E(-13, 7.5)$, ולכן $EC = \\sqrt{3^2 + 7.5^2} = 1.5\\sqrt{29}$.",
+   "editor": {
+    "text": "BE תיכון לצלע AC. נתון: A(-16, 0), C(-10, 15).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -16,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 11,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -10,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -13,
+       "y": 7.5,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "O"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "EC = 1.5√29"
+   },
+   "solution": [
+    {
+     "text": "A(−16, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(−10, 15)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = EC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "E(−13, 7.5)",
+     "reason": "coord_mid",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "EC = 1.5√29",
+     "reason": "coord_calc",
+     "refs": [
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(2)",
+   "stage": "L11",
+   "ask": "מצאו את $∢CEB$.",
+   "answer": "$∢CEB ≈ 53.13°$",
+   "explain": "$BC = \\sqrt{10^2 + 4^2} = 2\\sqrt{29}$. במשולש ישר הזווית $ECB$: $\\tan∢CEB = \\frac{BC}{EC} = \\frac{2\\sqrt{29}}{1.5\\sqrt{29}} = \\frac{4}{3}$, ולכן $∢CEB ≈ 53.13°$.",
+   "editor": {
+    "text": "BE תיכון לצלע AC. נתון: ∢ACB = 90°, A(-16, 0), C(-10, 15), B(0, 11).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -16,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 11,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -10,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -13,
+       "y": 7.5,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "O"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢CEB = 53.13°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "A(−16, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(−10, 15)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = EC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "E(−13, 7.5)",
+     "reason": "coord_mid",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "B(0, 11)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ECB = ∢ACB",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "tan∢CEB = BC/EC",
+     "reason": "tan_def",
+     "refs": [
+      6,
+      7
+     ]
+    },
+    {
+     "text": "BC = 2√29",
+     "reason": "coord_calc",
+     "refs": [
+      2,
+      5
+     ]
+    },
+    {
+     "text": "EC = 1.5√29",
+     "reason": "coord_calc",
+     "refs": [
+      2,
+      4
+     ]
+    },
+    {
+     "text": "∢CEB = 53.13°",
+     "reason": "algebra",
+     "refs": [
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "$K$ נקודה על הקטע $EB$, ושטח $△AEK$ הוא 18. מצאו את $EK$.",
+   "answer": "$EK = \\frac{30}{\\sqrt{29}} ≈ 5.571$",
+   "explain": "$S_{AEK} = \\frac{1}{2}·AE·EK·\\sin∢AEK$, ו-$\\sin∢AEK = \\sin∢CEB = 0.8$ (זוויות צמודות). $AE = EC = 1.5\\sqrt{29}$, ולכן $18 = 0.6\\sqrt{29}·EK$ ו-$EK = \\frac{30}{\\sqrt{29}}$.",
+   "editor": {
+    "text": "BE תיכון לצלע AC. הנקודה K על הקטע EB. נתון: S△AEK = 18, A(-16, 0), C(-10, 15), B(0, 11).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -16,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 11,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -10,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -13,
+       "y": 7.5,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": -7.620689655,
+       "y": 8.948275862,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "O"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "A",
+       "K"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "EK = 30/√29"
+   },
+   "solution": [
+    {
+     "text": "S△AEK = 18",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△AEK = AE*EK*sin∢AEK/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "A(−16, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "C(−10, 15)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = EC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "E(−13, 7.5)",
+     "reason": "coord_mid",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "text": "B(0, 11)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢CEB = 4/3",
+     "reason": "coord_calc",
+     "refs": [
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "text": "AE = 1.5√29",
+     "reason": "coord_calc",
+     "refs": [
+      3,
+      6
+     ]
+    },
+    {
+     "text": "∢AEK + ∢KEC = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢KEC = ∢BEC",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "EK = 30/√29",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  }
+ ]
+}

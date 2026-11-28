@@ -1,0 +1,723 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2022,
+ "moed": 6,
+ "number": "5",
+ "page": 4,
+ "title": "תיכון והמשכו במשולש",
+ "type": "טריגונומטריה",
+ "intro": "במשולש $ABC$ אורכי הצלעות הם $AC = 6$, $AB = 7$, $BC = 8$, ו-$AD$ התיכון לצלע $BC$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 7,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 1.5,
+     "y": 5.809475019,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 4.25,
+     "y": 2.90473751,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 10.938580763,
+     "y": 7.476166081,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "A",
+     "E"
+    ],
+    [
+     "C",
+     "E"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א(1)",
+   "stage": "L11",
+   "ask": "מצאו את גודל הזווית $ABC$.",
+   "answer": "$∢ABC ≈ 46.57°$",
+   "explain": "לפי משפט הקוסינוסים: $6^2 = 7^2 + 8^2 - 2·7·8·\\cos∢ABC$, ולכן $\\cos∢ABC = \\frac{77}{112} = 0.6875$ ו-$∢ABC ≈ 46.57°$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. נתון: AC = 6, AB = 7, BC = 8, AD תיכון לצלע BC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 7,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 1.5,
+       "y": 5.809475019,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4.25,
+       "y": 2.90473751,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ABC = 46.57°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AC = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC² = AB² + BC² − 2AB*BC*cos∢ABC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 46.57°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "א(2)",
+   "stage": "L11",
+   "ask": "מצאו את אורך התיכון $AD$.",
+   "answer": "$AD = \\sqrt{26.5} ≈ 5.148$",
+   "explain": "$BD = 4$. לפי משפט הקוסינוסים במשולש $ABD$, עם $\\cos∢ABC = 0.6875$: $AD^2 = 7^2 + 4^2 - 2·7·4·0.6875 = 26.5$, ולכן $AD = \\sqrt{26.5} ≈ 5.148$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. נתון: AC = 6, AB = 7, BC = 8, AD תיכון לצלע BC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 7,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 1.5,
+       "y": 5.809475019,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4.25,
+       "y": 2.90473751,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AD² = 26.5"
+   },
+   "solution": [
+    {
+     "text": "AC = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = DC",
+     "reason": "midpoint_def",
+     "refs": []
+    },
+    {
+     "text": "BD + DC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AC² = AB² + BC² − 2AB*BC*cos∢ABC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AD² = AB² + BD² − 2AB*BD*cos∢ABD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AD² = 26.5",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "א(3)",
+   "stage": "L11",
+   "ask": "מצאו את גודל הזווית $BAD$.",
+   "answer": "$∢BAD ≈ 34.35°$",
+   "explain": "לפי משפט הסינוסים במשולש $ABD$: $\\frac{BD}{\\sin∢BAD} = \\frac{AD}{\\sin∢ABD}$, ולכן $\\sin∢BAD = \\frac{4\\sin 46.57°}{\\sqrt{26.5}} ≈ 0.564$. הזווית חדה (היא מול $BD$, שאינה הצלע הגדולה במשולש), ולכן $∢BAD ≈ 34.35°$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. נתון: AC = 6, AB = 7, BC = 8, AD תיכון לצלע BC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 7,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 1.5,
+       "y": 5.809475019,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4.25,
+       "y": 2.90473751,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢BAD = 34.35°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AC = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = DC",
+     "reason": "midpoint_def",
+     "refs": []
+    },
+    {
+     "text": "BD + DC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AC² = AB² + BC² − 2AB*BC*cos∢ABC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AD² = AB² + BD² − 2AB*BD*cos∢ABD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "BD/sin∢BAD = AD/sin∢ABD",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢BAD = 34.35°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "הנקודה $E$ על המשך התיכון $AD$ (מעבר ל-$D$), ושטח המשולש $CDE$ הוא 16. מצאו את אורך $DE$.",
+   "answer": "$DE ≈ 8.1$",
+   "explain": "$∢ADB = 180° - 46.57° - 34.35° ≈ 99.08°$, ו-$∢CDE = ∢ADB$ (זוויות קודקודיות). משטח המשולש: $16 = \\frac{1}{2}·4·DE·\\sin 99.08°$, ולכן $DE ≈ 8.1$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. נתון: S△CDE = 16, AC = 6, AB = 7, BC = 8, AD תיכון לצלע BC. הנקודה D על הקטע AE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 7,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 1.5,
+       "y": 5.809475019,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4.25,
+       "y": 2.90473751,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 10.938580763,
+       "y": 7.476166081,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DE = 8.1",
+    "rounding": {
+     "min": 1
+    }
+   },
+   "solution": [
+    {
+     "text": "AC = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = DC",
+     "reason": "midpoint_def",
+     "refs": []
+    },
+    {
+     "text": "BD + DC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AC² = AB² + BC² − 2AB*BC*cos∢ABC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AD² = AB² + BD² − 2AB*BD*cos∢ABD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB² = AD² + BD² − 2AD*BD*cos∢ADB",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "∢CDE = ∢ADB",
+     "reason": "vert_angles",
+     "refs": []
+    },
+    {
+     "text": "S△CDE = 16",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△CDE = CD*DE*sin∢CDE/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "DE = 8.1",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "מהנקודה $C$ מורידים אנך לתיכון $AD$, ועקבו $F$. מצאו את היחס בין שטח המשולש $CDF$ לשטח המשולש $CDE$.",
+   "answer": "$\\frac{S_{CDF}}{S_{CDE}} ≈ 0.078$",
+   "explain": "לשני המשולשים קודקוד משותף $C$ ובסיסים $DF$ ו-$DE$ על אותו ישר, ולכן יחס השטחים הוא $\\frac{DF}{DE}$. $∢ADC = 180° - 99.08° ≈ 80.92°$, ובמשולש ישר הזווית $CFD$: $DF = 4\\cos 80.92° ≈ 0.631$. לכן היחס הוא $\\frac{0.631}{8.1} ≈ 0.078$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. נתון: S△CDE = 16, AC = 6, AB = 7, BC = 8, AD תיכון לצלע BC, CF ⊥ AD. הנקודה D על הקטע AE, והנקודה F על הקטע AD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 7,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 1.5,
+       "y": 5.809475019,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4.25,
+       "y": 2.90473751,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 10.938580763,
+       "y": 7.476166081,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 3.728773585,
+       "y": 2.548496117,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "C",
+       "E"
+      ],
+      [
+       "C",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△CDF/S△CDE = 0.078",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AC = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = DC",
+     "reason": "midpoint_def",
+     "refs": []
+    },
+    {
+     "text": "BD + DC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AC² = AB² + BC² − 2AB*BC*cos∢ABC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AD² = AB² + BD² − 2AB*BD*cos∢ABD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB² = AD² + BD² − 2AD*BD*cos∢ADB",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "∢CDE = ∢ADB",
+     "reason": "vert_angles",
+     "refs": []
+    },
+    {
+     "text": "S△CDE = 16",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△CDE = CD*DE*sin∢CDE/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "CF ⊥ AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CFD = 90°",
+     "reason": "perp_def",
+     "refs": [
+      12
+     ]
+    },
+    {
+     "text": "cos∢CDF = DF/CD",
+     "reason": "cos_def",
+     "refs": [
+      13
+     ]
+    },
+    {
+     "text": "∢ADB + ∢ADC = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "S△CDF*DE = S△CDE*DF",
+     "reason": "same_height",
+     "refs": []
+    },
+    {
+     "text": "S△CDF/S△CDE = 0.078",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      14,
+      15,
+      16
+     ]
+    }
+   ]
+  }
+ ]
+}

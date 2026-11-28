@@ -1,0 +1,683 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2023,
+ "moed": 6,
+ "number": "5",
+ "page": 4,
+ "title": "שני משולשים על צלע משותפת",
+ "type": "טריגונומטריה",
+ "intro": "המשולש $ABC$ שווה שוקיים ($BC = BA$), והמשולש $ADC$, שכל זוויותיו חדות, נמצא מהצד השני של הצלע המשותפת $AC$. שטח $△ABC$ הוא 113, ו-$∢ABC = 50°$. (בשרטוט שלנו $O$ מרכז המעגל החוסם את $△ADC$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 15,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 20.936377838,
+     "y": 16.117737607,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 4.773644388,
+     "y": 10.304984832,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "מצאו את אורך הצלע $AB$.",
+   "answer": "$AB ≈ 17.18$",
+   "explain": "שטח המשולש: $113 = \\frac{1}{2}·AB·BC·\\sin 50° = \\frac{1}{2}AB^2\\sin 50°$, ולכן $AB = \\sqrt{\\frac{226}{\\sin 50°}} ≈ 17.18$.",
+   "editor": {
+    "text": "במשולש ABC נתון: S△ABC = 113, BC = BA, ∢ABC = 50°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 15,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 20.936377838,
+       "y": 16.117737607,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4.773644388,
+       "y": 10.304984832,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB = 17.18",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "S△ABC = 113",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = BA",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 50°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AB*BC*sin∢ABC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "AB = 17.18",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "מצאו את אורך הצלע $AC$.",
+   "answer": "$AC ≈ 14.52$",
+   "explain": "לפי משפט הקוסינוסים: $AC^2 = AB^2 + BC^2 - 2·AB·BC·\\cos 50° = 2AB^2(1 - \\cos 50°)$, ולכן $AC ≈ 14.52$.",
+   "editor": {
+    "text": "במשולש ABC נתון: S△ABC = 113, BC = BA, ∢ABC = 50°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 15,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 20.936377838,
+       "y": 16.117737607,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4.773644388,
+       "y": 10.304984832,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AC = 14.52",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "S△ABC = 113",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = BA",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 50°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AB*BC*sin∢ABC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "AC² = AB² + BC² − 2AB*BC*cos∢ABC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AC = 14.52",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "רדיוס המעגל החוסם את המשולש $ADC$ הוא 8. מצאו את גודל הזווית $ADC$.",
+   "answer": "$∢ADC ≈ 65.14°$",
+   "explain": "לפי משפט הסינוסים במשולש $ADC$: $\\frac{AC}{\\sin∢ADC} = 2·8$, ולכן $\\sin∢ADC = \\frac{14.52}{16} ≈ 0.907$. כל זוויות המשולש חדות, ולכן $∢ADC ≈ 65.14°$.",
+   "editor": {
+    "text": "במשולש ABC נתון: S△ABC = 113, BC = BA, ∢ABC = 50°, OA = 8. הנקודות A, D ו-C על המעגל שמרכזו O.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 15,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 20.936377838,
+       "y": 16.117737607,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4.773644388,
+       "y": 10.304984832,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 7.5,
+       "y": 2.783882181,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "∢ADC = 65.14°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "S△ABC = 113",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = BA",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 50°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AB*BC*sin∢ABC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "AC² = AB² + BC² − 2AB*BC*cos∢ABC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AC/sin∢ADC = 2OA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "OA = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 65.14°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "נתון: $AD = 15$. מצאו את גודל הזווית $CAD$.",
+   "answer": "$∢CAD ≈ 45.22°$",
+   "explain": "לפי משפט הסינוסים: $\\frac{AD}{\\sin∢ACD} = 16$, ולכן $\\sin∢ACD = \\frac{15}{16}$ ו-$∢ACD ≈ 69.64°$ (חדה). מסכום הזוויות במשולש: $∢CAD = 180° - 65.14° - 69.64° ≈ 45.22°$.",
+   "editor": {
+    "text": "במשולש ABC נתון: S△ABC = 113, BC = BA, ∢ABC = 50°, OA = 8, AD = 15. הנקודות A, D ו-C על המעגל שמרכזו O.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 15,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 20.936377838,
+       "y": 16.117737607,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4.773644388,
+       "y": 10.304984832,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 7.5,
+       "y": 2.783882181,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "∢CAD = 45.22°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "S△ABC = 113",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = BA",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 50°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AB*BC*sin∢ABC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "AC² = AB² + BC² − 2AB*BC*cos∢ABC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AC/sin∢ADC = 2OA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "OA = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD/sin∢ACD = 2OA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "AD = 15",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CAD + ∢ADC + ∢ACD = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢CAD = 45.22°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ה",
+   "stage": "L11",
+   "ask": "מצאו את אורך הקטע $BD$.",
+   "answer": "$BD ≈ 26.42$",
+   "explain": "במשולש שווה השוקיים $ABC$ זוויות הבסיס הן $\\frac{180° - 50°}{2} = 65°$, ולכן $∢BAD = ∢BAC + ∢CAD ≈ 65° + 45.22° = 110.22°$. לפי משפט הקוסינוסים במשולש $ABD$: $BD^2 = AB^2 + 15^2 - 2·AB·15·\\cos 110.22°$, ולכן $BD ≈ 26.42$.",
+   "editor": {
+    "text": "במשולש ABC נתון: S△ABC = 113, BC = BA, ∢ABC = 50°, OA = 8, AD = 15. הנקודות A, D ו-C על המעגל שמרכזו O.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 15,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 20.936377838,
+       "y": 16.117737607,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4.773644388,
+       "y": 10.304984832,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 7.5,
+       "y": 2.783882181,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "BD = 26.42",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "S△ABC = 113",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = BA",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 50°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AB*BC*sin∢ABC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "AC² = AB² + BC² − 2AB*BC*cos∢ABC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AC/sin∢ADC = 2OA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "OA = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD/sin∢ACD = 2OA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "AD = 15",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CAD + ∢ADC + ∢ACD = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = ∢BCA",
+     "reason": "iso_base",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢BAC + ∢BCA + ∢ABC = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢BAC + ∢CAD = ∢BAD",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "BD² = AB² + AD² − 2AB*AD*cos∢BAD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "BD = 26.42",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  }
+ ]
+}

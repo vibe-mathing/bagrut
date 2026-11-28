@@ -1,0 +1,729 @@
+{
+ "level": 4,
+ "code": "035471",
+ "curriculum": "new",
+ "year": 2022,
+ "moed": 1,
+ "number": "5",
+ "page": 4,
+ "title": "משיק מראשית הצירים ודמיון",
+ "type": "גאומטריה",
+ "hasKey": false,
+ "intro": "מעגל שמרכזו $M$, והנקודות $A$, $B$ ו-$C$ נמצאות עליו. $AC$ קוטר במעגל. המשיק למעגל בנקודה $A$ חותך את הישר $BC$ בראשית הצירים $O$, ו-$B$ בין $O$ ל-$C$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "A",
+     "x": 6,
+     "y": 12,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 9.6,
+     "y": 7.2,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 12,
+     "y": 9,
+     "c": null
+    },
+    {
+     "id": "M",
+     "x": 9,
+     "y": 10.5,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 0,
+     "y": 15,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "O",
+     "A"
+    ],
+    [
+     "O",
+     "C"
+    ],
+    [
+     "F",
+     "C"
+    ],
+    [
+     "A",
+     "B"
+    ],
+    [
+     "O",
+     "F"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "M",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L10",
+   "ask": "הוכיחו: $△ABC ∼ △OAC$.",
+   "answer": "הוכחה",
+   "explain": "$∢ABC = 90°$ כי היא זווית היקפית הנשענת על הקוטר $AC$. $∢OAC = 90°$ כי המשיק מאונך לרדיוס בנקודת ההשקה. הזווית $∢ACB$ משותפת לשני המשולשים, ולכן הם דומים לפי ז.ז.",
+   "editor": {
+    "text": "הנקודות A, B ו-C על המעגל שמרכזו M. הנקודה M על הקטע AC, והנקודה B על הקטע OC. OA משיק למעגל בנקודה A. הוכיחו: △ABC ∼ △OAC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 6,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9.6,
+       "y": 7.2,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 9,
+       "y": 10.5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "O",
+       "A"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "B"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "A"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ABC = 90°",
+     "reason": "semicircle",
+     "refs": []
+    },
+    {
+     "text": "∢OAM = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "∢OAM = ∢OAC",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = ∢OAC",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "∢ACB = ∢OCA",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "△ABC ∼ △OAC",
+     "reason": "sim_aa",
+     "refs": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L09",
+   "ask": "נתון $OC = 15$ ו-$BC = 3$. מצאו את אורך $AC$.",
+   "answer": "$AC = \\sqrt{45} = 3\\sqrt5 ≈ 6.71$",
+   "explain": "מהדמיון $\\frac{BC}{AC} = \\frac{AC}{OC}$, ולכן $AC^2 = BC · OC = 3 · 15 = 45$ ו-$AC = \\sqrt{45} = 3\\sqrt5$.",
+   "editor": {
+    "text": "הנקודות A, B ו-C על המעגל שמרכזו M. הנקודה M על הקטע AC, והנקודה B על הקטע OC. OA משיק למעגל בנקודה A. נתון: △ABC ∼ △OAC, OC = 15, BC = 3.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 6,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9.6,
+       "y": 7.2,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 9,
+       "y": 10.5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "O",
+       "A"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "B"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "AC = 3√5"
+   },
+   "solution": [
+    {
+     "text": "△ABC ∼ △OAC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC/AC = AC/OC",
+     "reason": "sim_parts",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "OC = 15",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 3√5",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "נתון $M(9, 10\\frac12)$. מצאו את משוואת המעגל.",
+   "answer": "$(x - 9)^2 + (y - 10.5)^2 = 11.25$",
+   "explain": "הרדיוס הוא חצי הקוטר: $R = \\frac{3\\sqrt5}{2}$, ו-$R^2 = \\frac{45}{4} = 11.25$. לכן משוואת המעגל היא $(x - 9)^2 + (y - 10.5)^2 = 11.25$.",
+   "editor": {
+    "text": "הנקודות A, B ו-C על המעגל שמרכזו M. הנקודה M על הקטע AC, והנקודה B על הקטע OC. נתון: M(9, 10.5), AC = 3√5.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 6,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9.6,
+       "y": 7.2,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 9,
+       "y": 10.5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "O",
+       "A"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "B"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "(x − 9)² + (y − 10.5)² = 11.25"
+   },
+   "solution": [
+    {
+     "text": "M(9, 10.5)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 3√5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AM = MC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "AM + MC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AM = 1.5√5",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "text": "(x − 9)² + (y − 10.5)² = 11.25",
+     "reason": "circle_eq",
+     "refs": [
+      1,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד(1)",
+   "stage": "L11",
+   "ask": "משוואת המשיק למעגל בנקודה $A$ היא $y = 2x$. מצאו את משוואת הישר $AM$.",
+   "answer": "$y = -\\frac12 x + 15$",
+   "explain": "הרדיוס $AM$ מאונך למשיק ששיפועו 2, ולכן שיפוע $AM$ הוא $-\\frac12$. הישר עובר דרך $M(9, 10.5)$: $y - 10.5 = -\\frac12(x - 9)$, כלומר $y = -\\frac12 x + 15$.",
+   "editor": {
+    "text": "הנקודות A, B ו-C על המעגל שמרכזו M. הנקודה M על הקטע AC. OA משיק למעגל בנקודה A. נתון: M(9, 10.5), OA: y = 2x.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 6,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9.6,
+       "y": 7.2,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 9,
+       "y": 10.5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "O",
+       "A"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "B"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "AM: y = −1/2x + 15"
+   },
+   "solution": [
+    {
+     "text": "OA: y = 2x",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "m_OA = 2",
+     "reason": "coord_slope",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢OAM = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "OA ⊥ AM",
+     "reason": "perp_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "m_AM = −1/2",
+     "reason": "slope_perp",
+     "refs": [
+      2,
+      4
+     ]
+    },
+    {
+     "text": "M(9, 10.5)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AM: y = −1/2x + 15",
+     "reason": "line_eq",
+     "refs": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד(2)",
+   "stage": "L11",
+   "ask": "מצאו את שיעורי הנקודה $A$.",
+   "answer": "$A(6, 12)$",
+   "explain": "$A$ היא נקודת החיתוך של המשיק $y = 2x$ עם הישר $AM$: $2x = -\\frac12 x + 15$, ולכן $x = 6$, $y = 12$.",
+   "editor": {
+    "text": "הנקודה M על הקטע AC. נתון: OA: y = 2x, AM: y = -1/2x + 15.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 6,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9.6,
+       "y": 7.2,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 9,
+       "y": 10.5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "O",
+       "A"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "B"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "A(6, 12)"
+   },
+   "solution": [
+    {
+     "text": "OA: y = 2x",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AM: y = −1/2x + 15",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "A(6, 12)",
+     "reason": "line_point",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ה",
+   "stage": "L11",
+   "ask": "הישר $AM$ חותך את ציר ה-$y$ בנקודה $F$. מצאו את גודל הזווית $∢OFA$.",
+   "answer": "$∢OFA ≈ 63.43°$",
+   "explain": "מהמשוואה $y = -\\frac12 x + 15$ נקבל $F(0, 15)$. המשולש $OAF$ ישר זווית ב-$A$ (משיק ורדיוס), ו-$OA = \\sqrt{180}$, $AF = \\sqrt{45}$. לכן $\\tan∢OFA = \\frac{OA}{AF} = 2$ ו-$∢OFA ≈ 63.43°$.",
+   "editor": {
+    "text": "הנקודה A על הקטע FM, והנקודה M על הקטע AC. נתון: O(0, 0), A(6, 12), AM: y = -1/2x + 15.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 6,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9.6,
+       "y": 7.2,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 9,
+       "y": 10.5,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 0,
+       "y": 15,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "O",
+       "A"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "F",
+       "C"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "O",
+       "F"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "∢OFA = 63.43°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AM: y = −1/2x + 15",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "F(0, 15)",
+     "reason": "line_point",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "O(0, 0)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "A(6, 12)",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢OFA = 2",
+     "reason": "coord_calc",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "text": "∢OFA = 63.43°",
+     "reason": "algebra",
+     "refs": [
+      5
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,596 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2023,
+ "moed": 8,
+ "number": "5",
+ "page": 4,
+ "title": "משולש ישר זווית והמשך היתר",
+ "type": "טריגונומטריה",
+ "intro": "המשולש $ABC$ ישר זווית ($∢ACB = 90°$), ו-$BC = 0.75·AC$. הנקודה $D$ על המשך הצלע $AB$ (מעבר ל-$B$). (בשרטוט של סעיף ד $O$ מרכז המעגל החוסם את $△EBC$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 10,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 6.4,
+     "y": -4.8,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 18,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 5.446116139,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "מצאו את גודל הזווית $CBD$.",
+   "answer": "$∢CBD ≈ 126.87°$",
+   "explain": "במשולש ישר הזווית $ACB$: $\\tan∢ABC = \\frac{AC}{BC} = \\frac{4}{3}$, ולכן $∢ABC ≈ 53.13°$. $∢CBD$ צמודה לה, ולכן $∢CBD ≈ 180° - 53.13° = 126.87°$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה B על הקטע AD. נתון: ∢ACB = 90°, BC = 0.75AC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 10,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6.4,
+       "y": -4.8,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 18,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢CBD = 126.87°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ACB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 0.75AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢ABC = AC/BC",
+     "reason": "tan_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢ABC + ∢CBD = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢CBD = 126.87°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "נתון: $AB = 10$, $BD = 8$. מצאו את אורך $DC$.",
+   "answer": "$DC = \\sqrt{157.6} ≈ 12.55$",
+   "explain": "מ-$BC = 0.75AC$ ומפיתגורס $AC^2 + BC^2 = 100$ נקבל $AC = 8$ ו-$BC = 6$. לפי משפט הקוסינוסים במשולש $CBD$: $DC^2 = 6^2 + 8^2 - 2·6·8·\\cos∢CBD$, ו-$\\cos∢CBD = -\\cos∢ABC = -0.6$, ולכן $DC^2 = 157.6$ ו-$DC = \\sqrt{157.6} ≈ 12.55$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה B על הקטע AD. נתון: ∢ACB = 90°, BC = 0.75AC, AB = 10, BD = 8.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 10,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6.4,
+       "y": -4.8,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 18,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DC² = 157.6"
+   },
+   "solution": [
+    {
+     "text": "∢ACB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 0.75AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢ABC = AC/BC",
+     "reason": "tan_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢ABC + ∢CBD = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "AC² + BC² = AB²",
+     "reason": "pythagoras",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DC² = BC² + BD² − 2BC*BD*cos∢CBD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "DC² = 157.6",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "הנקודה $E$ על הקטע $AB$, כך ש-$DC = DE$. מצאו את שטח המשולש $EDC$.",
+   "answer": "$≈ 30.13$",
+   "explain": "לפי משפט הסינוסים במשולש $CBD$: $\\sin∢BDC = \\frac{BC\\sin∢CBD}{DC} = \\frac{6·0.8}{\\sqrt{157.6}}$. $∢EDC = ∢BDC$, ולכן $S_{△EDC} = \\frac{1}{2}·DE·DC·\\sin∢EDC = \\frac{1}{2}·157.6·\\frac{4.8}{\\sqrt{157.6}} = 2.4\\sqrt{157.6} ≈ 30.13$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה B על הקטע AD. נתון: ∢ACB = 90°, BC = 0.75AC, AB = 10, BD = 8, DC = DE. הנקודה E על הקטע AB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 10,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6.4,
+       "y": -4.8,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 18,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5.446116139,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△EDC = 30.13",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ACB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 0.75AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢ABC = AC/BC",
+     "reason": "tan_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢ABC + ∢CBD = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "AC² + BC² = AB²",
+     "reason": "pythagoras",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DC² = BC² + BD² − 2BC*BD*cos∢CBD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "DC = DE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC/sin∢BDC = DC/sin∢CBD",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "S△EDC = DE*DC*sin∢EDC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△EDC = 30.13",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "מצאו את רדיוס המעגל החוסם את המשולש $EBC$.",
+   "answer": "$≈ 3.06$",
+   "explain": "$EB = DE - DB = \\sqrt{157.6} - 8 ≈ 4.554$. לפי משפט הקוסינוסים במשולש $EBC$, עם $\\cos∢EBC = \\cos∢ABC = 0.6$: $EC^2 = EB^2 + 6^2 - 2·EB·6·0.6$, ולכן $EC ≈ 4.894$. לפי משפט הסינוסים: $2R = \\frac{EC}{\\sin∢EBC} = \\frac{EC}{0.8}$, ולכן $R ≈ 3.06$. (בשרטוט שלנו $O$ מרכז המעגל החוסם את $△EBC$.)",
+   "editor": {
+    "text": "במשולש ABC הנקודה B על הקטע AD. נתון: ∢ACB = 90°, BC = 0.75AC, AB = 10, BD = 8, DC = DE. הנקודה E על הקטע AB. הנקודות E, B ו-C על המעגל שמרכזו O.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 10,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6.4,
+       "y": -4.8,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 18,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5.446116139,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 7.723058069,
+       "y": -2.042293552,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "E"
+      }
+     ]
+    },
+    "names": {
+     "R": "OE"
+    },
+    "goal": "R = 3.06",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ACB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 0.75AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢ABC = AC/BC",
+     "reason": "tan_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢ABC + ∢CBD = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "AC² + BC² = AB²",
+     "reason": "pythagoras",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DC² = BC² + BD² − 2BC*BD*cos∢CBD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "DC = DE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EB + BD = ED",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "EC² = EB² + BC² − 2EB*BC*cos∢EBC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "EC/sin∢EBC = 2R",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "R = 3.06",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   ]
+  }
+ ]
+}

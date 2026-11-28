@@ -1,0 +1,741 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2026,
+ "moed": 1,
+ "number": "4",
+ "page": 4,
+ "title": "משולש על קוטר, משיק וטרפז",
+ "type": "גאומטריה",
+ "intro": "במעגל שמרכזו $O$ חסום המשולש $ABC$, והצלע $AC$ שלו קוטר. $CE$ משיק למעגל ב-$C$, ו-$OE ∥ BC$ ($B$ ו-$E$ משני צדי הקוטר).",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": -5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -1.4,
+     "y": 4.8,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 5,
+     "y": -3.75,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": -3.2,
+     "y": 2.4,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "F",
+     "E"
+    ],
+    [
+     "C",
+     "E"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L10",
+   "ask": "הוכיחו: $△ABC ∼ △ECO$.",
+   "answer": "הוכחה",
+   "explain": "$∢ABC = 90°$ (זווית היקפית על הקוטר) ו-$∢ECO = 90°$ (משיק מאונך לרדיוס). $∢BCA = ∢COE$ (זוויות מתחלפות, $BC ∥ OE$). לכן המשולשים דומים לפי ז.ז.",
+   "editor": {
+    "text": "הנקודות A, B ו-C על המעגל שמרכזו O. AC קוטר. CE משיק למעגל בנקודה C. נתון: BC ∥ OE. הוכיחו: △ABC ∼ △ECO.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -1.4,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5,
+       "y": -3.75,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "O",
+       "E"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ABC = 90°",
+     "reason": "semicircle",
+     "refs": []
+    },
+    {
+     "text": "∢OCE = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "BC ∥ OE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCO = ∢COE",
+     "reason": "alt_angles",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "∢ABC = ∢ECO",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "△ABC ∼ △ECO",
+     "reason": "sim_aa",
+     "refs": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "$S_{ABC} = 2.56S_{ECO}$ ו-$BC = 8$. חשבו את רדיוס המעגל.",
+   "answer": "$R = 5$",
+   "explain": "יחס השטחים הוא ריבוע יחס הדמיון, ולכן יחס הדמיון הוא $\\sqrt{2.56} = 1.6$. הצלעות המתאימות הן $BC$ ו-$CO$, ולכן $CO = \\frac{8}{1.6} = 5$.",
+   "editor": {
+    "text": "הנקודות A, B ו-C על המעגל שמרכזו O. AC קוטר. CE משיק למעגל בנקודה C. נתון: S△ABC = 2.56S△ECO, BC ∥ OE, △ABC ∼ △ECO, BC = 8.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -1.4,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5,
+       "y": -3.75,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "O",
+       "E"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "R": "OA"
+    },
+    "goal": "R = 5"
+   },
+   "solution": [
+    {
+     "text": "△ABC ∼ △ECO",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC*CO² = S△ECO*BC²",
+     "reason": "sim_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "S△ABC = 2.56S△ECO",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OA = OC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "R = 5",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L08",
+   "ask": "מהו השטח של $△ABC$?",
+   "answer": "$S_{ABC} = 24$",
+   "explain": "$AC = 2R = 10$ ו-$∢ABC = 90°$, ולכן לפי משפט פיתגורס $AB = \\sqrt{10^2 − 8^2} = 6$, והשטח הוא $\\frac{6·8}{2} = 24$.",
+   "editor": {
+    "text": "הנקודות A, B ו-C על המעגל שמרכזו O. AC קוטר. CE משיק למעגל בנקודה C. נתון: S△ABC = 2.56S△ECO, BC ∥ OE, △ABC ∼ △ECO, BC = 8, OA = 5.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -1.4,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5,
+       "y": -3.75,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "O",
+       "E"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "S△ABC = 24"
+   },
+   "solution": [
+    {
+     "text": "∢ABC = 90°",
+     "reason": "semicircle",
+     "refs": []
+    },
+    {
+     "text": "AB ⊥ BC",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "S△ABC = AB*BC/2",
+     "reason": "tri_area",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "BA² + BC² = AC²",
+     "reason": "pythagoras",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AO + OC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OA = OC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "OA = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = 24",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד(1)",
+   "stage": "L09",
+   "ask": "הישר $EO$ פוגש את $AB$ ב-$F$. הוכיחו: $AF = FB$.",
+   "answer": "הוכחה",
+   "explain": "$OF ∥ BC$ ו-$O$ אמצע $AC$. לפי משפט תאלס $\\frac{AF}{FB} = \\frac{AO}{OC} = 1$, ולכן $AF = FB$.",
+   "editor": {
+    "text": "הנקודות A, B ו-C על המעגל שמרכזו O. AC קוטר. CE משיק למעגל בנקודה C. הנקודה F על הצלע AB, והנקודה O על הקטע EF. נתון: S△ABC = 2.56S△ECO, BC ∥ OE, △ABC ∼ △ECO, BC = 8, OA = 5, S△ABC = 24. הוכיחו: AF = FB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -1.4,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5,
+       "y": -3.75,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -3.2,
+       "y": 2.4,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "F",
+       "E"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "BC ∥ OE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF/FB = AO/OC",
+     "reason": "thales",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "OA = OC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "AF = FB",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד(2)",
+   "stage": "L11",
+   "ask": "חשבו את השטח של הטרפז $BFEC$.",
+   "answer": "$S_{BFEC} = 27.375$",
+   "explain": "$FO$ קטע אמצעים במשולש $ABC$, ולכן $FO = 4$. מהדמיון $\\frac{BC}{CO} = \\frac{AC}{EO}$, ולכן $EO = \\frac{10·5}{8} = 6.25$ ו-$FE = 10.25$. הגובה של הטרפז הוא $FB = 3$ (כי $AB ⊥ BC$), ולכן השטח הוא $\\frac{8 + 10.25}{2}·3 = 27.375$.",
+   "editor": {
+    "text": "הנקודות A, B ו-C על המעגל שמרכזו O. AC קוטר. CE משיק למעגל בנקודה C. הנקודה F על הצלע AB, והנקודה O על הקטע EF. נתון: S△ABC = 2.56S△ECO, BC ∥ OE, △ABC ∼ △ECO, BC = 8, OA = 5, S△ABC = 24, AF = FB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -1.4,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5,
+       "y": -3.75,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -3.2,
+       "y": 2.4,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "F",
+       "E"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "S□BFEC = 27.375"
+   },
+   "solution": [
+    {
+     "text": "△ABC ∼ △ECO",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC/CO = AC/EO",
+     "reason": "sim_parts",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "OA = OC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "AO + OC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OA = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF = FB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 2FO",
+     "reason": "midseg_tri",
+     "refs": [
+      7,
+      3
+     ]
+    },
+    {
+     "text": "FO + OE = FE",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 90°",
+     "reason": "semicircle",
+     "refs": []
+    },
+    {
+     "text": "FB ⊥ BC",
+     "reason": "perp_def",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "BC ∥ OE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BCEF טרפז",
+     "reason": "quad_test",
+     "refs": [
+      12
+     ]
+    },
+    {
+     "text": "S□BCEF = BC*FB/2 + FE*FB/2",
+     "reason": "quad_area",
+     "refs": [
+      13,
+      11
+     ]
+    },
+    {
+     "text": "BA² + BC² = AC²",
+     "reason": "pythagoras",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "AF + FB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "S□BFEC = 27.375",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      14,
+      15,
+      16
+     ]
+    }
+   ]
+  }
+ ]
+}
