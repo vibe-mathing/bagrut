@@ -1,0 +1,569 @@
+{
+ "level": 3,
+ "code": "035381",
+ "curriculum": "old",
+ "year": 2022,
+ "moed": 6,
+ "number": "4",
+ "page": 10,
+ "title": "משולש ישר זווית וקטע לניצב",
+ "type": "טריגונומטריה",
+ "hasKey": true,
+ "intro": "במשולש ישר הזווית $ABC$ ($∢ACB = 90°$) אורך הניצב $AC$ הוא 30 ס\"מ, ו-$∢CAB = 68°$. מסעיף ג הנקודה $D$ על הניצב $BC$, ו-$AD = 48$ ס\"מ.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 30,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 74.252605602,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 37.46998799,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "A",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "מצאו את אורך היתר $AB$.",
+   "answer": "$AB ≈ 80.08$ ס\"מ",
+   "explain": "במשולש ישר הזווית $ACB$: $\\cos 68° = \\frac{AC}{AB}$, ולכן $AB = \\frac{30}{\\cos 68°} ≈ 80.08$.",
+   "editor": {
+    "text": "במשולש ABC נתון: ∢ACB = 90°, AC = 30, ∢CAB = 68°. מצאו את אורך AB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 30,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 74.252605602,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB = 80.08",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ACB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 30",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CAB = 68°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "cos∢CAB = AC/AB",
+     "reason": "cos_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = 80.08",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "מצאו את אורך הניצב $BC$.",
+   "answer": "$BC ≈ 74.25$ ס\"מ",
+   "explain": "במשולש ישר הזווית $ACB$: $\\tan 68° = \\frac{BC}{AC}$, ולכן $BC = 30\\tan 68° ≈ 74.25$.",
+   "editor": {
+    "text": "במשולש ABC נתון: ∢ACB = 90°, AC = 30, ∢CAB = 68°. מצאו את אורך BC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 30,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 74.252605602,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BC = 74.25",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ACB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 30",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CAB = 68°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢CAB = CB/AC",
+     "reason": "tan_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC = 74.25",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(1)",
+   "stage": "L11",
+   "ask": "הנקודה $D$ על הניצב $BC$, ו-$AD = 48$ ס\"מ. מצאו את $∢ADC$.",
+   "answer": "$∢ADC ≈ 38.68°$",
+   "explain": "במשולש ישר הזווית $ACD$: $\\sin∢ADC = \\frac{AC}{AD} = \\frac{30}{48}$, ולכן $∢ADC ≈ 38.68°$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. נתון: ∢ACB = 90°, AC = 30, ∢CAB = 68°, AD = 48. חשבו את זווית ADC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 30,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 74.252605602,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 37.46998799,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ADC = 38.68°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ACB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "sin∢ADC = AC/AD",
+     "reason": "sin_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AC = 30",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = 48",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 38.68°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(2)",
+   "stage": "L11",
+   "ask": "מצאו את אורך הקטע $BD$.",
+   "answer": "$BD ≈ 36.78$ ס\"מ",
+   "explain": "לפי משפט פיתגורס במשולש $ACD$: $CD = \\sqrt{48^2 - 30^2} = \\sqrt{1404} ≈ 37.47$. לכן $BD = BC - CD ≈ 74.25 - 37.47 = 36.78$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. נתון: ∢ACB = 90°, AC = 30, ∢CAB = 68°, AD = 48. מצאו את אורך BD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 30,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 74.252605602,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 37.46998799,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BD = 36.78",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ACB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 30",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CAB = 68°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢CAB = CB/AC",
+     "reason": "tan_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AD = 48",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CA² + CD² = AD²",
+     "reason": "pythagoras",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "CD + DB = CB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BD = 36.78",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "מצאו את שטח המשולש $ABD$.",
+   "answer": "$≈ 551.74$ סמ\"ר",
+   "explain": "$AC$ מאונך לישר $BD$, ולכן הוא הגובה לצלע $BD$ במשולש $ABD$: $S_{△ABD} = \\frac{BD·AC}{2} ≈ \\frac{36.78·30}{2} ≈ 551.74$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. נתון: ∢ACB = 90°, AC = 30, ∢CAB = 68°, AD = 48.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 30,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 74.252605602,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 37.46998799,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△ABD = 551.74",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ACB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 30",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CAB = 68°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢CAB = CB/AC",
+     "reason": "tan_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AD = 48",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CA² + CD² = AD²",
+     "reason": "pythagoras",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "CD + DB = CB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AC ⊥ BC",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "S△ABD = BD*AC/2",
+     "reason": "tri_area",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "S△ABD = 551.74",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9
+     ]
+    }
+   ]
+  }
+ ]
+}

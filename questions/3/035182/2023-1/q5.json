@@ -1,0 +1,423 @@
+{
+ "level": 3,
+ "code": "035182",
+ "curriculum": "old",
+ "year": 2023,
+ "moed": 1,
+ "number": "5",
+ "page": 12,
+ "title": "משולש שווה שוקיים וגובה לבסיס",
+ "type": "טריגונומטריה",
+ "hasKey": true,
+ "intro": "במשולש שווה השוקיים $ABC$ ($AB = AC$) אורך השוק $AB$ הוא 12, וזווית הבסיס $∢ABC = 25°$. $AD$ הוא הגובה לבסיס $BC$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 5.071419141,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 10.875693444,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": -10.875693444,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "A",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "חשבו את אורך $AD$.",
+   "answer": "$AD ≈ 5.07$",
+   "explain": "במשולש ישר הזווית $ADB$: $\\sin 25° = \\frac{AD}{AB}$, ולכן $AD = 12\\sin 25° ≈ 5.07$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC, ו-AD ⊥ BC. נתון: AB = AC, AB = 12, ∢ABC = 25°. מצאו את אורך AD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 5.071419141,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 10.875693444,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -10.875693444,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AD = 5.07",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AD ⊥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sin∢ABD = AD/AB",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AB = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 25°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = 5.07",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "חשבו את אורך הבסיס $BC$.",
+   "answer": "$BC ≈ 21.75$",
+   "explain": "במשולש ישר הזווית $ADB$: $BD = 12\\cos 25°$. במשולש שווה שוקיים הגובה לבסיס הוא גם תיכון, ולכן $BC = 2BD = 24\\cos 25° ≈ 21.75$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC, ו-AD ⊥ BC. נתון: AB = AC, AB = 12, ∢ABC = 25°. מצאו את אורך BC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 5.071419141,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 10.875693444,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -10.875693444,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BC = 21.75",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AD ⊥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "cos∢ABD = BD/AB",
+     "reason": "cos_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AB = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 25°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = DC",
+     "reason": "iso_median",
+     "refs": [
+      1,
+      6
+     ]
+    },
+    {
+     "text": "BD + DC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BC = 21.75",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "חשבו את שטח המשולש $ABC$.",
+   "answer": "$S_{△ABC} ≈ 55.16$",
+   "explain": "$S_{△ABC} = \\frac{BC·AD}{2} = \\frac{24\\cos 25°·12\\sin 25°}{2} ≈ 55.16$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC, ו-AD ⊥ BC. נתון: AB = AC, AB = 12, ∢ABC = 25°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 5.071419141,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 10.875693444,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -10.875693444,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△ABC = 55.16",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AD ⊥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sin∢ABD = AD/AB",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "cos∢ABD = BD/AB",
+     "reason": "cos_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AB = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 25°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = DC",
+     "reason": "iso_median",
+     "refs": [
+      1,
+      7
+     ]
+    },
+    {
+     "text": "BD + DC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = BC*AD/2",
+     "reason": "tri_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "S△ABC = 55.16",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  }
+ ]
+}

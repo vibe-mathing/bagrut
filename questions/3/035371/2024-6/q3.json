@@ -1,0 +1,736 @@
+{
+ "level": 3,
+ "code": "035371",
+ "curriculum": "new",
+ "year": 2024,
+ "moed": 6,
+ "number": "3",
+ "page": 8,
+ "title": "משולשים שווי שוקיים דומים",
+ "type": "גאומטריה",
+ "intro": "שתי מראות בצורת משולשים שווי שוקיים דומים: $ABC$ ($AB = AC$) ו-$DEF$ ($DE = DF$). במראה $ABC$ הבסיס $BC = 40$ ס\"מ והשוק $52$ ס\"מ, ו-$AK$ הגובה לבסיס $BC$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 48,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -20,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 20,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "K",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 40,
+     "y": 24,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 30,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 50,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "A",
+     "K"
+    ],
+    [
+     "D",
+     "E"
+    ],
+    [
+     "E",
+     "F"
+    ],
+    [
+     "F",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L08",
+   "ask": "מצאו את אורך הגובה $AK$ לבסיס $BC$.",
+   "answer": "$AK = 48$ ס\"מ",
+   "explain": "הגובה לבסיס במשולש שווה שוקיים הוא גם תיכון, ולכן $BK = 20$. לפי משפט פיתגורס במשולש $ABK$: $AK = \\sqrt{52^2 − 20^2} = \\sqrt{2304} = 48$.",
+   "editor": {
+    "text": "משולש ABC שווה שוקיים (AB = AC). משולש DEF שווה שוקיים (DE = DF). הנקודה K על הצלע BC, ו-AK ⊥ BC. נתון: BC = 40, AB = 52.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 48,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -20,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 20,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 40,
+       "y": 24,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 30,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 50,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "K"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AK = 48"
+   },
+   "solution": [
+    {
+     "text": "AB = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AK ⊥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BK = KC",
+     "reason": "iso_median",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "∢AKB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AK² + BK² = AB²",
+     "reason": "pythagoras",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "BK + KC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BC = 40",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 52",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AK = 48",
+     "reason": "algebra",
+     "refs": [
+      3,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L08",
+   "ask": "מצאו את שטח המראה $ABC$.",
+   "answer": "960 סמ\"ר",
+   "explain": "השטח הוא חצי הבסיס כפול הגובה: $\\frac{40·48}{2} = 960$.",
+   "editor": {
+    "text": "משולש ABC שווה שוקיים (AB = AC). משולש DEF שווה שוקיים (DE = DF). הנקודה K על הצלע BC, ו-AK ⊥ BC. נתון: BC = 40, AB = 52, AK = 48.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 48,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -20,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 20,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 40,
+       "y": 24,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 30,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 50,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "K"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△ABC = 960"
+   },
+   "solution": [
+    {
+     "text": "AK ⊥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = BC*AK/2",
+     "reason": "tri_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC = 40",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AK = 48",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = 960",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L09",
+   "ask": "יחס הדמיון בין $△ABC$ ל-$△DEF$ הוא 2. מצאו את אורך הבסיס $EF$.",
+   "answer": "$EF = 20$ ס\"מ",
+   "explain": "הבסיס $EF$ מתאים לבסיס $BC$, ולכן $EF = \\frac{40}{2} = 20$. (בעורך יחס הדמיון נכתב כ-$AB = 2DE$.)",
+   "editor": {
+    "text": "משולש ABC שווה שוקיים (AB = AC). משולש DEF שווה שוקיים (DE = DF). הנקודה K על הצלע BC, ו-AK ⊥ BC. נתון: BC = 40, AB = 52, △ABC ∼ △DEF, AB = 2DE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 48,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -20,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 20,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 40,
+       "y": 24,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 30,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 50,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "K"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "EF = 20"
+   },
+   "solution": [
+    {
+     "text": "△ABC ∼ △DEF",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB/DE = BC/EF",
+     "reason": "sim_parts",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = 2DE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 40",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EF = 20",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "מצאו את שטח המראה $DEF$.",
+   "answer": "240 סמ\"ר",
+   "explain": "יחס השטחים של משולשים דומים הוא ריבוע יחס הדמיון, $2^2 = 4$. לכן $S_{△DEF} = \\frac{960}{4} = 240$.",
+   "editor": {
+    "text": "משולש ABC שווה שוקיים (AB = AC). משולש DEF שווה שוקיים (DE = DF). הנקודה K על הצלע BC, ו-AK ⊥ BC. נתון: S△ABC = 960, BC = 40, AB = 52, △ABC ∼ △DEF, AB = 2DE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 48,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -20,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 20,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 40,
+       "y": 24,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 30,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 50,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "K"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△DEF = 240"
+   },
+   "solution": [
+    {
+     "text": "△ABC ∼ △DEF",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 2DE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = 4S△DEF",
+     "reason": "sim_area",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "S△ABC = 960",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△DEF = 240",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ה",
+   "stage": "L09",
+   "ask": "רוצים לקשט את ההיקפים של שתי המראות בשרשרת נורות באורך 2 מ'. האם השרשרת מספיקה? נמקו.",
+   "answer": "לא",
+   "explain": "היקף $△ABC$ הוא $52 + 52 + 40 = 144$ ס\"מ, והיקף $△DEF$ הוא חצי ממנו, $72$ ס\"מ. יחד $216$ ס\"מ, יותר מ-$200$ ס\"מ, ולכן השרשרת לא מספיקה. המטרה כאן היא הטענה שמאחורי התשובה: סכום ההיקפים גדול מ-200.",
+   "editor": {
+    "text": "משולש ABC שווה שוקיים (AB = AC). משולש DEF שווה שוקיים (DE = DF). הנקודה K על הצלע BC, ו-AK ⊥ BC. נתון: BC = 40, AB = 52, △ABC ∼ △DEF, AB = 2DE, EF = 20.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 48,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -20,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 20,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 40,
+       "y": 24,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 30,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 50,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "K"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB + BC + CA + DE + EF + FD > 200"
+   },
+   "solution": [
+    {
+     "text": "AB = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DE = DF",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 2DE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 52",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 40",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EF = 20",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB + BC + CA + DE + EF + FD > 200",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  }
+ ]
+}

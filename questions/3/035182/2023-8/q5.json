@@ -1,0 +1,490 @@
+{
+ "level": 3,
+ "code": "035182",
+ "curriculum": "old",
+ "year": 2023,
+ "moed": 8,
+ "number": "5",
+ "page": 4,
+ "title": "מעוין ואלכסוניו",
+ "type": "טריגונומטריה",
+ "hasKey": true,
+ "intro": "$ABCD$ מעוין, ואורכי האלכסונים שלו $AC = 8$ ו-$DB = 14$. (בשרטוט שלנו נקודת המפגש של האלכסונים היא $M$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 4.093146241,
+     "y": 6.945945137,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 12.15540399,
+     "y": 6.945945137,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 8.062257748,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "M",
+     "x": 6.077701995,
+     "y": 3.472972568,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L08",
+   "ask": "מצאו את אורך צלע המעוין.",
+   "answer": "$AB = \\sqrt{65}$",
+   "explain": "אלכסוני המעוין חוצים זה את זה ומאונכים זה לזה, ולכן $AM = 4$, $BM = 7$ ו-$∢AMB = 90°$. לפי משפט פיתגורס במשולש $AMB$: $AB^2 = 4^2 + 7^2 = 65$, כלומר $AB = \\sqrt{65}$.",
+   "editor": {
+    "text": "ABCD מעוין. הקטעים AC ו-BD נחתכים בנקודה M. נתון: AC = 8, DB = 14. מצאו את אורך AB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 4.093146241,
+       "y": 6.945945137,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 12.15540399,
+       "y": 6.945945137,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.062257748,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 6.077701995,
+       "y": 3.472972568,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB = √65"
+   },
+   "solution": [
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AMB = 90°",
+     "reason": "rhombus_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AM = MC",
+     "reason": "para_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BM = MD",
+     "reason": "para_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AM + MC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BM + MD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AC = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DB = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "MA² + MB² = AB²",
+     "reason": "pythagoras",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AB = √65",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L06",
+   "ask": "מצאו את היקף המעוין.",
+   "answer": "$4\\sqrt{65}$",
+   "explain": "כל צלעות המעוין שוות, ולכן ההיקף הוא $4·AB = 4\\sqrt{65}$.",
+   "editor": {
+    "text": "ABCD מעוין. הקטעים AC ו-BD נחתכים בנקודה M. נתון: AC = 8, DB = 14, AB = √65.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 4.093146241,
+       "y": 6.945945137,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 12.15540399,
+       "y": 6.945945137,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.062257748,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 6.077701995,
+       "y": 3.472972568,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB + BC + CD + DA = 4√65"
+   },
+   "solution": [
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = √65",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = BC",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC = CD",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "CD = DA",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB + BC + CD + DA = 4√65",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "חשבו את זוויות המעוין.",
+   "answer": "$∢DAB = ∢BCD ≈ 120.51°$, $∢ABC = ∢ADC ≈ 59.49°$",
+   "explain": "במשולש ישר הזווית $AMB$: $\\tan∢MAB = \\frac{MB}{MA} = \\frac{7}{4}$, ולכן $∢MAB ≈ 60.26°$. האלכסון $AC$ חוצה את זווית המעוין, ולכן $∢DAB = 2∢MAB ≈ 120.51°$. סכום שתי זוויות סמוכות במעוין הוא $180°$, ולכן הזווית השנייה היא $≈ 59.49°$.",
+   "editor": {
+    "text": "ABCD מעוין. הקטעים AC ו-BD נחתכים בנקודה M. נתון: AC = 8, DB = 14. חשבו את זווית DAB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 4.093146241,
+       "y": 6.945945137,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 12.15540399,
+       "y": 6.945945137,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.062257748,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 6.077701995,
+       "y": 3.472972568,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢DAB = 120.51°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AMB = 90°",
+     "reason": "rhombus_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AM = MC",
+     "reason": "para_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BM = MD",
+     "reason": "para_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AM + MC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BM + MD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AC = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DB = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢MAB = MB/MA",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢BAC = ∢CAD",
+     "reason": "rhombus_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢BAC + ∢CAD = ∢BAD",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢DAB = 120.51°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  }
+ ]
+}

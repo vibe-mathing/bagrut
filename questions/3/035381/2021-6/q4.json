@@ -1,0 +1,810 @@
+{
+ "level": 3,
+ "code": "035381",
+ "curriculum": "old",
+ "year": 2021,
+ "moed": 6,
+ "number": "4",
+ "page": 10,
+ "title": "טרפז שווה שוקיים",
+ "type": "טריגונומטריה",
+ "hasKey": true,
+ "intro": "$ABCD$ טרפז שווה שוקיים ($AB ∥ CD$), ו-$AE$ ו-$BF$ הם גבהים של הטרפז ($E$ ו-$F$ על $CD$). נתון $AB = 12$, $CD = 18$ ו-$AD = BC = 10$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 9.539392014,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 15,
+     "y": 9.539392014,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 18,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 3,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 15,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "A",
+     "E"
+    ],
+    [
+     "B",
+     "F"
+    ],
+    [
+     "B",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א(1)",
+   "stage": "L11",
+   "ask": "מצאו את אורך הקטע $FC$.",
+   "answer": "$FC = 3$",
+   "explain": "$ABFE$ מקבילית ($AB ∥ EF$, ו-$AE ∥ BF$ כי שניהם מאונכים ל-$DC$), ולכן $EF = AB = 12$. בטרפז שווה שוקיים $∢ADC = ∢BCD$, ומשולשים ישרי הזווית $AED$ ו-$BFC$ נותנים $DE = 10\\cos∢ADC = FC$. לכן $2FC = 18 - 12$, כלומר $FC = 3$.",
+   "editor": {
+    "text": "ABCD טרפז שווה שוקיים (AB ∥ DC). הנקודות E ו-F נמצאות על הצלע DC. נתון: AE ⊥ DC, BF ⊥ DC, AB = 12, CD = 18, AD = BC = 10. מצאו את אורך FC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 3,
+       "y": 9.539392014,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15,
+       "y": 9.539392014,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 18,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 15,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "B",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "FC = 3"
+   },
+   "solution": [
+    {
+     "text": "ABCD טרפז שווה שוקיים",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB ∥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE ⊥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BF ⊥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BFC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "∢AED = 90°",
+     "reason": "perp_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "∢BFD = 90°",
+     "reason": "perp_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "∢AED = ∢BFD",
+     "reason": "algebra",
+     "refs": [
+      6,
+      7
+     ]
+    },
+    {
+     "text": "AE ∥ BF",
+     "reason": "par_converse",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "ABFE מקבילית",
+     "reason": "quad_test",
+     "refs": [
+      2,
+      9
+     ]
+    },
+    {
+     "text": "AB = FE",
+     "reason": "para_sides",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "∢ADC = ∢BCD",
+     "reason": "trap_iso",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "cos∢ADE = DE/AD",
+     "reason": "cos_def",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "cos∢BCF = CF/BC",
+     "reason": "cos_def",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "DE + EF = DF",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "DF + FC = DC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AB = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD = 18",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "FC = 3",
+     "reason": "algebra",
+     "refs": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "label": "א(2)",
+   "stage": "L08",
+   "ask": "מצאו את גובה הטרפז.",
+   "answer": "$BF = \\sqrt{91} ≈ 9.54$",
+   "explain": "לפי משפט פיתגורס במשולש $BFC$: $BF^2 = 10^2 - 3^2 = 91$, ולכן $BF = \\sqrt{91} ≈ 9.54$.",
+   "editor": {
+    "text": "ABCD טרפז שווה שוקיים (AB ∥ DC). הנקודות E ו-F נמצאות על הצלע DC. נתון: AE ⊥ DC, BF ⊥ DC, AB = 12, CD = 18, AD = BC = 10, FC = 3. מצאו את אורך BF.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 3,
+       "y": 9.539392014,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15,
+       "y": 9.539392014,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 18,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 15,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "B",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BF = √91"
+   },
+   "solution": [
+    {
+     "text": "BF ⊥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BFC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "FB² + FC² = BC²",
+     "reason": "pythagoras",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "FC = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BF = √91",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "מצאו את הזווית החדה של הטרפז.",
+   "answer": "$∢BCD = ∢ADC ≈ 72.54°$",
+   "explain": "במשולש ישר הזווית $BFC$: $\\cos∢BCD = \\frac{FC}{BC} = \\frac{3}{10}$, ולכן $∢BCD ≈ 72.54°$.",
+   "editor": {
+    "text": "ABCD טרפז שווה שוקיים (AB ∥ DC). הנקודות E ו-F נמצאות על הצלע DC. נתון: AE ⊥ DC, BF ⊥ DC, AB = 12, CD = 18, AD = BC = 10, FC = 3. חשבו את זווית BCD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 3,
+       "y": 9.539392014,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15,
+       "y": 9.539392014,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 18,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 15,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "B",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢BCD = 72.54°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "BF ⊥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BFC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "cos∢BCF = CF/BC",
+     "reason": "cos_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "FC = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 72.54°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L08",
+   "ask": "מצאו את אורך האלכסון $BD$.",
+   "answer": "$BD = \\sqrt{316} ≈ 17.78$",
+   "explain": "$DF = DC - FC = 18 - 3 = 15$. לפי משפט פיתגורס במשולש $BFD$: $BD^2 = 15^2 + 91 = 316$, ולכן $BD = \\sqrt{316} ≈ 17.78$.",
+   "editor": {
+    "text": "ABCD טרפז שווה שוקיים (AB ∥ DC). הנקודות E ו-F נמצאות על הצלע DC. נתון: AE ⊥ DC, BF ⊥ DC, AB = 12, CD = 18, AD = BC = 10, FC = 3, BF = √91. מצאו את אורך BD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 3,
+       "y": 9.539392014,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15,
+       "y": 9.539392014,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 18,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 15,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "B",
+       "F"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BD = √316"
+   },
+   "solution": [
+    {
+     "text": "BF ⊥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BFD = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "DF + FC = DC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "FC = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD = 18",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BF = √91",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "FB² + FD² = BD²",
+     "reason": "pythagoras",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "BD = √316",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "מצאו את הזווית שבין האלכסון $BD$ לבסיס $CD$.",
+   "answer": "$∢BDC ≈ 32.45°$",
+   "explain": "במשולש ישר הזווית $BFD$: $\\tan∢BDF = \\frac{BF}{DF} = \\frac{\\sqrt{91}}{15}$, ולכן $∢BDC ≈ 32.45°$.",
+   "editor": {
+    "text": "ABCD טרפז שווה שוקיים (AB ∥ DC). הנקודות E ו-F נמצאות על הצלע DC. נתון: AE ⊥ DC, BF ⊥ DC, AB = 12, CD = 18, AD = BC = 10, FC = 3, BF = √91. חשבו את זווית BDC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 3,
+       "y": 9.539392014,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15,
+       "y": 9.539392014,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 18,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 15,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "B",
+       "F"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢BDC = 32.45°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "BF ⊥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BFD = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "DF + FC = DC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "FC = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD = 18",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BF = √91",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢BDF = BF/DF",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢BDC = 32.45°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  }
+ ]
+}

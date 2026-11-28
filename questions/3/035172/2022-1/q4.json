@@ -1,0 +1,964 @@
+{
+ "level": 3,
+ "code": "035172",
+ "curriculum": "new",
+ "year": 2022,
+ "moed": 1,
+ "number": "4",
+ "page": 10,
+ "title": "בריכה מלבנית וגינה סביבה",
+ "type": "גאומטריה",
+ "hasKey": false,
+ "intro": "בריכה בצורת מלבן $ABCD$ שאורכו $AB = 5$ מ' ורוחבו $BC = 4$ מ'. סביבה גינה בצורת מלבן $EFGH$ שצלעותיו מקבילות לדפנות הבריכה, ובכל מקום המרחק בין הגדר לדופן הבריכה הוא $x$. אורך הגדר (היקף $EFGH$) הוא 42 מ'. (בשרטוט שלנו המשך $AB$ פוגש את הגדר ב-$P$ וב-$Q$, והמשך $BC$ פוגש אותה ב-$R$ וב-$T$, כך ש-$PA = BQ = RB = CT = x$. את השמות הוספנו.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "E",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 11,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "G",
+     "x": 11,
+     "y": 10,
+     "c": null
+    },
+    {
+     "id": "H",
+     "x": 0,
+     "y": 10,
+     "c": null
+    },
+    {
+     "id": "A",
+     "x": 3,
+     "y": 3,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 8,
+     "y": 3,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 8,
+     "y": 7,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 3,
+     "y": 7,
+     "c": null
+    },
+    {
+     "id": "P",
+     "x": 0,
+     "y": 3,
+     "c": null
+    },
+    {
+     "id": "Q",
+     "x": 11,
+     "y": 3,
+     "c": null
+    },
+    {
+     "id": "R",
+     "x": 8,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "T",
+     "x": 8,
+     "y": 10,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "E",
+     "F"
+    ],
+    [
+     "F",
+     "G"
+    ],
+    [
+     "G",
+     "H"
+    ],
+    [
+     "H",
+     "E"
+    ],
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "P",
+     "A"
+    ],
+    [
+     "B",
+     "Q"
+    ],
+    [
+     "R",
+     "B"
+    ],
+    [
+     "C",
+     "T"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L06",
+   "ask": "מהו שטח הבריכה?",
+   "answer": "20 מ\"ר",
+   "explain": "שטח מלבן הוא מכפלת האורך ברוחב: $5·4 = 20$ מ\"ר.",
+   "editor": {
+    "text": "ABCD מלבן. נתון: AB = 5, BC = 4.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 3,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 8,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 7,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S□ABCD = 20"
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□ABCD = AB*BC",
+     "reason": "quad_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□ABCD = 20",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L06",
+   "ask": "מקיפים את הבריכה בפס אבן. מהו אורך הפס?",
+   "answer": "18 מ'",
+   "explain": "אורך הפס הוא היקף הבריכה. במלבן הצלעות הנגדיות שוות, ולכן ההיקף הוא $2·5 + 2·4 = 18$ מ'.",
+   "editor": {
+    "text": "ABCD מלבן. נתון: AB = 5, BC = 4.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 3,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 8,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 7,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB + BC + CD + DA = 18"
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = CD",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC = DA",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB + BC + CD + DA = 18",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(1)",
+   "stage": "L06",
+   "ask": "הביעו באמצעות $x$ את האורך ואת הרוחב של המלבן המגודר $EFGH$.",
+   "answer": "אורך $EF = 2x + 5$ מ', רוחב $FG = 2x + 4$ מ'",
+   "explain": "$EFQP$ מקבילית (צלעותיה הנגדיות מקבילות), ולכן $EF = PQ = PA + AB + BQ = 2x + 5$. באותו אופן $RFGT$ מקבילית, ולכן $FG = RT = RB + BC + CT = 2x + 4$. (בבודק המטרה היא האורך, והרוחב מוכח בשורות שלפניה.)",
+   "editor": {
+    "text": "EFGH מלבן ו-ABCD מלבן. הנקודות A ו-B על הקטע PQ, והנקודות B ו-C על הקטע RT. הנקודה P על הקטע EH, הנקודה Q על הקטע FG, הנקודה R על הקטע EF והנקודה T על הקטע HG. נתון: AB ∥ EF, BC ∥ FG, AB = 5, BC = 4, BQ = PA, RB = PA, CT = PA.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "E",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 11,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 11,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 0,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 3,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 8,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "P",
+       "x": 0,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "Q",
+       "x": 11,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "R",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "T",
+       "x": 8,
+       "y": 10,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "G"
+      ],
+      [
+       "G",
+       "H"
+      ],
+      [
+       "H",
+       "E"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "P",
+       "A"
+      ],
+      [
+       "B",
+       "Q"
+      ],
+      [
+       "R",
+       "B"
+      ],
+      [
+       "C",
+       "T"
+      ]
+     ],
+     "circs": []
+    },
+    "names": {
+     "x": "PA"
+    },
+    "goal": "EF = 2x + 5"
+   },
+   "solution": [
+    {
+     "text": "EFGH מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EF ∥ HG",
+     "reason": "para_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC ∥ FG",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "RFGT מקבילית",
+     "reason": "quad_test",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "FG = RT",
+     "reason": "para_sides",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "RB + BT = RT",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BC + CT = BT",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "RB = x",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CT = x",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "FG = 2x + 4",
+     "reason": "algebra",
+     "refs": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "text": "EH ∥ FG",
+     "reason": "para_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB ∥ EF",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EFQP מקבילית",
+     "reason": "quad_test",
+     "refs": [
+      12,
+      13
+     ]
+    },
+    {
+     "text": "EF = PQ",
+     "reason": "para_sides",
+     "refs": [
+      14
+     ]
+    },
+    {
+     "text": "PA + AQ = PQ",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AB + BQ = AQ",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BQ = x",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EF = 2x + 5",
+     "reason": "algebra",
+     "refs": [
+      15,
+      16,
+      17,
+      18,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(2)",
+   "stage": "L06",
+   "ask": "מצאו את האורך ואת הרוחב של המלבן המגודר.",
+   "answer": "אורך 11 מ', רוחב 10 מ'",
+   "explain": "ההיקף הוא $2(2x + 5) + 2(2x + 4) = 8x + 18 = 42$, ולכן $x = 3$. האורך $2·3 + 5 = 11$ מ' והרוחב $2·3 + 4 = 10$ מ'. (בבודק המטרה היא האורך, והרוחב מוכח בשורה שלפניה.)",
+   "editor": {
+    "text": "EFGH מלבן ו-ABCD מלבן. הנקודות A ו-B על הקטע PQ, והנקודות B ו-C על הקטע RT. הנקודה P על הקטע EH, הנקודה Q על הקטע FG, הנקודה R על הקטע EF והנקודה T על הקטע HG. נתון: EF = 2PA + 5, FG = 2PA + 4, EF + FG + GH + HE = 42.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "E",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 11,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 11,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 0,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 3,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 8,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "P",
+       "x": 0,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "Q",
+       "x": 11,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "R",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "T",
+       "x": 8,
+       "y": 10,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "G"
+      ],
+      [
+       "G",
+       "H"
+      ],
+      [
+       "H",
+       "E"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "P",
+       "A"
+      ],
+      [
+       "B",
+       "Q"
+      ],
+      [
+       "R",
+       "B"
+      ],
+      [
+       "C",
+       "T"
+      ]
+     ],
+     "circs": []
+    },
+    "names": {
+     "x": "PA"
+    },
+    "goal": "EF = 11"
+   },
+   "solution": [
+    {
+     "text": "EFGH מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EF = GH",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "FG = HE",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "EF + FG + GH + HE = 42",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EF = 2x + 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "FG = 2x + 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "x = 3",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "text": "FG = 10",
+     "reason": "algebra",
+     "refs": [
+      6,
+      7
+     ]
+    },
+    {
+     "text": "EF = 11",
+     "reason": "algebra",
+     "refs": [
+      5,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L06",
+   "ask": "מהו שטח הגינה שמסביב לבריכה (בלי שטח הבריכה)?",
+   "answer": "90 מ\"ר",
+   "explain": "שטח המלבן המגודר הוא $11·10 = 110$ מ\"ר, ושטח הבריכה 20 מ\"ר. שטח הגינה הוא ההפרש: $110 − 20 = 90$ מ\"ר.",
+   "editor": {
+    "text": "EFGH מלבן ו-ABCD מלבן. נתון: EF = 11, FG = 10, AB = 5, BC = 4.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "E",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 11,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 11,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 0,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 3,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 8,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8,
+       "y": 7,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 7,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "G"
+      ],
+      [
+       "G",
+       "H"
+      ],
+      [
+       "H",
+       "E"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S□EFGH − S□ABCD = 90"
+   },
+   "solution": [
+    {
+     "text": "EFGH מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□EFGH = EF*FG",
+     "reason": "quad_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□ABCD = AB*BC",
+     "reason": "quad_area",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "EF = 11",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "FG = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□EFGH − S□ABCD = 90",
+     "reason": "algebra",
+     "refs": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,622 @@
+{
+ "level": 3,
+ "code": "035381",
+ "curriculum": "old",
+ "year": 2024,
+ "moed": 6,
+ "number": "4",
+ "page": 4,
+ "title": "מלבן ונקודה על צלעו",
+ "type": "טריגונומטריה",
+ "intro": "במלבן $ABCD$ הנקודה $E$ על הצלע $CD$. נתון: $∢BEC = 50°$, $EC = 14$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 16.684550296,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 20,
+     "y": 16.684550296,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 20,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 6,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "B",
+     "E"
+    ],
+    [
+     "A",
+     "E"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "מצאו את אורך הקטע $BE$.",
+   "answer": "$BE ≈ 21.78$",
+   "explain": "במשולש ישר הזווית $BCE$: $\\cos 50° = \\frac{14}{BE}$, ולכן $BE = \\frac{14}{\\cos 50°} ≈ 21.78$.",
+   "editor": {
+    "text": "ABCD מלבן. הנקודה E על הצלע CD. נתון: ∢BEC = 50°, EC = 14.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 16.684550296,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 20,
+       "y": 16.684550296,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 20,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 6,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BE = 21.78",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢BEC = 50°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EC = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "cos∢BEC = EC/BE",
+     "reason": "cos_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "BE = 21.78",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "מצאו את אורך הצלע $BC$.",
+   "answer": "$BC ≈ 16.68$",
+   "explain": "במשולש $BCE$: $\\tan 50° = \\frac{BC}{14}$, ולכן $BC = 14\\tan 50° ≈ 16.68$.",
+   "editor": {
+    "text": "ABCD מלבן. הנקודה E על הצלע CD. נתון: ∢BEC = 50°, EC = 14.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 16.684550296,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 20,
+       "y": 16.684550296,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 20,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 6,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BC = 16.68",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢BEC = 50°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EC = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢BEC = BC/EC",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "BC = 16.68",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "נתון גם $DC = 20$. מצאו את גודל הזווית $DAE$.",
+   "answer": "$∢DAE ≈ 19.78°$",
+   "explain": "$DE = 20 − 14 = 6$, ו-$AD = BC = 14\\tan 50°$. במשולש ישר הזווית $ADE$: $\\tan∢DAE = \\frac{6}{AD}$, ולכן $∢DAE ≈ 19.78°$.",
+   "editor": {
+    "text": "ABCD מלבן. הנקודה E על הצלע CD. נתון: ∢BEC = 50°, EC = 14, DC = 20.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 16.684550296,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 20,
+       "y": 16.684550296,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 20,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 6,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢DAE = 19.78°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢BEC = 50°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EC = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "cos∢BEC = EC/BE",
+     "reason": "cos_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "tan∢BEC = BC/EC",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "DC = 20",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DE + EC = DC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AD = BC",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢CDA = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢DAE = DE/AD",
+     "reason": "tan_def",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "∢DAE = 19.78°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "חשבו את היקף המשולש $AEB$.",
+   "answer": "$≈ 59.51$",
+   "explain": "לפי משפט פיתגורס במשולש $ADE$: $AE = \\sqrt{6^2 + AD^2} ≈ 17.73$. במלבן $AB = DC = 20$. ההיקף הוא $AE + EB + BA ≈ 17.73 + 21.78 + 20 ≈ 59.51$.",
+   "editor": {
+    "text": "ABCD מלבן. הנקודה E על הצלע CD. נתון: ∢BEC = 50°, EC = 14, DC = 20.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 16.684550296,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 20,
+       "y": 16.684550296,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 20,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 6,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AE + EB + BA = 59.51",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢BEC = 50°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EC = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "cos∢BEC = EC/BE",
+     "reason": "cos_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "tan∢BEC = BC/EC",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "DC = 20",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DE + EC = DC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AD = BC",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢CDA = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AE² = AD² + DE²",
+     "reason": "pythagoras",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "AB = DC",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AE + EB + BA = 59.51",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ]
+    }
+   ]
+  }
+ ]
+}

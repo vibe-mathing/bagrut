@@ -152,3 +152,8 @@ When done, reply with one line per file: its path, its parts with SOLVED or gap 
   - coord_slope reads m off a cited line equation.
   - The editor text reads "m_BC = 1", "AB: y = −2/3x + 4", "AF: x = 4" and "(x − 3)² + (y − 5)² = 25".
 - An isosceles trapezoid's equal legs come from quad_props.
+
+- 3-unit story questions (added during the 3-unit build):
+  - A price that adds an area and a length (₪30 per m² of cloth plus ₪10 per m of ribbon): set `"mixedUnits": true` in the part's `editor`; then "30π*OB² + 20π*OB = 97.5π" is one claim. Angles never mix with lengths.
+  - π can be written in the editor text ("נתון: 2πPB = 16.8π").
+  - An inequality may have a division or a number on its left ("AB/40 < 60", "300 > 2AB").

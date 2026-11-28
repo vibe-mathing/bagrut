@@ -1,0 +1,434 @@
+{
+ "level": 3,
+ "code": "035371",
+ "curriculum": "new",
+ "year": 2022,
+ "moed": 1,
+ "number": "3",
+ "page": 8,
+ "title": "זוויות עומק אל ספינה",
+ "type": "טריגונומטריה",
+ "hasKey": false,
+ "intro": "אדם עומד על שפת צוק בנקודה $B$, מסוק נמצא בנקודה $A$ באותו גובה, וספינה בים בנקודה $C$. הנקודה $D$ על $AB$, ו-$CD ⊥ AB$ ($CD$ הוא גובה המסוק מעל הים). נתון: $∢ABC = 38°$, $∢BAC = 59°$, $AC = 1265$ מ'.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 2039.385168874,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 1387.862004113,
+     "y": -1084.316635388,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 1387.862004113,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "C",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "חשבו את גובה המסוק מעל הים, $CD$.",
+   "answer": "$CD ≈ 1084.32$ מ'",
+   "explain": "במשולש ישר הזווית $ADC$: $\\sin 59° = \\frac{CD}{AC}$, ולכן $CD = 1265 \\sin 59° ≈ 1084.32$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע AB, ו-CD ⊥ AB. נתון: ∢ABC = 38°, ∢BAC = 59°, AC = 1265.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 2039.385168874,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 1387.862004113,
+       "y": -1084.316635388,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 1387.862004113,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "CD = 1084.32",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "CD ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sin∢CAD = CD/AC",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢BAC = 59°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 1265",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD = 1084.32",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "חשבו את המרחק $AB$ בין המסוק לשפת הצוק.",
+   "answer": "$AB ≈ 2039.39$ מ'",
+   "explain": "במשולש $ADC$: $AD = 1265 \\cos 59° ≈ 651.52$. במשולש $BDC$: $\\tan 38° = \\frac{CD}{BD}$, ולכן $BD = \\frac{CD}{\\tan 38°} ≈ 1387.86$. מכאן $AB = AD + DB ≈ 2039.39$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע AB, ו-CD ⊥ AB. נתון: ∢ABC = 38°, ∢BAC = 59°, AC = 1265.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 2039.385168874,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 1387.862004113,
+       "y": -1084.316635388,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 1387.862004113,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB = 2039.39",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "CD ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sin∢CAD = CD/AC",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "cos∢CAD = AD/AC",
+     "reason": "cos_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢BDC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢CBD = CD/BD",
+     "reason": "tan_def",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "∢BAC = 59°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 38°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 1265",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD + DB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AB = 2039.39",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "המסוק טס במהירות 40 מ' לשנייה. האם יגיע מ-$A$ ל-$B$ בפחות מדקה? פרטו את החישוב.",
+   "answer": "כן (בערך 51 שניות)",
+   "explain": "זמן הטיסה הוא $\\frac{AB}{40} ≈ \\frac{2039.39}{40} ≈ 50.98$ שניות, פחות מ-60 שניות, ולכן המסוק יגיע בפחות מדקה. (בדקה המסוק עובר $40 · 60 = 2400$ מ', ולכן בבודק המטרה היא $AB < 2400$.)",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע AB, ו-CD ⊥ AB. נתון: ∢ABC = 38°, ∢BAC = 59°, AC = 1265.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 2039.385168874,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 1387.862004113,
+       "y": -1084.316635388,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 1387.862004113,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB < 2400"
+   },
+   "solution": [
+    {
+     "text": "CD ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sin∢CAD = CD/AC",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "cos∢CAD = AD/AC",
+     "reason": "cos_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢BDC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢CBD = CD/BD",
+     "reason": "tan_def",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "∢BAC = 59°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 38°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 1265",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD + DB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AB < 2400",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  }
+ ]
+}

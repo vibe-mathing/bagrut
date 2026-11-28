@@ -47,6 +47,7 @@ export function buildPart(part, q) {
     if (ed.goal) problem.goal = ed.goal;
     if (ed.marks) problem.marks = ed.marks;
     if (ed.rounding) problem.rounding = ed.rounding;
+    if (ed.mixedUnits) problem.mixedUnits = true;
     const stored = JSON.parse(JSON.stringify(problem));
     const errors = [];
     const unknown = (review.unknown || []).map((u) => u.src);

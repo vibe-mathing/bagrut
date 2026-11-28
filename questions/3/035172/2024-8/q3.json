@@ -1,0 +1,528 @@
+{
+ "level": 3,
+ "code": "035172",
+ "curriculum": "new",
+ "year": 2024,
+ "moed": 8,
+ "number": "3",
+ "page": 3,
+ "title": "מלבן: אלכסון, רוחב ושטח",
+ "type": "גאומטריה",
+ "hasKey": false,
+ "intro": "מלבן $ABCD$ שאורכו $AB = 78$ ס\"מ ואורך האלכסון שלו $AC = 90$ ס\"מ. (שמות הנקודות שלנו.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 78,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 78,
+     "y": 44.899888641,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 44.899888641,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 19,
+     "y": 2.449944321,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 59,
+     "y": 2.449944321,
+     "c": null
+    },
+    {
+     "id": "G",
+     "x": 59,
+     "y": 42.449944321,
+     "c": null
+    },
+    {
+     "id": "H",
+     "x": 19,
+     "y": 42.449944321,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "E",
+     "F"
+    ],
+    [
+     "F",
+     "G"
+    ],
+    [
+     "G",
+     "H"
+    ],
+    [
+     "H",
+     "E"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L08",
+   "ask": "חשבו את רוחב המלבן $BC$.",
+   "answer": "$\\sqrt{2016} ≈ 44.9$ ס\"מ",
+   "explain": "במשולש ישר הזווית $ABC$ לפי משפט פיתגורס: $BC^2 = 90^2 - 78^2 = 2016$, ולכן $BC ≈ 44.9$.",
+   "editor": {
+    "text": "ABCD מלבן. נתון: AB = 78, AC = 90.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 78,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 78,
+       "y": 44.899888641,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 44.899888641,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BC = 44.9",
+    "rounding": {
+     "min": 1
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AC² = AB² + BC²",
+     "reason": "pythagoras",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AB = 78",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 90",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 44.9",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L08",
+   "ask": "חשבו את שטח המלבן.",
+   "answer": "$78\\sqrt{2016} ≈ 3502.2$ סמ\"ר",
+   "explain": "שטח מלבן הוא אורך כפול רוחב: $78·\\sqrt{2016} ≈ 3502.2$.",
+   "editor": {
+    "text": "ABCD מלבן. נתון: AB = 78, AC = 90.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 78,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 78,
+       "y": 44.899888641,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 44.899888641,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S□ABCD = 3502.2",
+    "rounding": {
+     "min": 1
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AC² = AB² + BC²",
+     "reason": "pythagoras",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AB = 78",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 90",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = √2016",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "text": "S□ABCD = AB*BC",
+     "reason": "quad_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "S□ABCD = 3502.2",
+     "reason": "algebra",
+     "refs": [
+      4,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L08",
+   "ask": "על המסך מוצג ריבוע $EFGH$ שצלעו 40 ס\"מ. כמה אחוזים משטח המלבן הם שטח הריבוע?",
+   "answer": "כ-45.69%",
+   "explain": "שטח הריבוע $40^2 = 1600$. היחס בין השטחים הוא $\\frac{1600}{78\\sqrt{2016}} ≈ 0.4569$, כלומר כ-45.69%.",
+   "editor": {
+    "text": "ABCD מלבן. EFGH ריבוע. נתון: AB = 78, AC = 90, EF = 40.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 78,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 78,
+       "y": 44.899888641,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 44.899888641,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 19,
+       "y": 2.449944321,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 59,
+       "y": 2.449944321,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 59,
+       "y": 42.449944321,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 19,
+       "y": 42.449944321,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "G"
+      ],
+      [
+       "G",
+       "H"
+      ],
+      [
+       "H",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "100*S□EFGH/S□ABCD = 45.69",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AC² = AB² + BC²",
+     "reason": "pythagoras",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AB = 78",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 90",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = √2016",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "text": "S□ABCD = AB*BC",
+     "reason": "quad_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "S□ABCD = 78√2016",
+     "reason": "algebra",
+     "refs": [
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "text": "EFGH ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□EFGH = EF²",
+     "reason": "quad_area",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "EF = 40",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□EFGH = 1600",
+     "reason": "algebra",
+     "refs": [
+      10,
+      11
+     ]
+    },
+    {
+     "text": "100*S□EFGH/S□ABCD = 45.69",
+     "reason": "algebra",
+     "refs": [
+      8,
+      12
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,590 @@
+{
+ "level": 3,
+ "code": "035182",
+ "curriculum": "old",
+ "year": 2026,
+ "moed": 8,
+ "number": "5",
+ "page": 3,
+ "title": "מעוין וגובה לצלע",
+ "type": "טריגונומטריה",
+ "intro": "במעוין $ABCD$ הגובה $AH$ לצלע $DC$ הוא 18, ו-$∢ADC = 37°$. הנקודה $H$ על $DC$, בין $D$ ל-$C$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 23.886806789,
+     "y": 18,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 53.796329329,
+     "y": 18,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 29.90952254,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "H",
+     "x": 23.886806789,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "A",
+     "H"
+    ],
+    [
+     "A",
+     "C"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "מצאו את אורך הצלע של המעוין.",
+   "answer": "$AD ≈ 29.91$",
+   "explain": "במשולש ישר הזווית $AHD$: $\\sin 37° = \\frac{AH}{AD}$, ולכן $AD = \\frac{18}{\\sin 37°} ≈ 29.91$.",
+   "editor": {
+    "text": "ABCD מעוין. הנקודה H על הצלע DC. נתון: AH ⊥ DC, AH = 18, ∢ADC = 37°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 23.886806789,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 53.796329329,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 29.90952254,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 23.886806789,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "H"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AD = 29.91",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AH ⊥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AHD = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sin∢ADH = AH/AD",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AH = 18",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 37°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = 29.91",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "חשבו את היקף המעוין.",
+   "answer": "$≈ 119.64$",
+   "explain": "כל צלעות המעוין שוות, ולכן ההיקף הוא $4·AD = \\frac{4·18}{\\sin 37°} ≈ 119.64$.",
+   "editor": {
+    "text": "ABCD מעוין. הנקודה H על הצלע DC. נתון: AH ⊥ DC, AH = 18, ∢ADC = 37°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 23.886806789,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 53.796329329,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 29.90952254,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 23.886806789,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "H"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB + BC + CD + DA = 119.64",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AH ⊥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AHD = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sin∢ADH = AH/AD",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AH = 18",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 37°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = DA",
+     "reason": "quad_props",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "BC = DA",
+     "reason": "quad_props",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "CD = DA",
+     "reason": "quad_props",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "AB + BC + CD + DA = 119.64",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "מצאו את אורך הקטע $CH$.",
+   "answer": "$CH ≈ 6.02$",
+   "explain": "במשולש $AHD$: $DH = \\frac{18}{\\tan 37°}$. צלעות המעוין שוות, ולכן $DC = AD = \\frac{18}{\\sin 37°}$, ו-$CH = DC − DH ≈ 6.02$.",
+   "editor": {
+    "text": "ABCD מעוין. הנקודה H על הצלע DC. נתון: AH ⊥ DC, AH = 18, ∢ADC = 37°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 23.886806789,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 53.796329329,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 29.90952254,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 23.886806789,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "H"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "CH = 6.02",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AH ⊥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AHD = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sin∢ADH = AH/AD",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AH = 18",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 37°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢ADH = AH/DH",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD = DA",
+     "reason": "quad_props",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "DH + HC = DC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "CH = 6.02",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "מצאו את גודל הזווית $ACH$.",
+   "answer": "$∢ACH = 71.5°$",
+   "explain": "צלעות המעוין שוות, ולכן המשולש $ACD$ שווה שוקיים ($DA = DC$). זוויות הבסיס שלו שוות: $∢ACD = \\frac{180° − 37°}{2} = 71.5°$, וזו הזווית $ACH$.",
+   "editor": {
+    "text": "ABCD מעוין. הנקודה H על הצלע DC. נתון: AH ⊥ DC, AH = 18, ∢ADC = 37°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 23.886806789,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 53.796329329,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 29.90952254,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 23.886806789,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "H"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ACH = 71.5°"
+   },
+   "solution": [
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD = DA",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢DAC = ∢DCA",
+     "reason": "iso_base",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢ADC + ∢DAC + ∢DCA = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 37°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACH = 71.5°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  }
+ ]
+}

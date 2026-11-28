@@ -1,0 +1,575 @@
+{
+ "level": 3,
+ "code": "035381",
+ "curriculum": "old",
+ "year": 2017,
+ "moed": 1,
+ "number": "4",
+ "page": 10,
+ "title": "ריבוע ומשולש שקודקודו על צלע",
+ "type": "טריגונומטריה",
+ "hasKey": false,
+ "intro": "$ABCD$ ריבוע, והנקודה $F$ על הצלע $DC$. נתון: $FC = 6$ ס\"מ, ושטח המשולש $BFC$ הוא 45 סמ\"ר. בשרטוט מסומנים הקטעים $BF$ ו-$BD$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 15,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 15,
+     "y": 15,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 15,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 9,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "B",
+     "F"
+    ],
+    [
+     "B",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L06",
+   "ask": "חשבו את אורך צלע הריבוע.",
+   "answer": "$BC = 15$ ס\"מ",
+   "explain": "בריבוע $BC ⊥ DC$, ולכן $BC$ הוא הגובה לצלע $FC$ במשולש $BFC$: $45 = \\frac{6·BC}{2}$, ומכאן $BC = 15$.",
+   "editor": {
+    "text": "ABCD ריבוע. הנקודה F על הצלע DC. נתון: S△BFC = 45, FC = 6.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 15,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 9,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "F"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BC = 15"
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC ⊥ DC",
+     "reason": "perp_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "S△BFC = FC*BC/2",
+     "reason": "tri_area",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "S△BFC = 45",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "FC = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 15",
+     "reason": "algebra",
+     "refs": [
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L08",
+   "ask": "חשבו את אורך האלכסון $BD$.",
+   "answer": "$BD = 15\\sqrt{2} ≈ 21.21$ ס\"מ",
+   "explain": "לפי משפט פיתגורס במשולש ישר הזווית $BCD$: $BD = \\sqrt{15^2 + 15^2} = 15\\sqrt{2} ≈ 21.21$.",
+   "editor": {
+    "text": "ABCD ריבוע. הנקודה F על הצלע DC. נתון: S△BFC = 45, FC = 6, BC = 15.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 15,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 9,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "F"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BD = 15√2"
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "CB² + CD² = BD²",
+     "reason": "pythagoras",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "BC = CD",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC = 15",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 15√2",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "חשבו את זוויות המשולש $BFC$.",
+   "answer": "$∢BCF = 90°$, $∢BFC ≈ 68.20°$, $∢FBC ≈ 21.80°$",
+   "explain": "$∢BCF = 90°$ (זווית הריבוע). במשולש ישר הזווית $BCF$: $\\tan∢BFC = \\frac{BC}{FC} = \\frac{15}{6} = 2.5$, ולכן $∢BFC ≈ 68.20°$, ו-$∢FBC = 180° − 90° − ∢BFC ≈ 21.80°$. (במשחק המטרה היא $∢FBC$, ושורה קודמת מחשבת את $∢BFC$.)",
+   "editor": {
+    "text": "ABCD ריבוע. הנקודה F על הצלע DC. נתון: S△BFC = 45, FC = 6, BC = 15.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 15,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 9,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "F"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢FBC = 21.8°",
+    "rounding": {
+     "min": 1
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢BFC = BC/FC",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "BC = 15",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "FC = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BFC = 68.2°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "text": "∢FBC + ∢BCF + ∢CFB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢FBC = 21.8°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L06",
+   "ask": "חשבו את שטח המשולש $BFD$.",
+   "answer": "$S_{△BFD} = 67.5$ סמ\"ר",
+   "explain": "$DF = DC − FC = 15 − 6 = 9$, ו-$BC$ הוא הגובה לצלע $DF$ במשולש $BFD$, ולכן $S_{△BFD} = \\frac{9·15}{2} = 67.5$.",
+   "editor": {
+    "text": "ABCD ריבוע. הנקודה F על הצלע DC. נתון: S△BFC = 45, FC = 6, BC = 15.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 15,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 9,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "F"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△BFD = 67.5"
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC ⊥ DC",
+     "reason": "perp_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "S△BFD = DF*BC/2",
+     "reason": "tri_area",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "DF + FC = DC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BC = CD",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC = 15",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "FC = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△BFD = 67.5",
+     "reason": "algebra",
+     "refs": [
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  }
+ ]
+}

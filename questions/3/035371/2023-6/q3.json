@@ -1,0 +1,712 @@
+{
+ "level": 3,
+ "code": "035371",
+ "curriculum": "new",
+ "year": 2023,
+ "moed": 6,
+ "number": "3",
+ "page": 8,
+ "title": "משולשים שווי שוקיים דומים",
+ "type": "גאומטריה",
+ "intro": "שני חותכני עוגיות בצורת משולשים שווי שוקיים דומים. בחותכן הקטן $△ABC$ הבסיס $AC = 6$ ס\"מ והשוקיים $AB = BC = 5$ ס\"מ, ו-$BK$ הגובה לבסיס ($K$ על $AC$). בחותכן הגדול $△DEF$ ($△ABC ∼ △DEF$) הבסיס $DF = 9$ ס\"מ.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 4,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 6,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "K",
+     "x": 3,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 8,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 12.5,
+     "y": 6,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 17,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "B",
+     "K"
+    ],
+    [
+     "D",
+     "E"
+    ],
+    [
+     "E",
+     "F"
+    ],
+    [
+     "F",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L08",
+   "ask": "מצאו את הגובה $BK$.",
+   "answer": "$4$ ס\"מ",
+   "explain": "הגובה לבסיס במשולש שווה שוקיים הוא גם תיכון, ולכן $AK = 3$. לפי משפט פיתגורס במשולש $ABK$: $BK = \\sqrt{5^2 - 3^2} = 4$.",
+   "editor": {
+    "text": "במשולש ABC, AB = BC. במשולש DEF, DE = EF. הנקודה K על הצלע AC, ו-BK ⊥ AC. נתון: AC = 6, AB = 5, DF = 9, △ABC ∼ △DEF.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 3,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 12.5,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 17,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "K"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BK = 4"
+   },
+   "solution": [
+    {
+     "text": "AB = BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BK ⊥ AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AK = KC",
+     "reason": "iso_median",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "AK + KC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AC = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BKA = 90°",
+     "reason": "perp_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AB² = BK² + AK²",
+     "reason": "pythagoras",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "AB = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BK = 4",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L08",
+   "ask": "מצאו את השטח של עוגייה קטנה (שטח $△ABC$).",
+   "answer": "$12$ סמ\"ר",
+   "explain": "$S△ABC = \\frac{AC · BK}{2} = \\frac{6 · 4}{2} = 12$.",
+   "editor": {
+    "text": "במשולש ABC, AB = BC. במשולש DEF, DE = EF. הנקודה K על הצלע AC, ו-BK ⊥ AC. נתון: AC = 6, AB = 5, DF = 9, BK = 4, △ABC ∼ △DEF.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 3,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 12.5,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 17,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "K"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△ABC = 12"
+   },
+   "solution": [
+    {
+     "text": "BK ⊥ AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AC*BK/2",
+     "reason": "tri_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AC = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BK = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = 12",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L09",
+   "ask": "מהו יחס הדמיון בין החותכן הגדול לחותכן הקטן?",
+   "answer": "$\\frac{9}{6} = 1.5$",
+   "explain": "הבסיסים $DF$ ו-$AC$ הם צלעות מתאימות, ולכן יחס הדמיון הוא $\\frac{DF}{AC} = \\frac{9}{6} = 1.5$.",
+   "editor": {
+    "text": "במשולש ABC, AB = BC. במשולש DEF, DE = EF. הנקודה K על הצלע AC, ו-BK ⊥ AC. נתון: AC = 6, AB = 5, DF = 9, △ABC ∼ △DEF.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 3,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 12.5,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 17,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "K"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DF/AC = 1.5"
+   },
+   "solution": [
+    {
+     "text": "DF = 9",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DF/AC = 1.5",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L09",
+   "ask": "מצאו את השטח של עוגייה גדולה (שטח $△DEF$).",
+   "answer": "$27$ סמ\"ר",
+   "explain": "יחס השטחים של משולשים דומים שווה לריבוע יחס הדמיון: $S△DEF = 1.5^2 · S△ABC = 2.25 · 12 = 27$.",
+   "editor": {
+    "text": "נתון: S△ABC = 12. במשולש ABC, AB = BC. במשולש DEF, DE = EF. הנקודה K על הצלע AC, ו-BK ⊥ AC. נתון: AC = 6, AB = 5, DF = 9, △ABC ∼ △DEF.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 3,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 12.5,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 17,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "K"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△DEF = 27"
+   },
+   "solution": [
+    {
+     "text": "△ABC ∼ △DEF",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DF = 9",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DF = 1.5AC",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "S△DEF = 2.25S△ABC",
+     "reason": "sim_area",
+     "refs": [
+      1,
+      4
+     ]
+    },
+    {
+     "text": "S△ABC = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△DEF = 27",
+     "reason": "algebra",
+     "refs": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ה",
+   "stage": "L09",
+   "ask": "מבצק ששטחו 546 סמ\"ר נוצל חצי, ונחתכו ממנו מספר שווה של עוגיות קטנות וגדולות. כמה עוגיות מכל סוג נחתכו? נמקו.",
+   "answer": "7 גדולות ו-7 קטנות",
+   "explain": "זוג עוגיות, קטנה וגדולה, תופס $12 + 27 = 39$ סמ\"ר, וחצי הבצק הוא $273$ סמ\"ר. $\\frac{273}{39} = 7$, ולכן נחתכו 7 עוגיות מכל סוג. (בבודק המטרה היא $7·S△ABC + 7·S△DEF = 273$.)",
+   "editor": {
+    "text": "נתון: S△ABC = 12 ו-S△DEF = 27. במשולש ABC, AB = BC. במשולש DEF, DE = EF. הנקודה K על הצלע AC, ו-BK ⊥ AC. נתון: AC = 6, AB = 5, DF = 9, △ABC ∼ △DEF.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 3,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 12.5,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 17,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "K"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "7S△ABC + 7S△DEF = 273"
+   },
+   "solution": [
+    {
+     "text": "S△ABC = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△DEF = 27",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "7S△ABC + 7S△DEF = 273",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ ]
+}

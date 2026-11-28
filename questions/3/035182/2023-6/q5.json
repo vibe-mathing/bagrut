@@ -1,0 +1,458 @@
+{
+ "level": 3,
+ "code": "035182",
+ "curriculum": "old",
+ "year": 2023,
+ "moed": 6,
+ "number": "5",
+ "page": 4,
+ "title": "גובה ליתר במשולש ישר זווית",
+ "type": "טריגונומטריה",
+ "hasKey": true,
+ "intro": "במשולש ישר הזווית $ABC$ ($∢CAB = 90°$) הקטע $AD$ הוא הגובה ליתר $BC$. נתון $AD = 12$ ו-$AB = 15$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 15,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 20,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 9.6,
+     "y": 7.2,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "A",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "מצאו את $∢ABD$.",
+   "answer": "$∢ABD ≈ 53.13°$",
+   "explain": "במשולש ישר הזווית $ADB$: $\\sin∢ABD = \\frac{AD}{AB} = \\frac{12}{15} = 0.8$, ולכן $∢ABD ≈ 53.13°$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC, ו-AD ⊥ BC. נתון: ∢CAB = 90°, AD = 12, AB = 15. חשבו את זווית ABD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 20,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 9.6,
+       "y": 7.2,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ABD = 53.13°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AD ⊥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sin∢ABD = AD/AB",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AD = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 15",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = 53.13°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "מצאו את אורך הניצב $AC$.",
+   "answer": "$AC = 20$",
+   "explain": "מסעיף א $\\sin∢ABC = 0.8$, ולכן $\\tan∢ABC = \\frac{4}{3}$. במשולש ישר הזווית $ABC$: $AC = AB·\\tan∢ABC = 15·\\frac{4}{3} = 20$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC, ו-AD ⊥ BC. נתון: ∢CAB = 90°, AD = 12, AB = 15. מצאו את אורך AC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 20,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 9.6,
+       "y": 7.2,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AC = 20"
+   },
+   "solution": [
+    {
+     "text": "AD ⊥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sin∢ABD = AD/AB",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AD = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 15",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CAB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢ABC = AC/AB",
+     "reason": "tan_def",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "AC = 20",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L08",
+   "ask": "מצאו את אורך היתר $BC$.",
+   "answer": "$BC = 25$",
+   "explain": "לפי משפט פיתגורס במשולש $ABC$: $BC^2 = 15^2 + 20^2 = 625$, ולכן $BC = 25$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC, ו-AD ⊥ BC. נתון: ∢CAB = 90°, AD = 12, AB = 15, AC = 20. מצאו את אורך BC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 20,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 9.6,
+       "y": 7.2,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BC = 25"
+   },
+   "solution": [
+    {
+     "text": "∢CAB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB² + AC² = BC²",
+     "reason": "pythagoras",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = 15",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 20",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 25",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L06",
+   "ask": "מצאו את שטח המשולש $ABC$.",
+   "answer": "$150$",
+   "explain": "$AD$ הוא הגובה לצלע $BC$, ולכן $S_{△ABC} = \\frac{BC·AD}{2} = \\frac{25·12}{2} = 150$. (אפשר גם לחשב חצי מכפלת הניצבים: $\\frac{15·20}{2}$.)",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC, ו-AD ⊥ BC. נתון: ∢CAB = 90°, AD = 12, AB = 15, AC = 20, BC = 25.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 20,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 9.6,
+       "y": 7.2,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△ABC = 150"
+   },
+   "solution": [
+    {
+     "text": "AD ⊥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = BC*AD/2",
+     "reason": "tri_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AD = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 25",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = 150",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  }
+ ]
+}

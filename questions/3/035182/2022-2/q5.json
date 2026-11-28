@@ -1,0 +1,471 @@
+{
+ "level": 3,
+ "code": "035182",
+ "curriculum": "old",
+ "year": 2022,
+ "moed": 2,
+ "number": "5",
+ "page": 12,
+ "title": "משולש ישר זווית ונקודה על ניצב",
+ "type": "טריגונומטריה",
+ "hasKey": false,
+ "intro": "במשולש ישר הזווית $ABC$ ($∢ACB = 90°$) הנקודה $D$ על הניצב $AC$. נתון $AB = 9$ ס\"מ ו-$BC = 5$ ס\"מ. מסעיף ג נתון גם $∢ABD = 38°$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 7.483314774,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 1.648850595,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "B",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "מצאו את $∢ABC$.",
+   "answer": "$∢ABC ≈ 56.25°$",
+   "explain": "במשולש ישר הזווית $ABC$: $\\cos∢ABC = \\frac{BC}{AB} = \\frac{5}{9}$, ולכן $∢ABC ≈ 56.25°$.",
+   "editor": {
+    "text": "במשולש ABC נתון: ∢ACB = 90°, AB = 9, BC = 5. חשבו את זווית ABC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 7.483314774,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ABC = 56.25°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ACB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "cos∢ABC = BC/AB",
+     "reason": "cos_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 9",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 56.25°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L08",
+   "ask": "מצאו את אורך הצלע $AC$.",
+   "answer": "$AC = \\sqrt{56} ≈ 7.48$ ס\"מ",
+   "explain": "לפי משפט פיתגורס: $AC^2 = 9^2 - 5^2 = 56$, ולכן $AC = \\sqrt{56} ≈ 7.48$.",
+   "editor": {
+    "text": "במשולש ABC נתון: ∢ACB = 90°, AB = 9, BC = 5. מצאו את אורך AC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 7.483314774,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AC = √56"
+   },
+   "solution": [
+    {
+     "text": "∢ACB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CA² + CB² = AB²",
+     "reason": "pythagoras",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 9",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = √56",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "נתון $∢ABD = 38°$. מצאו את אורך הקטע $CD$.",
+   "answer": "$CD ≈ 1.65$ ס\"מ",
+   "explain": "$∢DBC = ∢ABC - ∢ABD ≈ 56.25° - 38° = 18.25°$. במשולש ישר הזווית $DCB$: $CD = BC·\\tan∢DBC ≈ 5\\tan 18.25° ≈ 1.65$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע AC. נתון: ∢ACB = 90°, AB = 9, BC = 5, ∢ABD = 38°. מצאו את אורך CD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 7.483314774,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 1.648850595,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "CD = 1.65",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ACB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "cos∢ABC = BC/AB",
+     "reason": "cos_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 9",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = 38°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD + ∢DBC = ∢ABC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "tan∢DBC = CD/BC",
+     "reason": "tan_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "CD = 1.65",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "מצאו את אורך הקטע $AD$.",
+   "answer": "$AD ≈ 5.83$ ס\"מ",
+   "explain": "$AD = AC - CD ≈ \\sqrt{56} - 1.65 ≈ 5.83$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע AC. נתון: ∢ACB = 90°, AB = 9, BC = 5, ∢ABD = 38°. מצאו את אורך AD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 7.483314774,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 1.648850595,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AD = 5.83",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ACB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "cos∢ABC = BC/AB",
+     "reason": "cos_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 9",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = 38°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD + ∢DBC = ∢ABC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "tan∢DBC = CD/BC",
+     "reason": "tan_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "CA² + CB² = AB²",
+     "reason": "pythagoras",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AD + DC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AD = 5.83",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  }
+ ]
+}

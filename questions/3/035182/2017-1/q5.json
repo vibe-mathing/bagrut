@@ -1,0 +1,472 @@
+{
+ "level": 3,
+ "code": "035182",
+ "curriculum": "old",
+ "year": 2017,
+ "moed": 1,
+ "number": "5",
+ "page": 12,
+ "title": "אלכסונים ושטח במעוין",
+ "type": "טריגונומטריה",
+ "hasKey": false,
+ "intro": "צלע המעוין $ABCD$ היא $AB = 15$ ס\"מ, והאלכסון $AC$ ארוך מצלע המעוין ב-3 ס\"מ. (בשרטוט שלנו $M$ היא נקודת החיתוך של האלכסונים.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": -5.4,
+     "y": 7.2,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 9.6,
+     "y": 7.2,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 5.4,
+     "y": -7.2,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": -9.6,
+     "y": -7.2,
+     "c": null
+    },
+    {
+     "id": "M",
+     "x": 0,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "חשבו את גודל הזווית החדה של המעוין.",
+   "answer": "$∢ABC ≈ 73.74°$",
+   "explain": "במעוין האלכסונים חוצים זה את זה ומאונכים, ולכן $AM = \\frac{18}{2} = 9$ ו-$∢AMB = 90°$. במשולש ישר הזווית $AMB$: $\\sin∢ABM = \\frac{9}{15} = 0.6$, ולכן $∢ABM ≈ 36.87°$. האלכסון $BD$ חוצה את זווית המעוין, ולכן $∢ABC ≈ 73.74°$. זו הזווית החדה, כי $∢DAB = 180° − ∢ABC ≈ 106.26°$.",
+   "editor": {
+    "text": "ABCD מעוין. הקטעים AC ו-BD נחתכים בנקודה M. נתון: AB = 15, AC = AB + 3.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -5.4,
+       "y": 7.2,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9.6,
+       "y": 7.2,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5.4,
+       "y": -7.2,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -9.6,
+       "y": -7.2,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ABC = 73.74°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AM = MC",
+     "reason": "para_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AM + MC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AC = AB + 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 15",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AMB = 90°",
+     "reason": "rhombus_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sin∢ABM = AM/AB",
+     "reason": "sin_def",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "∢ABD = ∢DBC",
+     "reason": "rhombus_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢ABM + ∢MBC = ∢ABC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 73.74°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L08",
+   "ask": "חשבו את אורך האלכסון $BD$.",
+   "answer": "$BD = 24$ ס\"מ",
+   "explain": "לפי משפט פיתגורס במשולש ישר הזווית $AMB$: $BM = \\sqrt{15^2 − 9^2} = 12$. האלכסונים חוצים זה את זה, ולכן $BD = 2BM = 24$.",
+   "editor": {
+    "text": "ABCD מעוין. הקטעים AC ו-BD נחתכים בנקודה M. נתון: AB = 15, AC = AB + 3.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -5.4,
+       "y": 7.2,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9.6,
+       "y": 7.2,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5.4,
+       "y": -7.2,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -9.6,
+       "y": -7.2,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BD = 24"
+   },
+   "solution": [
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AM = MC",
+     "reason": "para_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AM + MC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AC = AB + 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 15",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AMB = 90°",
+     "reason": "rhombus_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "MA² + MB² = AB²",
+     "reason": "pythagoras",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "BM = MD",
+     "reason": "para_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BM + MD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BD = 24",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L06",
+   "ask": "חשבו את שטח המעוין.",
+   "answer": "$S_{ABCD} = 216$ סמ\"ר",
+   "explain": "שטח מעוין הוא מחצית מכפלת האלכסונים: $\\frac{AC·BD}{2} = \\frac{18·24}{2} = 216$.",
+   "editor": {
+    "text": "ABCD מעוין. הקטעים AC ו-BD נחתכים בנקודה M. נתון: AB = 15, AC = AB + 3, BD = 24.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -5.4,
+       "y": 7.2,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 9.6,
+       "y": 7.2,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5.4,
+       "y": -7.2,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -9.6,
+       "y": -7.2,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S□ABCD = 216"
+   },
+   "solution": [
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□ABCD = AC*BD/2",
+     "reason": "quad_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AC = AB + 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 15",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 24",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□ABCD = 216",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  }
+ ]
+}

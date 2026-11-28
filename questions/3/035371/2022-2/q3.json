@@ -1,0 +1,468 @@
+{
+ "level": 3,
+ "code": "035371",
+ "curriculum": "new",
+ "year": 2022,
+ "moed": 2,
+ "number": "3",
+ "page": 3,
+ "title": "משולשים שווי שוקיים דומים",
+ "type": "גאומטריה",
+ "hasKey": false,
+ "intro": "שני גופי תאורה בצורת משולשים שווי שוקיים. ב-$△ABC$ השוקיים $AB = AC = 85$ ס\"מ והבסיס $BC = 70$ ס\"מ. ב-$△DEF$ השוקיים $DE = DF$ והבסיס $EF$. זוויות הראש שוות ($∢A = ∢D$), והשוק $DE$ קצרה ב-20% מהשוק $AB$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 77.459666924,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -35,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 35,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 88,
+     "y": 61.967733539,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 60,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 116,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "D",
+     "E"
+    ],
+    [
+     "E",
+     "F"
+    ],
+    [
+     "F",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א(1)",
+   "stage": "L09",
+   "ask": "מצאו את אורך השוק $DE$.",
+   "answer": "$DE = 68$ ס\"מ",
+   "explain": "$DE$ קצרה ב-20% מ-$AB$, ולכן $DE = 0.8 · 85 = 68$.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. במשולש DEF, DE = DF. נתון: ∢BAC = ∢EDF, AB = 85, BC = 70, DE = 0.8AB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 77.459666924,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -35,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 35,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 88,
+       "y": 61.967733539,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 60,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 116,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DE = 68"
+   },
+   "solution": [
+    {
+     "text": "DE = 0.8AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 85",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DE = 68",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "א(2)",
+   "stage": "L09",
+   "ask": "מצאו את אורך הבסיס $EF$.",
+   "answer": "$EF = 56$ ס\"מ",
+   "explain": "בשני המשולשים שווי השוקיים זוויות הראש שוות, ולכן גם זוויות הבסיס שוות (כל אחת היא $\\frac{180° - ∢A}{2}$). לכן $△ABC ∼ △DEF$ (ז.ז.), ויחס הדמיון הוא $\\frac{DE}{AB} = 0.8$. מכאן $EF = 0.8 · 70 = 56$.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. במשולש DEF, DE = DF. נתון: ∢BAC = ∢EDF, AB = 85, BC = 70, DE = 0.8AB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 77.459666924,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -35,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 35,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 88,
+       "y": 61.967733539,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 60,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 116,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "EF = 56"
+   },
+   "solution": [
+    {
+     "text": "AB = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = ∢ACB",
+     "reason": "iso_base",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "DE = DF",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DEF = ∢DFE",
+     "reason": "iso_base",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "∢BAC + ∢ABC + ∢ACB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢EDF + ∢DEF + ∢DFE = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = ∢EDF",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = ∢DEF",
+     "reason": "algebra",
+     "refs": [
+      2,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "text": "△ABC ∼ △DEF",
+     "reason": "sim_aa",
+     "refs": [
+      7,
+      8
+     ]
+    },
+    {
+     "text": "EF/BC = DE/AB",
+     "reason": "sim_parts",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "DE = 0.8AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 70",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EF = 56",
+     "reason": "algebra",
+     "refs": [
+      10,
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L09",
+   "ask": "מצאו את סכום ההיקפים של שני המשולשים (האורך הכולל של פסי התאורה).",
+   "answer": "$432$ ס\"מ",
+   "explain": "היקף $△ABC$ הוא $85 + 85 + 70 = 240$, והיקף $△DEF$ הוא $68 + 68 + 56 = 192$. יחד $432$.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. במשולש DEF, DE = DF. נתון: ∢BAC = ∢EDF, AB = 85, BC = 70, DE = 68, EF = 56.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 77.459666924,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -35,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 35,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 88,
+       "y": 61.967733539,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 60,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 116,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB + BC + CA + DE + EF + FD = 432"
+   },
+   "solution": [
+    {
+     "text": "AB = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DE = DF",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 85",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 70",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DE = 68",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EF = 56",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB + BC + CA + DE + EF + FD = 432",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  }
+ ]
+}

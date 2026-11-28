@@ -1,0 +1,400 @@
+{
+ "level": 3,
+ "code": "035371",
+ "curriculum": "new",
+ "year": 2025,
+ "moed": 6,
+ "number": "4",
+ "page": 10,
+ "title": "גובה ליתר במשולש ישר זווית",
+ "type": "טריגונומטריה",
+ "intro": "מכשיר אימון: בסיס $AB$, משענת $BC$ ומוט תמיכה $AD$, כש-$D$ על $BC$. נתון: $AC ⊥ AB$, $AD ⊥ BC$, $AD = 40$ ס\"מ, $BD = 28$ ס\"מ.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 48.826222463,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 48.826222463,
+     "y": 69.751746376,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 16.056945642,
+     "y": 22.938493775,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "A",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L08",
+   "ask": "מצאו את אורך הבסיס $AB$.",
+   "answer": "$AB ≈ 48.826$ ס\"מ",
+   "explain": "לפי משפט פיתגורס במשולש ישר הזווית $ADB$: $AB = \\sqrt{40^2 + 28^2} = \\sqrt{2384} ≈ 48.826$.",
+   "editor": {
+    "text": "הנקודה D על הצלע BC. נתון: AC ⊥ AB, AD ⊥ BC, AD = 40, BD = 28.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 48.826222463,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 48.826222463,
+       "y": 69.751746376,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 16.056945642,
+       "y": 22.938493775,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB = 48.826",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "AD ⊥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AD = 40",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 28",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD² + BD² = AB²",
+     "reason": "pythagoras",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AB = 48.826",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "מצאו את הזווית $ABD$ שבה הוטתה המשענת.",
+   "answer": "$∢ABD ≈ 55°$",
+   "explain": "במשולש ישר הזווית $ADB$: $\\tan∢ABD = \\frac{40}{28} ≈ 1.429$, ולכן $∢ABD ≈ 55°$.",
+   "editor": {
+    "text": "הנקודה D על הצלע BC. נתון: AC ⊥ AB, AD ⊥ BC, AD = 40, BD = 28.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 48.826222463,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 48.826222463,
+       "y": 69.751746376,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 16.056945642,
+       "y": 22.938493775,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ABD = 55°",
+    "rounding": {
+     "min": 0
+    }
+   },
+   "solution": [
+    {
+     "text": "AD ⊥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AD = 40",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 28",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢ABD = AD/BD",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢ABD = 55°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "מצאו את אורך המשענת $BC$.",
+   "answer": "$BC ≈ 85.143$ ס\"מ",
+   "explain": "במשולש $ADB$: $\\cos∢ABD = \\frac{28}{AB}$, ובמשולש ישר הזווית $BAC$: $\\cos∢ABC = \\frac{AB}{BC}$. זו אותה זווית, ולכן $BC = \\frac{AB^2}{28} = \\frac{2384}{28} ≈ 85.143$.",
+   "editor": {
+    "text": "הנקודה D על הצלע BC. נתון: AC ⊥ AB, AD ⊥ BC, AD = 40, BD = 28.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 48.826222463,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 48.826222463,
+       "y": 69.751746376,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 16.056945642,
+       "y": 22.938493775,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BC = 85.143",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "AD ⊥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AD = 40",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 28",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD² + BD² = AB²",
+     "reason": "pythagoras",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "cos∢ABD = BD/AB",
+     "reason": "cos_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AC ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "cos∢ABC = AB/BC",
+     "reason": "cos_def",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "∢ABD = ∢ABC",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "BC = 85.143",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      9,
+      10
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,634 @@
+{
+ "level": 3,
+ "code": "035371",
+ "curriculum": "new",
+ "year": 2025,
+ "moed": 8,
+ "number": "3",
+ "page": 8,
+ "title": "קטע מקביל לבסיס במשולש שווה שוקיים",
+ "type": "גאומטריה",
+ "intro": "חזית בית בצורת משולש שווה שוקיים $ABC$ ($AB = AC$). קורה $DE$ מקבילה לבסיס $BC$: $D$ על $AB$ ו-$E$ על $AC$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 9.6,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -4,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 4,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": -2,
+     "y": 4.8,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 2,
+     "y": 4.8,
+     "c": null
+    },
+    {
+     "id": "G",
+     "x": 0,
+     "y": 4.8,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "D",
+     "E"
+    ],
+    [
+     "A",
+     "G"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L09",
+   "ask": "הסבירו מדוע $△ABC ∼ △ADE$.",
+   "answer": "הסבר",
+   "explain": "$DE ∥ BC$, ולכן $∢ADE = ∢ABC$ (זוויות מתאימות). הזווית $A$ משותפת לשני המשולשים, ולכן הם דומים לפי ז.ז.",
+   "editor": {
+    "text": "הנקודה D על הצלע AB, והנקודה E על הצלע AC. נתון: AB = AC, DE ∥ BC. הוכיחו: △ABC ∼ △ADE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 9.6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -2,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 0,
+       "y": 4.8,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "A",
+       "G"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "DE ∥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADE = ∢ABC",
+     "reason": "corr_angles",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢DAE = ∢BAC",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "△ABC ∼ △ADE",
+     "reason": "sim_aa",
+     "refs": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב(1)",
+   "stage": "L09",
+   "ask": "יחס הדמיון בין $△ABC$ ל-$△ADE$ הוא 2, $BC = 8$ מ' ו-$AD = 5.2$ מ'. מצאו את $AB$.",
+   "answer": "$AB = 10.4$ מ'",
+   "explain": "הצלע $AB$ מתאימה לצלע $AD$, ולכן $AB = 2·AD = 2·5.2 = 10.4$. (בעורך יחס הדמיון נכתב כ-$BC = 2DE$.)",
+   "editor": {
+    "text": "הנקודה D על הצלע AB, והנקודה E על הצלע AC. נתון: AB = AC, DE ∥ BC, BC = 2DE, BC = 8, AD = 5.2, △ABC ∼ △ADE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 9.6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -2,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 0,
+       "y": 4.8,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "A",
+       "G"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB = 10.4"
+   },
+   "solution": [
+    {
+     "text": "△ABC ∼ △ADE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB/AD = BC/DE",
+     "reason": "sim_parts",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC = 2DE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = 5.2",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 10.4",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב(2)",
+   "stage": "L09",
+   "ask": "מצאו את היקף חזית הבית, $△ABC$.",
+   "answer": "28.8 מ'",
+   "explain": "$AC = AB = 10.4$, ולכן ההיקף הוא $10.4 + 10.4 + 8 = 28.8$.",
+   "editor": {
+    "text": "הנקודה D על הצלע AB, והנקודה E על הצלע AC. נתון: AB = AC, DE ∥ BC, BC = 2DE, BC = 8, AD = 5.2, △ABC ∼ △ADE, AB = 10.4.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 9.6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -2,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 0,
+       "y": 4.8,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "A",
+       "G"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB + BC + CA = 28.8"
+   },
+   "solution": [
+    {
+     "text": "AB = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 10.4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB + BC + CA = 28.8",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(1)",
+   "stage": "L09",
+   "ask": "המשולש $ADE$ שווה שוקיים ($AD = AE$), ו-$G$ אמצע הבסיס $DE$. מצאו את $DG$.",
+   "answer": "$DG = 2$ מ'",
+   "explain": "יחס הדמיון 2, ולכן $DE = \\frac{BC}{2} = 4$. $G$ אמצע $DE$, ולכן $DG = 2$.",
+   "editor": {
+    "text": "הנקודה D על הצלע AB, והנקודה E על הצלע AC. נתון: AB = AC, DE ∥ BC, BC = 2DE, BC = 8, AD = 5.2, △ABC ∼ △ADE, AD = AE, G אמצע DE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 9.6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -2,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 0,
+       "y": 4.8,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "A",
+       "G"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DG = 2"
+   },
+   "solution": [
+    {
+     "text": "BC = 2DE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DG = GE",
+     "reason": "midpoint_def",
+     "refs": []
+    },
+    {
+     "text": "DG + GE = DE",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "DG = 2",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(2)",
+   "stage": "L08",
+   "ask": "מצאו את שטח המשולש $ADE$ (החלון).",
+   "answer": "9.6 מ\"ר",
+   "explain": "במשולש שווה השוקיים $ADE$ התיכון $AG$ לבסיס הוא גם גובה. לפי משפט פיתגורס במשולש $AGD$: $AG = \\sqrt{5.2^2 − 2^2} = 4.8$. לכן $S_{△ADE} = \\frac{4·4.8}{2} = 9.6$.",
+   "editor": {
+    "text": "הנקודה D על הצלע AB, והנקודה E על הצלע AC. נתון: AB = AC, DE ∥ BC, BC = 2DE, BC = 8, AD = 5.2, △ABC ∼ △ADE, AD = AE, G אמצע DE, DG = 2.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 9.6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -2,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2,
+       "y": 4.8,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 0,
+       "y": 4.8,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "A",
+       "G"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△ADE = 9.6"
+   },
+   "solution": [
+    {
+     "text": "AD = AE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DG = GE",
+     "reason": "midpoint_def",
+     "refs": []
+    },
+    {
+     "text": "AG ⊥ DE",
+     "reason": "iso_median",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "∢AGD = 90°",
+     "reason": "perp_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "AG² + DG² = AD²",
+     "reason": "pythagoras",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "AD = 5.2",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DG = 2",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DG + GE = DE",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "S△ADE = DE*AG/2",
+     "reason": "tri_area",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "S△ADE = 9.6",
+     "reason": "algebra",
+     "refs": [
+      2,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  }
+ ]
+}

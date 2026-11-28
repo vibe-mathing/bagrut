@@ -1,0 +1,384 @@
+{
+  "level": 3,
+  "code": "035172",
+  "curriculum": "new",
+  "year": 2025,
+  "moed": 1,
+  "number": "4",
+  "page": 3,
+  "title": "היקף ושטח של עיגול",
+  "type": "גאומטריה",
+  "hasKey": false,
+  "intro": "עיגול שמרכזו $O$ וקוטרו $AB = 30$ ס\"מ. עיגול שני שמרכזו $P$ (ו-$C$ על המעגל שלו), ששטחו $441π$ סמ\"ר. (שמות הנקודות שלנו.)",
+  "figure": {
+    "drawing": {
+      "pts": [
+        {
+          "id": "A",
+          "x": -15,
+          "y": 0,
+          "c": null
+        },
+        {
+          "id": "O",
+          "x": 0,
+          "y": 0,
+          "c": null
+        },
+        {
+          "id": "B",
+          "x": 15,
+          "y": 0,
+          "c": null
+        },
+        {
+          "id": "P",
+          "x": 45,
+          "y": 0,
+          "c": null
+        },
+        {
+          "id": "C",
+          "x": 66,
+          "y": 0,
+          "c": null
+        }
+      ],
+      "segs": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "P",
+          "C"
+        ]
+      ],
+      "circs": [
+        {
+          "o": "O",
+          "r": "A"
+        },
+        {
+          "o": "P",
+          "r": "C"
+        }
+      ]
+    }
+  },
+  "parts": [
+    {
+      "label": "א",
+      "stage": "L10",
+      "ask": "מצאו את היקף העיגול שמרכזו $O$.",
+      "answer": "$30π ≈ 94.25$ ס\"מ",
+      "explain": "הרדיוס הוא חצי מהקוטר, $15$, וההיקף $2π·15 = 30π ≈ 94.25$.",
+      "editor": {
+        "text": "AB קוטר במעגל שמרכזו O. נתון: AB = 30.",
+        "drawing": {
+          "pts": [
+            {
+              "id": "A",
+              "x": -15,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "O",
+              "x": 0,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "B",
+              "x": 15,
+              "y": 0,
+              "c": null
+            }
+          ],
+          "segs": [
+            [
+              "A",
+              "B"
+            ]
+          ],
+          "circs": [
+            {
+              "o": "O",
+              "r": "A"
+            }
+          ]
+        },
+        "goal": "2π*OA = 30π"
+      },
+      "solution": [
+        {
+          "text": "AB = 30",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "AO + OB = AB",
+          "reason": "segment_add",
+          "refs": []
+        },
+        {
+          "text": "OA = OB",
+          "reason": "radii",
+          "refs": []
+        },
+        {
+          "text": "OA = 15",
+          "reason": "algebra",
+          "refs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "text": "2π*OA = 30π",
+          "reason": "algebra",
+          "refs": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ב",
+      "stage": "L10",
+      "ask": "מצאו את שטח העיגול שמרכזו $O$.",
+      "answer": "$225π ≈ 706.86$ סמ\"ר",
+      "explain": "השטח הוא $π·15^2 = 225π ≈ 706.86$.",
+      "editor": {
+        "text": "AB קוטר במעגל שמרכזו O. נתון: AB = 30.",
+        "drawing": {
+          "pts": [
+            {
+              "id": "A",
+              "x": -15,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "O",
+              "x": 0,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "B",
+              "x": 15,
+              "y": 0,
+              "c": null
+            }
+          ],
+          "segs": [
+            [
+              "A",
+              "B"
+            ]
+          ],
+          "circs": [
+            {
+              "o": "O",
+              "r": "A"
+            }
+          ]
+        },
+        "goal": "π*OA² = 225π"
+      },
+      "solution": [
+        {
+          "text": "AB = 30",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "AO + OB = AB",
+          "reason": "segment_add",
+          "refs": []
+        },
+        {
+          "text": "OA = OB",
+          "reason": "radii",
+          "refs": []
+        },
+        {
+          "text": "OA = 15",
+          "reason": "algebra",
+          "refs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "text": "π*OA² = 225π",
+          "reason": "algebra",
+          "refs": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ג",
+      "stage": "L10",
+      "ask": "מצאו את רדיוס העיגול השני.",
+      "answer": "21 ס\"מ",
+      "explain": "$π·PC^2 = 441π$, ולכן $PC^2 = 441$ ו-$PC = 21$.",
+      "editor": {
+        "text": "הנקודה C על המעגל שמרכזו P. נתון: π*PC² = 441π.",
+        "drawing": {
+          "pts": [
+            {
+              "id": "P",
+              "x": 45,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "C",
+              "x": 66,
+              "y": 0,
+              "c": null
+            }
+          ],
+          "segs": [
+            [
+              "P",
+              "C"
+            ]
+          ],
+          "circs": [
+            {
+              "o": "P",
+              "r": "C"
+            }
+          ]
+        },
+        "goal": "PC = 21"
+      },
+      "solution": [
+        {
+          "text": "π*PC² = 441π",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "PC = 21",
+          "reason": "algebra",
+          "refs": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ד",
+      "stage": "L10",
+      "ask": "בכמה אחוזים היקף העיגול השני גדול מהיקף העיגול שמרכזו $O$?",
+      "answer": "ב-40%",
+      "explain": "ההיקפים הם $2π·21 = 42π$ ו-$30π$. ההפרש $12π$ הוא $\\frac{12}{30} = 40\\%$ מ-$30π$.",
+      "editor": {
+        "text": "AB קוטר במעגל שמרכזו O, והנקודה C על המעגל שמרכזו P. נתון: AB = 30, PC = 21.",
+        "drawing": {
+          "pts": [
+            {
+              "id": "A",
+              "x": -15,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "O",
+              "x": 0,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "B",
+              "x": 15,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "P",
+              "x": 45,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "C",
+              "x": 66,
+              "y": 0,
+              "c": null
+            }
+          ],
+          "segs": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "P",
+              "C"
+            ]
+          ],
+          "circs": [
+            {
+              "o": "O",
+              "r": "A"
+            },
+            {
+              "o": "P",
+              "r": "C"
+            }
+          ]
+        },
+        "goal": "2π*PC − 2π*OA = 0.4*2π*OA"
+      },
+      "solution": [
+        {
+          "text": "AB = 30",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "AO + OB = AB",
+          "reason": "segment_add",
+          "refs": []
+        },
+        {
+          "text": "OA = OB",
+          "reason": "radii",
+          "refs": []
+        },
+        {
+          "text": "OA = 15",
+          "reason": "algebra",
+          "refs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "text": "PC = 21",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "2π*PC − 2π*OA = 0.4*2π*OA",
+          "reason": "algebra",
+          "refs": [
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  ]
+}

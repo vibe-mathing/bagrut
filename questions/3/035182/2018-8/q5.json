@@ -1,0 +1,436 @@
+{
+ "level": 3,
+ "code": "035182",
+ "curriculum": "old",
+ "year": 2018,
+ "moed": 8,
+ "number": "5",
+ "page": 12,
+ "title": "תיכון לניצב במשולש ישר זווית",
+ "type": "טריגונומטריה",
+ "intro": "במשולש ישר הזווית $ABC$ ($∢ABC = 90°$) נתון $AB = 4$ ו-$AC = \\sqrt{52}$. מסעיף ב: הנקודה $D$ היא אמצע הצלע $BC$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": -6,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": -3,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "A",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L08",
+   "ask": "חשבו את אורך הצלע $BC$.",
+   "answer": "$BC = 6$",
+   "explain": "לפי משפט פיתגורס במשולש ישר הזווית $ABC$: $BC = \\sqrt{52 − 4^2} = \\sqrt{36} = 6$.",
+   "editor": {
+    "text": "במשולש ABC, נתון: ∢ABC = 90°, AB = 4, AC = √52.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": -6,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BC = 6"
+   },
+   "solution": [
+    {
+     "text": "∢ABC = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BA² + BC² = AC²",
+     "reason": "pythagoras",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = √52",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 6",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L01",
+   "ask": "$D$ אמצע הצלע $BC$. מהו אורך הקטע $BD$?",
+   "answer": "$BD = 3$",
+   "explain": "$D$ אמצע $BC$, ולכן $BD = \\frac{BC}{2} = 3$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. נתון: ∢ABC = 90°, AB = 4, AC = √52, BC = 6, D אמצע BC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": -6,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": -3,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BD = 3"
+   },
+   "solution": [
+    {
+     "text": "BD = DC",
+     "reason": "midpoint_def",
+     "refs": []
+    },
+    {
+     "text": "BD + DC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BC = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 3",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "חשבו את גודל הזווית $BAD$.",
+   "answer": "$∢BAD ≈ 36.87°$",
+   "explain": "במשולש ישר הזווית $ABD$: $\\tan∢BAD = \\frac{BD}{AB} = \\frac{3}{4}$, ולכן $∢BAD ≈ 36.87°$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. נתון: ∢ABC = 90°, AB = 4, AC = √52, BC = 6, D אמצע BC, BD = 3.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": -6,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": -3,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢BAD = 36.87°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ABC = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢BAD = BD/AB",
+     "reason": "tan_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BD = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAD = 36.87°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "חשבו את גודל הזווית $DAC$.",
+   "answer": "$∢DAC ≈ 19.44°$",
+   "explain": "$\\tan∢BAC = \\frac{BC}{AB} = \\frac{6}{4}$, ולכן $∢BAC ≈ 56.31°$. מכאן $∢DAC = ∢BAC − ∢BAD ≈ 56.31° − 36.87° = 19.44°$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע BC. נתון: ∢ABC = 90°, AB = 4, AC = √52, BC = 6, D אמצע BC, BD = 3.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": -6,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": -3,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢DAC = 19.44°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ABC = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢BAD = BD/AB",
+     "reason": "tan_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BD = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢BAC = BC/AB",
+     "reason": "tan_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAD + ∢DAC = ∢BAC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢DAC = 19.44°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  }
+ ]
+}

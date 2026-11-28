@@ -1,0 +1,586 @@
+{
+ "level": 3,
+ "code": "035381",
+ "curriculum": "old",
+ "year": 2026,
+ "moed": 8,
+ "number": "4",
+ "page": 3,
+ "title": "ריבוע וקטע מקודקוד לאמצע צלע",
+ "type": "טריגונומטריה",
+ "intro": "אורך הצלע של הריבוע $ABCD$ הוא 18, והנקודה $N$ היא אמצע הצלע $AD$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 18,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 18,
+     "y": 18,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 18,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "N",
+     "x": 9,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 18,
+     "y": 11,
+     "c": null
+    },
+    {
+     "id": "H",
+     "x": 14.5,
+     "y": 11,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "C",
+     "N"
+    ],
+    [
+     "H",
+     "F"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "חשבו את גודל הזווית $NCD$.",
+   "answer": "$∢NCD ≈ 26.57°$",
+   "explain": "זוויות הריבוע ישרות, ולכן המשולש $NDC$ ישר זווית, עם $ND = 9$ ו-$CD = 18$. לכן $\\tan∢NCD = \\frac{9}{18} = 0.5$, ו-$∢NCD ≈ 26.57°$.",
+   "editor": {
+    "text": "ABCD ריבוע. N אמצע AD. נתון: AB = 18.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 18,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 18,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "N",
+       "x": 9,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "C",
+       "N"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢NCD = 26.57°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CDA = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢NCD = ND/CD",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AN = ND",
+     "reason": "midpoint_def",
+     "refs": []
+    },
+    {
+     "text": "AN + ND = AD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "CD = AB",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "DA = AB",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = 18",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢NCD = 26.57°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "הנקודה $F$ על הצלע $CD$ והנקודה $H$ על הקטע $CN$, כך ש-$HF ⊥ CD$ ו-$CF = 7$. מצאו את אורך הקטע $CH$.",
+   "answer": "$CH ≈ 7.826$",
+   "explain": "במשולש ישר הזווית $HFC$: $\\cos∢HCF = \\frac{CF}{CH}$, ו-$∢HCF = ∢NCD$. לכן $CH = \\frac{7}{\\cos∢NCD} ≈ 7.826$.",
+   "editor": {
+    "text": "ABCD ריבוע. N אמצע AD. הנקודה F על הצלע CD, והנקודה H על הקטע CN. נתון: AB = 18, HF ⊥ CD, CF = 7.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 18,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 18,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "N",
+       "x": 9,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 18,
+       "y": 11,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 14.5,
+       "y": 11,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "C",
+       "N"
+      ],
+      [
+       "H",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "CH = 7.826",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CDA = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢NCD = ND/CD",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AN = ND",
+     "reason": "midpoint_def",
+     "refs": []
+    },
+    {
+     "text": "AN + ND = AD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "CD = AB",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "DA = AB",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = 18",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "HF ⊥ CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢HFC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "cos∢HCF = CF/CH",
+     "reason": "cos_def",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "CF = 7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CH = 7.826",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "מצאו את אורך הקטע $NH$.",
+   "answer": "$NH ≈ 12.298$",
+   "explain": "לפי משפט פיתגורס במשולש $NDC$: $CN = \\sqrt{9^2 + 18^2} = \\sqrt{405} ≈ 20.125$. לכן $NH = CN − CH ≈ 20.125 − 7.826 ≈ 12.298$.",
+   "editor": {
+    "text": "ABCD ריבוע. N אמצע AD. הנקודה F על הצלע CD, והנקודה H על הקטע CN. נתון: AB = 18, HF ⊥ CD, CF = 7.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 18,
+       "y": 18,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 18,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "N",
+       "x": 9,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 18,
+       "y": 11,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 14.5,
+       "y": 11,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "C",
+       "N"
+      ],
+      [
+       "H",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "NH = 12.298",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CDA = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢NCD = ND/CD",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AN = ND",
+     "reason": "midpoint_def",
+     "refs": []
+    },
+    {
+     "text": "AN + ND = AD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "CD = AB",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "DA = AB",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = 18",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "HF ⊥ CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢HFC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "cos∢HCF = CF/CH",
+     "reason": "cos_def",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "CF = 7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CN² = ND² + CD²",
+     "reason": "pythagoras",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "CH + HN = CN",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "NH = 12.298",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  }
+ ]
+}

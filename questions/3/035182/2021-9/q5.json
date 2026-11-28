@@ -1,0 +1,394 @@
+{
+ "level": 3,
+ "code": "035182",
+ "curriculum": "old",
+ "year": 2021,
+ "moed": 9,
+ "number": "5",
+ "page": 4,
+ "title": "מגלשה וסולם",
+ "type": "טריגונומטריה",
+ "hasKey": false,
+ "intro": "בגן שעשועים יש מגלשה $AC$ שאורכה 9 מ' וסולם $AD$. הנקודות $D$, $B$ ו-$C$ על הקרקע, ו-$AB$ הוא הגובה, שאורכו 4 מ' והוא מאונך לקרקע. בסעיף ב נתון גם $∢ADB = 70°$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 4,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 8.062257748,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": -1.455880937,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "A",
+     "D"
+    ],
+    [
+     "D",
+     "C"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "חשבו את $∢ACB$.",
+   "answer": "$∢ACB ≈ 26.39°$",
+   "explain": "במשולש ישר הזווית $ABC$: $\\sin∢ACB = \\frac{AB}{AC} = \\frac{4}{9}$, ולכן $∢ACB ≈ 26.39°$.",
+   "editor": {
+    "text": "הנקודה B על הקטע DC, ו-AB ⊥ DC. נתון: AB = 4, AC = 9. חשבו את זווית ACB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.062257748,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -1.455880937,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "D",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢ACB = 26.39°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AB ⊥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sin∢ACB = AB/AC",
+     "reason": "sin_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "AC = 9",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACB = 26.39°",
+     "reason": "algebra",
+     "refs": [
+      4,
+      2,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב(1)",
+   "stage": "L11",
+   "ask": "נתון $∢ADB = 70°$. חשבו את אורך הקטע $DB$.",
+   "answer": "$DB ≈ 1.46$ מ'",
+   "explain": "במשולש ישר הזווית $ABD$: $\\tan 70° = \\frac{AB}{DB}$, ולכן $DB = \\frac{4}{\\tan 70°} ≈ 1.46$.",
+   "editor": {
+    "text": "הנקודה B על הקטע DC, ו-AB ⊥ DC. נתון: AB = 4, AC = 9, ∢ADB = 70°. מצאו את אורך DB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.062257748,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -1.455880937,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "D",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DB = 1.46",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AB ⊥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢ADB = AB/DB",
+     "reason": "tan_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "∢ADB = 70°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DB = 1.46",
+     "reason": "algebra",
+     "refs": [
+      2,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב(2)",
+   "stage": "L11",
+   "ask": "חשבו את אורך הקטע $DC$, המרחק מתחתית הסולם לקצה המגלשה.",
+   "answer": "$DC ≈ 9.52$ מ'",
+   "explain": "לפי משפט פיתגורס במשולש $ABC$: $BC = \\sqrt{9^2 - 4^2} = \\sqrt{65} ≈ 8.06$. לכן $DC = DB + BC ≈ 1.46 + 8.06 = 9.52$.",
+   "editor": {
+    "text": "הנקודה B על הקטע DC, ו-AB ⊥ DC. נתון: AB = 4, AC = 9, ∢ADB = 70°. מצאו את אורך DC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.062257748,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -1.455880937,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "D",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DC = 9.52",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AB ⊥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢ADB = AB/DB",
+     "reason": "tan_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "∢ADB = 70°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BA² + BC² = AC²",
+     "reason": "pythagoras",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "AC = 9",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DB + BC = DC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "DC = 9.52",
+     "reason": "algebra",
+     "refs": [
+      2,
+      4,
+      5,
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  }
+ ]
+}

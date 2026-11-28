@@ -1,0 +1,563 @@
+{
+ "level": 3,
+ "code": "035381",
+ "curriculum": "old",
+ "year": 2023,
+ "moed": 1,
+ "number": "4",
+ "page": 10,
+ "title": "ריבוע וקטע לאמצע צלע",
+ "type": "טריגונומטריה",
+ "hasKey": true,
+ "intro": "$ABCD$ ריבוע שאורך צלעו 13, ו-$N$ אמצע הצלע $AD$. מסעיף ב: הנקודה $F$ על הצלע $CD$, הנקודה $H$ על הקטע $CN$, $HF ⊥ CD$ ו-$CF = 5$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 13,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 13,
+     "y": 13,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 13,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "N",
+     "x": 6.5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 13,
+     "y": 8,
+     "c": null
+    },
+    {
+     "id": "H",
+     "x": 10.5,
+     "y": 8,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "C",
+     "N"
+    ],
+    [
+     "H",
+     "F"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "חשבו את $∢NCD$.",
+   "answer": "$∢NCD ≈ 26.57°$",
+   "explain": "$ND = \\frac{13}{2} = 6.5$ ו-$∢CDN = 90°$. במשולש ישר הזווית $CDN$: $\\tan∢NCD = \\frac{ND}{CD} = \\frac{6.5}{13} = 0.5$, ולכן $∢NCD ≈ 26.57°$.",
+   "editor": {
+    "text": "ABCD ריבוע. N אמצע AD. נתון: AD = 13. חשבו את זווית NCD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 13,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 13,
+       "y": 13,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 13,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "N",
+       "x": 6.5,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "C",
+       "N"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢NCD = 26.57°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CDA = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢NCD = ND/CD",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "CD = DA",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AN = ND",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AN + ND = AD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AD = 13",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢NCD = 26.57°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "מצאו את אורך הקטע $CH$.",
+   "answer": "$CH ≈ 5.59$",
+   "explain": "במשולש ישר הזווית $HFC$ הזווית $∢HCF$ היא $∢NCD ≈ 26.57°$, ולכן $CH = \\frac{CF}{\\cos∢NCD} = \\frac{5}{\\cos 26.57°} ≈ 5.59$.",
+   "editor": {
+    "text": "ABCD ריבוע. N אמצע AD. הנקודה F על הצלע CD, והנקודה H על הקטע CN. נתון: AD = 13, HF ⊥ CD, CF = 5. מצאו את אורך CH.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 13,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 13,
+       "y": 13,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 13,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "N",
+       "x": 6.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 13,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 10.5,
+       "y": 8,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "C",
+       "N"
+      ],
+      [
+       "H",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "CH = 5.59",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CDA = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢NCD = ND/CD",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "CD = DA",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AN = ND",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AN + ND = AD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AD = 13",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "HF ⊥ CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢HFC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "cos∢HCF = CF/CH",
+     "reason": "cos_def",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "CF = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CH = 5.59",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "מצאו את אורך הקטע $NH$.",
+   "answer": "$NH ≈ 8.94$",
+   "explain": "לפי משפט פיתגורס במשולש $CDN$: $CN = \\sqrt{13^2 + 6.5^2} ≈ 14.53$. לכן $NH = CN - CH ≈ 14.53 - 5.59 = 8.94$.",
+   "editor": {
+    "text": "ABCD ריבוע. N אמצע AD. הנקודה F על הצלע CD, והנקודה H על הקטע CN. נתון: AD = 13, HF ⊥ CD, CF = 5. מצאו את אורך NH.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 13,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 13,
+       "y": 13,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 13,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "N",
+       "x": 6.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 13,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 10.5,
+       "y": 8,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "C",
+       "N"
+      ],
+      [
+       "H",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "NH = 8.94",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CDA = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢NCD = ND/CD",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "CD = DA",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AN = ND",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AN + ND = AD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AD = 13",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "HF ⊥ CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢HFC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "cos∢HCF = CF/CH",
+     "reason": "cos_def",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "CF = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DN² + DC² = NC²",
+     "reason": "pythagoras",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "CH + HN = CN",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "NH = 8.94",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      10,
+      11,
+      12,
+      13
+     ]
+    }
+   ]
+  }
+ ]
+}

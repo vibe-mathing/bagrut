@@ -1,0 +1,564 @@
+{
+ "level": 3,
+ "code": "035182",
+ "curriculum": "old",
+ "year": 2022,
+ "moed": 6,
+ "number": "5",
+ "page": 12,
+ "title": "אלכסון במלבן",
+ "type": "טריגונומטריה",
+ "hasKey": true,
+ "intro": "במלבן $ABCD$ אורך האלכסון $BD$ הוא 17 ס\"מ, ו-$∢BDC = 28°$. (בסעיף ד נקודת המפגש של האלכסונים מסומנת בשרטוט שלנו ב-$M$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 7.981016567,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 15.010109079,
+     "y": 7.981016567,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 15.010109079,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "M",
+     "x": 7.505054539,
+     "y": 3.990508284,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "מצאו את אורך הצלע $BC$.",
+   "answer": "$BC ≈ 7.981$ ס\"מ",
+   "explain": "במשולש ישר הזווית $BCD$: $\\sin 28° = \\frac{BC}{BD}$, ולכן $BC = 17\\sin 28° ≈ 7.981$.",
+   "editor": {
+    "text": "ABCD מלבן. נתון: BD = 17, ∢BDC = 28°. מצאו את אורך BC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 7.981016567,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15.010109079,
+       "y": 7.981016567,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 15.010109079,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BC = 7.981",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sin∢BDC = BC/BD",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "BD = 17",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BDC = 28°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 7.981",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "מצאו את אורך הצלע $DC$.",
+   "answer": "$DC ≈ 15.01$ ס\"מ",
+   "explain": "במשולש ישר הזווית $BCD$: $\\cos 28° = \\frac{DC}{BD}$, ולכן $DC = 17\\cos 28° ≈ 15.01$.",
+   "editor": {
+    "text": "ABCD מלבן. נתון: BD = 17, ∢BDC = 28°. מצאו את אורך DC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 7.981016567,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15.010109079,
+       "y": 7.981016567,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 15.010109079,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DC = 15.01",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "cos∢BDC = DC/BD",
+     "reason": "cos_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "BD = 17",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BDC = 28°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DC = 15.01",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "מצאו את היקף המלבן.",
+   "answer": "$≈ 45.982$ ס\"מ",
+   "explain": "הצלעות הנגדיות במלבן שוות, ולכן ההיקף הוא $2(BC + DC) = 34(\\sin 28° + \\cos 28°) ≈ 45.982$.",
+   "editor": {
+    "text": "ABCD מלבן. נתון: BD = 17, ∢BDC = 28°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 7.981016567,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15.010109079,
+       "y": 7.981016567,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 15.010109079,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB + BC + CD + DA = 45.982",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sin∢BDC = BC/BD",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "cos∢BDC = DC/BD",
+     "reason": "cos_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "BD = 17",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BDC = 28°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = DC",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AD = BC",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB + BC + CD + DA = 45.982",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L06",
+   "ask": "מצאו את הזווית הקהה שבין אלכסוני המלבן.",
+   "answer": "$124°$",
+   "explain": "אלכסוני המלבן שווים וחוצים זה את זה, ולכן $MD = MC$ והמשולש $MDC$ שווה שוקיים: $∢MCD = ∢MDC = 28°$. מכאן $∢DMC = 180° - 2·28° = 124°$.",
+   "editor": {
+    "text": "ABCD מלבן. הקטעים AC ו-BD נחתכים בנקודה M. נתון: BD = 17, ∢BDC = 28°. חשבו את זווית DMC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 7.981016567,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 15.010109079,
+       "y": 7.981016567,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 15.010109079,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 7.505054539,
+       "y": 3.990508284,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢DMC = 124°"
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = BD",
+     "reason": "rect_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AM = MC",
+     "reason": "para_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BM = MD",
+     "reason": "para_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AM + MC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BM + MD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "MD = MC",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "text": "∢MDC = ∢MCD",
+     "reason": "iso_base",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "∢MDC + ∢MCD + ∢DMC = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢BDC = 28°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DMC = 124°",
+     "reason": "algebra",
+     "refs": [
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  }
+ ]
+}

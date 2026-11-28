@@ -1,0 +1,579 @@
+{
+ "level": 3,
+ "code": "035381",
+ "curriculum": "old",
+ "year": 2021,
+ "moed": 9,
+ "number": "4",
+ "page": 3,
+ "title": "ריבוע ונקודה על צלע",
+ "type": "טריגונומטריה",
+ "hasKey": false,
+ "intro": "$ABCD$ ריבוע שאורך צלעו 12 ס\"מ. הנקודה $F$ על הצלע $DC$, ו-$FC = 5$ ס\"מ. בשרטוט מסורטטים הקטעים $BD$ ו-$BF$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 12,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 12,
+     "y": 12,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 12,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 7,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "B",
+     "F"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L08",
+   "ask": "מצאו את אורך אלכסון הריבוע.",
+   "answer": "$BD = 12\\sqrt{2} ≈ 16.97$ ס\"מ",
+   "explain": "זוויות הריבוע ישרות וצלעותיו שוות, ולכן לפי משפט פיתגורס במשולש $BCD$: $BD^2 = 12^2 + 12^2 = 288$, כלומר $BD = 12\\sqrt{2} ≈ 16.97$.",
+   "editor": {
+    "text": "ABCD ריבוע. נתון: BC = 12. מצאו את אורך BD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 12,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BD = 12√2"
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = CD",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "CB² + CD² = BD²",
+     "reason": "pythagoras",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "BD = 12√2",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "מצאו את $∢BFC$.",
+   "answer": "$∢BFC ≈ 67.38°$",
+   "explain": "במשולש ישר הזווית $BCF$: $\\tan∢BFC = \\frac{BC}{FC} = \\frac{12}{5}$, ולכן $∢BFC ≈ 67.38°$.",
+   "editor": {
+    "text": "ABCD ריבוע. הנקודה F על הצלע DC. נתון: BC = 12, FC = 5. חשבו את זווית BFC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 12,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 7,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "B",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢BFC = 67.38°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "FC = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢BFC = BC/FC",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢BFC = 67.38°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "מצאו את זוויות המשולש $BFD$.",
+   "answer": "$∢BDF = 45°$, $∢BFD ≈ 112.62°$, $∢DBF ≈ 22.38°$",
+   "explain": "אלכסון הריבוע חוצה את הזווית הישרה, ולכן $∢BDF = 45°$. $∢BFD$ צמודה ל-$∢BFC$, ולכן $∢BFD ≈ 180° - 67.38° = 112.62°$. מסכום הזוויות במשולש: $∢DBF ≈ 180° - 45° - 112.62° = 22.38°$.",
+   "editor": {
+    "text": "ABCD ריבוע. הנקודה F על הצלע DC. נתון: BC = 12, FC = 5. חשבו את זווית DBF.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 12,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 7,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "B",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢DBF = 22.38°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "FC = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢BFC = BC/FC",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢CDA = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢CDB = ∢BDA",
+     "reason": "rhombus_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢CDB + ∢BDA = ∢CDA",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢BFC + ∢BFD = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢BDF + ∢DFB + ∢FBD = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢DBF = 22.38°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L06",
+   "ask": "מצאו את שטח המשולש $BFD$.",
+   "answer": "$42$ סמ\"ר",
+   "explain": "$DF = DC - FC = 12 - 5 = 7$, ו-$BC$ מאונך לישר $DF$, ולכן הוא הגובה לצלע $DF$: $S_{△BFD} = \\frac{DF·BC}{2} = \\frac{7·12}{2} = 42$.",
+   "editor": {
+    "text": "ABCD ריבוע. הנקודה F על הצלע DC. נתון: BC = 12, FC = 5.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 12,
+       "y": 12,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 7,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "B",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△BFD = 42"
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BC = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "FC = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = CD",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "DF + FC = DC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BC ⊥ DC",
+     "reason": "perp_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "S△BFD = DF*BC/2",
+     "reason": "tri_area",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "S△BFD = 42",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      8
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,520 @@
+{
+ "level": 3,
+ "code": "035172",
+ "curriculum": "new",
+ "year": 2025,
+ "moed": 6,
+ "number": "3",
+ "page": 3,
+ "title": "ריבוע: צלע, אלכסון והגדלה באחוזים",
+ "type": "גאומטריה",
+ "hasKey": true,
+ "intro": "ריבוע $ABCD$ ששטחו 1,225 מ\"ר. מגדילים כל צלע ב-20%, ומתקבל הריבוע $AEFG$ ($B$ על $AE$, ו-$D$ על $AG$). (שמות הנקודות שלנו.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 35,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 35,
+     "y": 35,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 35,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 42,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 42,
+     "y": 42,
+     "c": null
+    },
+    {
+     "id": "G",
+     "x": 0,
+     "y": 42,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "E"
+    ],
+    [
+     "E",
+     "F"
+    ],
+    [
+     "F",
+     "G"
+    ],
+    [
+     "G",
+     "A"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L06",
+   "ask": "מצאו את אורך צלע הריבוע $ABCD$.",
+   "answer": "35 מ'",
+   "explain": "שטח ריבוע הוא ריבוע הצלע: $AB^2 = 1225$, ולכן $AB = 35$.",
+   "editor": {
+    "text": "ABCD ריבוע. נתון: S□ABCD = 1225.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 35,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 35,
+       "y": 35,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 35,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB = 35"
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□ABCD = AB²",
+     "reason": "quad_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "S□ABCD = 1225",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 35",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L08",
+   "ask": "מצאו את אורך האלכסון $AC$.",
+   "answer": "כ-49.5 מ'",
+   "explain": "במשולש ישר הזווית $ABC$ לפי משפט פיתגורס: $AC^2 = 35^2 + 35^2 = 2450$, ולכן $AC = 35\\sqrt{2} ≈ 49.5$.",
+   "editor": {
+    "text": "ABCD ריבוע. נתון: AB = 35.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 35,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 35,
+       "y": 35,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 35,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AC = 49.5",
+    "rounding": {
+     "min": 1
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 90°",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = BC",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AC² = AB² + BC²",
+     "reason": "pythagoras",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AB = 35",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 49.5",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L06",
+   "ask": "מצאו את אורך הצלע של הריבוע החדש $AEFG$.",
+   "answer": "42 מ'",
+   "explain": "$AE = 1.2·35 = 42$.",
+   "editor": {
+    "text": "ABCD ריבוע. AEFG ריבוע. הנקודה B על הקטע AE, והנקודה D על הקטע AG. נתון: AB = 35, AE = 1.2AB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 35,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 35,
+       "y": 35,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 35,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 42,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 42,
+       "y": 42,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 0,
+       "y": 42,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "G"
+      ],
+      [
+       "G",
+       "A"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AE = 42"
+   },
+   "solution": [
+    {
+     "text": "AB = 35",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = 1.2AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = 42",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L06",
+   "ask": "בכמה אחוזים שטח הריבוע החדש גדול משטח הריבוע המקורי?",
+   "answer": "ב-44%",
+   "explain": "השטחים הם $42^2 = 1764$ ו-$35^2 = 1225$, והיחס ביניהם $1.44 = 1.2^2$. לכן השטח גדל ב-44%.",
+   "editor": {
+    "text": "ABCD ריבוע. AEFG ריבוע. הנקודה B על הקטע AE, והנקודה D על הקטע AG. נתון: AB = 35, AE = 42.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 35,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 35,
+       "y": 35,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 35,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 42,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 42,
+       "y": 42,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 0,
+       "y": 42,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "G"
+      ],
+      [
+       "G",
+       "A"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S□AEFG = 1.44S□ABCD"
+   },
+   "solution": [
+    {
+     "text": "ABCD ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AEFG ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□ABCD = AB²",
+     "reason": "quad_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "S□AEFG = AE²",
+     "reason": "quad_area",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AB = 35",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = 42",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□AEFG = 1.44S□ABCD",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  }
+ ]
+}

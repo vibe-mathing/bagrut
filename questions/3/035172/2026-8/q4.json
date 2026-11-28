@@ -1,0 +1,530 @@
+{
+ "level": 3,
+ "code": "035172",
+ "curriculum": "new",
+ "year": 2026,
+ "moed": 8,
+ "number": "4",
+ "page": 3,
+ "title": "מלבן וריבוע בפינתו",
+ "type": "גאומטריה",
+ "hasKey": true,
+ "intro": "מלבן $ABCD$ שצלעותיו $AB = 10$ מ' ו-$BC = 8$ מ'. בפינה $C$ שלו ריבוע $CEFG$ ($E$ על $CD$, ו-$G$ על $CB$), ששטחו 45% משטח המלבן. מקיפים את הריבוע בגדר, ומטר גדר עולה 280 ₪. (השמות $E$, $F$ ו-$G$ שלנו.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 10,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 10,
+     "y": 8,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 8,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 4,
+     "y": 8,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 4,
+     "y": 2,
+     "c": null
+    },
+    {
+     "id": "G",
+     "x": 10,
+     "y": 2,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "E",
+     "F"
+    ],
+    [
+     "F",
+     "G"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L06",
+   "ask": "מצאו את שטח המלבן.",
+   "answer": "80 מ\"ר",
+   "explain": "$10·8 = 80$.",
+   "editor": {
+    "text": "ABCD מלבן. נתון: AB = 10, BC = 8.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 10,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 8,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S□ABCD = 80"
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□ABCD = AB*BC",
+     "reason": "quad_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□ABCD = 80",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב(1)",
+   "stage": "L06",
+   "ask": "מצאו את שטח הריבוע.",
+   "answer": "36 מ\"ר",
+   "explain": "$0.45·80 = 36$.",
+   "editor": {
+    "text": "ABCD מלבן. CEFG ריבוע. הנקודה E על הקטע CD, והנקודה G על הקטע CB. נתון: S□ABCD = 80 ו-S□CEFG = 0.45S□ABCD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 10,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 4,
+       "y": 2,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 10,
+       "y": 2,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "G"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S□CEFG = 36"
+   },
+   "solution": [
+    {
+     "text": "S□ABCD = 80",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□CEFG = 0.45S□ABCD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□CEFG = 36",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב(2)",
+   "stage": "L06",
+   "ask": "מצאו את אורך צלע הריבוע.",
+   "answer": "6 מ'",
+   "explain": "שטח ריבוע הוא ריבוע הצלע: $CE^2 = 36$, ולכן $CE = 6$.",
+   "editor": {
+    "text": "ABCD מלבן. CEFG ריבוע. הנקודה E על הקטע CD, והנקודה G על הקטע CB. נתון: S□CEFG = 36.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 10,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 4,
+       "y": 2,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 10,
+       "y": 2,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "G"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "CE = 6"
+   },
+   "solution": [
+    {
+     "text": "CEFG ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□CEFG = CE²",
+     "reason": "quad_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "S□CEFG = 36",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CE = 6",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L06",
+   "ask": "האם 6,000 ₪ יספיקו לגדר? נמקו.",
+   "answer": "לא",
+   "explain": "היקף הריבוע $4·6 = 24$ מ', והגדר עולה $24·280 = 6720$ ₪, יותר מ-6,000 ₪.",
+   "editor": {
+    "text": "ABCD מלבן. CEFG ריבוע. הנקודה E על הקטע CD, והנקודה G על הקטע CB. נתון: CE = 6.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 10,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 4,
+       "y": 2,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 10,
+       "y": 2,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "G"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "280*CE + 280*EF + 280*FG + 280*GC > 6000"
+   },
+   "solution": [
+    {
+     "text": "CEFG ריבוע",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EF = CE",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "FG = CE",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "GC = CE",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "CE = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "280*CE + 280*EF + 280*FG + 280*GC = 6720",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "text": "280*CE + 280*EF + 280*FG + 280*GC > 6000",
+     "reason": "algebra",
+     "refs": [
+      6
+     ]
+    }
+   ]
+  }
+ ]
+}

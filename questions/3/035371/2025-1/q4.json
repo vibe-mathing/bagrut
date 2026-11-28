@@ -1,0 +1,611 @@
+{
+ "level": 3,
+ "code": "035371",
+ "curriculum": "new",
+ "year": 2025,
+ "moed": 1,
+ "number": "4",
+ "page": 10,
+ "title": "טרפז ישר זווית",
+ "type": "טריגונומטריה",
+ "intro": "מתקן שעשועים בצורת טרפז ישר זווית $ABCD$ ($BC ∥ AD$, $∢BCD = 90°$), שהבסיס $AD$ שלו מונח על הקרקע. $BD$ קורת תמיכה, והחבל $BE$ מאונך לקרקע ($E$ על $AD$). נתון: $∢BAE = 37°$, $AB = 4$ מ'.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 3.19454204,
+     "y": 2.407260093,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 9.232347838,
+     "y": 2.407260093,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 9.232347838,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 3.19454204,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "B",
+     "E"
+    ],
+    [
+     "B",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "מצאו את אורך החבל $BE$.",
+   "answer": "$BE ≈ 2.407$ מ'",
+   "explain": "במשולש ישר הזווית $AEB$: $\\sin 37° = \\frac{BE}{4}$, ולכן $BE = 4\\sin 37° ≈ 2.407$.",
+   "editor": {
+    "text": "המרובע BCDA טרפז, והבסיסים שלו BC ו-DA. הנקודה E על הצלע AD. נתון: ∢BCD = 90°, BE ⊥ AD, ∢BAE = 37°, AB = 4.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3.19454204,
+       "y": 2.407260093,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 9.232347838,
+       "y": 2.407260093,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 9.232347838,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3.19454204,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BE = 2.407",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "BE ⊥ AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BEA = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAE = 37°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "sin∢BAE = BE/AB",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "BE = 2.407",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב(1)",
+   "stage": "L08",
+   "ask": "אורך הקורה $BD$ הוא 6.5 מ'. מצאו את אורך הקטע $ED$.",
+   "answer": "$ED ≈ 6.038$ מ'",
+   "explain": "לפי משפט פיתגורס במשולש ישר הזווית $BED$: $ED = \\sqrt{6.5^2 − BE^2} ≈ \\sqrt{42.25 − 5.795} ≈ 6.038$.",
+   "editor": {
+    "text": "המרובע BCDA טרפז, והבסיסים שלו BC ו-DA. הנקודה E על הצלע AD. נתון: ∢BCD = 90°, BE ⊥ AD, ∢BAE = 37°, AB = 4, BD = 6.5.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3.19454204,
+       "y": 2.407260093,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 9.232347838,
+       "y": 2.407260093,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 9.232347838,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3.19454204,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "ED = 6.038",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "BE ⊥ AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BEA = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAE = 37°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "sin∢BAE = BE/AB",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢BED = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BE² + ED² = BD²",
+     "reason": "pythagoras",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "BD = 6.5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ED = 6.038",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב(2)",
+   "stage": "L11",
+   "ask": "מצאו את אורך הצלע $AD$.",
+   "answer": "$AD ≈ 9.232$ מ'",
+   "explain": "במשולש $AEB$: $AE = 4\\cos 37° ≈ 3.195$. לכן $AD = AE + ED ≈ 3.195 + 6.038 = 9.232$.",
+   "editor": {
+    "text": "המרובע BCDA טרפז, והבסיסים שלו BC ו-DA. הנקודה E על הצלע AD. נתון: ∢BCD = 90°, BE ⊥ AD, ∢BAE = 37°, AB = 4, BD = 6.5.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3.19454204,
+       "y": 2.407260093,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 9.232347838,
+       "y": 2.407260093,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 9.232347838,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3.19454204,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AD = 9.232",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "BE ⊥ AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BEA = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAE = 37°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "sin∢BAE = BE/AB",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢BED = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BE² + ED² = BD²",
+     "reason": "pythagoras",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "BD = 6.5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "cos∢BAE = AE/AB",
+     "reason": "cos_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AE + ED = AD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AD = 9.232",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "לפי הדרישה, הזווית $BDE$ שבין הקורה לקרקע צריכה להיות גדולה מ-$20°$. האם המתקן עומד בדרישה? נמקו.",
+   "answer": "כן",
+   "explain": "במשולש ישר הזווית $BED$: $\\sin∢BDE = \\frac{BE}{BD} ≈ \\frac{2.407}{6.5} ≈ 0.370$, ולכן $∢BDE ≈ 21.7° > 20°$. המטרה כאן היא הטענה שמאחורי התשובה: $\\sin∢BDE > \\sin 20°$, וזה אומר $∢BDE > 20°$ כי שתי הזוויות חדות.",
+   "editor": {
+    "text": "המרובע BCDA טרפז, והבסיסים שלו BC ו-DA. הנקודה E על הצלע AD. נתון: ∢BCD = 90°, BE ⊥ AD, ∢BAE = 37°, AB = 4, BD = 6.5.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3.19454204,
+       "y": 2.407260093,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 9.232347838,
+       "y": 2.407260093,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 9.232347838,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3.19454204,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "sin∢BDE > sin20°"
+   },
+   "solution": [
+    {
+     "text": "BE ⊥ AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BEA = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAE = 37°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "sin∢BAE = BE/AB",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢BED = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sin∢BDE = BE/BD",
+     "reason": "sin_def",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "BD = 6.5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "sin∢BDE > sin20°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      7,
+      8
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,554 @@
+{
+ "level": 3,
+ "code": "035182",
+ "curriculum": "old",
+ "year": 2019,
+ "moed": 8,
+ "number": "4",
+ "page": 10,
+ "title": "גובה במעוין",
+ "type": "טריגונומטריה",
+ "intro": "במעוין $ABCD$ הקטע $AE$ הוא הגובה לצלע $DC$, והנקודה $E$ בין $D$ ל-$C$. נתון: $AE = 12.5$, והזווית החדה של המעוין היא $∢ADC = 42°$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 13.882656435,
+     "y": 12.5,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 32.563613309,
+     "y": 12.5,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 18.680956873,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 13.882656435,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "A",
+     "E"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "חשבו את אורך צלע המעוין.",
+   "answer": "$AD ≈ 18.68$",
+   "explain": "במשולש ישר הזווית $AED$: $\\sin 42° = \\frac{AE}{AD}$, ולכן $AD = \\frac{12.5}{\\sin 42°} ≈ 18.68$.",
+   "editor": {
+    "text": "ABCD מעוין. הנקודה E על הצלע DC. נתון: AE ⊥ DC, AE = 12.5, ∢ADC = 42°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 13.882656435,
+       "y": 12.5,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 32.563613309,
+       "y": 12.5,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 18.680956873,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 13.882656435,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AD = 18.68",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AE ⊥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AED = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AE = 12.5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 42°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "sin∢ADE = AE/AD",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AD = 18.68",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "חשבו את היקף המעוין.",
+   "answer": "$≈ 74.72$",
+   "explain": "כל ארבע הצלעות במעוין שוות, ולכן ההיקף הוא $4AD = \\frac{50}{\\sin 42°} ≈ 74.72$.",
+   "editor": {
+    "text": "ABCD מעוין. הנקודה E על הצלע DC. נתון: AE ⊥ DC, AE = 12.5, ∢ADC = 42°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 13.882656435,
+       "y": 12.5,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 32.563613309,
+       "y": 12.5,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 18.680956873,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 13.882656435,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB + BC + CD + DA = 74.72",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AE ⊥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AED = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AE = 12.5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 42°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "sin∢ADE = AE/AD",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DA = AB",
+     "reason": "quad_props",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "BC = DA",
+     "reason": "quad_props",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "CD = DA",
+     "reason": "quad_props",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "AB + BC + CD + DA = 74.72",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "חשבו את אורך הקטע $DE$.",
+   "answer": "$DE ≈ 13.88$",
+   "explain": "במשולש ישר הזווית $AED$: $\\tan 42° = \\frac{AE}{DE}$, ולכן $DE = \\frac{12.5}{\\tan 42°} ≈ 13.88$.",
+   "editor": {
+    "text": "ABCD מעוין. הנקודה E על הצלע DC. נתון: AE ⊥ DC, AE = 12.5, ∢ADC = 42°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 13.882656435,
+       "y": 12.5,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 32.563613309,
+       "y": 12.5,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 18.680956873,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 13.882656435,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DE = 13.88",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AE ⊥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AED = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AE = 12.5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 42°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢ADE = AE/DE",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "DE = 13.88",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "חשבו את שטח המשולש $DEA$.",
+   "answer": "$S_{△DEA} ≈ 86.767$",
+   "explain": "המשולש $DEA$ ישר זווית ב-$E$, ולכן שטחו $\\frac{DE·AE}{2} = \\frac{12.5^2}{2\\tan 42°} ≈ 86.767$.",
+   "editor": {
+    "text": "ABCD מעוין. הנקודה E על הצלע DC. נתון: AE ⊥ DC, AE = 12.5, ∢ADC = 42°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 13.882656435,
+       "y": 12.5,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 32.563613309,
+       "y": 12.5,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 18.680956873,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 13.882656435,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△DEA = 86.767",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AE ⊥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AED = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AE = 12.5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 42°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢ADE = AE/DE",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "S△DEA = DE*AE/2",
+     "reason": "tri_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "S△DEA = 86.767",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  }
+ ]
+}

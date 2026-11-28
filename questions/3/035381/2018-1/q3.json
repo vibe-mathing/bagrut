@@ -1,0 +1,555 @@
+{
+ "level": 3,
+ "code": "035381",
+ "curriculum": "old",
+ "year": 2018,
+ "moed": 1,
+ "number": "3",
+ "page": 8,
+ "title": "גובה בטרפז שווה שוקיים",
+ "type": "טריגונומטריה",
+ "hasKey": false,
+ "intro": "$ABCD$ טרפז שווה שוקיים ($BA ∥ CD$), ו-$DF$ גובה בטרפז. הנקודה $F$ על הבסיס $BA$, בין $B$ ל-$A$. נתון: $CD = 15$ ס\"מ, $BA = 24$ ס\"מ, $∢BAD = 71°$. (בסעיף א הוספנו לשרטוט את הגובה $CG$, ו-$G$ על $BA$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 24,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 4.5,
+     "y": 13.06894895,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 19.5,
+     "y": 13.06894895,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 19.5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "G",
+     "x": 4.5,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "D",
+     "F"
+    ],
+    [
+     "C",
+     "G"
+    ],
+    [
+     "B",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "חשבו את אורך הקטע $AF$.",
+   "answer": "$AF = 4.5$ ס\"מ",
+   "explain": "נעביר גם את הגובה $CG$. הגבהים $CG$ ו-$DF$ מקבילים, ו-$CD ∥ GF$, ולכן $CDFG$ מקבילית: $GF = CD = 15$ ו-$CG = DF$. בטרפז שווה שוקיים זוויות הבסיס שוות, ולכן במשולשים ישרי הזווית $BGC$ ו-$AFD$: $BG = \\frac{CG}{\\tan∢B} = \\frac{DF}{\\tan∢A} = AF$. מכאן $AF = \\frac{24 − 15}{2} = 4.5$.",
+   "editor": {
+    "text": "ABCD טרפז שווה שוקיים. הנקודות G ו-F נמצאות על הצלע AB. נתון: AB ∥ DC, DF ⊥ AB, CG ⊥ AB, DC = 15, AB = 24, ∢BAD = 71°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 24,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4.5,
+       "y": 13.06894895,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 19.5,
+       "y": 13.06894895,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 19.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 4.5,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "D",
+       "F"
+      ],
+      [
+       "C",
+       "G"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AF = 4.5"
+   },
+   "solution": [
+    {
+     "text": "ABCD טרפז שווה שוקיים",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DAB = ∢ABC",
+     "reason": "trap_iso",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "DF ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CG ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CGA = 90°",
+     "reason": "perp_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "∢DFA = 90°",
+     "reason": "perp_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "∢CGA = ∢DFA",
+     "reason": "algebra",
+     "refs": [
+      5,
+      6
+     ]
+    },
+    {
+     "text": "CG ∥ DF",
+     "reason": "par_converse",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "AB ∥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CDFG מקבילית",
+     "reason": "quad_test",
+     "refs": [
+      8,
+      9
+     ]
+    },
+    {
+     "text": "CD = GF",
+     "reason": "para_sides",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "CG = DF",
+     "reason": "para_sides",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "∢CGB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "tan∢CBG = CG/BG",
+     "reason": "tan_def",
+     "refs": [
+      13
+     ]
+    },
+    {
+     "text": "tan∢DAF = DF/AF",
+     "reason": "tan_def",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "BG + GA = BA",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "GF + FA = GA",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "DC = 15",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 24",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF = 4.5",
+     "reason": "algebra",
+     "refs": [
+      2,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "חשבו את אורך השוק $AD$.",
+   "answer": "$AD ≈ 13.82$ ס\"מ",
+   "explain": "במשולש ישר הזווית $AFD$: $\\cos 71° = \\frac{AF}{AD}$, ולכן $AD = \\frac{4.5}{\\cos 71°} ≈ 13.82$.",
+   "editor": {
+    "text": "ABCD טרפז שווה שוקיים. הנקודה F על הצלע AB. נתון: AB ∥ DC, DF ⊥ AB, DC = 15, AB = 24, ∢BAD = 71°, AF = 4.5.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 24,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4.5,
+       "y": 13.06894895,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 19.5,
+       "y": 13.06894895,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 19.5,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "D",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AD = 13.82",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "DF ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DFA = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "cos∢DAF = AF/AD",
+     "reason": "cos_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AF = 4.5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAD = 71°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = 13.82",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "חשבו את גודל הזווית $DBF$.",
+   "answer": "$∢DBF ≈ 33.83°$",
+   "explain": "$DF = AF\\tan 71° ≈ 13.07$ ו-$BF = BA − AF = 19.5$. במשולש ישר הזווית $DFB$: $\\tan∢DBF = \\frac{DF}{BF} ≈ 0.670$, ולכן $∢DBF ≈ 33.83°$.",
+   "editor": {
+    "text": "ABCD טרפז שווה שוקיים. הנקודה F על הצלע AB. נתון: AB ∥ DC, DF ⊥ AB, DC = 15, AB = 24, ∢BAD = 71°, AF = 4.5.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 24,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4.5,
+       "y": 13.06894895,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 19.5,
+       "y": 13.06894895,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 19.5,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "D",
+       "F"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢DBF = 33.83°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "DF ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DFA = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢DAF = DF/AF",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AF = 4.5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAD = 71°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DFB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢DBF = DF/BF",
+     "reason": "tan_def",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "BF + FA = BA",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AB = 24",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DBF = 33.83°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  }
+ ]
+}

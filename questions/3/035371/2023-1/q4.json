@@ -1,0 +1,620 @@
+{
+ "level": 3,
+ "code": "035371",
+ "curriculum": "new",
+ "year": 2023,
+ "moed": 1,
+ "number": "4",
+ "page": 5,
+ "title": "משולש וגובה לצלע",
+ "type": "טריגונומטריה",
+ "intro": "מתקן בגן שעשועים בצורת המשולש $ABC$: $AB$ סולם ו-$BC$ מגלשה. $BD ⊥ AC$, והנקודה $D$ על $AC$. נתון: $BD = 5$ מ', $AD = 3.5$ מ'.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": -3.5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 5,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 5.958767963,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "B",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L08",
+   "ask": "מצאו את אורך הסולם $AB$.",
+   "answer": "$≈ 6.1$ מ'",
+   "explain": "לפי משפט פיתגורס במשולש ישר הזווית $ABD$: $AB = \\sqrt{5^2 + 3.5^2} = \\sqrt{37.25} ≈ 6.1$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע AC, ו-BD ⊥ AC. נתון: BD = 5, AD = 3.5.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -3.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5.958767963,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB = 6.1",
+    "rounding": {
+     "min": 1
+    }
+   },
+   "solution": [
+    {
+     "text": "BD ⊥ AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB² = AD² + BD²",
+     "reason": "pythagoras",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "BD = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = 3.5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 6.1",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "המגלשה יוצרת עם הקרקע זווית של $40°$ ($∢BCA = 40°$). מצאו את אורך המגלשה $BC$.",
+   "answer": "$≈ 7.78$ מ'",
+   "explain": "במשולש ישר הזווית $BDC$: $\\sin 40° = \\frac{BD}{BC}$, ולכן $BC = \\frac{5}{\\sin 40°} ≈ 7.78$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע AC, ו-BD ⊥ AC. נתון: BD = 5, AD = 3.5, ∢BCA = 40°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -3.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5.958767963,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BC = 7.78",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "BD ⊥ AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BDC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sin∢BCD = BD/BC",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢BCA = 40°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 7.78",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(1)",
+   "stage": "L11",
+   "ask": "מצאו את אורך הצלע $AC$.",
+   "answer": "$≈ 9.46$ מ'",
+   "explain": "במשולש $BDC$: $\\tan 40° = \\frac{BD}{DC}$, ולכן $DC = \\frac{5}{\\tan 40°} ≈ 5.96$. מכאן $AC = AD + DC ≈ 3.5 + 5.96 = 9.46$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע AC, ו-BD ⊥ AC. נתון: BD = 5, AD = 3.5, ∢BCA = 40°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -3.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5.958767963,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AC = 9.46",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "BD ⊥ AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BDC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢BCD = BD/DC",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢BCA = 40°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD + DC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AD = 3.5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 9.46",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(2)",
+   "stage": "L11",
+   "ask": "מצאו את שטח המשולש $ABC$.",
+   "answer": "$≈ 23.65$ מ\"ר",
+   "explain": "$BD$ הגובה לצלע $AC$, ולכן $S△ABC = \\frac{AC · BD}{2} ≈ \\frac{9.46 · 5}{2} ≈ 23.65$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע AC, ו-BD ⊥ AC. נתון: BD = 5, AD = 3.5, ∢BCA = 40°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -3.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5.958767963,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S△ABC = 23.65",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "BD ⊥ AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BDC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢BCD = BD/DC",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢BCA = 40°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD + DC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AD = 3.5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AC*BD/2",
+     "reason": "tri_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "S△ABC = 23.65",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "רשת מכסה את $△ABC$. מטר רבוע של רשת עולה 38 ש\"ח, ועל ההתקנה שולמו עוד 2,600 ש\"ח. מהו הסכום הכולל?",
+   "answer": "$≈ 3498.6$ ש\"ח",
+   "explain": "מחיר הרשת הוא $38 · S△ABC ≈ 38 · 23.647 ≈ 898.6$, ועם ההתקנה $≈ 3498.6$ ש\"ח. (בבודק המטרה היא $38·S△ABC + 2600 = 3498.6$.)",
+   "editor": {
+    "text": "במשולש ABC הנקודה D על הצלע AC, ו-BD ⊥ AC. נתון: BD = 5, AD = 3.5, ∢BCA = 40°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -3.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5.958767963,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "38S△ABC + 2600 = 3498.6",
+    "rounding": {
+     "min": 1
+    }
+   },
+   "solution": [
+    {
+     "text": "BD ⊥ AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BDC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢BCD = BD/DC",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢BCA = 40°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD + DC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AD = 3.5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AC*BD/2",
+     "reason": "tri_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "38S△ABC + 2600 = 3498.6",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  }
+ ]
+}

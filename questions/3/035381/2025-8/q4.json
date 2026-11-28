@@ -1,0 +1,889 @@
+{
+ "level": 3,
+ "code": "035381",
+ "curriculum": "old",
+ "year": 2025,
+ "moed": 8,
+ "number": "4",
+ "page": 4,
+ "title": "טרפז ושני גבהים",
+ "type": "טריגונומטריה",
+ "intro": "בטרפז $ABCD$ ($AB ∥ DC$) הקטעים $DE$ ו-$CM$ הם גבהים, והנקודות $E$ ו-$M$ על הבסיס $AB$ (בסדר $A$, $E$, $M$, $B$). נתון: $∢DAE = 61°$, $CB = 12$, $AE = 5$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 20,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 12.085753831,
+     "y": 9.020238776,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 5,
+     "y": 9.020238776,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "M",
+     "x": 12.085753831,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "D",
+     "E"
+    ],
+    [
+     "C",
+     "M"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "מצאו את אורך הגובה $DE$.",
+   "answer": "$DE ≈ 9.02$",
+   "explain": "במשולש ישר הזווית $AED$: $\\tan 61° = \\frac{DE}{5}$, ולכן $DE = 5\\tan 61° ≈ 9.02$.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-DC. הנקודות E ו-M על הצלע AB. נתון: DE ⊥ AB, CM ⊥ AB, ∢DAE = 61°, CB = 12, AE = 5.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 20,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12.085753831,
+       "y": 9.020238776,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 5,
+       "y": 9.020238776,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 12.085753831,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "C",
+       "M"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DE = 9.02",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "DE ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DEA = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢DAE = DE/AE",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢DAE = 61°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DE = 9.02",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "מצאו את גודל הזווית $CBM$.",
+   "answer": "$∢CBM ≈ 48.74°$",
+   "explain": "$DEMC$ מלבן (שלוש זוויות ישרות), ולכן $CM = DE$. במשולש ישר הזווית $CMB$: $\\sin∢CBM = \\frac{CM}{12}$, ולכן $∢CBM ≈ 48.74°$.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-DC. הנקודות E ו-M על הצלע AB. נתון: DE ⊥ AB, CM ⊥ AB, ∢DAE = 61°, CB = 12, AE = 5.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 20,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12.085753831,
+       "y": 9.020238776,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 5,
+       "y": 9.020238776,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 12.085753831,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "C",
+       "M"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢CBM = 48.74°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "DE ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DEA = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢DAE = DE/AE",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢DAE = 61°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB ∥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CM ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DEM = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢EMC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "∢DEM + ∢EDC = 180°",
+     "reason": "cointerior",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "∢CDE = 90°",
+     "reason": "algebra",
+     "refs": [
+      8,
+      10
+     ]
+    },
+    {
+     "text": "DEMC מלבן",
+     "reason": "quad_test",
+     "refs": [
+      11,
+      8,
+      9
+     ]
+    },
+    {
+     "text": "CM = DE",
+     "reason": "para_sides",
+     "refs": [
+      12
+     ]
+    },
+    {
+     "text": "EM = DC",
+     "reason": "para_sides",
+     "refs": [
+      12
+     ]
+    },
+    {
+     "text": "∢CMB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "sin∢CBM = CM/CB",
+     "reason": "sin_def",
+     "refs": [
+      15
+     ]
+    },
+    {
+     "text": "CB = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CBM = 48.74°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      13,
+      16,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "נתון גם $AB = 20$. מצאו את אורך הבסיס $DC$.",
+   "answer": "$DC ≈ 7.086$",
+   "explain": "במשולש $CMB$: $MB = \\sqrt{12^2 − CM^2} ≈ 7.914$. לכן $DC = EM = AB − AE − MB ≈ 20 − 5 − 7.914 ≈ 7.086$.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-DC. הנקודות E ו-M על הצלע AB. נתון: DE ⊥ AB, CM ⊥ AB, ∢DAE = 61°, CB = 12, AE = 5, AB = 20.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 20,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12.085753831,
+       "y": 9.020238776,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 5,
+       "y": 9.020238776,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 12.085753831,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "C",
+       "M"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DC = 7.086",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "DE ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DEA = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢DAE = DE/AE",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢DAE = 61°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB ∥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CM ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DEM = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢EMC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "∢DEM + ∢EDC = 180°",
+     "reason": "cointerior",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "∢CDE = 90°",
+     "reason": "algebra",
+     "refs": [
+      8,
+      10
+     ]
+    },
+    {
+     "text": "DEMC מלבן",
+     "reason": "quad_test",
+     "refs": [
+      11,
+      8,
+      9
+     ]
+    },
+    {
+     "text": "CM = DE",
+     "reason": "para_sides",
+     "refs": [
+      12
+     ]
+    },
+    {
+     "text": "EM = DC",
+     "reason": "para_sides",
+     "refs": [
+      12
+     ]
+    },
+    {
+     "text": "∢CMB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "sin∢CBM = CM/CB",
+     "reason": "sin_def",
+     "refs": [
+      15
+     ]
+    },
+    {
+     "text": "CB = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CB² = CM² + MB²",
+     "reason": "pythagoras",
+     "refs": [
+      15
+     ]
+    },
+    {
+     "text": "AE + EB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "EM + MB = EB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AB = 20",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DC = 7.086",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      13,
+      14,
+      17,
+      18,
+      19,
+      20,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "חשבו את שטח הטרפז $ABCD$.",
+   "answer": "$≈ 122.16$",
+   "explain": "שטח הטרפז הוא חצי סכום הבסיסים כפול הגובה: $S = \\frac{AB + DC}{2}·DE ≈ \\frac{20 + 7.09}{2}·9.02 ≈ 122.16$.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-DC. הנקודות E ו-M על הצלע AB. נתון: DE ⊥ AB, CM ⊥ AB, ∢DAE = 61°, CB = 12, AE = 5, AB = 20.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 20,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12.085753831,
+       "y": 9.020238776,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 5,
+       "y": 9.020238776,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 12.085753831,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "C",
+       "M"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S□ABCD = 122.16",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "DE ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DEA = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢DAE = DE/AE",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢DAE = 61°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB ∥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CM ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DEM = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢EMC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "∢DEM + ∢EDC = 180°",
+     "reason": "cointerior",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "∢CDE = 90°",
+     "reason": "algebra",
+     "refs": [
+      8,
+      10
+     ]
+    },
+    {
+     "text": "DEMC מלבן",
+     "reason": "quad_test",
+     "refs": [
+      11,
+      8,
+      9
+     ]
+    },
+    {
+     "text": "CM = DE",
+     "reason": "para_sides",
+     "refs": [
+      12
+     ]
+    },
+    {
+     "text": "EM = DC",
+     "reason": "para_sides",
+     "refs": [
+      12
+     ]
+    },
+    {
+     "text": "∢CMB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "sin∢CBM = CM/CB",
+     "reason": "sin_def",
+     "refs": [
+      15
+     ]
+    },
+    {
+     "text": "CB = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CB² = CM² + MB²",
+     "reason": "pythagoras",
+     "refs": [
+      15
+     ]
+    },
+    {
+     "text": "AE + EB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "EM + MB = EB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AB = 20",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ABCD טרפז",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□ABCD = AB*DE/2 + DC*DE/2",
+     "reason": "quad_area",
+     "refs": [
+      22,
+      1
+     ]
+    },
+    {
+     "text": "S□ABCD = 122.16",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      13,
+      14,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23
+     ]
+    }
+   ]
+  }
+ ]
+}

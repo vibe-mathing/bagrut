@@ -1,0 +1,494 @@
+{
+ "level": 3,
+ "code": "035172",
+ "curriculum": "new",
+ "year": 2024,
+ "moed": 8,
+ "number": "4",
+ "page": 3,
+ "title": "הגדלת מלבן והיקפו",
+ "type": "גאומטריה",
+ "hasKey": false,
+ "intro": "מלבן $ABCD$ שבו הצלע $AB$ ארוכה ב-12 מ' מהצלע $AD$, ו-$x$ אורך הצלע הקצרה $AD$. מאריכים את הצלע הארוכה ב-3 מ' בלי לשנות את הקצרה, ומתקבל המלבן $AEFD$ ($BE = 3$). (שמות הנקודות שלנו.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 19.5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 19.5,
+     "y": 7.5,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 7.5,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 22.5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 22.5,
+     "y": 7.5,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "E"
+    ],
+    [
+     "E",
+     "F"
+    ],
+    [
+     "F",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L06",
+   "ask": "הביעו באמצעות $x$ את היקף המלבן $ABCD$.",
+   "answer": "$4x + 24$",
+   "explain": "הצלעות הן $x$ ו-$x + 12$, וכל אחת מופיעה פעמיים: $2x + 2(x + 12) = 4x + 24$.",
+   "editor": {
+    "text": "ABCD מלבן. נתון: AB = AD + 12.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 19.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 19.5,
+       "y": 7.5,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 7.5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "names": {
+     "x": "AD"
+    },
+    "goal": "AB + BC + CD + DA = 4x + 24"
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = x + 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = AD",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "CD = AB",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB + BC + CD + DA = 4x + 24",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L06",
+   "ask": "הביעו באמצעות $x$ את היקף המלבן החדש $AEFD$.",
+   "answer": "$4x + 30$",
+   "explain": "הצלע הארוכה החדשה היא $x + 15$, והקצרה נשארת $x$: $2x + 2(x + 15) = 4x + 30$.",
+   "editor": {
+    "text": "ABCD מלבן. AEFD מלבן. הנקודה B על הקטע AE, והנקודה C על הקטע DF. נתון: AB = AD + 12, BE = 3.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 19.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 19.5,
+       "y": 7.5,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 7.5,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 22.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 22.5,
+       "y": 7.5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "names": {
+     "x": "AD"
+    },
+    "goal": "AE + EF + FD + DA = 4x + 30"
+   },
+   "solution": [
+    {
+     "text": "AEFD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = x + 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BE = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB + BE = AE",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "EF = DA",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "FD = AE",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AE + EF + FD + DA = 4x + 30",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L06",
+   "ask": "בכמה מטרים גדל ההיקף?",
+   "answer": "ב-6 מ'",
+   "explain": "$(4x + 30) - (4x + 24) = 6$.",
+   "editor": {
+    "text": "ABCD מלבן. AEFD מלבן. הנקודה B על הקטע AE, והנקודה C על הקטע DF. נתון: AB = AD + 12, BE = 3, AB + BC + CD + DA = 4AD + 24, AE + EF + FD + DA = 4AD + 30.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 19.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 19.5,
+       "y": 7.5,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 7.5,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 22.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 22.5,
+       "y": 7.5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "names": {
+     "x": "AD"
+    },
+    "goal": "AE + EF + FD + DA = AB + BC + CD + DA + 6"
+   },
+   "solution": [
+    {
+     "text": "AB + BC + CD + DA = 4x + 24",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE + EF + FD + DA = 4x + 30",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE + EF + FD + DA = AB + BC + CD + DA + 6",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L06",
+   "ask": "היקף המלבן החדש הוא 60 מ'. מצאו את $x$.",
+   "answer": "$x = 7.5$",
+   "explain": "$4x + 30 = 60$, ולכן $x = 7.5$.",
+   "editor": {
+    "text": "ABCD מלבן. AEFD מלבן. הנקודה B על הקטע AE, והנקודה C על הקטע DF. נתון: AB = AD + 12, BE = 3, AE + EF + FD + DA = 4AD + 30, AE + EF + FD + DA = 60.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 19.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 19.5,
+       "y": 7.5,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 7.5,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 22.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 22.5,
+       "y": 7.5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "names": {
+     "x": "AD"
+    },
+    "goal": "x = 7.5"
+   },
+   "solution": [
+    {
+     "text": "AE + EF + FD + DA = 4x + 30",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE + EF + FD + DA = 60",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "x = 7.5",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ ]
+}

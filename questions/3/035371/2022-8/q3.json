@@ -1,0 +1,597 @@
+{
+ "level": 3,
+ "code": "035371",
+ "curriculum": "new",
+ "year": 2022,
+ "moed": 8,
+ "number": "3",
+ "page": 4,
+ "title": "מלבן וחצי עיגול",
+ "type": "גאומטריה",
+ "intro": "בריכת שחייה מורכבת מהמלבן $ABCD$ ($AB = 40$ מ', $AD = 20$ מ') ומחצי עיגול שקוטרו $BC$ ומרכזו $O$, מחוץ למלבן. (בשרטוט שלנו מצויר המעגל כולו.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 20,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 40,
+     "y": 20,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 40,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 40,
+     "y": 10,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 0,
+     "y": 10,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 50,
+     "y": 10,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "E",
+     "F"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "B"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L06",
+   "ask": "מצאו את הרדיוס של חצי העיגול.",
+   "answer": "$10$ מ'",
+   "explain": "במלבן $BC = AD = 20$, והרדיוס הוא חצי הקוטר $BC$: $OB = 10$.",
+   "editor": {
+    "text": "ABCD מלבן. הנקודה O על הצלע BC, והנקודות B ו-C על המעגל שמרכזו O. נתון: O אמצע BC, AB = 40, AD = 20.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 20,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 40,
+       "y": 20,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 40,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 40,
+       "y": 10,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "B"
+      }
+     ]
+    },
+    "goal": "OB = 10"
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = AD",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AD = 20",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BO = OC",
+     "reason": "midpoint_def",
+     "refs": []
+    },
+    {
+     "text": "BO + OC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OB = 10",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L06",
+   "ask": "השחייה במסלול האמצעי היא בקו ישר מהנקודה $E$, אמצע $AD$, דרך $O$ עד הנקודה $F$, אמצע הקשת $BC$. מצאו את אורך המסלול $EF$.",
+   "answer": "$50$ מ'",
+   "explain": "$AE = BO = 10$ ו-$AE ∥ BO$, ולכן $ABOE$ מקבילית ו-$EO = AB = 40$. $OF$ רדיוס, כלומר $OF = 10$, ולכן $EF = EO + OF = 50$. (בבודק $F$ היא הנקודה שבה המשך $EO$ פוגש את המעגל.)",
+   "editor": {
+    "text": "ABCD מלבן. הנקודה O על הצלע BC, והנקודה E על הצלע AD. הנקודות B, C ו-F על המעגל שמרכזו O, והנקודה O על הקטע EF. נתון: O אמצע BC, E אמצע AD, AB = 40, AD = 20.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 20,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 40,
+       "y": 20,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 40,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 40,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 50,
+       "y": 10,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "E",
+       "F"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "B"
+      }
+     ]
+    },
+    "goal": "EF = 50"
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE ∥ BO",
+     "reason": "para_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AE = ED",
+     "reason": "midpoint_def",
+     "refs": []
+    },
+    {
+     "text": "AE + ED = AD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BO = OC",
+     "reason": "midpoint_def",
+     "refs": []
+    },
+    {
+     "text": "BO + OC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BC = AD",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AE = BO",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "text": "ABOE מקבילית",
+     "reason": "quad_test",
+     "refs": [
+      2,
+      8
+     ]
+    },
+    {
+     "text": "EO = AB",
+     "reason": "para_sides",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "OF = OB",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "EO + OF = EF",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AB = 40",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = 20",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EF = 50",
+     "reason": "algebra",
+     "refs": [
+      5,
+      6,
+      7,
+      10,
+      11,
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L06",
+   "ask": "כמה פעמים צריך לשחות את כל המסלול $EF$ כדי לשחות 1,000 מ' בסך הכול?",
+   "answer": "$20$ פעמים",
+   "explain": "$\\frac{1000}{50} = 20$. (בבודק המטרה היא $20 · EF = 1000$.)",
+   "editor": {
+    "text": "ABCD מלבן. הנקודה O על הצלע BC, והנקודה E על הצלע AD. הנקודות B, C ו-F על המעגל שמרכזו O, והנקודה O על הקטע EF. נתון: O אמצע BC, E אמצע AD, AB = 40, AD = 20, EF = 50.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 20,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 40,
+       "y": 20,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 40,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 40,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 50,
+       "y": 10,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "E",
+       "F"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "B"
+      }
+     ]
+    },
+    "goal": "20EF = 1000"
+   },
+   "solution": [
+    {
+     "text": "EF = 50",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "20EF = 1000",
+     "reason": "algebra",
+     "refs": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L10",
+   "ask": "השחייה מתחילה בנקודה $D$ ומקיפה פעם אחת את כל שפת הבריכה עד $D$. מהו אורך המסלול?",
+   "answer": "$100 + 10π ≈ 131.42$ מ'",
+   "explain": "המסלול עובר לאורך $DA$, $AB$, חצי המעגל מ-$B$ ל-$C$ ו-$CD$. אורך חצי המעגל הוא חצי ההיקף, $π · OB = 10π$, ולכן האורך הוא $20 + 40 + 10π + 40 = 100 + 10π ≈ 131.42$. (בבודק אורך הקשת נכתב $π*OB$.)",
+   "editor": {
+    "text": "ABCD מלבן. הנקודה O על הצלע BC, והנקודות B, C ו-F על המעגל שמרכזו O. נתון: O אמצע BC, AB = 40, AD = 20, OB = 10.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 20,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 40,
+       "y": 20,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 40,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 40,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 50,
+       "y": 10,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "B"
+      }
+     ]
+    },
+    "goal": "DA + AB + π*OB + CD = 100 + 10π"
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD = AB",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = 40",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = 20",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OB = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DA + AB + π*OB + CD = 100 + 10π",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  }
+ ]
+}

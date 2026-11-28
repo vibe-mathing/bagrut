@@ -1,0 +1,406 @@
+{
+ "level": 3,
+ "code": "035182",
+ "curriculum": "old",
+ "year": 2022,
+ "moed": 8,
+ "number": "5",
+ "page": 3,
+ "title": "גובה במשולש",
+ "type": "טריגונומטריה",
+ "hasKey": true,
+ "intro": "במשולש $ABC$ הקטע $AH$ הוא הגובה לצלע $BC$. נתון $AH = 13$ ס\"מ ו-$∢HAB = 23°$. מסעיף ב נתון גם $BC = 20$ ס\"מ.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 13,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 5.518172611,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": -14.481827389,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "H",
+     "x": 0,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "A",
+     "H"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "מצאו את אורך הקטע $BH$.",
+   "answer": "$BH ≈ 5.518$ ס\"מ",
+   "explain": "במשולש ישר הזווית $AHB$: $\\tan 23° = \\frac{BH}{AH}$, ולכן $BH = 13\\tan 23° ≈ 5.518$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה H על הצלע BC, ו-AH ⊥ BC. נתון: AH = 13, ∢HAB = 23°. מצאו את אורך BH.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 13,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5.518172611,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -14.481827389,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "H"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BH = 5.518",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AH ⊥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AHB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢HAB = HB/AH",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AH = 13",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢HAB = 23°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BH = 5.518",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "נתון $BC = 20$ ס\"מ. מצאו את אורך הקטע $CH$.",
+   "answer": "$CH ≈ 14.482$ ס\"מ",
+   "explain": "$CH = BC - BH = 20 - 13\\tan 23° ≈ 14.482$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה H על הצלע BC, ו-AH ⊥ BC. נתון: AH = 13, ∢HAB = 23°, BC = 20. מצאו את אורך CH.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 13,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5.518172611,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -14.481827389,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "H"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "CH = 14.482",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AH ⊥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AHB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢HAB = HB/AH",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AH = 13",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢HAB = 23°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 20",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CH + HB = CB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "CH = 14.482",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "מצאו את $∢CAH$.",
+   "answer": "$∢CAH ≈ 48.086°$",
+   "explain": "במשולש ישר הזווית $AHC$: $\\tan∢CAH = \\frac{CH}{AH} = \\frac{20 - 13\\tan 23°}{13} ≈ 1.114$, ולכן $∢CAH ≈ 48.086°$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה H על הצלע BC, ו-AH ⊥ BC. נתון: AH = 13, ∢HAB = 23°, BC = 20. חשבו את זווית CAH.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 13,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5.518172611,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -14.481827389,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "A",
+       "H"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢CAH = 48.086°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AH ⊥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AHB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢HAB = HB/AH",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AH = 13",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢HAB = 23°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 20",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CH + HB = CB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "∢AHC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "tan∢CAH = CH/AH",
+     "reason": "tan_def",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "∢CAH = 48.086°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      9
+     ]
+    }
+   ]
+  }
+ ]
+}

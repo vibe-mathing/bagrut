@@ -1,0 +1,360 @@
+{
+ "level": 3,
+ "code": "035172",
+ "curriculum": "new",
+ "year": 2024,
+ "moed": 1,
+ "number": "3",
+ "page": 3,
+ "title": "הגדלת מלבן והיקפו",
+ "type": "גאומטריה",
+ "hasKey": false,
+ "intro": "מלבן $ABCD$ שבו הצלע הארוכה $AB$ גדולה ב-20 מ' מהצלע הקצרה $AD$. מגדילים את הצלע הארוכה ב-20% ואת הצלע הקצרה פי 2, ומתקבל המלבן $AEFG$ שהיקפו 80 מ'. (שמות הקודקודים שלנו: $B$ על $AE$, ו-$D$ על $AG$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 25,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 25,
+     "y": 5,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 5,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 30,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 30,
+     "y": 10,
+     "c": null
+    },
+    {
+     "id": "G",
+     "x": 0,
+     "y": 10,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "E"
+    ],
+    [
+     "E",
+     "F"
+    ],
+    [
+     "F",
+     "G"
+    ],
+    [
+     "G",
+     "A"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "(1)",
+   "stage": "L06",
+   "ask": "מצאו את מידות המלבן המקורי $ABCD$.",
+   "answer": "5 מ' ו-25 מ'",
+   "explain": "נסמן $AD = x$, אז $AB = x + 20$. במלבן החדש $AE = 1.2(x + 20)$ ו-$AG = 2x$, וההיקף שלו $2(1.2x + 24 + 2x) = 80$. מכאן $3.2x = 16$, כלומר $AD = 5$ ו-$AB = 25$.",
+   "editor": {
+    "text": "ABCD מלבן. AEFG מלבן. הנקודה B על הקטע AE, והנקודה D על הקטע AG. נתון: AB = AD + 20, AE = 1.2AB, AG = 2AD, AE + EF + FG + GA = 80.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 25,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 25,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 30,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 30,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 0,
+       "y": 10,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "G"
+      ],
+      [
+       "G",
+       "A"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB = 25"
+   },
+   "solution": [
+    {
+     "text": "AB = AD + 20",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = 1.2AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AG = 2AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE + EF + FG + GA = 80",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AEFG מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "EF = GA",
+     "reason": "para_sides",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "FG = AE",
+     "reason": "para_sides",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "AD = 5",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "text": "AB = 25",
+     "reason": "algebra",
+     "refs": [
+      1,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "(2)",
+   "stage": "L06",
+   "ask": "מה היה היקף המלבן המקורי?",
+   "answer": "60 מ'",
+   "explain": "הצלעות הנגדיות במלבן שוות, ולכן ההיקף הוא $2(5 + 25) = 60$.",
+   "editor": {
+    "text": "ABCD מלבן. AEFG מלבן. הנקודה B על הקטע AE, והנקודה D על הקטע AG. נתון: AB = AD + 20, AE = 1.2AB, AG = 2AD, AE + EF + FG + GA = 80, AD = 5, AB = 25.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 25,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 25,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 30,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 30,
+       "y": 10,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 0,
+       "y": 10,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "G"
+      ],
+      [
+       "G",
+       "A"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB + BC + CD + DA = 60"
+   },
+   "solution": [
+    {
+     "text": "ABCD מלבן",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 25",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = AD",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "CD = AB",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB + BC + CD + DA = 60",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  }
+ ]
+}

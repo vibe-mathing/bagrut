@@ -1,0 +1,389 @@
+{
+ "level": 3,
+ "code": "035182",
+ "curriculum": "old",
+ "year": 2024,
+ "moed": 1,
+ "number": "5",
+ "page": 4,
+ "title": "חוצה זווית במשולש ישר זווית",
+ "type": "טריגונומטריה",
+ "intro": "במשולש ישר הזווית $ABC$ ($∢ABC = 90°$) הקטע $AF$ חוצה את הזווית $BAC$, ו-$F$ על הצלע $BC$. נתון: $AC = 14$, $∢BAC = 54°$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": -8.228993532,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 11.326237921,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 0,
+     "y": 4.192881628,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "A",
+     "F"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "חשבו את אורך הצלע $AB$.",
+   "answer": "$AB ≈ 8.23$",
+   "explain": "במשולש ישר הזווית $ABC$: $\\cos 54° = \\frac{AB}{14}$, ולכן $AB = 14\\cos 54° ≈ 8.23$.",
+   "editor": {
+    "text": "במשולש ABC, ∢ABC = 90°. נתון: AC = 14, ∢BAC = 54°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -8.228993532,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 11.326237921,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB = 8.23",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ABC = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "cos∢BAC = AB/AC",
+     "reason": "cos_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AC = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = 54°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 8.23",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "חשבו את אורך הקטע $BF$.",
+   "answer": "$BF ≈ 4.19$",
+   "explain": "$AF$ חוצה את הזווית, ולכן $∢BAF = 27°$. במשולש ישר הזווית $ABF$: $BF = AB·\\tan 27° = 14\\cos 54°·\\tan 27° ≈ 4.19$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה F על הצלע BC, ו-AF חוצה את זווית BAC. נתון: ∢ABC = 90°, AC = 14, ∢BAC = 54°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -8.228993532,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 11.326237921,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 0,
+       "y": 4.192881628,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BF = 4.19",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ABC = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "cos∢BAC = AB/AC",
+     "reason": "cos_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AC = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = 54°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAF = ∢FAC",
+     "reason": "bisector_def",
+     "refs": []
+    },
+    {
+     "text": "∢BAF + ∢FAC = ∢BAC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "tan∢BAF = BF/AB",
+     "reason": "tan_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BF = 4.19",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "חשבו את אורך הקטע $FC$.",
+   "answer": "$FC ≈ 7.13$",
+   "explain": "במשולש $ABC$: $BC = 14\\sin 54° ≈ 11.33$. לכן $FC = BC − BF ≈ 11.33 − 4.19 ≈ 7.13$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה F על הצלע BC, ו-AF חוצה את זווית BAC. נתון: ∢ABC = 90°, AC = 14, ∢BAC = 54°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -8.228993532,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 11.326237921,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 0,
+       "y": 4.192881628,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "FC = 7.13",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ABC = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "cos∢BAC = AB/AC",
+     "reason": "cos_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AC = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = 54°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAF = ∢FAC",
+     "reason": "bisector_def",
+     "refs": []
+    },
+    {
+     "text": "∢BAF + ∢FAC = ∢BAC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "tan∢BAF = BF/AB",
+     "reason": "tan_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sin∢BAC = BC/AC",
+     "reason": "sin_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BF + FC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "FC = 7.13",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  }
+ ]
+}

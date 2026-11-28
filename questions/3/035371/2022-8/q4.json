@@ -1,0 +1,727 @@
+{
+ "level": 3,
+ "code": "035371",
+ "curriculum": "new",
+ "year": 2022,
+ "moed": 8,
+ "number": "4",
+ "page": 5,
+ "title": "מדפים מקבילים במשולש שווה שוקיים",
+ "type": "גאומטריה",
+ "intro": "מעמד בצורת משולש שווה שוקיים $ABC$ ($AB = AC$). $AG ⊥ BC$ ($G$ על $BC$) ו-$AG = 46$ ס\"מ. המדף $DE$ מקביל למדף $BC$ ($D$ על $AB$, $E$ על $AC$), ו-$AD = AE$. נתון: $DE = 51.75$ ס\"מ, $BC = 69$ ס\"מ. $AG$ חותך את $DE$ בנקודה $F$, ו-$AF ⊥ DE$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 46,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -34.5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 34.5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": -25.875,
+     "y": 11.5,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 25.875,
+     "y": 11.5,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 0,
+     "y": 11.5,
+     "c": null
+    },
+    {
+     "id": "G",
+     "x": 0,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "A",
+     "G"
+    ],
+    [
+     "D",
+     "E"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L08",
+   "ask": "מהו אורך הקורה $AB$?",
+   "answer": "$57.5$ ס\"מ",
+   "explain": "הגובה לבסיס במשולש שווה שוקיים הוא גם תיכון, ולכן $BG = \\frac{69}{2} = 34.5$. לפי משפט פיתגורס במשולש $ABG$: $AB = \\sqrt{46^2 + 34.5^2} = 57.5$.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. הנקודה G על הצלע BC, הנקודה D על הצלע AB והנקודה E על הצלע AC. הקטעים DE ו-AG נחתכים בנקודה F. נתון: AG ⊥ BC, DE ∥ BC, AD = AE, AF ⊥ DE, AG = 46, DE = 51.75, BC = 69.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 46,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -34.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 34.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -25.875,
+       "y": 11.5,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 25.875,
+       "y": 11.5,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 0,
+       "y": 11.5,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "G"
+      ],
+      [
+       "D",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AB = 57.5"
+   },
+   "solution": [
+    {
+     "text": "AB = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AG ⊥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BG = GC",
+     "reason": "iso_median",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "BG + GC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BC = 69",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AGB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AB² = AG² + BG²",
+     "reason": "pythagoras",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "AG = 46",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 57.5",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L09",
+   "ask": "הוכיחו: $△ADF ∼ △ABG$.",
+   "answer": "הוכחה",
+   "explain": "ב-$△ADF$ וב-$△ABG$ יש זווית ישרה ($∢AFD = ∢AGB = 90°$), והזווית $∢DAF = ∢BAG$ משותפת, ולכן המשולשים דומים לפי ז.ז.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. הנקודה G על הצלע BC, הנקודה D על הצלע AB והנקודה E על הצלע AC. הקטעים DE ו-AG נחתכים בנקודה F. נתון: AG ⊥ BC, DE ∥ BC, AD = AE, AF ⊥ DE, AG = 46, DE = 51.75, BC = 69. הוכיחו: △ADF ∼ △ABG.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 46,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -34.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 34.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -25.875,
+       "y": 11.5,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 25.875,
+       "y": 11.5,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 0,
+       "y": 11.5,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "G"
+      ],
+      [
+       "D",
+       "E"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "AF ⊥ DE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AFD = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AG ⊥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AGB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "∢AFD = ∢AGB",
+     "reason": "algebra",
+     "refs": [
+      2,
+      4
+     ]
+    },
+    {
+     "text": "∢DAF = ∢BAG",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "△ADF ∼ △ABG",
+     "reason": "sim_aa",
+     "refs": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L09",
+   "ask": "חשבו את יחס הדמיון בין $△ADF$ ל-$△ABG$.",
+   "answer": "$\\frac{3}{4}$",
+   "explain": "ב-$△ADE$ שווה השוקיים $AF$ גובה לבסיס, ולכן גם תיכון: $DF = \\frac{51.75}{2} = 25.875$. כמו כן $BG = 34.5$. יחס הדמיון הוא יחס הצלעות המתאימות: $\\frac{DF}{BG} = \\frac{25.875}{34.5} = \\frac{3}{4}$.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. הנקודה G על הצלע BC, הנקודה D על הצלע AB והנקודה E על הצלע AC. הקטעים DE ו-AG נחתכים בנקודה F. נתון: AG ⊥ BC, DE ∥ BC, AD = AE, AF ⊥ DE, AG = 46, DE = 51.75, BC = 69, △ADF ∼ △ABG.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 46,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -34.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 34.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -25.875,
+       "y": 11.5,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 25.875,
+       "y": 11.5,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 0,
+       "y": 11.5,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "G"
+      ],
+      [
+       "D",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DF/BG = 3/4"
+   },
+   "solution": [
+    {
+     "text": "AD = AE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF ⊥ DE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DF = FE",
+     "reason": "iso_median",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "DF + FE = DE",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "DE = 51.75",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AG ⊥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BG = GC",
+     "reason": "iso_median",
+     "refs": [
+      6,
+      7
+     ]
+    },
+    {
+     "text": "BG + GC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BC = 69",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DF/BG = 3/4",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L09",
+   "ask": "חשבו את $AF$.",
+   "answer": "$34.5$ ס\"מ",
+   "explain": "מהדמיון $△ADF ∼ △ABG$: $\\frac{AF}{AG} = \\frac{3}{4}$, ולכן $AF = \\frac{3}{4} · 46 = 34.5$.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. הנקודה G על הצלע BC, הנקודה D על הצלע AB והנקודה E על הצלע AC. הקטעים DE ו-AG נחתכים בנקודה F. נתון: AG ⊥ BC, DE ∥ BC, AD = AE, AF ⊥ DE, AG = 46, DE = 51.75, BC = 69, △ADF ∼ △ABG, 4DF = 3BG.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 46,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -34.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 34.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -25.875,
+       "y": 11.5,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 25.875,
+       "y": 11.5,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 0,
+       "y": 11.5,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "G"
+      ],
+      [
+       "D",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AF = 34.5"
+   },
+   "solution": [
+    {
+     "text": "△ADF ∼ △ABG",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF/AG = DF/BG",
+     "reason": "sim_parts",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "4DF = 3BG",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AG = 46",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF = 34.5",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ה",
+   "stage": "L09",
+   "ask": "חפץ שגובהו 12 ס\"מ: האם אפשר להעמיד אותו על המדף $BC$ מתחת למדף $DE$? נמקו.",
+   "answer": "אי-אפשר",
+   "explain": "המרחק בין המדפים הוא $FG = AG - AF = 46 - 34.5 = 11.5$ ס\"מ, קטן מ-12, ולכן אי-אפשר. (בבודק המטרה היא $FG < 12$.)",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. הנקודה G על הצלע BC, הנקודה D על הצלע AB והנקודה E על הצלע AC. הקטעים DE ו-AG נחתכים בנקודה F. נתון: AG ⊥ BC, DE ∥ BC, AD = AE, AF ⊥ DE, AG = 46, DE = 51.75, BC = 69, △ADF ∼ △ABG, AF = 34.5.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 46,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -34.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 34.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -25.875,
+       "y": 11.5,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 25.875,
+       "y": 11.5,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 0,
+       "y": 11.5,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "G"
+      ],
+      [
+       "D",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "FG < 12"
+   },
+   "solution": [
+    {
+     "text": "AF + FG = AG",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AF = 34.5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AG = 46",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "FG = 11.5",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "FG < 12",
+     "reason": "algebra",
+     "refs": [
+      4
+     ]
+    }
+   ]
+  }
+ ]
+}
