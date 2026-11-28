@@ -157,3 +157,10 @@ When done, reply with one line per file: its path, its parts with SOLVED or gap 
   - A price that adds an area and a length (₪30 per m² of cloth plus ₪10 per m of ribbon): set `"mixedUnits": true` in the part's `editor`; then "30π*OB² + 20π*OB = 97.5π" is one claim. Angles never mix with lengths.
   - π can be written in the editor text ("נתון: 2πPB = 16.8π").
   - An inequality may have a division or a number on its left ("AB/40 < 60", "300 > 2AB").
+
+- Arcs and circumferences (added 2026-11-28):
+  - In claims, write `⌒AB` for the minor arc and `⌒ACB` for the arc from A to B through C. A half circle is `⌒AB` when AB is a diameter. Write `P(O)` for the circumference of the circle centred at O, or `P(OA)` when several circles share the centre O. In the editor text, "אורך הקשת AB הוא 5" and "היקף המעגל O" work too.
+  - Two theorems:
+    - arc_length: ⌒AB = π*OA*∢AOB/180. A major arc is 2π*OA − π*OA*∢AOB/180. As a part of the circumference, ⌒AB = P(O)*∢AOB/360.
+    - circumference: P(O) = 2π*OA, or π times a diameter.
+  - In a claim that holds an arc or a circumference, an angle may multiply a length.
