@@ -1,1 +1,4 @@
 node_modules/
+# levels still being built; tools/build.mjs runs with BAGRUT_LEVELS=5 until they are ready
+questions/4/
+questions/3/

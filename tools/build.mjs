@@ -103,7 +103,9 @@ function main() {
     console.log(`\n${files.length - bad}/${files.length} questions fully solved`);
     process.exit(bad ? 1 : 0);
   }
-  const files = listJson(QDIR);
+  // BAGRUT_LEVELS=5,4: publish only these levels (the others are still being built)
+  const levels = (process.env.BAGRUT_LEVELS || '').split(',').filter(Boolean).map(Number);
+  const files = listJson(QDIR).filter((f) => !levels.length || levels.includes(Number(path.relative(QDIR, f).split(path.sep)[0])));
   const index = [];
   const used = new Map();
   const failures = [];
