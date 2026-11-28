@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkStep, numberValue } from './answers.js';
 
 const indexUrl = new URL('./inventory.json', import.meta.url);
 const folder = new URL('./activities/', import.meta.url);
 const read = url => JSON.parse(readFileSync(url, 'utf8'));
+const hasText = value => typeof value === 'string' ? !!value.trim()
+  : ['he', 'en'].every(lang => typeof value?.[lang] === 'string' && value[lang].trim());
 
 export function checkActivities(questions, write = false) {
   const indexed = new Map(questions.map(q => [q.id, q]));
@@ -16,7 +18,7 @@ export function checkActivities(questions, write = false) {
     for (const [id, exercise] of Object.entries(bank)) {
       assert(!entries.has(id), 'Duplicate activity ' + id);
       const q = indexed.get(id);
-      assert(q && !q.playId && !q.worked, 'Unexpected activity ' + id);
+      assert(q && !q.playId, 'Unexpected activity ' + id);
       const slug = file.slice(0, -5);
       if (write) q.activity = slug;
       assert.equal(q.activity, slug, id);
@@ -24,7 +26,7 @@ export function checkActivities(questions, write = false) {
     }
   }
   for (const q of questions) {
-    if (!q.worked && !q.playId) assert(entries.has(q.id), 'Missing playable activity ' + q.id);
+    if (!q.playId) assert(entries.has(q.id), 'Missing playable activity ' + q.id);
     if (q.activity) assert(entries.has(q.id), 'Missing activity destination ' + q.id);
   }
   let parts = 0, steps = 0, aliases = 0;
@@ -37,13 +39,17 @@ export function checkActivities(questions, write = false) {
       aliases++;
       continue;
     }
-    assert(exercise.intro?.trim() && exercise.parts?.length, id);
+    assert(hasText(exercise.intro) && exercise.parts?.length, id);
     for (const part of exercise.parts) {
       const where = id + ' / ' + part.label;
-      assert(part.label && part.prompt?.trim() && part.solution?.trim() && part.steps?.length, where);
+      assert(part.label && hasText(part.prompt) && hasText(part.solution) && part.steps?.length, where);
+      if (part.figure) {
+        assert.match(part.figure.file, /^[a-z0-9-]+\.svg$/, where);
+        assert(hasText(part.figure.alt) && existsSync(new URL('./figures/' + part.figure.file, import.meta.url)), where);
+      }
       parts++;
       for (const step of part.steps) {
-        assert(step.ask?.trim(), where);
+        assert(hasText(step.ask), where);
         assert.equal(['options', 'value', 'range'].filter(k => Object.hasOwn(step, k)).length, 1, where);
         assert(!checkStep(step, '') && !checkStep(step, undefined), where);
         if (step.options) {

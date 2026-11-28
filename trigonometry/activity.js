@@ -49,7 +49,9 @@ export async function renderActivity(app, q, questions, returnHref, route) {
       ${w('במעלות משתמשים ב־', 'For degrees use')}<bdi dir="ltr">sind(30), cosd(60), atand(1)</bdi>.</p></details>
     <p role="status" data-progress></p>
     ${exercise.parts.map((part, p) => `<article class="part"><h2>${w('סעיף', 'Part')} <bdi>${esc(part.label)}</bdi></h2>
-      ${part.steps.length === 1 && part.steps[0].ask === part.prompt ? '' : `<p dir="auto">${prose(part.prompt)}</p>`}<form data-part="${p}" novalidate>
+      ${part.steps.length === 1 && L(part.steps[0].ask) === L(part.prompt) ? '' : `<p dir="auto">${prose(part.prompt)}</p>`}
+      ${part.figure ? `<img class="trig-figure" src="${esc(new URL('./figures/' + encodeURIComponent(part.figure.file), import.meta.url).href)}" width="592" height="330" alt="${esc(L(part.figure.alt))}">` : ''}
+      <form data-part="${p}" novalidate>
       ${part.steps.map((step, s) => {
         const answer = draft.answers[p]?.[s] ?? '';
         const id = `trig-${p}-${s}`;

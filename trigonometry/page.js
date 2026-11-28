@@ -32,14 +32,13 @@ export async function renderTrigonometry(app) {
   const years = [...new Set(papers.map(p => p.year))].sort((a, b) => b - a);
   const canPlay = q => q.playId || q.activity;
   const playable = questions.filter(canPlay).length;
-  const written = questions.filter(q => !canPlay(q) && q.worked).length;
   const ordered = [...questions].sort((a, b) => b.year - a.year || b.moed - a.moed || a.code.localeCompare(b.code) || String(a.number).localeCompare(String(b.number), 'he', { numeric: true }));
   const params = new URLSearchParams(location.hash.split('?')[1]);
   const modes = [
     ['play', w('כל השאלות שאפשר לפתור', 'All playable questions')],
     ['proof', w('טבלת טענה ונימוק', 'Claim-and-reason proof')],
     ['activity', w('תרגול לפי סעיפים', 'Guided exercise')],
-    ['worked', w('פתרון כתוב בלבד', 'Worked solution only')],
+    ['worked', w('עם פתרון כתוב בעברית ובאנגלית', 'With a written solution in Hebrew and English')],
   ];
   if (params.get('mode') === 'source' || questions.some(q => !canPlay(q) && !q.worked)) {
     modes.push(['source', w('שאלון מקורי בלבד', 'Source paper only')]);
@@ -49,7 +48,7 @@ export async function renderTrigonometry(app) {
   }
   app.innerHTML = `<section class="hero"><div class="wrap"><p class="crumbs"><a href="#/">${w('בגרות', 'Bagrut')}</a></p>
     <h1>${w('טריגונומטריה בבגרות', 'Trigonometry in Bagrut exams')}</h1>
-    <p class="lede">${w(`אותרו ${questions.length} שאלות בסריקה של ${papers.length} שאלונים. ל־${playable} מהן יש תרגול במשחק ול־${written} נוספות יש פתרון כתוב. אפשר לפתוח כל שאלה בעמוד המתאים בשאלון המקורי.`, `A review of ${papers.length} papers identified ${questions.length} question entries. ${playable} can be solved in the game and ${written} more have a worked solution. Every entry links to its page in the original paper.`)}</p>
+    <p class="lede">${w(`בסריקה של ${papers.length} שאלונים אותרו ${questions.length} מופעי שאלות. אפשר לפתור במשחק ${playable} מהם ולפתוח את העמוד המתאים בשאלון המקורי.`, `A review of ${papers.length} exam papers identified ${questions.length} question entries. ${playable} can be solved in the game. Each entry also links to the original exam page.`)}</p>
     <a href="${practice}">${w('לתרגול יסודות הטריגונומטריה', 'Practise trigonometry fundamentals')}</a>
   </div></section><section class="section"><div class="wrap">
     <form class="trig-filters">
@@ -74,7 +73,7 @@ export async function renderTrigonometry(app) {
   function filter() {
     const fields = new FormData(form);
     const matches = ordered.filter(q => ['year', 'level', 'topic'].every(k => !fields.get(k) || String(q[k]) === fields.get(k))
-      && (fields.get('mode') !== 'play' || canPlay(q)) && (fields.get('mode') !== 'worked' || q.worked && !canPlay(q))
+      && (fields.get('mode') !== 'play' || canPlay(q)) && (fields.get('mode') !== 'worked' || q.worked)
       && (fields.get('mode') !== 'proof' || q.playId) && (fields.get('mode') !== 'activity' || q.activity)
       && (fields.get('mode') !== 'source' || !canPlay(q) && !q.worked));
     app.querySelector('#trig-count').textContent = w(`${matches.length} שאלות`, `${matches.length} questions`);

@@ -1,0 +1,508 @@
+{
+  "035381-2023-8-q4": {
+    "intro": {
+      "he": "בפירמידה ישרה SABCD הבסיס הוא מלבן. צלעותיו AB = 9 ו־BC = 13. הנקודה O היא מפגש אלכסוני הבסיס, ו־SO הוא הגובה.",
+      "en": "Right pyramid SABCD has a rectangular base with AB = 9 and BC = 13. The base diagonals meet at O, the foot of the altitude SO."
+    },
+    "parts": [
+      {
+        "label": "א",
+        "prompt": {
+          "he": "חשבו את אורך אלכסון הבסיס AC.",
+          "en": "Find the length of base diagonal AC."
+        },
+        "solution": {
+          "he": "AB ו־BC מאונכות. ממשפט פיתגורס מתקבל AC² = 9² + 13² = 250, ולכן AC = 5√10.",
+          "en": "AB and BC are perpendicular. Pythagoras gives AC² = 9² + 13² = 250, so AC = 5√10."
+        },
+        "steps": [
+          {
+            "ask": {
+              "he": "אורך AC",
+              "en": "Length of AC"
+            },
+            "value": "5*sqrt(10)",
+            "min": 2
+          }
+        ]
+      },
+      {
+        "label": "ב",
+        "prompt": {
+          "he": "נתון גם ש־SC = 20. מצאו את זווית הנטייה של SC למישור הבסיס.",
+          "en": "You are also given SC = 20. Find the inclination of SC to the base plane."
+        },
+        "solution": {
+          "he": "ההיטל של SC הוא OC. במשולש SCO מתקיים OC = AC/2 ולכן cos(∠SCO) = OC/SC = √10/8. הזווית היא כ־66.72°.",
+          "en": "The projection of SC is OC. In triangle SCO, OC = AC/2, so cos(∠SCO) = OC/SC = √10/8. The angle is about 66.72°."
+        },
+        "steps": [
+          {
+            "ask": {
+              "he": "איזו זווית מודדים?",
+              "en": "Which angle measures this inclination?"
+            },
+            "options": [
+              "∠SCO",
+              "∠CSO",
+              "∠SOC"
+            ],
+            "correct": 0
+          },
+          {
+            "ask": {
+              "he": "גודל הזווית במעלות",
+              "en": "Angle in degrees"
+            },
+            "value": "acosd(sqrt(10)/8)",
+            "min": 2
+          }
+        ]
+      },
+      {
+        "label": "ג",
+        "prompt": {
+          "he": "חשבו את גובה הפירמידה SO.",
+          "en": "Find the height SO."
+        },
+        "solution": {
+          "he": "במשולש SOC היתר הוא SC. מתקבל SO² = 20² − (5√10/2)² = 675/2, ולכן SO = 15√6/2.",
+          "en": "SC is the hypotenuse of triangle SOC. Thus SO² = 20² − (5√10/2)² = 675/2, giving SO = 15√6/2."
+        },
+        "steps": [
+          {
+            "ask": "SO",
+            "value": "15*sqrt(6)/2",
+            "min": 2
+          }
+        ]
+      },
+      {
+        "label": "ד",
+        "prompt": {
+          "he": "חשבו את נפח הפירמידה.",
+          "en": "Calculate the volume of the pyramid."
+        },
+        "solution": {
+          "he": "שטח הבסיס הוא 117. הנפח הוא 117·SO/3 = 585√6/2, כ־716.48 יחידות מעוקבות.",
+          "en": "The base area is 117. The volume is 117·SO/3 = 585√6/2, about 716.48 cubic units."
+        },
+        "steps": [
+          {
+            "ask": {
+              "he": "נפח ביחידות מעוקבות",
+              "en": "Volume in cubic units"
+            },
+            "value": "585*sqrt(6)/2",
+            "min": 2
+          }
+        ]
+      }
+    ]
+  },
+  "035482-2026-8-q2": {
+    "intro": {
+      "he": "בפירמידה ישרה SABCD הבסיס ABCD הוא ריבוע שמרכזו O. גובה הפירמידה SO = 7.2 ונפחה 38.4.",
+      "en": "The base ABCD of right pyramid SABCD is a square with center O. The altitude SO is 7.2 and the volume is 38.4."
+    },
+    "parts": [
+      {
+        "label": "א",
+        "prompt": {
+          "he": "מצאו את אורך הצלע של בסיס הפירמידה.",
+          "en": "Find the side length of the square base."
+        },
+        "solution": {
+          "he": "אם a היא צלע הריבוע, אז a²·7.2/3 = 38.4. מכאן a² = 16 ולכן a = 4.",
+          "en": "For base side a, the volume equation is a²·7.2/3 = 38.4. Thus a² = 16 and a = 4."
+        },
+        "steps": [
+          {
+            "ask": "AB",
+            "value": 4
+          }
+        ]
+      },
+      {
+        "label": "ב",
+        "prompt": {
+          "he": "חשבו את הזווית בין המקצוע SA למישור הריבוע.",
+          "en": "Calculate the angle between edge SA and the square base."
+        },
+        "solution": {
+          "he": "ההיטל של SA הוא AO, חצי מאלכסון הריבוע. לכן AO = 2√2 ו־tan(∠SAO) = 7.2/(2√2), כך שהזווית כ־68.55°.",
+          "en": "SA projects to AO, half the square diagonal. Thus AO = 2√2 and tan(∠SAO) = 7.2/(2√2), giving about 68.55°."
+        },
+        "steps": [
+          {
+            "ask": {
+              "he": "אורך ההיטל AO",
+              "en": "Length of the projection AO"
+            },
+            "value": "2*sqrt(2)",
+            "min": 2
+          },
+          {
+            "ask": {
+              "he": "גודל הזווית במעלות",
+              "en": "Angle in degrees"
+            },
+            "value": "atand(7.2/(2*sqrt(2)))",
+            "min": 2
+          }
+        ]
+      },
+      {
+        "label": "ג(1)",
+        "prompt": {
+          "he": "על הגובה SO בוחרים נקודה F כך שהזווית בין FA למישור ABD היא 60°. מצאו את FO.",
+          "en": "Choose a point F on SO so that FA makes a 60° angle with plane ABD. Find FO."
+        },
+        "solution": {
+          "he": "במשולש ישר־הזווית FOA מתקיים ∠FAO = 60°. לכן FO = AO·tan(60°) = 2√6.",
+          "en": "In right triangle FOA, ∠FAO = 60°. Hence FO = AO·tan(60°) = 2√6."
+        },
+        "steps": [
+          {
+            "ask": "FO",
+            "value": "2*sqrt(6)",
+            "min": 2
+          }
+        ]
+      },
+      {
+        "label": "ג(2)",
+        "prompt": {
+          "he": "פי כמה גדול נפח SABCD מנפח FABD?",
+          "en": "What is the volume of SABCD divided by the volume of FABD?"
+        },
+        "solution": {
+          "he": "שטח הריבוע כפול משטח המשולש ABD. מכפילים את יחס הבסיסים ביחס הגבהים ומקבלים 2·SO/FO = 6√6/5, כ־2.94.",
+          "en": "The square has twice the area of triangle ABD. Multiplying this base-area ratio by the height ratio gives 2·SO/FO = 6√6/5, about 2.94."
+        },
+        "steps": [
+          {
+            "ask": "V(SABCD)/V(FABD)",
+            "value": "6*sqrt(6)/5",
+            "min": 2
+          }
+        ]
+      }
+    ]
+  },
+  "035482-2026-6-q3": {
+    "intro": {
+      "he": "חקרו את f(x) = 4sin²(x) − 1 בתחום 0 ≤ x ≤ 3π/2. הזוויות בשאלה נמדדות ברדיאנים.",
+      "en": "Investigate f(x) = 4sin²(x) − 1 on 0 ≤ x ≤ 3π/2. Angles are in radians."
+    },
+    "parts": [
+      {
+        "label": "א",
+        "prompt": {
+          "he": "מצאו את שלושת חיתוכי הגרף עם ציר x. הזינו את שיעורי x משמאל לימין.",
+          "en": "Find the three x-intercepts. Enter their x-coordinates from left to right."
+        },
+        "solution": {
+          "he": "בכל חיתוך sin²x = 1/4 ולכן sin x = ±1/2. בתחום הנתון מתקבלים (π/6,0), (5π/6,0), (7π/6,0).",
+          "en": "Each intercept satisfies sin²x = 1/4, so sin x = ±1/2. The points in the interval are (π/6,0), (5π/6,0) and (7π/6,0)."
+        },
+        "steps": [
+          {
+            "ask": "x₁",
+            "value": "pi/6",
+            "min": 2
+          },
+          {
+            "ask": "x₂",
+            "value": "5*pi/6",
+            "min": 2
+          },
+          {
+            "ask": "x₃",
+            "value": "7*pi/6",
+            "min": 2
+          }
+        ]
+      },
+      {
+        "label": "ב",
+        "prompt": {
+          "he": "מצאו את כל נקודות הקיצון, כולל הקצוות, וסווגו אותן.",
+          "en": "Identify and classify every extremum, including the endpoints."
+        },
+        "solution": {
+          "he": "f′(x) = 4sin(2x). הנגזרת חיובית, שלילית ושוב חיובית בשלושת הקטעים שבין האפסים. בהצבה מתקבלים שני מינימומים בגובה ‎−1 ושני מקסימומים בגובה 3.",
+          "en": "Since f′(x) = 4sin(2x), the derivative is positive, negative, then positive on successive intervals. Substitution gives the two minima at height −1 and the two maxima at height 3."
+        },
+        "steps": [
+          {
+            "ask": {
+              "he": "נקודות המינימום",
+              "en": "Minima"
+            },
+            "options": [
+              "(0,−1), (π,−1)",
+              "(0,−1), (3π/2,−1)",
+              "(π/2,−1), (π,−1)"
+            ],
+            "correct": 0
+          },
+          {
+            "ask": {
+              "he": "נקודות המקסימום",
+              "en": "Maxima"
+            },
+            "options": [
+              "(π/2,3), (3π/2,3)",
+              "(0,3), (π,3)",
+              "(π/2,4), (3π/2,4)"
+            ],
+            "correct": 0
+          }
+        ]
+      },
+      {
+        "label": "ג",
+        "prompt": {
+          "he": "איזו סקיצה מתארת את f לאורך כל הקטע?",
+          "en": "Which sketch shows f throughout the interval?"
+        },
+        "solution": {
+          "he": "בסקיצה B מתחילים ב־‎−1, עולים ל־3, יורדים ל־‎−1 ומסיימים ב־3. בין נקודות הקיצון הגרף חוצה את הציר שלוש פעמים.",
+          "en": "Sketch B starts at −1, rises to 3, falls to −1 and ends at 3. It crosses the axis three times between the extrema."
+        },
+        "steps": [
+          {
+            "ask": {
+              "he": "בחרו סקיצה",
+              "en": "Choose a sketch"
+            },
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "correct": 1
+          }
+        ],
+        "figure": {
+          "file": "function-sketches.svg",
+          "alt": {
+            "he": "ארבע סקיצות בקטע הנתון. הגבהים בקצות הקטע וב־π/2 וב־π, משמאל לימין, הם A: 3,−1,3,−1. B: −1,3,−1,3. C: 0,4,0,4. D: −1,2,−1,2.",
+            "en": "Four smooth sketches. The successive heights at 0, π/2, π and 3π/2 are A: 3,−1,3,−1. B: −1,3,−1,3. C: 0,4,0,4. D: −1,2,−1,2."
+          }
+        }
+      },
+      {
+        "label": "ד",
+        "prompt": {
+          "he": "בחרו את סקיצת הנגזרת f′ ונמקו בעזרת סימני הנגזרת.",
+          "en": "Choose the sketch of f′ and justify it using the signs of the derivative."
+        },
+        "solution": {
+          "he": "f′(x) = 4sin(2x) מתאפסת ב־0, π/2, π ו־3π/2. סימניה בין האפסים הם פלוס, מינוס, פלוס. זהו גרף III.",
+          "en": "The zeros of f′(x) = 4sin(2x) are 0, π/2, π and 3π/2. Its signs between them are positive, negative, positive, as in sketch III."
+        },
+        "steps": [
+          {
+            "ask": {
+              "he": "בחרו גרף",
+              "en": "Choose a graph"
+            },
+            "options": [
+              "I",
+              "II",
+              "III",
+              "IV"
+            ],
+            "correct": 2
+          },
+          {
+            "ask": {
+              "he": "מהם הסימנים בין האפסים, משמאל לימין?",
+              "en": "What are the signs between zeros, from left to right?"
+            },
+            "options": [
+              "(+, −, +)",
+              "(−, +, −)",
+              "(+, +, −)"
+            ],
+            "correct": 0
+          }
+        ],
+        "figure": {
+          "file": "derivative-sketches.svg",
+          "alt": {
+            "he": "בגרף I ערך ההתחלה חיובי והעקומה יורדת. ב־II ערך ההתחלה שלילי והעקומה עולה. ב־III וב־IV שני הקצוות על הציר. III מתחיל בעלייה ו־IV בירידה.",
+            "en": "I starts above the axis and falls. II starts below the axis and rises. III and IV both start and end on the axis. III rises first and IV falls first."
+          }
+        }
+      },
+      {
+        "label": "ה",
+        "prompt": {
+          "he": "חשבו את השטח שבין f′ לציר x מ־0 ועד π.",
+          "en": "Calculate the area between f′ and the x-axis from 0 to π."
+        },
+        "solution": {
+          "he": "בין 0 ל־π/2 הפונקציה עולה ב־4 ובין π/2 ל־π היא יורדת ב־4. השטח הגאומטרי הוא סכום שני השינויים בערך מוחלט, כלומר 8.",
+          "en": "From 0 to π/2 the function increases by 4. From π/2 to π it decreases by 4. Adding the magnitudes gives a geometric area of 8."
+        },
+        "steps": [
+          {
+            "ask": {
+              "he": "השטח הכולל",
+              "en": "Total area"
+            },
+            "value": 8
+          }
+        ]
+      }
+    ]
+  },
+  "035571-2022-2-q1ג": {
+    "intro": {
+      "he": "נתונה f(x) = [cos(x−π) + cos(π−x)]² + 4sin²(−x) − 5 לכל x ממשי.",
+      "en": "For real x, let f(x) = [cos(x−π) + cos(π−x)]² + 4sin²(−x) − 5."
+    },
+    "parts": [
+      {
+        "label": "ג",
+        "prompt": {
+          "he": "בדקו אם הגרף פוגש את ציר x. נמקו בעזרת פישוט הביטוי.",
+          "en": "Determine whether the graph meets the x-axis by simplifying the expression."
+        },
+        "solution": {
+          "he": "שני איברי הקוסינוס שווים ל־‎−cos x, ולכן ריבוע סכומם הוא 4cos²x. מתקיים sin²(−x) = sin²x. נקבל f(x) = 4(cos²x + sin²x) − 5 = −1 לכל x, ולכן אין נקודות חיתוך.",
+          "en": "Both cosine terms equal −cos x, so their squared sum is 4cos²x. Also sin²(−x) = sin²x. Thus f(x) = 4(cos²x + sin²x) − 5 = −1 everywhere, giving no x-intercepts."
+        },
+        "steps": [
+          {
+            "ask": {
+              "he": "למה שווה cos(x−π) + cos(π−x)?",
+              "en": "Simplify cos(x−π) + cos(π−x)."
+            },
+            "options": [
+              "−2cos x",
+              "2cos x",
+              "0",
+              "−2sin x"
+            ],
+            "correct": 0
+          },
+          {
+            "ask": {
+              "he": "מהו הערך הקבוע של f?",
+              "en": "What is the constant value of f?"
+            },
+            "value": -1
+          },
+          {
+            "ask": {
+              "he": "כמה נקודות חיתוך יש עם ציר x?",
+              "en": "How many x-intercepts are there?"
+            },
+            "value": 0
+          }
+        ]
+      }
+    ]
+  },
+  "035571-2022-1-q1ג": {
+    "intro": {
+      "he": "בשני הסעיפים x הוא מספר ממשי. בדקו כל שוויון לכל ערכי x.",
+      "en": "In both parts x is real. Test whether each equality holds for every x."
+    },
+    "parts": [
+      {
+        "label": "ג(1)",
+        "prompt": {
+          "he": "בדקו את השוויון sin(π/2−x) = sin(π/2+x).",
+          "en": "Test the equality sin(π/2−x) = sin(π/2+x)."
+        },
+        "solution": {
+          "he": "בנוסחת הסינוס לסכום או להפרש, sin(π/2) = 1 ו־cos(π/2) = 0. שני האגפים שווים ל־cos x, ולכן זהותו של השוויון הוכחה.",
+          "en": "In the sine addition and subtraction formulas, sin(π/2) = 1 and cos(π/2) = 0. Both sides reduce to cos x for every x."
+        },
+        "steps": [
+          {
+            "ask": {
+              "he": "פשטו את אגף שמאל.",
+              "en": "Simplify the left side."
+            },
+            "options": [
+              "cos x",
+              "−cos x",
+              "sin x"
+            ],
+            "correct": 0
+          },
+          {
+            "ask": {
+              "he": "פשטו את אגף ימין.",
+              "en": "Simplify the right side."
+            },
+            "options": [
+              "sin x",
+              "cos x",
+              "−cos x"
+            ],
+            "correct": 1
+          },
+          {
+            "ask": {
+              "he": "עבור אילו x מתקיים השוויון? k מסמן מספר שלם.",
+              "en": "For which x is the equality true? Here k is an integer."
+            },
+            "options": [
+              "x ∈ ℝ",
+              "x = kπ",
+              "x = π/2 + kπ"
+            ],
+            "correct": 0
+          }
+        ]
+      },
+      {
+        "label": "ג(2)",
+        "prompt": {
+          "he": "בדקו את השוויון sin(π/2−x) = sin(x−π/2).",
+          "en": "Test the equality sin(π/2−x) = sin(x−π/2)."
+        },
+        "solution": {
+          "he": "כאשר x = 0 מקבלים 1 משמאל ו־‎−1 מימין. זו דוגמה נגדית. באופן כללי האגפים הם cos x ו־‎−cos x, והם שווים רק כאשר cos x = 0.",
+          "en": "At x = 0 the sides are 1 and −1, a counterexample. In general the sides are cos x and −cos x. They coincide only when cos x = 0."
+        },
+        "steps": [
+          {
+            "ask": {
+              "he": "הציבו x = 0 וחשבו את אגף שמאל.",
+              "en": "Evaluate the left side at x = 0."
+            },
+            "value": 1
+          },
+          {
+            "ask": {
+              "he": "חשבו את אגף ימין באותה נקודה.",
+              "en": "Evaluate the right side at the same point."
+            },
+            "value": -1
+          },
+          {
+            "ask": {
+              "he": "עבור אילו x מתקיים השוויון? k מסמן מספר שלם.",
+              "en": "For which x does the equality hold? Here k is an integer."
+            },
+            "options": [
+              "x ∈ ℝ",
+              "x = kπ",
+              "x = π/2 + kπ"
+            ],
+            "correct": 2
+          }
+        ]
+      }
+    ]
+  }
+}

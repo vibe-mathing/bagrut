@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 592 330">
+  <rect width="592" height="330" rx="12" fill="#fffdf8"/>
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#253530">
+    <g transform="translate(0 0)">
+      <text x="148" y="19" font-weight="bold" text-anchor="middle">A</text>
+      <path d="M42 27V148 M35 111H276" fill="none" stroke="#74827b"/>
+      <path d="M42 109v4" stroke="#74827b"/>
+      <text x="42" y="126" text-anchor="middle">0</text>
+      <path d="M116.7 109v4" stroke="#74827b"/>
+      <text x="116.7" y="126" text-anchor="middle">π/2</text>
+      <path d="M191.3 109v4" stroke="#74827b"/>
+      <text x="191.3" y="126" text-anchor="middle">π</text>
+      <path d="M266 109v4" stroke="#74827b"/>
+      <text x="266" y="126" text-anchor="middle">3π/2</text>
+      <path d="M38 130h8" stroke="#74827b"/>
+      <text x="34" y="134" text-anchor="end">-1</text>
+      <path d="M38 54h8" stroke="#74827b"/>
+      <text x="34" y="58" text-anchor="end">3</text>
+      <path d="M42 54 C48.22 54 54.44 58.1 60.67 65.13 C66.89 72.16 73.11 82.05 79.33 92 C85.56 101.95 91.78 111.84 98 118.87 C104.22 125.9 110.44 130 116.67 130 C122.89 130 129.11 125.9 135.33 118.87 C141.56 111.84 147.78 101.95 154 92 C160.22 82.05 166.44 72.16 172.67 65.13 C178.89 58.1 185.11 54 191.33 54 C197.56 54 203.78 58.1 210 65.13 C216.22 72.16 222.44 82.05 228.67 92 C234.89 101.95 241.11 111.84 247.33 118.87 C253.56 125.9 259.78 130 266 130" fill="none" stroke="#176b63" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(296 0)">
+      <text x="148" y="19" font-weight="bold" text-anchor="middle">B</text>
+      <path d="M42 27V148 M35 111H276" fill="none" stroke="#74827b"/>
+      <path d="M42 109v4" stroke="#74827b"/>
+      <text x="42" y="126" text-anchor="middle">0</text>
+      <path d="M116.7 109v4" stroke="#74827b"/>
+      <text x="116.7" y="126" text-anchor="middle">π/2</text>
+      <path d="M191.3 109v4" stroke="#74827b"/>
+      <text x="191.3" y="126" text-anchor="middle">π</text>
+      <path d="M266 109v4" stroke="#74827b"/>
+      <text x="266" y="126" text-anchor="middle">3π/2</text>
+      <path d="M38 130h8" stroke="#74827b"/>
+      <text x="34" y="134" text-anchor="end">-1</text>
+      <path d="M38 54h8" stroke="#74827b"/>
+      <text x="34" y="58" text-anchor="end">3</text>
+      <path d="M42 130 C48.22 130 54.44 125.9 60.67 118.87 C66.89 111.84 73.11 101.95 79.33 92 C85.56 82.05 91.78 72.16 98 65.13 C104.22 58.1 110.44 54 116.67 54 C122.89 54 129.11 58.1 135.33 65.13 C141.56 72.16 147.78 82.05 154 92 C160.22 101.95 166.44 111.84 172.67 118.87 C178.89 125.9 185.11 130 191.33 130 C197.56 130 203.78 125.9 210 118.87 C216.22 111.84 222.44 101.95 228.67 92 C234.89 82.05 241.11 72.16 247.33 65.13 C253.56 58.1 259.78 54 266 54" fill="none" stroke="#176b63" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(0 165)">
+      <text x="148" y="19" font-weight="bold" text-anchor="middle">C</text>
+      <path d="M42 27V148 M35 111H276" fill="none" stroke="#74827b"/>
+      <path d="M42 109v4" stroke="#74827b"/>
+      <text x="42" y="126" text-anchor="middle">0</text>
+      <path d="M116.7 109v4" stroke="#74827b"/>
+      <text x="116.7" y="126" text-anchor="middle">π/2</text>
+      <path d="M191.3 109v4" stroke="#74827b"/>
+      <text x="191.3" y="126" text-anchor="middle">π</text>
+      <path d="M266 109v4" stroke="#74827b"/>
+      <text x="266" y="126" text-anchor="middle">3π/2</text>
+      <path d="M38 130h8" stroke="#74827b"/>
+      <text x="34" y="134" text-anchor="end">-1</text>
+      <path d="M38 54h8" stroke="#74827b"/>
+      <text x="34" y="58" text-anchor="end">3</text>
+      <path d="M42 111 C48.22 111 54.44 106.9 60.67 99.87 C66.89 92.84 73.11 82.95 79.33 73 C85.56 63.05 91.78 53.16 98 46.13 C104.22 39.1 110.44 35 116.67 35 C122.89 35 129.11 39.1 135.33 46.13 C141.56 53.16 147.78 63.05 154 73 C160.22 82.95 166.44 92.84 172.67 99.87 C178.89 106.9 185.11 111 191.33 111 C197.56 111 203.78 106.9 210 99.87 C216.22 92.84 222.44 82.95 228.67 73 C234.89 63.05 241.11 53.16 247.33 46.13 C253.56 39.1 259.78 35 266 35" fill="none" stroke="#176b63" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(296 165)">
+      <text x="148" y="19" font-weight="bold" text-anchor="middle">D</text>
+      <path d="M42 27V148 M35 111H276" fill="none" stroke="#74827b"/>
+      <path d="M42 109v4" stroke="#74827b"/>
+      <text x="42" y="126" text-anchor="middle">0</text>
+      <path d="M116.7 109v4" stroke="#74827b"/>
+      <text x="116.7" y="126" text-anchor="middle">π/2</text>
+      <path d="M191.3 109v4" stroke="#74827b"/>
+      <text x="191.3" y="126" text-anchor="middle">π</text>
+      <path d="M266 109v4" stroke="#74827b"/>
+      <text x="266" y="126" text-anchor="middle">3π/2</text>
+      <path d="M38 130h8" stroke="#74827b"/>
+      <text x="34" y="134" text-anchor="end">-1</text>
+      <path d="M38 54h8" stroke="#74827b"/>
+      <text x="34" y="58" text-anchor="end">3</text>
+      <path d="M42 130 C48.22 130 54.44 126.93 60.67 121.65 C66.89 116.38 73.11 108.96 79.33 101.5 C85.56 94.04 91.78 86.62 98 81.35 C104.22 76.07 110.44 73 116.67 73 C122.89 73 129.11 76.07 135.33 81.35 C141.56 86.62 147.78 94.04 154 101.5 C160.22 108.96 166.44 116.38 172.67 121.65 C178.89 126.93 185.11 130 191.33 130 C197.56 130 203.78 126.93 210 121.65 C216.22 116.38 222.44 108.96 228.67 101.5 C234.89 94.04 241.11 86.62 247.33 81.35 C253.56 76.07 259.78 73 266 73" fill="none" stroke="#176b63" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

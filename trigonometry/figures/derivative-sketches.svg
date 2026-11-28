@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 592 330">
+  <rect width="592" height="330" rx="12" fill="#fffdf8"/>
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#253530">
+    <g transform="translate(0 0)">
+      <text x="148" y="19" font-weight="bold" text-anchor="middle">I</text>
+      <path d="M42 27V148 M35 89H276" fill="none" stroke="#74827b"/>
+      <path d="M42 87v4" stroke="#74827b"/>
+      <text x="42" y="104" text-anchor="middle">0</text>
+      <path d="M116.7 87v4" stroke="#74827b"/>
+      <text x="116.7" y="104" text-anchor="middle">π/2</text>
+      <path d="M191.3 87v4" stroke="#74827b"/>
+      <text x="191.3" y="104" text-anchor="middle">π</text>
+      <path d="M266 87v4" stroke="#74827b"/>
+      <text x="266" y="104" text-anchor="middle">3π/2</text>
+      <path d="M42 78 C48.22 89.52 54.44 100.97 60.67 109.11 C66.89 117.26 73.11 122 79.33 122 C85.56 122 91.78 117.26 98 109.11 C104.22 100.97 110.44 89.52 116.67 78 C122.89 66.48 129.11 55.03 135.33 46.89 C141.56 38.74 147.78 34 154 34 C160.22 34 166.44 38.74 172.67 46.89 C178.89 55.03 185.11 66.48 191.33 78 C197.56 89.52 203.78 100.97 210 109.11 C216.22 117.26 222.44 122 228.67 122 C234.89 122 241.11 117.26 247.33 109.11 C253.56 100.97 259.78 89.52 266 78" fill="none" stroke="#176b63" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(296 0)">
+      <text x="148" y="19" font-weight="bold" text-anchor="middle">II</text>
+      <path d="M42 27V148 M35 89H276" fill="none" stroke="#74827b"/>
+      <path d="M42 87v4" stroke="#74827b"/>
+      <text x="42" y="104" text-anchor="middle">0</text>
+      <path d="M116.7 87v4" stroke="#74827b"/>
+      <text x="116.7" y="104" text-anchor="middle">π/2</text>
+      <path d="M191.3 87v4" stroke="#74827b"/>
+      <text x="191.3" y="104" text-anchor="middle">π</text>
+      <path d="M266 87v4" stroke="#74827b"/>
+      <text x="266" y="104" text-anchor="middle">3π/2</text>
+      <path d="M42 100 C48.22 88.48 54.44 77.03 60.67 68.89 C66.89 60.74 73.11 56 79.33 56 C85.56 56 91.78 60.74 98 68.89 C104.22 77.03 110.44 88.48 116.67 100 C122.89 111.52 129.11 122.97 135.33 131.11 C141.56 139.26 147.78 144 154 144 C160.22 144 166.44 139.26 172.67 131.11 C178.89 122.97 185.11 111.52 191.33 100 C197.56 88.48 203.78 77.03 210 68.89 C216.22 60.74 222.44 56 228.67 56 C234.89 56 241.11 60.74 247.33 68.89 C253.56 77.03 259.78 88.48 266 100" fill="none" stroke="#176b63" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(0 165)">
+      <text x="148" y="19" font-weight="bold" text-anchor="middle">III</text>
+      <path d="M42 27V148 M35 89H276" fill="none" stroke="#74827b"/>
+      <path d="M42 87v4" stroke="#74827b"/>
+      <text x="42" y="104" text-anchor="middle">0</text>
+      <path d="M116.7 87v4" stroke="#74827b"/>
+      <text x="116.7" y="104" text-anchor="middle">π/2</text>
+      <path d="M191.3 87v4" stroke="#74827b"/>
+      <text x="191.3" y="104" text-anchor="middle">π</text>
+      <path d="M266 87v4" stroke="#74827b"/>
+      <text x="266" y="104" text-anchor="middle">3π/2</text>
+      <path d="M42 89 C48.22 77.48 54.44 66.03 60.67 57.89 C66.89 49.74 73.11 45 79.33 45 C85.56 45 91.78 49.74 98 57.89 C104.22 66.03 110.44 77.48 116.67 89 C122.89 100.52 129.11 111.97 135.33 120.11 C141.56 128.26 147.78 133 154 133 C160.22 133 166.44 128.26 172.67 120.11 C178.89 111.97 185.11 100.52 191.33 89 C197.56 77.48 203.78 66.03 210 57.89 C216.22 49.74 222.44 45 228.67 45 C234.89 45 241.11 49.74 247.33 57.89 C253.56 66.03 259.78 77.48 266 89" fill="none" stroke="#176b63" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(296 165)">
+      <text x="148" y="19" font-weight="bold" text-anchor="middle">IV</text>
+      <path d="M42 27V148 M35 89H276" fill="none" stroke="#74827b"/>
+      <path d="M42 87v4" stroke="#74827b"/>
+      <text x="42" y="104" text-anchor="middle">0</text>
+      <path d="M116.7 87v4" stroke="#74827b"/>
+      <text x="116.7" y="104" text-anchor="middle">π/2</text>
+      <path d="M191.3 87v4" stroke="#74827b"/>
+      <text x="191.3" y="104" text-anchor="middle">π</text>
+      <path d="M266 87v4" stroke="#74827b"/>
+      <text x="266" y="104" text-anchor="middle">3π/2</text>
+      <path d="M42 89 C48.22 100.52 54.44 111.97 60.67 120.11 C66.89 128.26 73.11 133 79.33 133 C85.56 133 91.78 128.26 98 120.11 C104.22 111.97 110.44 100.52 116.67 89 C122.89 77.48 129.11 66.03 135.33 57.89 C141.56 49.74 147.78 45 154 45 C160.22 45 166.44 49.74 172.67 57.89 C178.89 66.03 185.11 77.48 191.33 89 C197.56 100.52 203.78 111.97 210 120.11 C216.22 128.26 222.44 133 228.67 133 C234.89 133 241.11 128.26 247.33 120.11 C253.56 111.97 259.78 100.52 266 89" fill="none" stroke="#176b63" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

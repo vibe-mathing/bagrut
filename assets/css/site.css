@@ -365,6 +365,7 @@ pre.lean { background: var(--band); color: var(--band-ink); border-radius: var(-
 .trig-step legend { padding: 0 4px; }
 .trig-step small, .trig-option { display: block; margin-block: 4px; }
 .trig-option { cursor: pointer; }
+.trig-figure { display: block; max-width: 100%; height: auto; margin-block: 12px; }
 .trig-number { max-width: 100%; font: inherit; padding: 6px 8px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
 .trig-step[data-verdict="correct"] { border-color: var(--ok); }
 .trig-step[data-verdict="retry"] { border-color: var(--err, #b14a43); }
