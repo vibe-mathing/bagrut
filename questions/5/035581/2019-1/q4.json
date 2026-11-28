@@ -575,7 +575,6 @@
       "ask": "הסבירו מדוע שטח $△BFK$ גדול משטח $△KFC$.",
       "answer": "הסבר",
       "explain": "לשני המשולשים קודקוד משותף $F$ ובסיסים $BK$ ו-$KC$ על אותו ישר, ולכן יחס השטחים שלהם הוא $\\frac{BK}{KC}$, ולפי משפט חוצה הזווית הוא שווה ל-$\\frac{FB}{FC}$. $FB$ הוא קוטר, ו-$FC$ מיתר שאינו קוטר, ולכן $FB > FC$ (במשולש $OFC$: $FC < OF + OC = FB$). היחס גדול מ-1, ולכן $S_{△BFK} > S_{△KFC}$.",
-      "gap": "The inequality check of חשבון (algebra.js followsIneq) is linear over monomials and does not know that lengths and areas are positive, so it cannot conclude S△BFK > S△KFC from S△FBK/S△FKC = KB/KC, KB/KC = FB/FC (rows 2–3) and FB > FC (row 8). Needed: an inequality step that multiplies or divides by a positive length or area, e.g. from x/y = a/b, a > b > 0 and y > 0 conclude x > y (equivalently, positivity of every segment and area atom in the inequality check). Rows 1–8 check.",
       "editor": {
         "text": "הנקודות B, C, F ו-T על המעגל שמרכזו O, והנקודה O על הקטע BF. AB משיק למעגל בנקודה B, AT משיק למעגל בנקודה T. הנקודה T על הקטע AD, הנקודה F על הקטע CD, והנקודה K על הקטע BC. נתון: AD ⊥ CD, FK חוצה את זווית BFC. הוכיחו: S△BFK > S△KFC.",
         "drawing": {
