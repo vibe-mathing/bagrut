@@ -327,6 +327,7 @@ pre.lean { background: var(--band); color: var(--band-ink); border-radius: var(-
 /* ---------- bagrut: diagram (copied from LEANgame styles.css, so its diagram.js draws the same) ---------- */
 .dg { overflow: visible; }
 .dg-line { stroke: var(--ink); stroke-width: 2.3; stroke-linecap: round; fill: none; }
+.dg-line.dg-cons { stroke: var(--pen); stroke-dasharray: 7 5; }
 .dg-point { fill: var(--ink); }
 .dg-label { font-family: var(--font-math); font-style: italic; font-weight: 600; font-size: 19px; fill: var(--ink); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--card); stroke-width: 5px; stroke-linejoin: round; }
 .dg-tick, .dg-arc { stroke: var(--pen); stroke-width: 2; fill: none; stroke-linecap: round; }

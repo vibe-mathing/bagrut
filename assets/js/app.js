@@ -1,7 +1,7 @@
 // The bagrut site: levels → papers → questions, a question page with every part and its proof, and
 // the list of theorems. Data comes from tools/build.mjs: data/index.json, data/q/<id>.json and
 // data/theorems.json. Questions are in Hebrew (our own wording of the Ministry's papers).
-import { L, esc, topbar, footer, lang } from './shell.js';
+import { L, esc, topbar, footer, lang, rowClaim, playableReason } from './shell.js';
 
 const T = {
   eyebrow: { he: 'vibe-mathing · בגרות', en: 'vibe-mathing · bagrut' },
@@ -223,7 +223,7 @@ async function pageQuestion(app, id) {
 
 function proofTable(rows, labels) {
   return `<table class="proof"><thead><tr><th>#</th><th>${esc(L(T.claim))}</th><th>${esc(L(T.reason))}</th><th>${esc(L(T.refs))}</th></tr></thead><tbody>
-    ${rows.map((r, i) => `<tr><td class="n">${i + 1}</td><td>${claimHTML(r.text || '')}</td>
+    ${rows.map((r, i) => `<tr><td class="n">${i + 1}</td><td>${claimHTML(rowClaim(r))}</td>
       <td>${r.reason ? `<a href="#/theorems/${esc(r.reason)}" title="${esc(labels[r.reason]?.name || r.reason)}">${esc(labels[r.reason]?.short || r.reason)}</a>` : ''}</td>
       <td class="n" dir="ltr">${(r.refs || []).join(', ')}</td></tr>`).join('')}
   </tbody></table>`;
@@ -234,7 +234,7 @@ async function pageTheorems(app, focus) {
   const th = await loadTheorems();
   const idx = await loadIndex();
   const byId = Object.fromEntries(idx.questions.map((q) => [q.id, q]));
-  const groups = STAGE_ORDER.map((s) => ({ s, items: th.filter((x) => (x.stage || null) === s && x.kind !== 'construction') })).filter((g) => g.items.length);
+  const groups = STAGE_ORDER.map((s) => ({ s, items: th.filter((x) => (x.stage || null) === s && playableReason(x.id, x)) })).filter((g) => g.items.length);
   app.innerHTML = `<section class="section"><div class="wrap">
     <p class="crumbs"><a href="#/">${esc(L(T.home))}</a></p>
     <h1>${esc(L(T.thmsTitle))}</h1><p class="lede">${esc(L(T.thmsLede))}</p>

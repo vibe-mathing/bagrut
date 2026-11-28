@@ -29,6 +29,10 @@ export const L = (o) => (o == null ? '' : typeof o === 'string' ? o : o[lang()] 
 export const esc = (s) => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// Segment-construction rows store their endpoints separately from their displayed text.
+export const rowClaim = row => row.cons?.kind === 'cons_segment' ? row.cons.args.join('') : row.text || '';
+export const playableReason = (id, reason) => reason.kind !== 'construction' || id === 'cons_segment';
+
 // Right-to-left text with math inside: the bidi algorithm reorders a run like "(a + b) + c" in a
 // Hebrew paragraph. Each math run between Hebrew words is wrapped in <bdi dir="ltr">, without the
 // punctuation and spaces around it.

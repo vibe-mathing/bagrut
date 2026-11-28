@@ -1,7 +1,7 @@
 // Solve a bagrut part right on the page, with LEANgame's own checker (geo.js), diagram (diagram.js)
 // and messages (i18n.js), loaded from the LEANgame site. On GitHub Pages both sites share the origin
 // vibe-mathing.github.io; locally, serve the LEANgame folder so ../website/ is next to ../bagrut/.
-import { esc, L, lang } from './shell.js';
+import { esc, L, rowClaim, playableReason } from './shell.js';
 import { showDiagram } from './figures.js';
 
 const BASE = location.hostname.endsWith('github.io')
@@ -25,6 +25,7 @@ const W = {
   reason: { he: 'נימוק', en: 'Reason' },
   refs: { he: 'שורות', en: 'Rows' },
   pick: { he: 'בחרו נימוק', en: 'Pick a reason' },
+  endpoints: { he: 'שמות קצות הקטע, למשל AB', en: 'Segment endpoints, e.g. AB' },
   add: { he: 'שורה נוספת', en: 'Add a row' },
   check: { he: 'בדיקה', en: 'Check' },
   model: { he: 'הצגת הפתרון שלנו', en: 'Show our solution' },
@@ -80,7 +81,7 @@ export async function mountPlayer(host, record, labels = {}, decor = {}) {
   const model = JSON.parse(record.solution || '[]');
   const stages = [...new Set(Object.values(R).map((r) => r.stage))];
   const options = stages.map((s) => {
-    const list = Object.entries(R).filter(([, r]) => r.stage === s && r.kind !== 'construction');
+    const list = Object.entries(R).filter(([id, r]) => r.stage === s && playableReason(id, r));
     if (!list.length) return '';
     return `<optgroup label="${esc(s || 'בסיס')}">${list.map(([id, r]) =>
       `<option value="${esc(id)}" title="${esc(labels[id]?.name || L(r.name))}">${esc(labels[id]?.short || L(r.short))}</option>`
@@ -114,30 +115,47 @@ export async function mountPlayer(host, record, labels = {}, decor = {}) {
     </div>
     <div class="g-result" aria-live="polite"></div>
   </div>`;
-  showDiagram(host.querySelector('.g-fig'), diagram, p, decor);
+  const dg = showDiagram(host.querySelector('.g-fig'), diagram, p, decor);
   const rowsEl = host.querySelector('.g-rows');
   const result = host.querySelector('.g-result');
 
   const rowHTML = (n, r = {}) => `<div class="g-row" data-state="">
     <span class="g-n">${n}</span>
-    <input class="g-claim" data-f="claim" dir="ltr" spellcheck="false" autocomplete="off" value="${esc(r.text || '')}" aria-label="${esc(L(W.claim))} ${n}">
+    <input class="g-claim" data-f="claim" dir="ltr" spellcheck="false" autocomplete="off" value="${esc(rowClaim(r))}" aria-label="${esc(L(W.claim))} ${n}">
     <select data-f="reason" aria-label="${esc(L(W.reason))} ${n}"><option value="">${esc(L(W.pick))}</option>${options}</select>
     <input class="g-cite" data-f="refs" dir="ltr" inputmode="numeric" value="${esc((r.refs || []).join(', '))}" aria-label="${esc(L(W.refs))} ${n}">
     <span class="g-status-wrap"><span class="g-status"></span></span>
     <div class="g-msg"></div></div>`;
+  const setConstructionInput = (el) => {
+    const segment = el.querySelector('[data-f="reason"]').value === 'cons_segment';
+    el.querySelector('[data-f="claim"]').placeholder = segment ? L(W.endpoints) : '';
+    el.querySelector('[data-f="refs"]').disabled = segment;
+  };
   const setRows = (rows) => {
     rowsEl.innerHTML = rows.map((r, i) => rowHTML(i + 1, r)).join('');
-    rowsEl.querySelectorAll('.g-row').forEach((el, i) => { el.querySelector('select').value = rows[i].reason || ''; });
+    rowsEl.querySelectorAll('.g-row').forEach((el, i) => {
+      el.querySelector('select').value = rows[i].reason || '';
+      setConstructionInput(el);
+    });
+    dg.sync(p);
     result.innerHTML = '';
   };
-  const readRows = () => [...rowsEl.querySelectorAll('.g-row')].map((el) => ({
-    text: el.querySelector('[data-f="claim"]').value,
-    reason: el.querySelector('[data-f="reason"]').value || null,
-    refs: el.querySelector('[data-f="refs"]').value.split(/[^0-9]+/).filter(Boolean).map(Number),
-  }));
+  const readRows = () => [...rowsEl.querySelectorAll('.g-row')].map((el) => {
+    const text = el.querySelector('[data-f="claim"]').value;
+    const reason = el.querySelector('[data-f="reason"]').value || null;
+    if (reason === 'cons_segment') {
+      const ends = text.trim().match(/^([A-Z])\s*([A-Z])$/i);
+      return { text, reason, refs: [], cons: { kind: reason, args: ends ? ends.slice(1).map(x => x.toUpperCase()) : [], news: [] } };
+    }
+    const refs = el.querySelector('[data-f="refs"]').value.split(/[^0-9]+/).filter(Boolean).map(Number);
+    return { text, reason, refs };
+  });
   const check = () => {
-    const rows = readRows().filter((r) => r.text.trim() || r.reason);
-    const res = geo.checkProof(p, rows);
+    const rows = readRows();
+    while (rows.length && !rows.at(-1).text.trim() && !rows.at(-1).reason) rows.pop();
+    const view = geo.withConstructions(p, rows);
+    dg.sync(view);
+    const res = geo.checkProof(view, rows);
     rowsEl.querySelectorAll('.g-row').forEach((el, i) => {
       const r = res.results[i];
       el.dataset.state = !r ? '' : r.ok ? 'ok' : 'bad';
@@ -147,6 +165,18 @@ export async function mountPlayer(host, record, labels = {}, decor = {}) {
     result.innerHTML = res.solvedAt >= 0 ? `<div class="g-solved"><b>${esc(L(W.solved))}</b></div>` : res.blocked ? `<p class="note">${esc(L(W.blocked))}</p>` : '';
   };
   setRows([{}, {}, {}]);
+  rowsEl.addEventListener('input', (event) => {
+    const row = event.target.closest('.g-row');
+    const wasConstruction = row.querySelector('[data-f="refs"]').disabled;
+    if (event.target.dataset.f === 'reason') setConstructionInput(row);
+    if (wasConstruction || row.querySelector('[data-f="refs"]').disabled) dg.sync(geo.withConstructions(p, readRows()));
+    for (const el of rowsEl.querySelectorAll('.g-row[data-state]:not([data-state=""])')) {
+      el.dataset.state = '';
+      el.querySelector('.g-status').textContent = '';
+      el.querySelector('.g-msg').textContent = '';
+    }
+    result.textContent = '';
+  });
   host.querySelector('[data-a="add"]').onclick = () => rowsEl.insertAdjacentHTML('beforeend', rowHTML(rowsEl.children.length + 1));
   host.querySelector('[data-a="check"]').onclick = check;
   host.querySelector('[data-a="model"]').onclick = () => { setRows(model); check(); };
