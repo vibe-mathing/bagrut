@@ -86,6 +86,14 @@
     ]
    ],
    "circs": []
+  },
+  "decor": {
+   "regions": [
+    [
+     "ABC",
+     "DEF"
+    ]
+   ]
   }
  },
  "parts": [

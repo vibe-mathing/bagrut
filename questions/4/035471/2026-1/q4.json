@@ -91,6 +91,9 @@
      "r": "A"
     }
    ]
+  },
+  "decor": {
+   "axes": true
   }
  },
  "parts": [

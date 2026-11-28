@@ -83,6 +83,13 @@
     ]
    ],
    "circs": []
+  },
+  "decor": {
+   "tiles": {
+    "outline": "ABCD",
+    "across": 20,
+    "down": 3
+   }
   }
  },
  "parts": [

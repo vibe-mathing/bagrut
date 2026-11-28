@@ -88,6 +88,9 @@
      "r": "O"
     }
    ]
+  },
+  "decor": {
+   "axes": true
   }
  },
  "parts": [

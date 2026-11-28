@@ -83,6 +83,13 @@
     ]
    ],
    "circs": []
+  },
+  "decor": {
+   "regions": [
+    [
+     "CEFG"
+    ]
+   ]
   }
  },
  "parts": [

@@ -101,6 +101,13 @@
     ]
    ],
    "circs": []
+  },
+  "decor": {
+   "regions": [
+    [
+     "EFGH"
+    ]
+   ]
   }
  },
  "parts": [

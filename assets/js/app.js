@@ -197,10 +197,12 @@ async function pageQuestion(app, id) {
     </article>`).join('')}</div>
   </div></section>`;
   typeset(app);
-  // the figure: LEANgame's own diagram, from the last part's problem (it has every point)
-  const last = [...(q.parts || [])].reverse().find((p) => p.record);
-  if (last) {
-    import('./player.js').then((m) => m.mountFigure(document.getElementById('fig'), last.record)).catch(() => {});
+  const figureHost = app.querySelector('#fig');
+  if (q.figure?.drawing) {
+    import('./player.js').then(m => m.mountFigure(figureHost, q.figure)).catch(error => {
+      console.error(error);
+      figureHost.textContent = L(T.loadErr);
+    });
   }
   app.querySelectorAll('[data-lg]').forEach((b) => {
     b.onclick = async () => (await import('./player.js')).playInLeangame(q.parts[+b.dataset.lg].record);
@@ -214,7 +216,7 @@ async function pageQuestion(app, id) {
       const host = document.getElementById(`player-${i}`);
       b.hidden = true;
       const m = await import('./player.js');
-      m.mountPlayer(host, q.parts[i].record, labels);
+      m.mountPlayer(host, q.parts[i].record, labels, q.figure?.decor);
     };
   });
 }

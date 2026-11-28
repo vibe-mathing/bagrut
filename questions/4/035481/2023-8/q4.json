@@ -81,6 +81,15 @@
      "r": "A"
     }
    ]
+  },
+  "decor": {
+   "semicircles": [
+    {
+     "center": "O",
+     "diameter": "AB",
+     "side": "C"
+    }
+   ]
   }
  },
  "parts": [

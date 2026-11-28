@@ -76,6 +76,16 @@
     ]
    ],
    "circs": []
+  },
+  "decor": {
+   "regions": [
+    [
+     "ABE"
+    ],
+    [
+     "DEG"
+    ]
+   ]
   }
  },
  "parts": [

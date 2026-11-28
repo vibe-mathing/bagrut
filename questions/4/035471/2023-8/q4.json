@@ -95,6 +95,9 @@
     ]
    ],
    "circs": []
+  },
+  "decor": {
+   "axes": true
   }
  },
  "parts": [

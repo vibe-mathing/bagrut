@@ -2,6 +2,7 @@
 // and messages (i18n.js), loaded from the LEANgame site. On GitHub Pages both sites share the origin
 // vibe-mathing.github.io; locally, serve the LEANgame folder so ../website/ is next to ../bagrut/.
 import { esc, L, lang } from './shell.js';
+import { showDiagram } from './figures.js';
 
 const BASE = location.hostname.endsWith('github.io')
   ? `${location.origin}/LEANgame/assets/js/`
@@ -60,14 +61,17 @@ export function openInEditor(record) {
   location.href = `${LEANGAME}#/author`;
 }
 
-export async function mountFigure(host, record) {
-  const { geo, diagram, data } = await leangame();
-  const p = prepare(geo, data, record);
-  const dg = diagram.renderDiagram({ ...p, marks: [] }, { width: 420, height: 320, animate: false });
-  host.replaceChildren(dg.el);
+export async function mountFigure(host, figure) {
+  const [{ diagram }, { solveDrawing, drawingConfig, labelOffsets }] = await Promise.all([leangame(), import(BASE + 'qparse.js')]);
+  const { drawing } = figure;
+  const points = solveDrawing(drawing);
+  showDiagram(host, diagram, {
+    points, segments: drawing.segs.map(pair => pair.join('')), config: drawingConfig(drawing, points),
+    labelOffset: labelOffsets(points, drawing.segs, drawing.circs), marks: [],
+  }, figure.decor);
 }
 
-export async function mountPlayer(host, record, labels = {}) {
+export async function mountPlayer(host, record, labels = {}, decor = {}) {
   let M;
   try { M = await leangame(); } catch (e) { host.innerHTML = `<p class="note">${esc(L(W.loadErr))}</p>`; return; }
   const { geo, diagram, i18n, data } = M;
@@ -110,8 +114,7 @@ export async function mountPlayer(host, record, labels = {}) {
     </div>
     <div class="g-result" aria-live="polite"></div>
   </div>`;
-  const dg = diagram.renderDiagram(p, { width: 420, height: 320, animate: false });
-  host.querySelector('.g-fig').append(dg.el);
+  showDiagram(host.querySelector('.g-fig'), diagram, p, decor);
   const rowsEl = host.querySelector('.g-rows');
   const result = host.querySelector('.g-result');
 

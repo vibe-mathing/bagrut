@@ -104,6 +104,13 @@
      "r": "T"
     }
    ]
+  },
+  "decor": {
+   "tiles": {
+    "outline": "ABCD",
+    "across": 5,
+    "down": 4
+   }
   }
  },
  "parts": [

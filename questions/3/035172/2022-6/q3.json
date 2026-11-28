@@ -105,6 +105,15 @@
     ]
    ],
    "circs": []
+  },
+  "decor": {
+   "regions": [
+    [
+     "ABCD",
+     "ABE",
+     "DCF"
+    ]
+   ]
   }
  },
  "parts": [

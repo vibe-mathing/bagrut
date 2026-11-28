@@ -82,6 +82,9 @@
      "r": "C"
     }
    ]
+  },
+  "decor": {
+   "axes": true
   }
  },
  "parts": [

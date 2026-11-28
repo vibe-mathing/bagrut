@@ -58,6 +58,14 @@
           "r": "B"
         }
       ]
+    },
+    "decor": {
+      "disks": [
+        {
+          "center": "P",
+          "through": "B"
+        }
+      ]
     }
   },
   "parts": [

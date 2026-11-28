@@ -137,6 +137,13 @@
     ]
    ],
    "circs": []
+  },
+  "decor": {
+   "regions": [
+    [
+     "ABCD"
+    ]
+   ]
   }
  },
  "parts": [

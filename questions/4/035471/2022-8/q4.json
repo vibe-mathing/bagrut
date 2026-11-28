@@ -66,12 +66,7 @@
      "E"
     ]
    ],
-   "circs": [
-    {
-     "o": "M",
-     "r": "A"
-    }
-   ]
+   "circs": []
   },
   "decor": {
    "circles": [
@@ -82,7 +77,8 @@
       "C"
      ]
     }
-   ]
+   ],
+   "axes": true
   }
  },
  "parts": [
