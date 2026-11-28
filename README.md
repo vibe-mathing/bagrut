@@ -26,9 +26,10 @@ data/index.json, data/q/<id>.json, data/theorems.json   ← מה שהאתר קו
 - `node tools/build.mjs --check <קובץ או תיקייה>` מדפיס כל שורה בהוכחה ואת התשובה של הבודק.
 - התיקייה `website` של LEANgame צריכה להיות ליד התיקייה הזאת (`../website`).
 - רשומת סעיף בנתונים היא בדיוק הרשומה של מאגר שאלות המורים: `title`, `stage`, `source`, `data` ו-`solution`.
+- שמות המשפטים בעברית מבוססים על [נספח 3 לתוכנית הלימודים של משרד החינוך, עמ׳ 41–44 בקובץ](https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yod5.pdf#page=41). בטבלת ההוכחה מוצג שם קצר. לחיצה עליו בפתרון פותחת את השם המלא ואת פירושו.
 - המשפטים שנוספו לבודק בשביל שאלות הבגרות נמצאים ב-`website/assets/js/geo-more.js`:
-  - זווית בין משיק למיתר;
-  - הקטע מנקודה למרכז המעגל;
+  - זווית בין משיק למיתר שווה לזווית ההיקפית הנשענת על מיתר זה מצדו השני;
+  - קטע המחבר את מרכז המעגל לנקודה שממנה יוצאים שני משיקים למעגל, חוצה את הזווית שבין המשיקים;
   - מיתרים נחתכים, חותך ומשיק;
   - משפט הסינוסים עם $2R$;
   - חיבור שטחים, גובה משותף ויחס שטחים בדמיון;
@@ -62,3 +63,5 @@ The geometry and trigonometry questions of the Israeli math Bagrut (3, 4 and 5 u
 `node tools/build.mjs` runs every part through the editor's own code (LEANgame's `qparse.js` and `geo.js`). It goes from words and drawing, to a problem, to a check of the proof, and fails if any part is not solved. It writes `data/`, which is what the site reads. `--check <path>` prints every row with the checker's verdict. The LEANgame `website` folder must sit next to this one. The reasons added for these questions are in `website/assets/js/geo-more.js`.
 
 **Locally.** Serve the parent folder (LEANgame), so that `../website` is reachable, and open `/bagrut/`.
+
+Hebrew theorem names follow [appendix 3 of the Ministry of Education curriculum, PDF pages 41–44](https://meyda.education.gov.il/files/Mazkirut_Pedagogit/matematika/yod5.pdf#page=41). Each short reason in a worked proof links to its full name and explanation.

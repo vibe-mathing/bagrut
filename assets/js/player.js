@@ -67,7 +67,7 @@ export async function mountFigure(host, record) {
   host.replaceChildren(dg.el);
 }
 
-export async function mountPlayer(host, record) {
+export async function mountPlayer(host, record, labels = {}) {
   let M;
   try { M = await leangame(); } catch (e) { host.innerHTML = `<p class="note">${esc(L(W.loadErr))}</p>`; return; }
   const { geo, diagram, i18n, data } = M;
@@ -78,12 +78,14 @@ export async function mountPlayer(host, record) {
   const options = stages.map((s) => {
     const list = Object.entries(R).filter(([, r]) => r.stage === s && r.kind !== 'construction');
     if (!list.length) return '';
-    return `<optgroup label="${esc(s || 'בסיס')}">${list.map(([id, r]) => `<option value="${esc(id)}">${esc(L(r.short))}</option>`).join('')}</optgroup>`;
+    return `<optgroup label="${esc(s || 'בסיס')}">${list.map(([id, r]) =>
+      `<option value="${esc(id)}" title="${esc(labels[id]?.name || L(r.name))}">${esc(labels[id]?.short || L(r.short))}</option>`
+    ).join('')}</optgroup>`;
   }).join('');
   const msg = (m) => {
     if (!m) return '';
     const vars = { ...(m.vars || {}) };
-    if (vars.rid && R[vars.rid]) vars.r = L(R[vars.rid].name);
+    if (vars.rid && R[vars.rid]) vars.r = labels[vars.rid]?.name || L(R[vars.rid].name);
     return i18n.rich(i18n.t('err.' + m.key, vars));
   };
   const names = p.names ? Object.entries(p.names).map(([k, v]) => `${k} = ${v}`).join(', ') : '';

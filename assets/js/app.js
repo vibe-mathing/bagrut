@@ -159,7 +159,9 @@ async function pageQuestion(app, id) {
   shell('');
   const q = await loadQ(id);
   const th = await loadTheorems();
-  const thName = Object.fromEntries(th.map((x) => [x.id, x.short]));
+  const labels = Object.fromEntries(th.map((x) => [x.id, {
+    name: L({ he: x.name, en: x.nameEn }), short: L({ he: x.short, en: x.shortEn || x.nameEn }),
+  }]));
   document.title = `${qLabel(q)} · ${q.code} · בגרות`;
   if (q.sameAs) {
     app.innerHTML = `<section class="section"><div class="wrap"><h1>${esc(qLabel(q))}</h1>
@@ -183,7 +185,7 @@ async function pageQuestion(app, id) {
       <details class="outline"><summary>${esc(L(T.showAnswer))}</summary><div class="ans">${esc(p.answer || '')}</div></details>
       <details class="outline"><summary>${esc(L(T.solution))}</summary>
         <div class="explain">${esc(p.explain || '')}</div>
-        ${p.record ? `<h4>${esc(L(T.proof))}</h4>${proofTable(JSON.parse(p.record.solution), thName)}` : ''}
+        ${p.record ? `<h4>${esc(L(T.proof))}</h4>${proofTable(JSON.parse(p.record.solution), labels)}` : ''}
       </details>
       ${p.record ? `<div class="g-actions"><button class="btn-ghost play-btn" type="button" data-play="${i}">${esc(L(T.play))}</button>
         <button class="btn-ghost" type="button" data-lg="${i}">${esc(L(T.inGame))} ↗</button>
@@ -209,15 +211,15 @@ async function pageQuestion(app, id) {
       const host = document.getElementById(`player-${i}`);
       b.hidden = true;
       const m = await import('./player.js');
-      m.mountPlayer(host, q.parts[i].record);
+      m.mountPlayer(host, q.parts[i].record, labels);
     };
   });
 }
 
-function proofTable(rows, thName) {
+function proofTable(rows, labels) {
   return `<table class="proof"><thead><tr><th>#</th><th>${esc(L(T.claim))}</th><th>${esc(L(T.reason))}</th><th>${esc(L(T.refs))}</th></tr></thead><tbody>
     ${rows.map((r, i) => `<tr><td class="n">${i + 1}</td><td>${claimHTML(r.text || '')}</td>
-      <td>${r.reason ? `<a href="#/theorems/${esc(r.reason)}">${esc(thName[r.reason] || r.reason)}</a>` : ''}</td>
+      <td>${r.reason ? `<a href="#/theorems/${esc(r.reason)}" title="${esc(labels[r.reason]?.name || r.reason)}">${esc(labels[r.reason]?.short || r.reason)}</a>` : ''}</td>
       <td class="n" dir="ltr">${(r.refs || []).join(', ')}</td></tr>`).join('')}
   </tbody></table>`;
 }
@@ -233,12 +235,16 @@ async function pageTheorems(app, focus) {
     <h1>${esc(L(T.thmsTitle))}</h1><p class="lede">${esc(L(T.thmsLede))}</p>
     <div class="toolbar"><input class="search" type="search" placeholder="${esc(L(T.search))}" aria-label="${esc(L(T.search))}"></div>
     ${groups.map((g) => `<h2 class="group-title">${esc(g.s ? `${g.s} · ${g.items[0].stageName}` : L(T.basic))}</h2>
-      <div class="reasons">${g.items.map((x) => `<div class="reason" id="th-${esc(x.id)}" data-text="${esc(`${x.name} ${x.short} ${x.statement} ${x.nameEn}`.toLowerCase())}">
-        <div class="top"><span class="name">${esc(lang() === 'en' ? x.nameEn : x.name)}</span>
+      <div class="reasons">${g.items.map((x) => {
+        const name = L({ he: x.name, en: x.nameEn });
+        const statement = L({ he: x.statement, en: x.statementEn });
+        return `<div class="reason" id="th-${esc(x.id)}" data-text="${esc(`${x.name} ${x.short} ${x.statement} ${x.nameEn} ${x.shortEn || ''}`.toLowerCase())}">
+        <div class="top"><span class="name">${esc(name)}</span>
           <span class="count">${x.used.length ? esc(fmt(T.usedIn, { n: x.used.length })) : esc(L(T.notUsed))}</span></div>
-        <p class="st">${esc(lang() === 'en' ? x.statementEn : x.statement)}</p>
+        ${statement.replace(/\.$/, '') === name ? '' : `<p class="st">${esc(statement)}</p>`}
         ${x.used.length ? `<details class="outline"><summary>${esc(fmt(T.usedIn, { n: x.used.length }))}</summary><div class="used">${x.used.map((id) => `<a href="${qHref(id)}">${esc(byId[id] ? `${byId[id].code} · ${qLabel(byId[id])}` : id)}</a>`).join('')}</div></details>` : ''}
-      </div>`).join('')}</div>`).join('')}
+      </div>`;
+      }).join('')}</div>`).join('')}
   </div></section>`;
   typeset(app);
   const input = app.querySelector('.search');
