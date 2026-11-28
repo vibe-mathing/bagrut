@@ -18,6 +18,7 @@ const T = {
   thmsTitle: { he: 'כל המשפטים', en: 'All the theorems' },
   thmsLede: { he: 'כל משפט, הגדרה ונימוק שאפשר לכתוב בטבלת ההוכחה, לפי שלבי המשחק, ובאילו שאלות בגרות הוא מופיע.', en: 'Every theorem, definition and reason you can cite in a proof, by the game\'s stages, and the Bagrut questions that use it.' },
   home: { he: 'בית', en: 'Home' },
+  trig: { he: 'טריגונומטריה בבגרות', en: 'Bagrut trigonometry' },
   search: { he: 'חיפוש משפט…', en: 'Search theorems…' },
   usedIn: { he: 'מופיע ב-{n} שאלות', en: 'used in {n} questions' },
   notUsed: { he: 'עוד לא בשאלות', en: 'not used yet' },
@@ -92,6 +93,7 @@ function shell(active) {
       { href: '#/', label: T.home, active: active === 'home' },
       ...[5, 4, 3].map((n) => ({ href: `#/level/${n}`, label: { he: `${n} יח"ל`, en: `${n} units` }, active: active === `level${n}` })),
       { href: '#/theorems', label: T.thmsTitle, active: active === 'theorems' },
+      { href: '#/trigonometry', label: T.trig, active: active === 'trigonometry' },
     ],
     onChange: route,
   });
@@ -125,6 +127,7 @@ async function pageHome(app) {
           <span class="badge stage">${esc(fmt(T.units, { n }))}</span>
           <h3 style="font-size:1.5rem;margin-top:10px">${esc(fmt(T.units, { n }))}</h3>
           <p>${byLevel(n).length} ${esc(L(T.qs))}</p></a>`).join('')}
+        <a class="card big" href="#/trigonometry"><h3>${esc(L(T.trig))}</h3><p>${esc(L({he:'אתרו שאלות לפי רמה, שנה ונושא.',en:'Find questions by level, year and topic.'}))}</p></a>
         <a class="card big" href="#/theorems"><span class="badge k-thm">${esc(L(T.thms))}</span>
           <h3 style="font-size:1.5rem;margin-top:10px">${esc(L(T.thmsTitle))}</h3><p>${esc(L(T.thmsLede))}</p></a>
       </div>
@@ -268,6 +271,10 @@ async function route() {
     if (a === 'level' && b) await pageLevel(app, +b);
     else if (a === 'q' && b) await pageQuestion(app, b);
     else if (a === 'theorems') await pageTheorems(app, b);
+    else if (a.split('?')[0] === 'trigonometry') {
+      shell('trigonometry');
+      await (await import('../../trigonometry/page.js')).renderTrigonometry(app);
+    }
     else await pageHome(app);
   } catch (e) {
     console.error(e);

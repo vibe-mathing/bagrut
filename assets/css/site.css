@@ -355,6 +355,12 @@ pre.lean { background: var(--band); color: var(--band-ink); border-radius: var(-
 .qrow:hover { text-decoration: none; border-color: var(--pen); }
 .qrow .qlabel { font-weight: 600; min-width: 13em; }
 .qrow .qtitle { flex: 1; color: var(--muted); }
+.trig-filters { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.trig-filters label { display: grid; gap: 4px; }
+.trig-filters select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+#trig-count { margin: 16px 0; }
+#trig-results .grid { margin-top: 12px; }
+#trig-results .card { white-space: normal; }
 .qpage h1 { margin-bottom: 6px; }
 .qsub { display: block; font-size: 1.05rem; font-weight: 500; color: var(--muted); font-family: var(--font-ui); margin-top: 4px; }
 .qpage .meta { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
