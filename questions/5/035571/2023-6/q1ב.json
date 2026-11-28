@@ -1,548 +1,548 @@
 {
- "level": 5,
- "code": "035571",
- "curriculum": "new",
- "year": 2023,
- "moed": 6,
- "number": "1ב",
- "page": 2,
- "title": "קטע אמצעים בטרפז ומקבילית",
- "type": "גאומטריה",
- "intro": "$ABCD$ טרפז ($AB ∥ CD$), ו-$EF$ קטע האמצעים שלו ($E$ על $AD$, $F$ על $BC$). $EF$ חותך את האלכסון $AC$ בנקודה $H$ ואת האלכסון $BD$ בנקודה $G$ ($G$ בין $E$ ל-$H$). המרובע $ABHG$ הוא מקבילית.",
- "figure": {
-  "drawing": {
-   "pts": [
-    {
-     "id": "A",
-     "x": 5.6,
-     "y": 3.2,
-     "c": null
-    },
-    {
-     "id": "B",
-     "x": 8.6,
-     "y": 3.2,
-     "c": null
-    },
-    {
-     "id": "C",
-     "x": 9,
-     "y": 0,
-     "c": null
-    },
-    {
-     "id": "D",
-     "x": 0,
-     "y": 0,
-     "c": null
-    },
-    {
-     "id": "E",
-     "x": 2.8,
-     "y": 1.6,
-     "c": null
-    },
-    {
-     "id": "F",
-     "x": 8.8,
-     "y": 1.6,
-     "c": null
-    },
-    {
-     "id": "G",
-     "x": 4.3,
-     "y": 1.6,
-     "c": null
-    },
-    {
-     "id": "H",
-     "x": 7.3,
-     "y": 1.6,
-     "c": null
-    },
-    {
-     "id": "M",
-     "x": 3.65,
-     "y": 0.8,
-     "c": null
-    }
-   ],
-   "segs": [
-    [
-     "A",
-     "B"
-    ],
-    [
-     "B",
-     "C"
-    ],
-    [
-     "C",
-     "D"
-    ],
-    [
-     "D",
-     "A"
-    ],
-    [
-     "A",
-     "C"
-    ],
-    [
-     "B",
-     "D"
-    ],
-    [
-     "E",
-     "F"
-    ],
-    [
-     "B",
-     "H"
-    ],
-    [
-     "A",
-     "M"
-    ],
-    [
-     "D",
-     "H"
-    ]
-   ],
-   "circs": []
-  }
- },
- "parts": [
-  {
-   "label": "(1)",
-   "stage": "L09",
-   "ask": "הוכיחו: $GH = 2EG$.",
-   "answer": "הוכחה",
-   "explain": "קטע האמצעים מקביל לבסיסים, ולכן $EG ∥ AB$ ו-$△DEG ∼ △DAB$ (זוויות מתאימות וזווית משותפת). $E$ אמצע $AD$, ולכן $EG = \frac{1}{2}AB$. במקבילית $ABHG$: $GH = AB$, ולכן $GH = 2EG$.",
-   "editor": {
-    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-CD. E אמצע AD ו-F אמצע BC. הנקודה H על הקטע AC, והנקודה G על הקטע BD. הנקודות G ו-H על הקטע EF, והנקודה G על הקטע EH. נתון: ABHG מקבילית. הוכיחו: GH = 2EG.",
+  "level": 5,
+  "code": "035571",
+  "curriculum": "new",
+  "year": 2023,
+  "moed": 6,
+  "number": "1ב",
+  "page": 2,
+  "title": "קטע אמצעים בטרפז ומקבילית",
+  "type": "גאומטריה",
+  "intro": "$ABCD$ טרפז ($AB ∥ CD$), ו-$EF$ קטע האמצעים שלו ($E$ על $AD$, $F$ על $BC$). $EF$ חותך את האלכסון $AC$ בנקודה $H$ ואת האלכסון $BD$ בנקודה $G$ ($G$ בין $E$ ל-$H$). המרובע $ABHG$ הוא מקבילית.",
+  "figure": {
     "drawing": {
-     "pts": [
-      {
-       "id": "A",
-       "x": 5.6,
-       "y": 3.2,
-       "c": null
-      },
-      {
-       "id": "B",
-       "x": 8.6,
-       "y": 3.2,
-       "c": null
-      },
-      {
-       "id": "C",
-       "x": 9,
-       "y": 0,
-       "c": null
-      },
-      {
-       "id": "D",
-       "x": 0,
-       "y": 0,
-       "c": null
-      },
-      {
-       "id": "E",
-       "x": 2.8,
-       "y": 1.6,
-       "c": null
-      },
-      {
-       "id": "F",
-       "x": 8.8,
-       "y": 1.6,
-       "c": null
-      },
-      {
-       "id": "G",
-       "x": 4.3,
-       "y": 1.6,
-       "c": null
-      },
-      {
-       "id": "H",
-       "x": 7.3,
-       "y": 1.6,
-       "c": null
-      }
-     ],
-     "segs": [
-      [
-       "A",
-       "B"
+      "pts": [
+        {
+          "id": "A",
+          "x": 5.6,
+          "y": 3.2,
+          "c": null
+        },
+        {
+          "id": "B",
+          "x": 8.6,
+          "y": 3.2,
+          "c": null
+        },
+        {
+          "id": "C",
+          "x": 9,
+          "y": 0,
+          "c": null
+        },
+        {
+          "id": "D",
+          "x": 0,
+          "y": 0,
+          "c": null
+        },
+        {
+          "id": "E",
+          "x": 2.8,
+          "y": 1.6,
+          "c": null
+        },
+        {
+          "id": "F",
+          "x": 8.8,
+          "y": 1.6,
+          "c": null
+        },
+        {
+          "id": "G",
+          "x": 4.3,
+          "y": 1.6,
+          "c": null
+        },
+        {
+          "id": "H",
+          "x": 7.3,
+          "y": 1.6,
+          "c": null
+        },
+        {
+          "id": "M",
+          "x": 3.65,
+          "y": 0.8,
+          "c": null
+        }
       ],
-      [
-       "B",
-       "C"
+      "segs": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "A"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "E",
+          "F"
+        ],
+        [
+          "B",
+          "H"
+        ],
+        [
+          "A",
+          "M"
+        ],
+        [
+          "D",
+          "H"
+        ]
       ],
-      [
-       "C",
-       "D"
-      ],
-      [
-       "D",
-       "A"
-      ],
-      [
-       "A",
-       "C"
-      ],
-      [
-       "B",
-       "D"
-      ],
-      [
-       "E",
-       "F"
-      ],
-      [
-       "A",
-       "G"
-      ],
-      [
-       "B",
-       "H"
-      ]
-     ],
-     "circs": []
+      "circs": []
     }
-   },
-   "solution": [
-    {
-     "text": "ABCD טרפז",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "AE = ED",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "BF = FC",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "EF ∥ DC",
-     "reason": "midseg_trap",
-     "refs": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "text": "AB ∥ DC",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "EG ∥ AB",
-     "reason": "par_trans",
-     "refs": [
-      4,
-      5
-     ]
-    },
-    {
-     "text": "∢DEG = ∢DAB",
-     "reason": "corr_angles",
-     "refs": [
-      6
-     ]
-    },
-    {
-     "text": "∢EDG = ∢ADB",
-     "reason": "common_angle",
-     "refs": []
-    },
-    {
-     "text": "△DEG ∼ △DAB",
-     "reason": "sim_aa",
-     "refs": [
-      7,
-      8
-     ]
-    },
-    {
-     "text": "EG/AB = DE/DA",
-     "reason": "sim_parts",
-     "refs": [
-      9
-     ]
-    },
-    {
-     "text": "AE + ED = AD",
-     "reason": "segment_add",
-     "refs": []
-    },
-    {
-     "text": "ABHG מקבילית",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "AB = GH",
-     "reason": "para_sides",
-     "refs": [
-      12
-     ]
-    },
-    {
-     "text": "GH = 2EG",
-     "reason": "algebra",
-     "refs": [
-      2,
-      10,
-      11,
-      13
-     ]
-    }
-   ]
   },
-  {
-   "label": "(2)",
-   "stage": "L09",
-   "ask": "המשך $AG$ חותך את הקטע $DH$ בנקודה $M$. הוכיחו ש-$AM$ חוצה את $DH$.",
-   "answer": "הוכחה",
-   "explain": "מהדמיון בסעיף (1) $\frac{DG}{DB} = \frac{DE}{DA} = \frac{1}{2}$. במקבילית $ABHG$: $AG ∥ BH$, ולכן $GM ∥ BH$ ו-$△DGM ∼ △DBH$. מכאן $\frac{DM}{DH} = \frac{DG}{DB} = \frac{1}{2}$, כלומר $DM = MH$.",
-   "editor": {
-    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-CD. E אמצע AD ו-F אמצע BC. הנקודה H על הקטע AC, והנקודה G על הקטע BD. הנקודות G ו-H על הקטע EF, והנקודה G על הקטע EH. הנקודה G על הקטע AM, והנקודה M על הקטע DH. נתון: ABHG מקבילית, GH = 2EG. הוכיחו: DM = MH.",
-    "drawing": {
-     "pts": [
-      {
-       "id": "A",
-       "x": 5.6,
-       "y": 3.2,
-       "c": null
+  "parts": [
+    {
+      "label": "(1)",
+      "stage": "L09",
+      "ask": "הוכיחו: $GH = 2EG$.",
+      "answer": "הוכחה",
+      "explain": "קטע האמצעים מקביל לבסיסים, ולכן $EG ∥ AB$ ו-$△DEG ∼ △DAB$ (זוויות מתאימות וזווית משותפת). $E$ אמצע $AD$, ולכן $EG = \\frac{1}{2}AB$. במקבילית $ABHG$: $GH = AB$, ולכן $GH = 2EG$.",
+      "editor": {
+        "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-CD. E אמצע AD ו-F אמצע BC. הנקודה H על הקטע AC, והנקודה G על הקטע BD. הנקודות G ו-H על הקטע EF, והנקודה G על הקטע EH. נתון: ABHG מקבילית. הוכיחו: GH = 2EG.",
+        "drawing": {
+          "pts": [
+            {
+              "id": "A",
+              "x": 5.6,
+              "y": 3.2,
+              "c": null
+            },
+            {
+              "id": "B",
+              "x": 8.6,
+              "y": 3.2,
+              "c": null
+            },
+            {
+              "id": "C",
+              "x": 9,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "D",
+              "x": 0,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "E",
+              "x": 2.8,
+              "y": 1.6,
+              "c": null
+            },
+            {
+              "id": "F",
+              "x": 8.8,
+              "y": 1.6,
+              "c": null
+            },
+            {
+              "id": "G",
+              "x": 4.3,
+              "y": 1.6,
+              "c": null
+            },
+            {
+              "id": "H",
+              "x": 7.3,
+              "y": 1.6,
+              "c": null
+            }
+          ],
+          "segs": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "C",
+              "D"
+            ],
+            [
+              "D",
+              "A"
+            ],
+            [
+              "A",
+              "C"
+            ],
+            [
+              "B",
+              "D"
+            ],
+            [
+              "E",
+              "F"
+            ],
+            [
+              "A",
+              "G"
+            ],
+            [
+              "B",
+              "H"
+            ]
+          ],
+          "circs": []
+        }
       },
-      {
-       "id": "B",
-       "x": 8.6,
-       "y": 3.2,
-       "c": null
-      },
-      {
-       "id": "C",
-       "x": 9,
-       "y": 0,
-       "c": null
-      },
-      {
-       "id": "D",
-       "x": 0,
-       "y": 0,
-       "c": null
-      },
-      {
-       "id": "E",
-       "x": 2.8,
-       "y": 1.6,
-       "c": null
-      },
-      {
-       "id": "F",
-       "x": 8.8,
-       "y": 1.6,
-       "c": null
-      },
-      {
-       "id": "G",
-       "x": 4.3,
-       "y": 1.6,
-       "c": null
-      },
-      {
-       "id": "H",
-       "x": 7.3,
-       "y": 1.6,
-       "c": null
-      },
-      {
-       "id": "M",
-       "x": 3.65,
-       "y": 0.8,
-       "c": null
-      }
-     ],
-     "segs": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ],
-      [
-       "D",
-       "A"
-      ],
-      [
-       "A",
-       "C"
-      ],
-      [
-       "B",
-       "D"
-      ],
-      [
-       "E",
-       "F"
-      ],
-      [
-       "B",
-       "H"
-      ],
-      [
-       "A",
-       "M"
-      ],
-      [
-       "D",
-       "H"
+      "solution": [
+        {
+          "text": "ABCD טרפז",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "AE = ED",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "BF = FC",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "EF ∥ DC",
+          "reason": "midseg_trap",
+          "refs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "text": "AB ∥ DC",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "EG ∥ AB",
+          "reason": "par_trans",
+          "refs": [
+            4,
+            5
+          ]
+        },
+        {
+          "text": "∢DEG = ∢DAB",
+          "reason": "corr_angles",
+          "refs": [
+            6
+          ]
+        },
+        {
+          "text": "∢EDG = ∢ADB",
+          "reason": "common_angle",
+          "refs": []
+        },
+        {
+          "text": "△DEG ∼ △DAB",
+          "reason": "sim_aa",
+          "refs": [
+            7,
+            8
+          ]
+        },
+        {
+          "text": "EG/AB = DE/DA",
+          "reason": "sim_parts",
+          "refs": [
+            9
+          ]
+        },
+        {
+          "text": "AE + ED = AD",
+          "reason": "segment_add",
+          "refs": []
+        },
+        {
+          "text": "ABHG מקבילית",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "AB = GH",
+          "reason": "para_sides",
+          "refs": [
+            12
+          ]
+        },
+        {
+          "text": "GH = 2EG",
+          "reason": "algebra",
+          "refs": [
+            2,
+            10,
+            11,
+            13
+          ]
+        }
       ]
-     ],
-     "circs": []
+    },
+    {
+      "label": "(2)",
+      "stage": "L09",
+      "ask": "המשך $AG$ חותך את הקטע $DH$ בנקודה $M$. הוכיחו ש-$AM$ חוצה את $DH$.",
+      "answer": "הוכחה",
+      "explain": "מהדמיון בסעיף (1) $\\frac{DG}{DB} = \\frac{DE}{DA} = \\frac{1}{2}$. במקבילית $ABHG$: $AG ∥ BH$, ולכן $GM ∥ BH$ ו-$△DGM ∼ △DBH$. מכאן $\\frac{DM}{DH} = \\frac{DG}{DB} = \\frac{1}{2}$, כלומר $DM = MH$.",
+      "editor": {
+        "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-CD. E אמצע AD ו-F אמצע BC. הנקודה H על הקטע AC, והנקודה G על הקטע BD. הנקודות G ו-H על הקטע EF, והנקודה G על הקטע EH. הנקודה G על הקטע AM, והנקודה M על הקטע DH. נתון: ABHG מקבילית, GH = 2EG. הוכיחו: DM = MH.",
+        "drawing": {
+          "pts": [
+            {
+              "id": "A",
+              "x": 5.6,
+              "y": 3.2,
+              "c": null
+            },
+            {
+              "id": "B",
+              "x": 8.6,
+              "y": 3.2,
+              "c": null
+            },
+            {
+              "id": "C",
+              "x": 9,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "D",
+              "x": 0,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "E",
+              "x": 2.8,
+              "y": 1.6,
+              "c": null
+            },
+            {
+              "id": "F",
+              "x": 8.8,
+              "y": 1.6,
+              "c": null
+            },
+            {
+              "id": "G",
+              "x": 4.3,
+              "y": 1.6,
+              "c": null
+            },
+            {
+              "id": "H",
+              "x": 7.3,
+              "y": 1.6,
+              "c": null
+            },
+            {
+              "id": "M",
+              "x": 3.65,
+              "y": 0.8,
+              "c": null
+            }
+          ],
+          "segs": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "C",
+              "D"
+            ],
+            [
+              "D",
+              "A"
+            ],
+            [
+              "A",
+              "C"
+            ],
+            [
+              "B",
+              "D"
+            ],
+            [
+              "E",
+              "F"
+            ],
+            [
+              "B",
+              "H"
+            ],
+            [
+              "A",
+              "M"
+            ],
+            [
+              "D",
+              "H"
+            ]
+          ],
+          "circs": []
+        }
+      },
+      "solution": [
+        {
+          "text": "ABCD טרפז",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "AE = ED",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "BF = FC",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "EF ∥ DC",
+          "reason": "midseg_trap",
+          "refs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "text": "AB ∥ DC",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "EG ∥ AB",
+          "reason": "par_trans",
+          "refs": [
+            4,
+            5
+          ]
+        },
+        {
+          "text": "∢DEG = ∢DAB",
+          "reason": "corr_angles",
+          "refs": [
+            6
+          ]
+        },
+        {
+          "text": "∢EDG = ∢ADB",
+          "reason": "common_angle",
+          "refs": []
+        },
+        {
+          "text": "△DEG ∼ △DAB",
+          "reason": "sim_aa",
+          "refs": [
+            7,
+            8
+          ]
+        },
+        {
+          "text": "DG/DB = DE/DA",
+          "reason": "sim_parts",
+          "refs": [
+            9
+          ]
+        },
+        {
+          "text": "AE + ED = AD",
+          "reason": "segment_add",
+          "refs": []
+        },
+        {
+          "text": "ABHG מקבילית",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "GM ∥ BH",
+          "reason": "para_def",
+          "refs": [
+            12
+          ]
+        },
+        {
+          "text": "∢DGM = ∢DBH",
+          "reason": "corr_angles",
+          "refs": [
+            13
+          ]
+        },
+        {
+          "text": "∢GDM = ∢BDH",
+          "reason": "common_angle",
+          "refs": []
+        },
+        {
+          "text": "△DGM ∼ △DBH",
+          "reason": "sim_aa",
+          "refs": [
+            14,
+            15
+          ]
+        },
+        {
+          "text": "DM/DH = DG/DB",
+          "reason": "sim_parts",
+          "refs": [
+            16
+          ]
+        },
+        {
+          "text": "DM + MH = DH",
+          "reason": "segment_add",
+          "refs": []
+        },
+        {
+          "text": "DM = MH",
+          "reason": "algebra",
+          "refs": [
+            2,
+            10,
+            11,
+            17,
+            18
+          ]
+        }
+      ]
     }
-   },
-   "solution": [
-    {
-     "text": "ABCD טרפז",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "AE = ED",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "BF = FC",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "EF ∥ DC",
-     "reason": "midseg_trap",
-     "refs": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "text": "AB ∥ DC",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "EG ∥ AB",
-     "reason": "par_trans",
-     "refs": [
-      4,
-      5
-     ]
-    },
-    {
-     "text": "∢DEG = ∢DAB",
-     "reason": "corr_angles",
-     "refs": [
-      6
-     ]
-    },
-    {
-     "text": "∢EDG = ∢ADB",
-     "reason": "common_angle",
-     "refs": []
-    },
-    {
-     "text": "△DEG ∼ △DAB",
-     "reason": "sim_aa",
-     "refs": [
-      7,
-      8
-     ]
-    },
-    {
-     "text": "DG/DB = DE/DA",
-     "reason": "sim_parts",
-     "refs": [
-      9
-     ]
-    },
-    {
-     "text": "AE + ED = AD",
-     "reason": "segment_add",
-     "refs": []
-    },
-    {
-     "text": "ABHG מקבילית",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "GM ∥ BH",
-     "reason": "para_def",
-     "refs": [
-      12
-     ]
-    },
-    {
-     "text": "∢DGM = ∢DBH",
-     "reason": "corr_angles",
-     "refs": [
-      13
-     ]
-    },
-    {
-     "text": "∢GDM = ∢BDH",
-     "reason": "common_angle",
-     "refs": []
-    },
-    {
-     "text": "△DGM ∼ △DBH",
-     "reason": "sim_aa",
-     "refs": [
-      14,
-      15
-     ]
-    },
-    {
-     "text": "DM/DH = DG/DB",
-     "reason": "sim_parts",
-     "refs": [
-      16
-     ]
-    },
-    {
-     "text": "DM + MH = DH",
-     "reason": "segment_add",
-     "refs": []
-    },
-    {
-     "text": "DM = MH",
-     "reason": "algebra",
-     "refs": [
-      2,
-      10,
-      11,
-      17,
-      18
-     ]
-    }
-   ]
-  }
- ]
+  ]
 }

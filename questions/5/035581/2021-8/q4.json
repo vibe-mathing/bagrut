@@ -1,880 +1,880 @@
 {
- "level": 5,
- "code": "035581",
- "curriculum": "old",
- "year": 2021,
- "moed": 8,
- "number": "4",
- "page": 4,
- "title": "מעגלים משיקים מבפנים ומשיקים מהמרכז",
- "type": "גאומטריה",
- "hasKey": true,
- "intro": "שני מעגלים נוגעים זה בזה מבפנים בנקודה $P$. למעגל הגדול מרכז $M$ ורדיוס $R_1$, ולמעגל הקטן מרכז $N$ ורדיוס $R_2$ ($R_2 < R_1$). דרך $P$ עובר המשיק המשותף לשני המעגלים. מ-$M$ יוצאים שני ישרים הנוגעים במעגל הקטן בנקודות $A$ ו-$B$, והם פוגשים את המשיק המשותף בנקודות $D$ ו-$C$. בשרטוט, על $MD$ הסדר הוא $M$, $A$, $D$, ועל $MC$ הסדר הוא $M$, $B$, $C$.",
- "figure": {
-  "drawing": {
-   "pts": [
-    {
-     "id": "M",
-     "x": 0,
-     "y": 0,
-     "c": null
-    },
-    {
-     "id": "N",
-     "x": 0,
-     "y": 8,
-     "c": null
-    },
-    {
-     "id": "P",
-     "x": 0,
-     "y": 14,
-     "c": null
-    },
-    {
-     "id": "A",
-     "x": -3.968626967,
-     "y": 3.5,
-     "c": null
-    },
-    {
-     "id": "B",
-     "x": 3.968626967,
-     "y": 3.5,
-     "c": null
-    },
-    {
-     "id": "D",
-     "x": -15.874507866,
-     "y": 14,
-     "c": null
-    },
-    {
-     "id": "C",
-     "x": 15.874507866,
-     "y": 14,
-     "c": null
-    }
-   ],
-   "segs": [
-    [
-     "M",
-     "D"
-    ],
-    [
-     "M",
-     "C"
-    ],
-    [
-     "D",
-     "C"
-    ],
-    [
-     "A",
-     "B"
-    ]
-   ],
-   "circs": [
-    {
-     "o": "M",
-     "r": "P"
-    },
-    {
-     "o": "N",
-     "r": "P"
-    }
-   ]
-  }
- },
- "parts": [
-  {
-   "label": "א",
-   "stage": "L10",
-   "ask": "הוכיחו: $AB ⊥ MN$.",
-   "answer": "הוכחה",
-   "explain": "שני המשיקים מ-$M$ שווים: $MA = MB$, ו-$NA = NB$ רדיוסים. לכן $MANB$ דלתון, והאלכסון הראשי שלו $MN$ מאונך לאלכסון המשני $AB$.",
-   "editor": {
-    "text": "הנקודה P על המעגל שמרכזו M. הנקודות A, B ו-P על המעגל שמרכזו N. MA משיק למעגל בנקודה A, MB משיק למעגל בנקודה B, DC משיק למעגל בנקודה P. הנקודה A על הקטע MD, הנקודה B על הקטע MC, הנקודה P על הקטע DC, והנקודה N על הקטע MP. הוכיחו: AB ⊥ MN.",
+  "level": 5,
+  "code": "035581",
+  "curriculum": "old",
+  "year": 2021,
+  "moed": 8,
+  "number": "4",
+  "page": 4,
+  "title": "מעגלים משיקים מבפנים ומשיקים מהמרכז",
+  "type": "גאומטריה",
+  "hasKey": true,
+  "intro": "שני מעגלים נוגעים זה בזה מבפנים בנקודה $P$. למעגל הגדול מרכז $M$ ורדיוס $R_1$, ולמעגל הקטן מרכז $N$ ורדיוס $R_2$ ($R_2 < R_1$). דרך $P$ עובר המשיק המשותף לשני המעגלים. מ-$M$ יוצאים שני ישרים הנוגעים במעגל הקטן בנקודות $A$ ו-$B$, והם פוגשים את המשיק המשותף בנקודות $D$ ו-$C$. בשרטוט, על $MD$ הסדר הוא $M$, $A$, $D$, ועל $MC$ הסדר הוא $M$, $B$, $C$.",
+  "figure": {
     "drawing": {
-     "pts": [
-      {
-       "id": "M",
-       "x": 0,
-       "y": 0,
-       "c": null
-      },
-      {
-       "id": "N",
-       "x": 0,
-       "y": 8,
-       "c": null
-      },
-      {
-       "id": "P",
-       "x": 0,
-       "y": 14,
-       "c": null
-      },
-      {
-       "id": "A",
-       "x": -3.968626967,
-       "y": 3.5,
-       "c": null
-      },
-      {
-       "id": "B",
-       "x": 3.968626967,
-       "y": 3.5,
-       "c": null
-      },
-      {
-       "id": "D",
-       "x": -15.874507866,
-       "y": 14,
-       "c": null
-      },
-      {
-       "id": "C",
-       "x": 15.874507866,
-       "y": 14,
-       "c": null
-      }
-     ],
-     "segs": [
-      [
-       "M",
-       "D"
+      "pts": [
+        {
+          "id": "M",
+          "x": 0,
+          "y": 0,
+          "c": null
+        },
+        {
+          "id": "N",
+          "x": 0,
+          "y": 8,
+          "c": null
+        },
+        {
+          "id": "P",
+          "x": 0,
+          "y": 14,
+          "c": null
+        },
+        {
+          "id": "A",
+          "x": -3.968626967,
+          "y": 3.5,
+          "c": null
+        },
+        {
+          "id": "B",
+          "x": 3.968626967,
+          "y": 3.5,
+          "c": null
+        },
+        {
+          "id": "D",
+          "x": -15.874507866,
+          "y": 14,
+          "c": null
+        },
+        {
+          "id": "C",
+          "x": 15.874507866,
+          "y": 14,
+          "c": null
+        }
       ],
-      [
-       "M",
-       "C"
+      "segs": [
+        [
+          "M",
+          "D"
+        ],
+        [
+          "M",
+          "C"
+        ],
+        [
+          "D",
+          "C"
+        ],
+        [
+          "A",
+          "B"
+        ]
       ],
-      [
-       "D",
-       "C"
-      ],
-      [
-       "M",
-       "P"
-      ],
-      [
-       "A",
-       "B"
-      ],
-      [
-       "N",
-       "A"
-      ],
-      [
-       "N",
-       "B"
+      "circs": [
+        {
+          "o": "M",
+          "r": "P"
+        },
+        {
+          "o": "N",
+          "r": "P"
+        }
       ]
-     ],
-     "circs": [
-      {
-       "o": "M",
-       "r": "P"
-      },
-      {
-       "o": "N",
-       "r": "P"
-      }
-     ]
     }
-   },
-   "solution": [
-    {
-     "text": "MA = MB",
-     "reason": "tangents_eq",
-     "refs": []
-    },
-    {
-     "text": "NA = NB",
-     "reason": "radii",
-     "refs": []
-    },
-    {
-     "text": "MANB דלתון",
-     "reason": "quad_test",
-     "refs": [
-      1,
-      2
-     ]
-    },
-    {
-     "text": "MN ⊥ AB",
-     "reason": "kite_diag",
-     "refs": [
-      3
-     ]
-    }
-   ]
   },
-  {
-   "label": "ב",
-   "stage": "L10",
-   "ask": "הוכיחו: $AB ∥ DC$.",
-   "answer": "הוכחה",
-   "explain": "במשולש שווה השוקיים $MAB$ זווית הבסיס היא $∢MAB = 90° - \frac{1}{2}∢AMB$, ו-$MN$ חוצה את $∢AMB$ (הקטע למרכז בין שני משיקים). המשיק $DC$ מאונך לרדיוס $MP$, ולכן במשולש $MPD$: $∢MDP = 90° - ∢DMP = 90° - \frac{1}{2}∢AMB$. הזוויות המתאימות $∢MAB$ ו-$∢MDC$ שוות, ולכן $AB ∥ DC$.",
-   "editor": {
-    "text": "הנקודה P על המעגל שמרכזו M. הנקודות A, B ו-P על המעגל שמרכזו N. MA משיק למעגל בנקודה A, MB משיק למעגל בנקודה B, DC משיק למעגל בנקודה P. הנקודה A על הקטע MD, הנקודה B על הקטע MC, הנקודה P על הקטע DC, והנקודה N על הקטע MP. נתון: AB ⊥ MN. הוכיחו: AB ∥ DC.",
-    "drawing": {
-     "pts": [
-      {
-       "id": "M",
-       "x": 0,
-       "y": 0,
-       "c": null
+  "parts": [
+    {
+      "label": "א",
+      "stage": "L10",
+      "ask": "הוכיחו: $AB ⊥ MN$.",
+      "answer": "הוכחה",
+      "explain": "שני המשיקים מ-$M$ שווים: $MA = MB$, ו-$NA = NB$ רדיוסים. לכן $MANB$ דלתון, והאלכסון הראשי שלו $MN$ מאונך לאלכסון המשני $AB$.",
+      "editor": {
+        "text": "הנקודה P על המעגל שמרכזו M. הנקודות A, B ו-P על המעגל שמרכזו N. MA משיק למעגל בנקודה A, MB משיק למעגל בנקודה B, DC משיק למעגל בנקודה P. הנקודה A על הקטע MD, הנקודה B על הקטע MC, הנקודה P על הקטע DC, והנקודה N על הקטע MP. הוכיחו: AB ⊥ MN.",
+        "drawing": {
+          "pts": [
+            {
+              "id": "M",
+              "x": 0,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "N",
+              "x": 0,
+              "y": 8,
+              "c": null
+            },
+            {
+              "id": "P",
+              "x": 0,
+              "y": 14,
+              "c": null
+            },
+            {
+              "id": "A",
+              "x": -3.968626967,
+              "y": 3.5,
+              "c": null
+            },
+            {
+              "id": "B",
+              "x": 3.968626967,
+              "y": 3.5,
+              "c": null
+            },
+            {
+              "id": "D",
+              "x": -15.874507866,
+              "y": 14,
+              "c": null
+            },
+            {
+              "id": "C",
+              "x": 15.874507866,
+              "y": 14,
+              "c": null
+            }
+          ],
+          "segs": [
+            [
+              "M",
+              "D"
+            ],
+            [
+              "M",
+              "C"
+            ],
+            [
+              "D",
+              "C"
+            ],
+            [
+              "M",
+              "P"
+            ],
+            [
+              "A",
+              "B"
+            ],
+            [
+              "N",
+              "A"
+            ],
+            [
+              "N",
+              "B"
+            ]
+          ],
+          "circs": [
+            {
+              "o": "M",
+              "r": "P"
+            },
+            {
+              "o": "N",
+              "r": "P"
+            }
+          ]
+        }
       },
-      {
-       "id": "N",
-       "x": 0,
-       "y": 8,
-       "c": null
-      },
-      {
-       "id": "P",
-       "x": 0,
-       "y": 14,
-       "c": null
-      },
-      {
-       "id": "A",
-       "x": -3.968626967,
-       "y": 3.5,
-       "c": null
-      },
-      {
-       "id": "B",
-       "x": 3.968626967,
-       "y": 3.5,
-       "c": null
-      },
-      {
-       "id": "D",
-       "x": -15.874507866,
-       "y": 14,
-       "c": null
-      },
-      {
-       "id": "C",
-       "x": 15.874507866,
-       "y": 14,
-       "c": null
-      }
-     ],
-     "segs": [
-      [
-       "M",
-       "D"
-      ],
-      [
-       "M",
-       "C"
-      ],
-      [
-       "D",
-       "C"
-      ],
-      [
-       "M",
-       "P"
-      ],
-      [
-       "A",
-       "B"
-      ],
-      [
-       "N",
-       "A"
-      ],
-      [
-       "N",
-       "B"
+      "solution": [
+        {
+          "text": "MA = MB",
+          "reason": "tangents_eq",
+          "refs": []
+        },
+        {
+          "text": "NA = NB",
+          "reason": "radii",
+          "refs": []
+        },
+        {
+          "text": "MANB דלתון",
+          "reason": "quad_test",
+          "refs": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "MN ⊥ AB",
+          "reason": "kite_diag",
+          "refs": [
+            3
+          ]
+        }
       ]
-     ],
-     "circs": [
-      {
-       "o": "M",
-       "r": "P"
+    },
+    {
+      "label": "ב",
+      "stage": "L10",
+      "ask": "הוכיחו: $AB ∥ DC$.",
+      "answer": "הוכחה",
+      "explain": "במשולש שווה השוקיים $MAB$ זווית הבסיס היא $∢MAB = 90° - \\frac{1}{2}∢AMB$, ו-$MN$ חוצה את $∢AMB$ (הקטע למרכז בין שני משיקים). המשיק $DC$ מאונך לרדיוס $MP$, ולכן במשולש $MPD$: $∢MDP = 90° - ∢DMP = 90° - \\frac{1}{2}∢AMB$. הזוויות המתאימות $∢MAB$ ו-$∢MDC$ שוות, ולכן $AB ∥ DC$.",
+      "editor": {
+        "text": "הנקודה P על המעגל שמרכזו M. הנקודות A, B ו-P על המעגל שמרכזו N. MA משיק למעגל בנקודה A, MB משיק למעגל בנקודה B, DC משיק למעגל בנקודה P. הנקודה A על הקטע MD, הנקודה B על הקטע MC, הנקודה P על הקטע DC, והנקודה N על הקטע MP. נתון: AB ⊥ MN. הוכיחו: AB ∥ DC.",
+        "drawing": {
+          "pts": [
+            {
+              "id": "M",
+              "x": 0,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "N",
+              "x": 0,
+              "y": 8,
+              "c": null
+            },
+            {
+              "id": "P",
+              "x": 0,
+              "y": 14,
+              "c": null
+            },
+            {
+              "id": "A",
+              "x": -3.968626967,
+              "y": 3.5,
+              "c": null
+            },
+            {
+              "id": "B",
+              "x": 3.968626967,
+              "y": 3.5,
+              "c": null
+            },
+            {
+              "id": "D",
+              "x": -15.874507866,
+              "y": 14,
+              "c": null
+            },
+            {
+              "id": "C",
+              "x": 15.874507866,
+              "y": 14,
+              "c": null
+            }
+          ],
+          "segs": [
+            [
+              "M",
+              "D"
+            ],
+            [
+              "M",
+              "C"
+            ],
+            [
+              "D",
+              "C"
+            ],
+            [
+              "M",
+              "P"
+            ],
+            [
+              "A",
+              "B"
+            ],
+            [
+              "N",
+              "A"
+            ],
+            [
+              "N",
+              "B"
+            ]
+          ],
+          "circs": [
+            {
+              "o": "M",
+              "r": "P"
+            },
+            {
+              "o": "N",
+              "r": "P"
+            }
+          ]
+        }
       },
-      {
-       "o": "N",
-       "r": "P"
-      }
-     ]
-    }
-   },
-   "solution": [
-    {
-     "text": "MA = MB",
-     "reason": "tangents_eq",
-     "refs": []
-    },
-    {
-     "text": "∢MAB = ∢MBA",
-     "reason": "iso_base",
-     "refs": [
-      1
-     ]
-    },
-    {
-     "text": "∢AMB + ∢MAB + ∢MBA = 180°",
-     "reason": "tri_sum",
-     "refs": []
-    },
-    {
-     "text": "∢AMN = ∢NMB",
-     "reason": "tangents_center",
-     "refs": []
-    },
-    {
-     "text": "∢AMN + ∢NMB = ∢AMB",
-     "reason": "angle_add",
-     "refs": []
-    },
-    {
-     "text": "∢MPD = 90°",
-     "reason": "tangent_radius",
-     "refs": []
-    },
-    {
-     "text": "∢DMP + ∢MPD + ∢PDM = 180°",
-     "reason": "tri_sum",
-     "refs": []
-    },
-    {
-     "text": "∢MAB = ∢MDC",
-     "reason": "algebra",
-     "refs": [
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-     ]
-    },
-    {
-     "text": "AB ∥ DC",
-     "reason": "par_converse",
-     "refs": [
-      8
-     ]
-    }
-   ]
-  },
-  {
-   "label": "ג",
-   "stage": "L09",
-   "ask": "הוכיחו: $NB·MC = MN·\frac{DC}{2}$.",
-   "answer": "הוכחה",
-   "explain": "במשולשים $MBN$ ו-$MPC$: $∢MBN = ∢MPC = 90°$ (משיק ורדיוס) והזווית $M$ משותפת, ולכן הם דומים ו-$\frac{NB}{PC} = \frac{MN}{MC}$. המשולשים $MPD$ ו-$MPC$ חופפים (ז.צ.ז: $MP$ חוצה את $∢DMC$, $MP$ משותפת, ושתי הזוויות ב-$P$ ישרות), ולכן $PC = \frac{DC}{2}$. מכאן $NB·MC = MN·PC = MN·\frac{DC}{2}$.",
-   "editor": {
-    "text": "הנקודה P על המעגל שמרכזו M. הנקודות A, B ו-P על המעגל שמרכזו N. MA משיק למעגל בנקודה A, MB משיק למעגל בנקודה B, DC משיק למעגל בנקודה P. הנקודה A על הקטע MD, הנקודה B על הקטע MC, הנקודה P על הקטע DC, והנקודה N על הקטע MP. נתון: AB ⊥ MN, AB ∥ DC. הוכיחו: NB*MC = MN*DC/2.",
-    "drawing": {
-     "pts": [
-      {
-       "id": "M",
-       "x": 0,
-       "y": 0,
-       "c": null
-      },
-      {
-       "id": "N",
-       "x": 0,
-       "y": 8,
-       "c": null
-      },
-      {
-       "id": "P",
-       "x": 0,
-       "y": 14,
-       "c": null
-      },
-      {
-       "id": "A",
-       "x": -3.968626967,
-       "y": 3.5,
-       "c": null
-      },
-      {
-       "id": "B",
-       "x": 3.968626967,
-       "y": 3.5,
-       "c": null
-      },
-      {
-       "id": "D",
-       "x": -15.874507866,
-       "y": 14,
-       "c": null
-      },
-      {
-       "id": "C",
-       "x": 15.874507866,
-       "y": 14,
-       "c": null
-      }
-     ],
-     "segs": [
-      [
-       "M",
-       "D"
-      ],
-      [
-       "M",
-       "C"
-      ],
-      [
-       "D",
-       "C"
-      ],
-      [
-       "M",
-       "P"
-      ],
-      [
-       "A",
-       "B"
-      ],
-      [
-       "N",
-       "A"
-      ],
-      [
-       "N",
-       "B"
+      "solution": [
+        {
+          "text": "MA = MB",
+          "reason": "tangents_eq",
+          "refs": []
+        },
+        {
+          "text": "∢MAB = ∢MBA",
+          "reason": "iso_base",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "text": "∢AMB + ∢MAB + ∢MBA = 180°",
+          "reason": "tri_sum",
+          "refs": []
+        },
+        {
+          "text": "∢AMN = ∢NMB",
+          "reason": "tangents_center",
+          "refs": []
+        },
+        {
+          "text": "∢AMN + ∢NMB = ∢AMB",
+          "reason": "angle_add",
+          "refs": []
+        },
+        {
+          "text": "∢MPD = 90°",
+          "reason": "tangent_radius",
+          "refs": []
+        },
+        {
+          "text": "∢DMP + ∢MPD + ∢PDM = 180°",
+          "reason": "tri_sum",
+          "refs": []
+        },
+        {
+          "text": "∢MAB = ∢MDC",
+          "reason": "algebra",
+          "refs": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "text": "AB ∥ DC",
+          "reason": "par_converse",
+          "refs": [
+            8
+          ]
+        }
       ]
-     ],
-     "circs": [
-      {
-       "o": "M",
-       "r": "P"
+    },
+    {
+      "label": "ג",
+      "stage": "L09",
+      "ask": "הוכיחו: $NB·MC = MN·\\frac{DC}{2}$.",
+      "answer": "הוכחה",
+      "explain": "במשולשים $MBN$ ו-$MPC$: $∢MBN = ∢MPC = 90°$ (משיק ורדיוס) והזווית $M$ משותפת, ולכן הם דומים ו-$\\frac{NB}{PC} = \\frac{MN}{MC}$. המשולשים $MPD$ ו-$MPC$ חופפים (ז.צ.ז: $MP$ חוצה את $∢DMC$, $MP$ משותפת, ושתי הזוויות ב-$P$ ישרות), ולכן $PC = \\frac{DC}{2}$. מכאן $NB·MC = MN·PC = MN·\\frac{DC}{2}$.",
+      "editor": {
+        "text": "הנקודה P על המעגל שמרכזו M. הנקודות A, B ו-P על המעגל שמרכזו N. MA משיק למעגל בנקודה A, MB משיק למעגל בנקודה B, DC משיק למעגל בנקודה P. הנקודה A על הקטע MD, הנקודה B על הקטע MC, הנקודה P על הקטע DC, והנקודה N על הקטע MP. נתון: AB ⊥ MN, AB ∥ DC. הוכיחו: NB*MC = MN*DC/2.",
+        "drawing": {
+          "pts": [
+            {
+              "id": "M",
+              "x": 0,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "N",
+              "x": 0,
+              "y": 8,
+              "c": null
+            },
+            {
+              "id": "P",
+              "x": 0,
+              "y": 14,
+              "c": null
+            },
+            {
+              "id": "A",
+              "x": -3.968626967,
+              "y": 3.5,
+              "c": null
+            },
+            {
+              "id": "B",
+              "x": 3.968626967,
+              "y": 3.5,
+              "c": null
+            },
+            {
+              "id": "D",
+              "x": -15.874507866,
+              "y": 14,
+              "c": null
+            },
+            {
+              "id": "C",
+              "x": 15.874507866,
+              "y": 14,
+              "c": null
+            }
+          ],
+          "segs": [
+            [
+              "M",
+              "D"
+            ],
+            [
+              "M",
+              "C"
+            ],
+            [
+              "D",
+              "C"
+            ],
+            [
+              "M",
+              "P"
+            ],
+            [
+              "A",
+              "B"
+            ],
+            [
+              "N",
+              "A"
+            ],
+            [
+              "N",
+              "B"
+            ]
+          ],
+          "circs": [
+            {
+              "o": "M",
+              "r": "P"
+            },
+            {
+              "o": "N",
+              "r": "P"
+            }
+          ]
+        }
       },
-      {
-       "o": "N",
-       "r": "P"
-      }
-     ]
-    }
-   },
-   "solution": [
-    {
-     "text": "∢MBN = 90°",
-     "reason": "tangent_radius",
-     "refs": []
-    },
-    {
-     "text": "∢MPC = 90°",
-     "reason": "tangent_radius",
-     "refs": []
-    },
-    {
-     "text": "∢BMN = ∢PMC",
-     "reason": "common_angle",
-     "refs": []
-    },
-    {
-     "text": "△MBN ∼ △MPC",
-     "reason": "sim_aa",
-     "refs": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "text": "NB/PC = MN/MC",
-     "reason": "sim_parts",
-     "refs": [
-      4
-     ]
-    },
-    {
-     "text": "∢DMP = ∢PMC",
-     "reason": "tangents_center",
-     "refs": []
-    },
-    {
-     "text": "MP = MP",
-     "reason": "common_side",
-     "refs": []
-    },
-    {
-     "text": "∢MPD = 90°",
-     "reason": "tangent_radius",
-     "refs": []
-    },
-    {
-     "text": "∢MPD = ∢MPC",
-     "reason": "algebra",
-     "refs": [
-      2,
-      8
-     ]
-    },
-    {
-     "text": "△MPD ≅ △MPC",
-     "reason": "ASA",
-     "refs": [
-      6,
-      7,
-      9
-     ]
-    },
-    {
-     "text": "DP = PC",
-     "reason": "cpct_side",
-     "refs": [
-      10
-     ]
-    },
-    {
-     "text": "DP + PC = DC",
-     "reason": "segment_add",
-     "refs": []
-    },
-    {
-     "text": "NB*MC = MN*DC/2",
-     "reason": "algebra",
-     "refs": [
-      5,
-      11,
-      12
-     ]
-    }
-   ]
-  },
-  {
-   "label": "ד(1)",
-   "stage": "L10",
-   "ask": "נתון: $\frac{R_1}{R_2} = \frac{7}{3}$, $MN = 8$. מצאו את $R_1$ ואת $R_2$.",
-   "answer": "$R_1 = 14$, $R_2 = 6$",
-   "explain": "במעגלים המשיקים מבפנים המרכזים ונקודת ההשקה על ישר אחד, ו-$N$ בין $M$ ל-$P$. לכן $MN = MP - NP = R_1 - R_2 = 8$. עם $3R_1 = 7R_2$ מקבלים $R_2 = 6$ ו-$R_1 = 14$. במשחק המטרה היא $R_1 = 14$, ו-$R_2 = 6$ מתקבל בדרך.",
-   "editor": {
-    "text": "הנקודה P על המעגל שמרכזו M. הנקודות A, B ו-P על המעגל שמרכזו N. MA משיק למעגל בנקודה A, MB משיק למעגל בנקודה B, DC משיק למעגל בנקודה P. הנקודה A על הקטע MD, הנקודה B על הקטע MC, הנקודה P על הקטע DC, והנקודה N על הקטע MP. נתון: AB ⊥ MN, AB ∥ DC, NB*MC = MN*DC/2, MP/NP = 7/3, MN = 8.",
-    "drawing": {
-     "pts": [
-      {
-       "id": "M",
-       "x": 0,
-       "y": 0,
-       "c": null
-      },
-      {
-       "id": "N",
-       "x": 0,
-       "y": 8,
-       "c": null
-      },
-      {
-       "id": "P",
-       "x": 0,
-       "y": 14,
-       "c": null
-      },
-      {
-       "id": "A",
-       "x": -3.968626967,
-       "y": 3.5,
-       "c": null
-      },
-      {
-       "id": "B",
-       "x": 3.968626967,
-       "y": 3.5,
-       "c": null
-      },
-      {
-       "id": "D",
-       "x": -15.874507866,
-       "y": 14,
-       "c": null
-      },
-      {
-       "id": "C",
-       "x": 15.874507866,
-       "y": 14,
-       "c": null
-      }
-     ],
-     "segs": [
-      [
-       "M",
-       "D"
-      ],
-      [
-       "M",
-       "C"
-      ],
-      [
-       "D",
-       "C"
-      ],
-      [
-       "M",
-       "P"
-      ],
-      [
-       "A",
-       "B"
-      ],
-      [
-       "N",
-       "A"
-      ],
-      [
-       "N",
-       "B"
+      "solution": [
+        {
+          "text": "∢MBN = 90°",
+          "reason": "tangent_radius",
+          "refs": []
+        },
+        {
+          "text": "∢MPC = 90°",
+          "reason": "tangent_radius",
+          "refs": []
+        },
+        {
+          "text": "∢BMN = ∢PMC",
+          "reason": "common_angle",
+          "refs": []
+        },
+        {
+          "text": "△MBN ∼ △MPC",
+          "reason": "sim_aa",
+          "refs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "text": "NB/PC = MN/MC",
+          "reason": "sim_parts",
+          "refs": [
+            4
+          ]
+        },
+        {
+          "text": "∢DMP = ∢PMC",
+          "reason": "tangents_center",
+          "refs": []
+        },
+        {
+          "text": "MP = MP",
+          "reason": "common_side",
+          "refs": []
+        },
+        {
+          "text": "∢MPD = 90°",
+          "reason": "tangent_radius",
+          "refs": []
+        },
+        {
+          "text": "∢MPD = ∢MPC",
+          "reason": "algebra",
+          "refs": [
+            2,
+            8
+          ]
+        },
+        {
+          "text": "△MPD ≅ △MPC",
+          "reason": "ASA",
+          "refs": [
+            6,
+            7,
+            9
+          ]
+        },
+        {
+          "text": "DP = PC",
+          "reason": "cpct_side",
+          "refs": [
+            10
+          ]
+        },
+        {
+          "text": "DP + PC = DC",
+          "reason": "segment_add",
+          "refs": []
+        },
+        {
+          "text": "NB*MC = MN*DC/2",
+          "reason": "algebra",
+          "refs": [
+            5,
+            11,
+            12
+          ]
+        }
       ]
-     ],
-     "circs": [
-      {
-       "o": "M",
-       "r": "P"
-      },
-      {
-       "o": "N",
-       "r": "P"
-      }
-     ]
-    },
-    "names": {
-     "R₁": "MP",
-     "R₂": "NP"
-    },
-    "goal": "R₁ = 14"
-   },
-   "solution": [
-    {
-     "text": "R₁/R₂ = 7/3",
-     "reason": "given",
-     "refs": []
     },
     {
-     "text": "MN = 8",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "MN + NP = MP",
-     "reason": "segment_add",
-     "refs": []
-    },
-    {
-     "text": "R₂ = 6",
-     "reason": "algebra",
-     "refs": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "text": "R₁ = 14",
-     "reason": "algebra",
-     "refs": [
-      1,
-      2,
-      3
-     ]
-    }
-   ]
-  },
-  {
-   "label": "ד(2)",
-   "stage": "L08",
-   "ask": "מצאו את $DC$.",
-   "answer": "$DC = 12sqrt{7} ≈ 31.75$",
-   "explain": "מסעיף ג: $6·MC = 8·\frac{DC}{2}$, כלומר $MC = \frac{2}{3}DC$. $P$ אמצע $DC$, ולפי משפט פיתגורס במשולש $MPC$: $MC^2 = 14^2 + \frac{DC^2}{4}$. מכאן $\frac{4}{9}DC^2 - \frac{1}{4}DC^2 = 196$, כלומר $DC^2 = 1008$ ו-$DC = 12sqrt{7} ≈ 31.75$.",
-   "editor": {
-    "text": "הנקודה P על המעגל שמרכזו M. הנקודות A, B ו-P על המעגל שמרכזו N. MA משיק למעגל בנקודה A, MB משיק למעגל בנקודה B, DC משיק למעגל בנקודה P. הנקודה A על הקטע MD, הנקודה B על הקטע MC, הנקודה P על הקטע DC, והנקודה N על הקטע MP. נתון: AB ⊥ MN, AB ∥ DC, NB*MC = MN*DC/2, MN = 8, MP = 14, NP = 6.",
-    "drawing": {
-     "pts": [
-      {
-       "id": "M",
-       "x": 0,
-       "y": 0,
-       "c": null
+      "label": "ד(1)",
+      "stage": "L10",
+      "ask": "נתון: $\\frac{R_1}{R_2} = \\frac{7}{3}$, $MN = 8$. מצאו את $R_1$ ואת $R_2$.",
+      "answer": "$R_1 = 14$, $R_2 = 6$",
+      "explain": "במעגלים המשיקים מבפנים המרכזים ונקודת ההשקה על ישר אחד, ו-$N$ בין $M$ ל-$P$. לכן $MN = MP - NP = R_1 - R_2 = 8$. עם $3R_1 = 7R_2$ מקבלים $R_2 = 6$ ו-$R_1 = 14$. במשחק המטרה היא $R_1 = 14$, ו-$R_2 = 6$ מתקבל בדרך.",
+      "editor": {
+        "text": "הנקודה P על המעגל שמרכזו M. הנקודות A, B ו-P על המעגל שמרכזו N. MA משיק למעגל בנקודה A, MB משיק למעגל בנקודה B, DC משיק למעגל בנקודה P. הנקודה A על הקטע MD, הנקודה B על הקטע MC, הנקודה P על הקטע DC, והנקודה N על הקטע MP. נתון: AB ⊥ MN, AB ∥ DC, NB*MC = MN*DC/2, MP/NP = 7/3, MN = 8.",
+        "drawing": {
+          "pts": [
+            {
+              "id": "M",
+              "x": 0,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "N",
+              "x": 0,
+              "y": 8,
+              "c": null
+            },
+            {
+              "id": "P",
+              "x": 0,
+              "y": 14,
+              "c": null
+            },
+            {
+              "id": "A",
+              "x": -3.968626967,
+              "y": 3.5,
+              "c": null
+            },
+            {
+              "id": "B",
+              "x": 3.968626967,
+              "y": 3.5,
+              "c": null
+            },
+            {
+              "id": "D",
+              "x": -15.874507866,
+              "y": 14,
+              "c": null
+            },
+            {
+              "id": "C",
+              "x": 15.874507866,
+              "y": 14,
+              "c": null
+            }
+          ],
+          "segs": [
+            [
+              "M",
+              "D"
+            ],
+            [
+              "M",
+              "C"
+            ],
+            [
+              "D",
+              "C"
+            ],
+            [
+              "M",
+              "P"
+            ],
+            [
+              "A",
+              "B"
+            ],
+            [
+              "N",
+              "A"
+            ],
+            [
+              "N",
+              "B"
+            ]
+          ],
+          "circs": [
+            {
+              "o": "M",
+              "r": "P"
+            },
+            {
+              "o": "N",
+              "r": "P"
+            }
+          ]
+        },
+        "names": {
+          "R₁": "MP",
+          "R₂": "NP"
+        },
+        "goal": "R₁ = 14"
       },
-      {
-       "id": "N",
-       "x": 0,
-       "y": 8,
-       "c": null
-      },
-      {
-       "id": "P",
-       "x": 0,
-       "y": 14,
-       "c": null
-      },
-      {
-       "id": "A",
-       "x": -3.968626967,
-       "y": 3.5,
-       "c": null
-      },
-      {
-       "id": "B",
-       "x": 3.968626967,
-       "y": 3.5,
-       "c": null
-      },
-      {
-       "id": "D",
-       "x": -15.874507866,
-       "y": 14,
-       "c": null
-      },
-      {
-       "id": "C",
-       "x": 15.874507866,
-       "y": 14,
-       "c": null
-      }
-     ],
-     "segs": [
-      [
-       "M",
-       "D"
-      ],
-      [
-       "M",
-       "C"
-      ],
-      [
-       "D",
-       "C"
-      ],
-      [
-       "M",
-       "P"
-      ],
-      [
-       "A",
-       "B"
-      ],
-      [
-       "N",
-       "A"
-      ],
-      [
-       "N",
-       "B"
+      "solution": [
+        {
+          "text": "R₁/R₂ = 7/3",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "MN = 8",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "MN + NP = MP",
+          "reason": "segment_add",
+          "refs": []
+        },
+        {
+          "text": "R₂ = 6",
+          "reason": "algebra",
+          "refs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "text": "R₁ = 14",
+          "reason": "algebra",
+          "refs": [
+            1,
+            2,
+            3
+          ]
+        }
       ]
-     ],
-     "circs": [
-      {
-       "o": "M",
-       "r": "P"
+    },
+    {
+      "label": "ד(2)",
+      "stage": "L08",
+      "ask": "מצאו את $DC$.",
+      "answer": "$DC = 12\\sqrt{7} ≈ 31.75$",
+      "explain": "מסעיף ג: $6·MC = 8·\\frac{DC}{2}$, כלומר $MC = \\frac{2}{3}DC$. $P$ אמצע $DC$, ולפי משפט פיתגורס במשולש $MPC$: $MC^2 = 14^2 + \\frac{DC^2}{4}$. מכאן $\\frac{4}{9}DC^2 - \\frac{1}{4}DC^2 = 196$, כלומר $DC^2 = 1008$ ו-$DC = 12\\sqrt{7} ≈ 31.75$.",
+      "editor": {
+        "text": "הנקודה P על המעגל שמרכזו M. הנקודות A, B ו-P על המעגל שמרכזו N. MA משיק למעגל בנקודה A, MB משיק למעגל בנקודה B, DC משיק למעגל בנקודה P. הנקודה A על הקטע MD, הנקודה B על הקטע MC, הנקודה P על הקטע DC, והנקודה N על הקטע MP. נתון: AB ⊥ MN, AB ∥ DC, NB*MC = MN*DC/2, MN = 8, MP = 14, NP = 6.",
+        "drawing": {
+          "pts": [
+            {
+              "id": "M",
+              "x": 0,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "N",
+              "x": 0,
+              "y": 8,
+              "c": null
+            },
+            {
+              "id": "P",
+              "x": 0,
+              "y": 14,
+              "c": null
+            },
+            {
+              "id": "A",
+              "x": -3.968626967,
+              "y": 3.5,
+              "c": null
+            },
+            {
+              "id": "B",
+              "x": 3.968626967,
+              "y": 3.5,
+              "c": null
+            },
+            {
+              "id": "D",
+              "x": -15.874507866,
+              "y": 14,
+              "c": null
+            },
+            {
+              "id": "C",
+              "x": 15.874507866,
+              "y": 14,
+              "c": null
+            }
+          ],
+          "segs": [
+            [
+              "M",
+              "D"
+            ],
+            [
+              "M",
+              "C"
+            ],
+            [
+              "D",
+              "C"
+            ],
+            [
+              "M",
+              "P"
+            ],
+            [
+              "A",
+              "B"
+            ],
+            [
+              "N",
+              "A"
+            ],
+            [
+              "N",
+              "B"
+            ]
+          ],
+          "circs": [
+            {
+              "o": "M",
+              "r": "P"
+            },
+            {
+              "o": "N",
+              "r": "P"
+            }
+          ]
+        },
+        "goal": "DC = 12√7"
       },
-      {
-       "o": "N",
-       "r": "P"
-      }
-     ]
-    },
-    "goal": "DC = 12√7"
-   },
-   "solution": [
-    {
-     "text": "NB*MC = MN*DC/2",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "NB = NP",
-     "reason": "radii",
-     "refs": []
-    },
-    {
-     "text": "NP = 6",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "MN = 8",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "MP = 14",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "∢MPC = 90°",
-     "reason": "tangent_radius",
-     "refs": []
-    },
-    {
-     "text": "MP² + PC² = MC²",
-     "reason": "pythagoras",
-     "refs": [
-      6
-     ]
-    },
-    {
-     "text": "∢DMP = ∢PMC",
-     "reason": "tangents_center",
-     "refs": []
-    },
-    {
-     "text": "MP = MP",
-     "reason": "common_side",
-     "refs": []
-    },
-    {
-     "text": "∢MPD = 90°",
-     "reason": "tangent_radius",
-     "refs": []
-    },
-    {
-     "text": "∢MPD = ∢MPC",
-     "reason": "algebra",
-     "refs": [
-      6,
-      10
-     ]
-    },
-    {
-     "text": "△MPD ≅ △MPC",
-     "reason": "ASA",
-     "refs": [
-      8,
-      9,
-      11
-     ]
-    },
-    {
-     "text": "DP = PC",
-     "reason": "cpct_side",
-     "refs": [
-      12
-     ]
-    },
-    {
-     "text": "DP + PC = DC",
-     "reason": "segment_add",
-     "refs": []
-    },
-    {
-     "text": "DC = 12√7",
-     "reason": "algebra",
-     "refs": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      7,
-      13,
-      14
-     ]
+      "solution": [
+        {
+          "text": "NB*MC = MN*DC/2",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "NB = NP",
+          "reason": "radii",
+          "refs": []
+        },
+        {
+          "text": "NP = 6",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "MN = 8",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "MP = 14",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "∢MPC = 90°",
+          "reason": "tangent_radius",
+          "refs": []
+        },
+        {
+          "text": "MP² + PC² = MC²",
+          "reason": "pythagoras",
+          "refs": [
+            6
+          ]
+        },
+        {
+          "text": "∢DMP = ∢PMC",
+          "reason": "tangents_center",
+          "refs": []
+        },
+        {
+          "text": "MP = MP",
+          "reason": "common_side",
+          "refs": []
+        },
+        {
+          "text": "∢MPD = 90°",
+          "reason": "tangent_radius",
+          "refs": []
+        },
+        {
+          "text": "∢MPD = ∢MPC",
+          "reason": "algebra",
+          "refs": [
+            6,
+            10
+          ]
+        },
+        {
+          "text": "△MPD ≅ △MPC",
+          "reason": "ASA",
+          "refs": [
+            8,
+            9,
+            11
+          ]
+        },
+        {
+          "text": "DP = PC",
+          "reason": "cpct_side",
+          "refs": [
+            12
+          ]
+        },
+        {
+          "text": "DP + PC = DC",
+          "reason": "segment_add",
+          "refs": []
+        },
+        {
+          "text": "DC = 12√7",
+          "reason": "algebra",
+          "refs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            13,
+            14
+          ]
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

@@ -1,706 +1,706 @@
 {
- "level": 5,
- "code": "035581",
- "curriculum": "old",
- "year": 2021,
- "moed": 6,
- "number": "4",
- "page": 4,
- "title": "שני מעגלים משיקים ומשיק משותף חיצוני",
- "type": "גאומטריה",
- "hasKey": true,
- "intro": "שני מעגלים נוגעים זה בזה מבחוץ בנקודה $A$, ו-$O$ מרכז המעגל השמאלי. דרך $A$ עובר המשיק המשותף לשני המעגלים. ישר נוסף נוגע בשני המעגלים: במעגל $O$ בנקודה $B$ ובמעגל השני בנקודה $C$. שני המשיקים נפגשים בנקודה $M$, שנמצאת בין $B$ ל-$C$. (בשרטוט שלנו $N$ מרכז המעגל הימני.)",
- "figure": {
-  "drawing": {
-   "pts": [
-    {
-     "id": "B",
-     "x": -5,
-     "y": 0,
-     "c": null
-    },
-    {
-     "id": "M",
-     "x": 0,
-     "y": 0,
-     "c": null
-    },
-    {
-     "id": "C",
-     "x": 5,
-     "y": 0,
-     "c": null
-    },
-    {
-     "id": "O",
-     "x": -5,
-     "y": 6.666666667,
-     "c": null
-    },
-    {
-     "id": "N",
-     "x": 5,
-     "y": 3.75,
-     "c": null
-    },
-    {
-     "id": "A",
-     "x": 1.4,
-     "y": 4.8,
-     "c": null
-    }
-   ],
-   "segs": [
-    [
-     "B",
-     "C"
-    ],
-    [
-     "M",
-     "A"
-    ],
-    [
-     "A",
-     "B"
-    ],
-    [
-     "A",
-     "C"
-    ],
-    [
-     "O",
-     "B"
-    ],
-    [
-     "O",
-     "M"
-    ]
-   ],
-   "circs": [
-    {
-     "o": "O",
-     "r": "B"
-    },
-    {
-     "o": "N",
-     "r": "C"
-    }
-   ]
-  }
- },
- "parts": [
-  {
-   "label": "א",
-   "stage": "L10",
-   "ask": "הוכיחו שהזווית $BAC$ ישרה.",
-   "answer": "הוכחה",
-   "explain": "שני משיקים למעגל מאותה נקודה שווים, ולכן $MB = MA$ (למעגל $O$) ו-$MA = MC$ (למעגל $N$). שני המשולשים $AMB$ ו-$AMC$ שווי שוקיים, ולכן $∢MAB = ∢MBA$ ו-$∢MAC = ∢MCA$. מסכום הזוויות במשולש $ABC$: $2∢BAM + 2∢MAC = 180°$, כלומר $∢BAC = 90°$.",
-   "editor": {
-    "text": "הנקודות A ו-B על המעגל שמרכזו O. הנקודות A ו-C על המעגל שמרכזו N. MB משיק למעגל בנקודה B, MA משיק למעגל בנקודה A, MC משיק למעגל בנקודה C. הנקודה M על הקטע BC, והנקודה A על הקטע ON. הוכיחו: ∢BAC = 90°.",
+  "level": 5,
+  "code": "035581",
+  "curriculum": "old",
+  "year": 2021,
+  "moed": 6,
+  "number": "4",
+  "page": 4,
+  "title": "שני מעגלים משיקים ומשיק משותף חיצוני",
+  "type": "גאומטריה",
+  "hasKey": true,
+  "intro": "שני מעגלים נוגעים זה בזה מבחוץ בנקודה $A$, ו-$O$ מרכז המעגל השמאלי. דרך $A$ עובר המשיק המשותף לשני המעגלים. ישר נוסף נוגע בשני המעגלים: במעגל $O$ בנקודה $B$ ובמעגל השני בנקודה $C$. שני המשיקים נפגשים בנקודה $M$, שנמצאת בין $B$ ל-$C$. (בשרטוט שלנו $N$ מרכז המעגל הימני.)",
+  "figure": {
     "drawing": {
-     "pts": [
-      {
-       "id": "B",
-       "x": -5,
-       "y": 0,
-       "c": null
-      },
-      {
-       "id": "M",
-       "x": 0,
-       "y": 0,
-       "c": null
-      },
-      {
-       "id": "C",
-       "x": 5,
-       "y": 0,
-       "c": null
-      },
-      {
-       "id": "O",
-       "x": -5,
-       "y": 6.666666667,
-       "c": null
-      },
-      {
-       "id": "N",
-       "x": 5,
-       "y": 3.75,
-       "c": null
-      },
-      {
-       "id": "A",
-       "x": 1.4,
-       "y": 4.8,
-       "c": null
-      }
-     ],
-     "segs": [
-      [
-       "B",
-       "C"
+      "pts": [
+        {
+          "id": "B",
+          "x": -5,
+          "y": 0,
+          "c": null
+        },
+        {
+          "id": "M",
+          "x": 0,
+          "y": 0,
+          "c": null
+        },
+        {
+          "id": "C",
+          "x": 5,
+          "y": 0,
+          "c": null
+        },
+        {
+          "id": "O",
+          "x": -5,
+          "y": 6.666666667,
+          "c": null
+        },
+        {
+          "id": "N",
+          "x": 5,
+          "y": 3.75,
+          "c": null
+        },
+        {
+          "id": "A",
+          "x": 1.4,
+          "y": 4.8,
+          "c": null
+        }
       ],
-      [
-       "M",
-       "A"
+      "segs": [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "M",
+          "A"
+        ],
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "O",
+          "B"
+        ],
+        [
+          "O",
+          "M"
+        ]
       ],
-      [
-       "A",
-       "B"
-      ],
-      [
-       "A",
-       "C"
-      ],
-      [
-       "O",
-       "B"
-      ],
-      [
-       "O",
-       "N"
-      ],
-      [
-       "N",
-       "C"
-      ],
-      [
-       "O",
-       "M"
-      ],
-      [
-       "N",
-       "M"
+      "circs": [
+        {
+          "o": "O",
+          "r": "B"
+        },
+        {
+          "o": "N",
+          "r": "C"
+        }
       ]
-     ],
-     "circs": [
-      {
-       "o": "O",
-       "r": "B"
-      },
-      {
-       "o": "N",
-       "r": "C"
-      }
-     ]
     }
-   },
-   "solution": [
-    {
-     "text": "MA = MB",
-     "reason": "tangents_eq",
-     "refs": []
-    },
-    {
-     "text": "MA = MC",
-     "reason": "tangents_eq",
-     "refs": []
-    },
-    {
-     "text": "∢MAB = ∢MBA",
-     "reason": "iso_base",
-     "refs": [
-      1
-     ]
-    },
-    {
-     "text": "∢MAC = ∢MCA",
-     "reason": "iso_base",
-     "refs": [
-      2
-     ]
-    },
-    {
-     "text": "∢BAM + ∢MAC = ∢BAC",
-     "reason": "angle_add",
-     "refs": []
-    },
-    {
-     "text": "∢ABC + ∢BCA + ∢BAC = 180°",
-     "reason": "tri_sum",
-     "refs": []
-    },
-    {
-     "text": "∢BAC = 90°",
-     "reason": "algebra",
-     "refs": [
-      3,
-      4,
-      5,
-      6
-     ]
-    }
-   ]
   },
-  {
-   "label": "ב",
-   "stage": "L10",
-   "ask": "הוכיחו: $4·AM^2 = AC^2 + AB^2$.",
-   "answer": "הוכחה",
-   "explain": "לפי סעיף א המשולש $ABC$ ישר זווית ב-$A$, ולכן לפי משפט פיתגורס $AB^2 + AC^2 = BC^2$. המשיקים מ-$M$ שווים: $MB = MA = MC$, ולכן $BC = 2AM$ ו-$BC^2 = 4AM^2$.",
-   "editor": {
-    "text": "הנקודות A ו-B על המעגל שמרכזו O. הנקודות A ו-C על המעגל שמרכזו N. MB משיק למעגל בנקודה B, MA משיק למעגל בנקודה A, MC משיק למעגל בנקודה C. הנקודה M על הקטע BC, והנקודה A על הקטע ON. נתון: ∢BAC = 90°. הוכיחו: 4AM² = AC² + AB².",
-    "drawing": {
-     "pts": [
-      {
-       "id": "B",
-       "x": -5,
-       "y": 0,
-       "c": null
+  "parts": [
+    {
+      "label": "א",
+      "stage": "L10",
+      "ask": "הוכיחו שהזווית $BAC$ ישרה.",
+      "answer": "הוכחה",
+      "explain": "שני משיקים למעגל מאותה נקודה שווים, ולכן $MB = MA$ (למעגל $O$) ו-$MA = MC$ (למעגל $N$). שני המשולשים $AMB$ ו-$AMC$ שווי שוקיים, ולכן $∢MAB = ∢MBA$ ו-$∢MAC = ∢MCA$. מסכום הזוויות במשולש $ABC$: $2∢BAM + 2∢MAC = 180°$, כלומר $∢BAC = 90°$.",
+      "editor": {
+        "text": "הנקודות A ו-B על המעגל שמרכזו O. הנקודות A ו-C על המעגל שמרכזו N. MB משיק למעגל בנקודה B, MA משיק למעגל בנקודה A, MC משיק למעגל בנקודה C. הנקודה M על הקטע BC, והנקודה A על הקטע ON. הוכיחו: ∢BAC = 90°.",
+        "drawing": {
+          "pts": [
+            {
+              "id": "B",
+              "x": -5,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "M",
+              "x": 0,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "C",
+              "x": 5,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "O",
+              "x": -5,
+              "y": 6.666666667,
+              "c": null
+            },
+            {
+              "id": "N",
+              "x": 5,
+              "y": 3.75,
+              "c": null
+            },
+            {
+              "id": "A",
+              "x": 1.4,
+              "y": 4.8,
+              "c": null
+            }
+          ],
+          "segs": [
+            [
+              "B",
+              "C"
+            ],
+            [
+              "M",
+              "A"
+            ],
+            [
+              "A",
+              "B"
+            ],
+            [
+              "A",
+              "C"
+            ],
+            [
+              "O",
+              "B"
+            ],
+            [
+              "O",
+              "N"
+            ],
+            [
+              "N",
+              "C"
+            ],
+            [
+              "O",
+              "M"
+            ],
+            [
+              "N",
+              "M"
+            ]
+          ],
+          "circs": [
+            {
+              "o": "O",
+              "r": "B"
+            },
+            {
+              "o": "N",
+              "r": "C"
+            }
+          ]
+        }
       },
-      {
-       "id": "M",
-       "x": 0,
-       "y": 0,
-       "c": null
-      },
-      {
-       "id": "C",
-       "x": 5,
-       "y": 0,
-       "c": null
-      },
-      {
-       "id": "O",
-       "x": -5,
-       "y": 6.666666667,
-       "c": null
-      },
-      {
-       "id": "N",
-       "x": 5,
-       "y": 3.75,
-       "c": null
-      },
-      {
-       "id": "A",
-       "x": 1.4,
-       "y": 4.8,
-       "c": null
-      }
-     ],
-     "segs": [
-      [
-       "B",
-       "C"
-      ],
-      [
-       "M",
-       "A"
-      ],
-      [
-       "A",
-       "B"
-      ],
-      [
-       "A",
-       "C"
-      ],
-      [
-       "O",
-       "B"
-      ],
-      [
-       "O",
-       "N"
-      ],
-      [
-       "N",
-       "C"
-      ],
-      [
-       "O",
-       "M"
-      ],
-      [
-       "N",
-       "M"
+      "solution": [
+        {
+          "text": "MA = MB",
+          "reason": "tangents_eq",
+          "refs": []
+        },
+        {
+          "text": "MA = MC",
+          "reason": "tangents_eq",
+          "refs": []
+        },
+        {
+          "text": "∢MAB = ∢MBA",
+          "reason": "iso_base",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "text": "∢MAC = ∢MCA",
+          "reason": "iso_base",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "text": "∢BAM + ∢MAC = ∢BAC",
+          "reason": "angle_add",
+          "refs": []
+        },
+        {
+          "text": "∢ABC + ∢BCA + ∢BAC = 180°",
+          "reason": "tri_sum",
+          "refs": []
+        },
+        {
+          "text": "∢BAC = 90°",
+          "reason": "algebra",
+          "refs": [
+            3,
+            4,
+            5,
+            6
+          ]
+        }
       ]
-     ],
-     "circs": [
-      {
-       "o": "O",
-       "r": "B"
-      },
-      {
-       "o": "N",
-       "r": "C"
-      }
-     ]
-    }
-   },
-   "solution": [
-    {
-     "text": "∢BAC = 90°",
-     "reason": "given",
-     "refs": []
     },
     {
-     "text": "AB² + AC² = BC²",
-     "reason": "pythagoras",
-     "refs": [
-      1
-     ]
-    },
-    {
-     "text": "MA = MB",
-     "reason": "tangents_eq",
-     "refs": []
-    },
-    {
-     "text": "MA = MC",
-     "reason": "tangents_eq",
-     "refs": []
-    },
-    {
-     "text": "BM + MC = BC",
-     "reason": "segment_add",
-     "refs": []
-    },
-    {
-     "text": "4AM² = AC² + AB²",
-     "reason": "algebra",
-     "refs": [
-      2,
-      3,
-      4,
-      5
-     ]
-    }
-   ]
-  },
-  {
-   "label": "ג",
-   "stage": "L11",
-   "ask": "נתון: $AB = 8$, $AC = 6$. חשבו את רדיוס המעגל שמרכזו $O$.",
-   "answer": "$R = 6\frac{2}{3}$",
-   "explain": "מסעיף ב: $4AM^2 = 36 + 64$, ולכן $AM = MB = 5$. לפי משפט הקוסינוסים במשולש $AMB$: $64 = 25 + 25 - 50cos∢AMB$, כלומר $cos∢AMB = -\frac{7}{25}$. $MO$ חוצה את הזווית שבין המשיקים $MA$ ו-$MB$, ולכן $∢OMB = \frac{1}{2}∢AMB$, ומכאן $\tan∢OMB = \frac{4}{3}$. במשולש ישר הזווית $OBM$: $R = OB = MB·\tan∢OMB = \frac{20}{3}$.",
-   "editor": {
-    "text": "הנקודות A ו-B על המעגל שמרכזו O. הנקודות A ו-C על המעגל שמרכזו N. MB משיק למעגל בנקודה B, MA משיק למעגל בנקודה A, MC משיק למעגל בנקודה C. הנקודה M על הקטע BC, והנקודה A על הקטע ON. נתון: ∢BAC = 90°, 4AM² = AC² + AB², AB = 8, AC = 6.",
-    "drawing": {
-     "pts": [
-      {
-       "id": "B",
-       "x": -5,
-       "y": 0,
-       "c": null
+      "label": "ב",
+      "stage": "L10",
+      "ask": "הוכיחו: $4·AM^2 = AC^2 + AB^2$.",
+      "answer": "הוכחה",
+      "explain": "לפי סעיף א המשולש $ABC$ ישר זווית ב-$A$, ולכן לפי משפט פיתגורס $AB^2 + AC^2 = BC^2$. המשיקים מ-$M$ שווים: $MB = MA = MC$, ולכן $BC = 2AM$ ו-$BC^2 = 4AM^2$.",
+      "editor": {
+        "text": "הנקודות A ו-B על המעגל שמרכזו O. הנקודות A ו-C על המעגל שמרכזו N. MB משיק למעגל בנקודה B, MA משיק למעגל בנקודה A, MC משיק למעגל בנקודה C. הנקודה M על הקטע BC, והנקודה A על הקטע ON. נתון: ∢BAC = 90°. הוכיחו: 4AM² = AC² + AB².",
+        "drawing": {
+          "pts": [
+            {
+              "id": "B",
+              "x": -5,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "M",
+              "x": 0,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "C",
+              "x": 5,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "O",
+              "x": -5,
+              "y": 6.666666667,
+              "c": null
+            },
+            {
+              "id": "N",
+              "x": 5,
+              "y": 3.75,
+              "c": null
+            },
+            {
+              "id": "A",
+              "x": 1.4,
+              "y": 4.8,
+              "c": null
+            }
+          ],
+          "segs": [
+            [
+              "B",
+              "C"
+            ],
+            [
+              "M",
+              "A"
+            ],
+            [
+              "A",
+              "B"
+            ],
+            [
+              "A",
+              "C"
+            ],
+            [
+              "O",
+              "B"
+            ],
+            [
+              "O",
+              "N"
+            ],
+            [
+              "N",
+              "C"
+            ],
+            [
+              "O",
+              "M"
+            ],
+            [
+              "N",
+              "M"
+            ]
+          ],
+          "circs": [
+            {
+              "o": "O",
+              "r": "B"
+            },
+            {
+              "o": "N",
+              "r": "C"
+            }
+          ]
+        }
       },
-      {
-       "id": "M",
-       "x": 0,
-       "y": 0,
-       "c": null
-      },
-      {
-       "id": "C",
-       "x": 5,
-       "y": 0,
-       "c": null
-      },
-      {
-       "id": "O",
-       "x": -5,
-       "y": 6.666666667,
-       "c": null
-      },
-      {
-       "id": "N",
-       "x": 5,
-       "y": 3.75,
-       "c": null
-      },
-      {
-       "id": "A",
-       "x": 1.4,
-       "y": 4.8,
-       "c": null
-      }
-     ],
-     "segs": [
-      [
-       "B",
-       "C"
-      ],
-      [
-       "M",
-       "A"
-      ],
-      [
-       "A",
-       "B"
-      ],
-      [
-       "A",
-       "C"
-      ],
-      [
-       "O",
-       "B"
-      ],
-      [
-       "O",
-       "N"
-      ],
-      [
-       "N",
-       "C"
-      ],
-      [
-       "O",
-       "M"
-      ],
-      [
-       "N",
-       "M"
+      "solution": [
+        {
+          "text": "∢BAC = 90°",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "AB² + AC² = BC²",
+          "reason": "pythagoras",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "text": "MA = MB",
+          "reason": "tangents_eq",
+          "refs": []
+        },
+        {
+          "text": "MA = MC",
+          "reason": "tangents_eq",
+          "refs": []
+        },
+        {
+          "text": "BM + MC = BC",
+          "reason": "segment_add",
+          "refs": []
+        },
+        {
+          "text": "4AM² = AC² + AB²",
+          "reason": "algebra",
+          "refs": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
       ]
-     ],
-     "circs": [
-      {
-       "o": "O",
-       "r": "B"
+    },
+    {
+      "label": "ג",
+      "stage": "L11",
+      "ask": "נתון: $AB = 8$, $AC = 6$. חשבו את רדיוס המעגל שמרכזו $O$.",
+      "answer": "$R = 6\\frac{2}{3}$",
+      "explain": "מסעיף ב: $4AM^2 = 36 + 64$, ולכן $AM = MB = 5$. לפי משפט הקוסינוסים במשולש $AMB$: $64 = 25 + 25 - 50cos∢AMB$, כלומר $cos∢AMB = -\\frac{7}{25}$. $MO$ חוצה את הזווית שבין המשיקים $MA$ ו-$MB$, ולכן $∢OMB = \\frac{1}{2}∢AMB$, ומכאן $\\tan∢OMB = \\frac{4}{3}$. במשולש ישר הזווית $OBM$: $R = OB = MB·\\tan∢OMB = \\frac{20}{3}$.",
+      "editor": {
+        "text": "הנקודות A ו-B על המעגל שמרכזו O. הנקודות A ו-C על המעגל שמרכזו N. MB משיק למעגל בנקודה B, MA משיק למעגל בנקודה A, MC משיק למעגל בנקודה C. הנקודה M על הקטע BC, והנקודה A על הקטע ON. נתון: ∢BAC = 90°, 4AM² = AC² + AB², AB = 8, AC = 6.",
+        "drawing": {
+          "pts": [
+            {
+              "id": "B",
+              "x": -5,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "M",
+              "x": 0,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "C",
+              "x": 5,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "O",
+              "x": -5,
+              "y": 6.666666667,
+              "c": null
+            },
+            {
+              "id": "N",
+              "x": 5,
+              "y": 3.75,
+              "c": null
+            },
+            {
+              "id": "A",
+              "x": 1.4,
+              "y": 4.8,
+              "c": null
+            }
+          ],
+          "segs": [
+            [
+              "B",
+              "C"
+            ],
+            [
+              "M",
+              "A"
+            ],
+            [
+              "A",
+              "B"
+            ],
+            [
+              "A",
+              "C"
+            ],
+            [
+              "O",
+              "B"
+            ],
+            [
+              "O",
+              "N"
+            ],
+            [
+              "N",
+              "C"
+            ],
+            [
+              "O",
+              "M"
+            ],
+            [
+              "N",
+              "M"
+            ]
+          ],
+          "circs": [
+            {
+              "o": "O",
+              "r": "B"
+            },
+            {
+              "o": "N",
+              "r": "C"
+            }
+          ]
+        },
+        "names": {
+          "R": "OB"
+        },
+        "goal": "R = 20/3"
       },
-      {
-       "o": "N",
-       "r": "C"
-      }
-     ]
-    },
-    "names": {
-     "R": "OB"
-    },
-    "goal": "R = 20/3"
-   },
-   "solution": [
-    {
-     "text": "4AM² = AC² + AB²",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "AB = 8",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "AC = 6",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "MA = MB",
-     "reason": "tangents_eq",
-     "refs": []
-    },
-    {
-     "text": "AB² = MA² + MB² − 2MA*MB*cos∢AMB",
-     "reason": "law_cosines",
-     "refs": []
-    },
-    {
-     "text": "∢AMO = ∢OMB",
-     "reason": "tangents_center",
-     "refs": []
-    },
-    {
-     "text": "∢AMO + ∢OMB = ∢AMB",
-     "reason": "angle_add",
-     "refs": []
-    },
-    {
-     "text": "∢OBM = 90°",
-     "reason": "tangent_radius",
-     "refs": []
-    },
-    {
-     "text": "tan∢OMB = OB/MB",
-     "reason": "tan_def",
-     "refs": [
-      8
-     ]
-    },
-    {
-     "text": "R = 20/3",
-     "reason": "algebra",
-     "refs": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      9
-     ]
-    }
-   ]
-  },
-  {
-   "label": "ד",
-   "stage": "L11",
-   "ask": "חשבו את היחס בין שטח המשולש $OBM$ לשטח המשולש $AMC$.",
-   "answer": "$\frac{S_{OBM}}{S_{AMC}} = \frac{25}{18}$",
-   "explain": "המשולש $OBM$ ישר זווית ב-$B$, ולכן $S_{OBM} = \frac{1}{2}·\frac{20}{3}·5 = \frac{50}{3}$. במשולש $AMC$: $MA = MC = 5$ ו-$AC = 6$, ולפי משפט הקוסינוסים $cos∢AMC = \frac{7}{25}$ ו-$sin∢AMC = \frac{24}{25}$, ולכן $S_{AMC} = \frac{1}{2}·5·5·\frac{24}{25} = 12$. היחס הוא $\frac{50}{3} : 12 = \frac{25}{18}$.",
-   "editor": {
-    "text": "הנקודות A ו-B על המעגל שמרכזו O. הנקודות A ו-C על המעגל שמרכזו N. MB משיק למעגל בנקודה B, MA משיק למעגל בנקודה A, MC משיק למעגל בנקודה C. הנקודה M על הקטע BC, והנקודה A על הקטע ON. נתון: ∢BAC = 90°, 4AM² = AC² + AB², AB = 8, AC = 6, OB = 20/3.",
-    "drawing": {
-     "pts": [
-      {
-       "id": "B",
-       "x": -5,
-       "y": 0,
-       "c": null
-      },
-      {
-       "id": "M",
-       "x": 0,
-       "y": 0,
-       "c": null
-      },
-      {
-       "id": "C",
-       "x": 5,
-       "y": 0,
-       "c": null
-      },
-      {
-       "id": "O",
-       "x": -5,
-       "y": 6.666666667,
-       "c": null
-      },
-      {
-       "id": "N",
-       "x": 5,
-       "y": 3.75,
-       "c": null
-      },
-      {
-       "id": "A",
-       "x": 1.4,
-       "y": 4.8,
-       "c": null
-      }
-     ],
-     "segs": [
-      [
-       "B",
-       "C"
-      ],
-      [
-       "M",
-       "A"
-      ],
-      [
-       "A",
-       "B"
-      ],
-      [
-       "A",
-       "C"
-      ],
-      [
-       "O",
-       "B"
-      ],
-      [
-       "O",
-       "N"
-      ],
-      [
-       "N",
-       "C"
-      ],
-      [
-       "O",
-       "M"
-      ],
-      [
-       "N",
-       "M"
+      "solution": [
+        {
+          "text": "4AM² = AC² + AB²",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "AB = 8",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "AC = 6",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "MA = MB",
+          "reason": "tangents_eq",
+          "refs": []
+        },
+        {
+          "text": "AB² = MA² + MB² − 2MA*MB*cos∢AMB",
+          "reason": "law_cosines",
+          "refs": []
+        },
+        {
+          "text": "∢AMO = ∢OMB",
+          "reason": "tangents_center",
+          "refs": []
+        },
+        {
+          "text": "∢AMO + ∢OMB = ∢AMB",
+          "reason": "angle_add",
+          "refs": []
+        },
+        {
+          "text": "∢OBM = 90°",
+          "reason": "tangent_radius",
+          "refs": []
+        },
+        {
+          "text": "tan∢OMB = OB/MB",
+          "reason": "tan_def",
+          "refs": [
+            8
+          ]
+        },
+        {
+          "text": "R = 20/3",
+          "reason": "algebra",
+          "refs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9
+          ]
+        }
       ]
-     ],
-     "circs": [
-      {
-       "o": "O",
-       "r": "B"
+    },
+    {
+      "label": "ד",
+      "stage": "L11",
+      "ask": "חשבו את היחס בין שטח המשולש $OBM$ לשטח המשולש $AMC$.",
+      "answer": "$\\frac{S_{OBM}}{S_{AMC}} = \\frac{25}{18}$",
+      "explain": "המשולש $OBM$ ישר זווית ב-$B$, ולכן $S_{OBM} = \\frac{1}{2}·\\frac{20}{3}·5 = \\frac{50}{3}$. במשולש $AMC$: $MA = MC = 5$ ו-$AC = 6$, ולפי משפט הקוסינוסים $cos∢AMC = \\frac{7}{25}$ ו-$sin∢AMC = \\frac{24}{25}$, ולכן $S_{AMC} = \\frac{1}{2}·5·5·\\frac{24}{25} = 12$. היחס הוא $\\frac{50}{3} : 12 = \\frac{25}{18}$.",
+      "editor": {
+        "text": "הנקודות A ו-B על המעגל שמרכזו O. הנקודות A ו-C על המעגל שמרכזו N. MB משיק למעגל בנקודה B, MA משיק למעגל בנקודה A, MC משיק למעגל בנקודה C. הנקודה M על הקטע BC, והנקודה A על הקטע ON. נתון: ∢BAC = 90°, 4AM² = AC² + AB², AB = 8, AC = 6, OB = 20/3.",
+        "drawing": {
+          "pts": [
+            {
+              "id": "B",
+              "x": -5,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "M",
+              "x": 0,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "C",
+              "x": 5,
+              "y": 0,
+              "c": null
+            },
+            {
+              "id": "O",
+              "x": -5,
+              "y": 6.666666667,
+              "c": null
+            },
+            {
+              "id": "N",
+              "x": 5,
+              "y": 3.75,
+              "c": null
+            },
+            {
+              "id": "A",
+              "x": 1.4,
+              "y": 4.8,
+              "c": null
+            }
+          ],
+          "segs": [
+            [
+              "B",
+              "C"
+            ],
+            [
+              "M",
+              "A"
+            ],
+            [
+              "A",
+              "B"
+            ],
+            [
+              "A",
+              "C"
+            ],
+            [
+              "O",
+              "B"
+            ],
+            [
+              "O",
+              "N"
+            ],
+            [
+              "N",
+              "C"
+            ],
+            [
+              "O",
+              "M"
+            ],
+            [
+              "N",
+              "M"
+            ]
+          ],
+          "circs": [
+            {
+              "o": "O",
+              "r": "B"
+            },
+            {
+              "o": "N",
+              "r": "C"
+            }
+          ]
+        },
+        "goal": "S△OBM/S△AMC = 25/18"
       },
-      {
-       "o": "N",
-       "r": "C"
-      }
-     ]
-    },
-    "goal": "S△OBM/S△AMC = 25/18"
-   },
-   "solution": [
-    {
-     "text": "OB = 20/3",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "S△OBM = OB*BM*sin∢OBM/2",
-     "reason": "tri_area",
-     "refs": []
-    },
-    {
-     "text": "∢OBM = 90°",
-     "reason": "tangent_radius",
-     "refs": []
-    },
-    {
-     "text": "MA = MB",
-     "reason": "tangents_eq",
-     "refs": []
-    },
-    {
-     "text": "MA = MC",
-     "reason": "tangents_eq",
-     "refs": []
-    },
-    {
-     "text": "4AM² = AC² + AB²",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "AB = 8",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "AC = 6",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "S△AMC = MA*MC*sin∢AMC/2",
-     "reason": "tri_area",
-     "refs": []
-    },
-    {
-     "text": "AC² = MA² + MC² − 2MA*MC*cos∢AMC",
-     "reason": "law_cosines",
-     "refs": []
-    },
-    {
-     "text": "S△OBM/S△AMC = 25/18",
-     "reason": "algebra",
-     "refs": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10
-     ]
+      "solution": [
+        {
+          "text": "OB = 20/3",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "S△OBM = OB*BM*sin∢OBM/2",
+          "reason": "tri_area",
+          "refs": []
+        },
+        {
+          "text": "∢OBM = 90°",
+          "reason": "tangent_radius",
+          "refs": []
+        },
+        {
+          "text": "MA = MB",
+          "reason": "tangents_eq",
+          "refs": []
+        },
+        {
+          "text": "MA = MC",
+          "reason": "tangents_eq",
+          "refs": []
+        },
+        {
+          "text": "4AM² = AC² + AB²",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "AB = 8",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "AC = 6",
+          "reason": "given",
+          "refs": []
+        },
+        {
+          "text": "S△AMC = MA*MC*sin∢AMC/2",
+          "reason": "tri_area",
+          "refs": []
+        },
+        {
+          "text": "AC² = MA² + MC² − 2MA*MC*cos∢AMC",
+          "reason": "law_cosines",
+          "refs": []
+        },
+        {
+          "text": "S△OBM/S△AMC = 25/18",
+          "reason": "algebra",
+          "refs": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }
