@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkActivities } from './check-activities.mjs';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const read = file => JSON.parse(readFileSync(path.join(dir, file), 'utf8'));
@@ -73,4 +74,5 @@ const indexed = new Set(questions.map(q => q.id));
 for (const q of bank.values()) {
   if (q.type.includes('טריגונומטריה')) assert(indexed.has(q.id), `Missing bank question ${q.id}`);
 }
-console.log(`${papers.length} papers, ${questions.length} occurrences, ${questions.filter(q => q.playId).length} player links, ${questions.filter(q => q.worked).length} bilingual worked solutions`);
+const activities = checkActivities(questions);
+console.log(`${papers.length} papers, ${questions.length} occurrences, ${questions.filter(q => q.playId).length} proof game links, ${activities.occurrences} activity links (${activities.distinct} unique, ${activities.parts} parts, ${activities.steps} steps), ${questions.filter(q => q.worked).length} bilingual worked solutions`);

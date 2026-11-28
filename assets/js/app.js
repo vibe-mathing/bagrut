@@ -7,8 +7,8 @@ const T = {
   eyebrow: { he: 'vibe-mathing · בגרות', en: 'vibe-mathing · bagrut' },
   title: { he: 'שאלות הבגרות בגאומטריה, טענה אחרי טענה', en: 'Bagrut geometry questions, one claim at a time' },
   lede: {
-    he: 'שאלות הגאומטריה והטריגונומטריה מבחינות הבגרות במתמטיקה, 2017–2026, מנוסחות מחדש. כל סעיף נבנה בעורך השאלות של LEANgame ונפתר בטבלת טענה ונימוק, ואותו בודק של המשחק מאשר כל שורה. אפשר לקרוא את הפתרון, או לפתור בעצמכם ממש כאן.',
-    en: 'The geometry and trigonometry questions of the Israeli math Bagrut, 2017–2026, reworded. Every part is built in the LEANgame question editor and solved as a claim/reason proof, and the game\'s own checker approves every row. Read the solution, or solve it yourself right here. (The questions are in Hebrew.)',
+    he: 'שאלות גאומטריה וטריגונומטריה מבחינות הבגרות במתמטיקה, 2017–2026, בניסוח מחודש. אפשר לבנות הוכחה בטבלת טענה ונימוק, לפתור סעיפים בחישוב ובבחירת נימוק, ולעיין בפתרונות ובשאלונים המקוריים.',
+    en: 'Practise geometry and trigonometry from Israeli mathematics Bagrut exams, 2017–2026. Build a claim-and-reason proof, work through calculations and reasoning questions, or read a solution alongside the original paper. The exercises are in Hebrew.',
   },
   levels: { he: 'לפי רמה', en: 'By level' },
   units: { he: '{n} יח"ל', en: '{n} units' },

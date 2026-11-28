@@ -1,0 +1,97 @@
+import { esc, L, md } from '../assets/js/shell.js';
+import { checkStep } from './answers.js';
+
+const w = (he, en) => L({ he, en });
+const banks = new Map();
+async function loadBank(file) {
+  if (!/^[a-z0-9-]+$/.test(file)) throw new Error('Invalid activity collection');
+  if (!banks.has(file)) banks.set(file, fetch(new URL(`./activities/${file}.json`, import.meta.url)).then(r => {
+    if (!r.ok) throw new Error(String(r.status));
+    return r.json();
+  }).catch(error => { banks.delete(file); throw error; }));
+  return banks.get(file);
+}
+function orderedOptions(options, key) {
+  let seed = 2166136261;
+  for (const c of key) seed = Math.imul(seed ^ c.charCodeAt(0), 16777619);
+  const list = [...options];
+  for (let i = list.length - 1; i > 0; i--) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const j = seed % (i + 1);
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
+export async function renderActivity(app, q, questions, returnHref, route) {
+  const data = await loadBank(q.activity);
+  const item = data[q.id];
+  const target = item?.sameAs && questions.find(x => x.id === item.sameAs);
+  const exercise = target ? (await loadBank(target.activity))[target.id] : item;
+  if (!exercise?.parts?.length) throw new Error('Missing activity ' + q.id);
+  if (location.hash !== route) return;
+  const key = 'bagrut.trig.' + (target?.id || q.id);
+  let draft;
+  try { draft = JSON.parse(localStorage.getItem(key)); } catch { /* Storage is optional. */ }
+  if (!draft || typeof draft !== 'object' || !Array.isArray(draft.answers) || !Array.isArray(draft.checked)) draft = { answers: [], checked: [] };
+  const save = () => { try { localStorage.setItem(key, JSON.stringify(draft)); } catch { /* Can play offline or privately. */ } };
+  const title = L({ he: q.title, en: q.titleEn });
+  document.title = `${title} · ${q.code} · ${q.year}`;
+  const prose = value => md(L(value));
+  app.innerHTML = `<section class="section" data-trig-activity="${esc(q.id)}"><div class="wrap qpage">
+    <p class="crumbs"><a href="${esc(returnHref)}">${w('טריגונומטריה בבגרות', 'Bagrut trigonometry')}</a> › <bdi>${esc(q.code)}</bdi></p>
+    <h1>${esc(title)}</h1><p class="source">${esc(q.year)} · ${w('שאלה', 'Question')} <bdi>${esc(q.number)}</bdi> ·
+      <a href="${esc(q.sourceUrl)}" target="_blank" rel="noopener">${w('השאלון והשרטוט המקורי', 'Original exam and diagram')} · ${w('עמ׳', 'p.')} ${esc(q.page)}</a></p>
+    <p class="lede" dir="auto">${prose(exercise.intro)}</p>
+    <details class="outline"><summary>${w('איך מזינים תשובה מספרית?', 'How do I enter a number?')}</summary>
+      <p>${w('אפשר להקליד ביטוי מדויק, למשל', 'Enter an exact expression such as')} <bdi dir="ltr">3/4, π/3, sqrt(2)</bdi>.
+      ${w('ברדיאנים משתמשים למשל ב־', 'For radians use')}<bdi dir="ltr">sin(pi/6)</bdi>.
+      ${w('במעלות משתמשים ב־', 'For degrees use')}<bdi dir="ltr">sind(30), cosd(60), atand(1)</bdi>.</p></details>
+    <p role="status" data-progress></p>
+    ${exercise.parts.map((part, p) => `<article class="part"><h2>${w('סעיף', 'Part')} <bdi>${esc(part.label)}</bdi></h2>
+      ${part.steps.length === 1 && part.steps[0].ask === part.prompt ? '' : `<p dir="auto">${prose(part.prompt)}</p>`}<form data-part="${p}" novalidate>
+      ${part.steps.map((step, s) => {
+        const answer = draft.answers[p]?.[s] ?? '';
+        const id = `trig-${p}-${s}`;
+        const fields = step.options ? orderedOptions(step.options, q.id + ':' + id).map(opt => `<label class="trig-option">
+          <input type="radio" name="${id}" value="${esc(opt)}"${answer === opt ? ' checked' : ''}> <span dir="auto">${prose(opt)}</span></label>`).join('')
+          : `<input class="trig-number" type="text" name="${id}" aria-labelledby="${id}-label" dir="ltr" autocomplete="off" maxlength="180" value="${esc(answer)}">
+            <small>${Number.isInteger(step.min) ? w(`ערך מדויק או עיגול ל־${step.min} ספרות לפחות אחרי הנקודה`, `Exact value or at least ${step.min} decimal places`) : w('ערך מדויק. אפשר להזין שברים, π ושורשים.', 'Exact value. Fractions, π and square roots are accepted.')}</small>`;
+        const method = step.options ? w('בדיקת הבחירה בדפדפן', 'Browser · choice check')
+          : Number.isInteger(step.min) ? w('בדיקה מספרית ועיגול בדפדפן', 'Browser · numeric and rounding check')
+          : w('בדיקה מספרית בדפדפן', 'Browser · numeric check');
+        return `<fieldset class="trig-step" data-step="${s}"><legend id="${id}-label" dir="auto">${prose(step.ask)}</legend>${fields}<small class="row-method">${method}</small><div data-feedback></div></fieldset>`;
+      }).join('')}<button type="submit" class="btn-ghost">${w('בדיקת הסעיף', 'Check this part')}</button><p data-result role="status"></p></form>
+      <details class="outline"><summary>${w('פתרון לדוגמה', 'Worked solution')}</summary><div dir="auto">${prose(part.solution)}</div></details></article>`).join('')}
+    <a href="${esc(returnHref)}">${w('חזרה לשאלות הטריגונומטריה', 'Back to trigonometry questions')}</a></div></section>`;
+  const forms = [...app.querySelectorAll('[data-part]')];
+  function feedback(form, p) {
+    const part = exercise.parts[p];
+    let good = 0;
+    [...form.querySelectorAll('[data-step]')].forEach((field, s) => {
+      const answer = draft.answers[p]?.[s];
+      const ok = checkStep(part.steps[s], answer);
+      if (ok) good++;
+      const checked = draft.checked[p];
+      field.querySelector('[data-feedback]').innerHTML = !checked ? '' : ok
+        ? `✓ ${w('נכון', 'Correct')}${part.steps[s].reason ? ' · '+prose(part.steps[s].reason) : ''}`
+        : w('בדקו שוב את התשובה לשלב הזה.', 'Check your answer to this step.');
+      field.dataset.verdict = !checked ? '' : ok ? 'correct' : 'retry';
+    });
+    const complete = !!draft.checked[p] && good === part.steps.length;
+    form.dataset.complete = String(complete);
+    form.querySelector('[data-result]').textContent = !draft.checked[p] ? '' : complete
+      ? w('✓ הסעיף הושלם', '✓ Part completed') : w(`${good} מתוך ${part.steps.length} נכונים`, `${good} of ${part.steps.length} correct`);
+    const count = forms.filter(f => f.dataset.complete === 'true').length;
+    app.querySelector('[data-progress]').textContent = w(`הושלמו ${count} מתוך ${forms.length} סעיפים`, `${count} of ${forms.length} parts completed`);
+  }
+  forms.forEach((form, p) => {
+    const read = () => {
+      const values = new FormData(form);
+      draft.answers[p] = exercise.parts[p].steps.map((_, s) => values.get(`trig-${p}-${s}`) ?? '');
+    };
+    form.oninput = () => { read(); draft.checked[p] = false; save(); feedback(form, p); };
+    form.onsubmit = e => { e.preventDefault(); read(); draft.checked[p] = true; save(); feedback(form, p); };
+    feedback(form, p);
+  });
+}
