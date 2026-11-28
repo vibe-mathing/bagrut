@@ -1,0 +1,769 @@
+{
+ "level": 5,
+ "code": "035571",
+ "curriculum": "new",
+ "year": 2024,
+ "moed": 8,
+ "number": "5",
+ "page": 5,
+ "title": "משולש חד זוויות, אמצע קשת ומעגל חסום",
+ "type": "טריגונומטריה",
+ "intro": "משולש חד זוויות $ABC$ חסום במעגל שמרכזו $O$ ורדיוסו $R$. הנקודה $D$ היא אמצע הקשת הקטנה $BC$ (כלומר $∢BOD = ∢DOC$). $∢ABC = 60°$ ו-$∢BAC = α$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 1.710100717,
+     "y": 4.698463104,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -3.213938048,
+     "y": -3.830222216,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 3.213938048,
+     "y": -3.830222216,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": -5,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 11.351914862,
+     "y": -0.868240888,
+     "c": null
+    },
+    {
+     "id": "I",
+     "x": 5.233109438,
+     "y": -0.332914779,
+     "c": null
+    },
+    {
+     "id": "T",
+     "x": 2.67674872,
+     "y": -0.783670146,
+     "c": null
+    },
+    {
+     "id": "U",
+     "x": 6.531007789,
+     "y": 1.915111108,
+     "c": null
+    },
+    {
+     "id": "V",
+     "x": 6.120924198,
+     "y": -2.772165786,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "O",
+     "B"
+    ],
+    [
+     "O",
+     "C"
+    ],
+    [
+     "O",
+     "D"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "D",
+     "E"
+    ],
+    [
+     "A",
+     "E"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "A"
+    },
+    {
+     "o": "I",
+     "r": "T"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א(1)",
+   "stage": "L11",
+   "ask": "הביעו באמצעות $R$ ו-$α$ את שטח המשולש $ABC$.",
+   "answer": "$S_{ABC} = \\sqrt{3}R^2\\sin α\\sin(120° - α)$",
+   "explain": "לפי משפט הסינוסים $BC = 2R\\sin α$ ו-$AB = 2R\\sin∢ACB$, כאשר $∢ACB = 180° - 60° - α = 120° - α$. לכן $S_{ABC} = \\frac{1}{2}·AB·BC·\\sin 60° = \\sqrt{3}R^2\\sin α\\sin(120° - α)$. (בבודק הגורם $\\sin(120° - α)$ נכתב $\\sin∢ACB$.)",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. נתון: ∢ABC = 60°, ∢BOD = ∢DOC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0.868240888,
+       "y": 4.924038765,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": -5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "O",
+       "D"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "D",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "R": "OA",
+     "α": "∢BAC"
+    },
+    "goal": "S△ABC = √3*R²*sinα*sin∢ACB"
+   },
+   "solution": [
+    {
+     "text": "BC/sinα = 2R",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "AB/sin∢ACB = 2R",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AB*BC*sin∢ABC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 60°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = √3*R²*sinα*sin∢ACB",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "א(2)",
+   "stage": "L11",
+   "ask": "הביעו באמצעות $R$ ו-$α$ את שטח המשולש $ODC$.",
+   "answer": "$S_{ODC} = \\frac{1}{2}R^2\\sin α$",
+   "explain": "הזווית המרכזית $∢BOC$ כפולה מההיקפית $∢BAC$: $∢BOC = 2α$. $D$ אמצע הקשת $BC$, ולכן $∢DOC = \\frac{1}{2}∢BOC = α$. במשולש $ODC$ שתי הצלעות $OD = OC = R$, ולכן $S_{ODC} = \\frac{1}{2}R^2\\sin α$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. נתון: ∢ABC = 60°, ∢BOD = ∢DOC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0.868240888,
+       "y": 4.924038765,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": -5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "O",
+       "D"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "D",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "R": "OA",
+     "α": "∢BAC"
+    },
+    "goal": "S△ODC = R²*sinα/2"
+   },
+   "solution": [
+    {
+     "text": "2α = ∢BOC",
+     "reason": "inscribed_central",
+     "refs": []
+    },
+    {
+     "text": "∢BOD + ∢DOC = ∢BOC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢BOD = ∢DOC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ODC = OD*OC*sin∢DOC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "OD = OC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "OC = OA",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "S△ODC = R²*sinα/2",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "נתון שהיחס בין שטח המשולש $ABC$ לשטח המשולש $ODC$ הוא $2\\sqrt{3}\\sin 80°$. מצאו את $α$.",
+   "answer": "$α = 40°$",
+   "explain": "מסעיף א היחס הוא $\\frac{\\sqrt{3}R^2\\sin α\\sin(120° - α)}{\\frac{1}{2}R^2\\sin α} = 2\\sqrt{3}\\sin(120° - α)$, ולכן $\\sin(120° - α) = \\sin 80°$. האפשרות $120° - α = 100°$ נותנת $∢ACB = 100°$, והמשולש חד זוויות, ולכן $120° - α = 80°$ ו-$α = 40°$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. נתון: ∢ABC = 60°, ∢BOD = ∢DOC. נתון: S△ABC = √3*OA²*sin∢BAC*sin∢ACB. נתון: S△ODC = 0.5*OA²*sin∢BAC. נתון: S△ABC = 2√3*sin80°*S△ODC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 1.710100717,
+       "y": 4.698463104,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -3.213938048,
+       "y": -3.830222216,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.213938048,
+       "y": -3.830222216,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": -5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "O",
+       "D"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "D",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "R": "OA",
+     "α": "∢BAC"
+    },
+    "goal": "α = 40°"
+   },
+   "solution": [
+    {
+     "text": "S△ABC = √3*R²*sinα*sin∢ACB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ODC = R²*sinα/2",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = 2√3*sin80°*S△ODC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC + ∢ABC + ∢ACB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 60°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "α = 40°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "הנקודה $E$ על המשך המיתר $DC$ (מעבר ל-$C$), כך ש-$∢CAE = 50°$. הביעו באמצעות $R$ את רדיוס המעגל החסום במשולש $ACE$. (בשרטוט שלנו $I$ מרכז המעגל החסום, ו-$T$, $U$, $V$ נקודות ההשקה שלו עם $AC$, $AE$ ו-$CE$.)",
+   "answer": "$r \\approx 0.519R$",
+   "explain": "$∢BOC = 80°$ ו-$∢BOD = 40°$, ולכן $∢BCD = 20°$ ו-$∢ACD = 80° + 20° = 100°$, ומכאן $∢ACE = 80°$. מרכז המעגל החסום נמצא על חוצי הזוויות: $∢IAT = 25°$ ו-$∢ICT = 40°$. לפי משפט הסינוסים $AC = 2R\\sin 60° = \\sqrt{3}R$. במשולשים ישרי הזווית $ITA$ ו-$ITC$: $AT = \\frac{r}{\\tan 25°}$ ו-$CT = \\frac{r}{\\tan 40°}$, ומ-$AT + TC = AC$ נקבל $r = \\frac{\\sqrt{3}R}{\\frac{1}{\\tan 25°} + \\frac{1}{\\tan 40°}} \\approx 0.519R$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. הנקודה E על המשך הקטע DC, והנקודה C על הקטע DE. הנקודות T, U ו-V על המעגל שמרכזו I. AT משיק למעגל בנקודה T, AU משיק למעגל בנקודה U, CT משיק למעגל בנקודה T, CV משיק למעגל בנקודה V, EU משיק למעגל בנקודה U, EV משיק למעגל בנקודה V. נתון: ∢ABC = 60°, ∢BOD = ∢DOC, ∢BAC = 40°, ∢CAE = 50°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 1.710100717,
+       "y": 4.698463104,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -3.213938048,
+       "y": -3.830222216,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.213938048,
+       "y": -3.830222216,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": -5,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 11.351914862,
+       "y": -0.868240888,
+       "c": null
+      },
+      {
+       "id": "I",
+       "x": 5.233109438,
+       "y": -0.332914779,
+       "c": null
+      },
+      {
+       "id": "T",
+       "x": 2.67674872,
+       "y": -0.783670146,
+       "c": null
+      },
+      {
+       "id": "U",
+       "x": 6.531007789,
+       "y": 1.915111108,
+       "c": null
+      },
+      {
+       "id": "V",
+       "x": 6.120924198,
+       "y": -2.772165786,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "O",
+       "D"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      },
+      {
+       "o": "I",
+       "r": "T"
+      }
+     ]
+    },
+    "names": {
+     "R": "OA",
+     "r": "IT"
+    },
+    "goal": "r/R = 0.519",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "∢BAC = 40°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 60°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC + ∢ABC + ∢ACB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "2∢BAC = ∢BOC",
+     "reason": "inscribed_central",
+     "refs": []
+    },
+    {
+     "text": "∢BOD + ∢DOC = ∢BOC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢BOD = ∢DOC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "2∢BCD = ∢BOD",
+     "reason": "inscribed_central",
+     "refs": []
+    },
+    {
+     "text": "∢ACB + ∢BCD = ∢ACD",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢ACD + ∢ACE = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢CAE = 50°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC/sin∢ABC = 2R",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "∢ITA = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "∢ITC = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "∢IAT = ∢IAU",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢TAI + ∢IAU = ∢TAU",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢ICT = ∢ICV",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢TCI + ∢ICV = ∢TCV",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "tan∢IAT = r/AT",
+     "reason": "tan_def",
+     "refs": [
+      12
+     ]
+    },
+    {
+     "text": "tan∢ICT = r/CT",
+     "reason": "tan_def",
+     "refs": [
+      13
+     ]
+    },
+    {
+     "text": "AT + TC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "r/R = 0.519",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ]
+    }
+   ]
+  }
+ ]
+}

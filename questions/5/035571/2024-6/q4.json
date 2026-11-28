@@ -1,0 +1,855 @@
+{
+ "level": 5,
+ "code": "035571",
+ "curriculum": "new",
+ "year": 2024,
+ "moed": 6,
+ "number": "4",
+ "page": 5,
+ "title": "מרובע חסום, משיק וחוצה זווית",
+ "type": "גאומטריה",
+ "intro": "המרובע $ABCD$ חסום במעגל, ואלכסוניו נחתכים בנקודה $F$. המשיק למעגל בנקודה $C$ חותך את המשך המיתר $AB$ בנקודה $E$ ($B$ בין $A$ ל-$E$). $AB = CB$. (בשרטוט שלנו $O$ מרכז המעגל.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": -5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -1.875,
+     "y": -4.635124054,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 3.59375,
+     "y": -3.476343041,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 3.59375,
+     "y": 3.476343041,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": -0.089285714,
+     "y": -1.986481738,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": -0.089285714,
+     "y": -7.283766371,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "E"
+    ],
+    [
+     "E",
+     "C"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "D"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L10",
+   "ask": "הוכיחו: $∢EBC = 2∢BDC$.",
+   "answer": "הוכחה",
+   "explain": "$AB = CB$, ולכן $∢BAC = ∢BCA$. $∢EBC$ זווית חיצונית למשולש $ABC$, ולכן $∢EBC = ∢BAC + ∢BCA = 2∢BAC$. הזוויות ההיקפיות $∢BDC$ ו-$∢BAC$ נשענות על אותה קשת $BC$, ולכן $∢EBC = 2∢BDC$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. האלכסונים AC ו-BD נחתכים בנקודה F. EC משיק למעגל בנקודה C. הנקודה B על הקטע AE. נתון: AB = CB. הוכיחו: ∢EBC = 2∢BDC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -0.868240888,
+       "y": -4.924038765,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4.698463104,
+       "y": -1.710100717,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -0.868240888,
+       "y": 4.924038765,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -0.868240888,
+       "y": -0.728540609,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2.198463104,
+       "y": -8.578794265,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "E"
+      ],
+      [
+       "E",
+       "C"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "AB = CB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = ∢BCA",
+     "reason": "iso_base",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢BDC = ∢BAC",
+     "reason": "inscribed_same",
+     "refs": []
+    },
+    {
+     "text": "∢EBC = ∢BAC + ∢BCA",
+     "reason": "ext_angle",
+     "refs": []
+    },
+    {
+     "text": "∢EBC = 2∢BDC",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב(1)",
+   "stage": "L10",
+   "ask": "נתון: $AC$ חוצה את הזווית $ECD$, ו-$\\frac{CD}{CF} = \\frac{7}{4}$. הוכיחו: $AC = AD$.",
+   "answer": "הוכחה",
+   "explain": "לפי משפט המשיק והמיתר, הזווית בין המשיק $CE$ למיתר $CA$ שווה לזווית ההיקפית $∢CDA$. $AC$ חוצה את $∢ECD$, ולכן $∢ACD = ∢ECA = ∢ADC$, ובמשולש $ACD$ מול זוויות שוות צלעות שוות: $AC = AD$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. האלכסונים AC ו-BD נחתכים בנקודה F. EC משיק למעגל בנקודה C. הנקודה B על הקטע AE. נתון: AB = CB, CA חוצה את ∢ECD. הוכיחו: AC = AD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -3.213938048,
+       "y": -3.830222216,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0.868240888,
+       "y": -4.924038765,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0.868240888,
+       "y": 4.924038765,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -2.4324884,
+       "y": -2.154398037,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -2.4324884,
+       "y": -5.506046395,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "E"
+      ],
+      [
+       "E",
+       "C"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ECA = ∢ACD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ECA = ∢CDA",
+     "reason": "tangent_chord",
+     "refs": []
+    },
+    {
+     "text": "∢ACD = ∢ADC",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "AC = AD",
+     "reason": "iso_converse",
+     "refs": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב(2)",
+   "stage": "L09",
+   "ask": "מצאו את היחס $\\frac{AD}{CD}$.",
+   "answer": "$\\frac{AD}{CD} = \\frac{4}{3}$",
+   "explain": "$∢ADB = ∢ACB$ (נשענות על הקשת $AB$), $∢ACB = ∢BAC$ ($AB = CB$) ו-$∢BAC = ∢BDC$, ולכן $DF$ חוצה את $∢ADC$. לפי משפט חוצה הזווית $\\frac{AF}{FC} = \\frac{AD}{DC}$. נסמן $CF = 4t$, $CD = 7t$ ו-$AD = AC = x$: $\\frac{x - 4t}{4t} = \\frac{x}{7t}$, ומכאן $x = \\frac{28t}{3}$ ו-$\\frac{AD}{CD} = \\frac{4}{3}$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. האלכסונים AC ו-BD נחתכים בנקודה F. EC משיק למעגל בנקודה C. הנקודה B על הקטע AE. נתון: AB = CB, CA חוצה את ∢ECD, CD/CF = 7/4, AC = AD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -1.875,
+       "y": -4.635124054,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.59375,
+       "y": -3.476343041,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 3.59375,
+       "y": 3.476343041,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -0.089285714,
+       "y": -1.986481738,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -0.089285714,
+       "y": -7.283766371,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "E"
+      ],
+      [
+       "E",
+       "C"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "AD/CD = 4/3"
+   },
+   "solution": [
+    {
+     "text": "AC = AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADB = ∢ACB",
+     "reason": "inscribed_same",
+     "refs": []
+    },
+    {
+     "text": "AB = CB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = ∢BCA",
+     "reason": "iso_base",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "∢BDC = ∢BAC",
+     "reason": "inscribed_same",
+     "refs": []
+    },
+    {
+     "text": "∢ADB = ∢BDC",
+     "reason": "algebra",
+     "refs": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "text": "AF/FC = AD/DC",
+     "reason": "bis_ratio",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "CD/CF = 7/4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF + FC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AD/CD = 4/3",
+     "reason": "algebra",
+     "refs": [
+      1,
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב(3)",
+   "stage": "L11",
+   "ask": "מצאו את היחס בין שטח המשולש $ABF$ לשטח המשולש $CBF$.",
+   "answer": "$\\frac{S_{ABF}}{S_{CBF}} = \\frac{4}{3}$",
+   "explain": "למשולשים $ABF$ ו-$CBF$ גובה משותף מ-$B$ לישר $AC$, ולכן יחס השטחים שווה ל-$\\frac{AF}{FC}$, ולפי משפט חוצה הזווית $\\frac{AF}{FC} = \\frac{AD}{DC} = \\frac{4}{3}$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. האלכסונים AC ו-BD נחתכים בנקודה F. EC משיק למעגל בנקודה C. הנקודה B על הקטע AE. נתון: AB = CB, CA חוצה את ∢ECD, CD/CF = 7/4, AC = AD, 3AD = 4CD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -1.875,
+       "y": -4.635124054,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.59375,
+       "y": -3.476343041,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 3.59375,
+       "y": 3.476343041,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -0.089285714,
+       "y": -1.986481738,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -0.089285714,
+       "y": -7.283766371,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "E"
+      ],
+      [
+       "E",
+       "C"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "S△ABF/S△CBF = 4/3"
+   },
+   "solution": [
+    {
+     "text": "AB = CB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = ∢BCA",
+     "reason": "iso_base",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢ADB = ∢ACB",
+     "reason": "inscribed_same",
+     "refs": []
+    },
+    {
+     "text": "∢BDC = ∢BAC",
+     "reason": "inscribed_same",
+     "refs": []
+    },
+    {
+     "text": "∢ADB = ∢BDC",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "text": "AF/FC = AD/DC",
+     "reason": "bis_ratio",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "3AD = 4CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABF*FC = S△CBF*AF",
+     "reason": "same_height",
+     "refs": []
+    },
+    {
+     "text": "S△ABF/S△CBF = 4/3",
+     "reason": "algebra",
+     "refs": [
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "נסמן ב-$S$ את שטח המשולש $ABF$. הביעו באמצעות $S$ את שטח המשולש $AEC$.",
+   "answer": "$S_{AEC} = 2.75S$",
+   "explain": "מסעיף ב: $S_{CBF} = 0.75S$, ולכן $S_{ABC} = 1.75S$. המשולשים $EBC$ ו-$ECA$ דומים (זווית $E$ משותפת, ו-$∢ECB = ∢CAB$ לפי משפט המשיק והמיתר), ויחס הדמיון $k = \\frac{BC}{CA}$. במשולש $ACD$ ($AC = AD$, $\\frac{CD}{AD} = \\frac{3}{4}$): $\\cos∢ADC = \\frac{3}{8}$, ו-$∢ADC = 2∢BAC$. במשולש $ABC$, לפי משפט הסינוסים, $k = \\frac{\\sin∢BAC}{\\sin 2∢BAC} = \\frac{1}{2\\cos∢BAC}$, ולכן $k^2 = \\frac{1}{2(1 + \\cos∢ADC)} = \\frac{4}{11}$. מכאן $S_{EBC} = \\frac{4}{11}S_{AEC}$, ומ-$S_{AEC} = S_{ABC} + S_{EBC}$ נקבל $S_{AEC} = \\frac{11}{7}·1.75S = 2.75S$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. האלכסונים AC ו-BD נחתכים בנקודה F. EC משיק למעגל בנקודה C. הנקודה B על הקטע AE. נתון: AB = CB, CA חוצה את ∢ECD, CD/CF = 7/4, AC = AD, 3AD = 4CD, 3S△ABF = 4S△CBF.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -1.875,
+       "y": -4.635124054,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.59375,
+       "y": -3.476343041,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 3.59375,
+       "y": 3.476343041,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -0.089285714,
+       "y": -1.986481738,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -0.089285714,
+       "y": -7.283766371,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "E"
+      ],
+      [
+       "E",
+       "C"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "S": "S△ABF"
+    },
+    "goal": "S△AEC = 2.75S"
+   },
+   "solution": [
+    {
+     "text": "AB = CB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = ∢BCA",
+     "reason": "iso_base",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢ADB = ∢ACB",
+     "reason": "inscribed_same",
+     "refs": []
+    },
+    {
+     "text": "∢BDC = ∢BAC",
+     "reason": "inscribed_same",
+     "refs": []
+    },
+    {
+     "text": "∢ADB + ∢BDC = ∢ADC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "AC = AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "3AD = 4CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC² = AD² + CD² − 2AD*CD*cos∢ADC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "BC/sin∢BAC = AC/sin∢ABC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢BAC + ∢ABC + ∢BCA = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢ECB = ∢CAB",
+     "reason": "tangent_chord",
+     "refs": []
+    },
+    {
+     "text": "△EBC ∼ △ECA",
+     "reason": "sim_aa",
+     "refs": [
+      11
+     ]
+    },
+    {
+     "text": "S△EBC*CA² = S△ECA*BC²",
+     "reason": "sim_area",
+     "refs": [
+      12
+     ]
+    },
+    {
+     "text": "S△ACE = S△ACB + S△BCE",
+     "reason": "area_split",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = S△ABF + S△CBF",
+     "reason": "area_split",
+     "refs": []
+    },
+    {
+     "text": "3S△ABF = 4S△CBF",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△AEC = 2.75S",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      13,
+      14,
+      15,
+      16
+     ]
+    }
+   ]
+  }
+ ]
+}

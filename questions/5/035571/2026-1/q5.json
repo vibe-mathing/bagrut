@@ -1,0 +1,614 @@
+{
+ "level": 5,
+ "code": "035571",
+ "curriculum": "new",
+ "year": 2026,
+ "moed": 1,
+ "number": "5",
+ "page": 5,
+ "title": "דלתון ומעגלים חוסמים",
+ "type": "טריגונומטריה",
+ "intro": "דלתון $ABCD$ ($AB = AD$, $CB = CD$), שבו $∢BAD = ∢CDB = 2α$, כאשר $0° < α < 45°$. מסמנים $AB = k$. (בשרטוט שלנו $M$ נקודת החיתוך של האלכסונים ו-$P$ מרכז המעגל החוסם את $△CDB$; את שתי הנקודות האלה הוספנו. האלכסון $AC$ חוצה את $∢BAD$, ולכן $α = ∢BAC$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -5.897735129,
+     "y": 13.187736661,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 19.781604992,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 5.897735129,
+     "y": 13.187736661,
+     "c": null
+    },
+    {
+     "id": "M",
+     "x": 0,
+     "y": 13.187736661,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 0,
+     "y": 7.912641997,
+     "c": null
+    },
+    {
+     "id": "P",
+     "x": 0,
+     "y": 13.847123494,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 17.693205387,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "E"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "E"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "A"
+    },
+    {
+     "o": "P",
+     "r": "B"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "הביעו באמצעות $k$ ו-$α$ את רדיוס המעגל החוסם את המשולש $CDB$.",
+   "answer": "$\\frac{k\\sin α}{\\sin 4α}$",
+   "explain": "האלכסון $AC$ של הדלתון מאונך ל-$BD$ וחוצה אותו, ולכן $BM = k\\sin α$ ו-$BD = 2k\\sin α$. במשולש $CDB$ זוויות הבסיס הן $2α$, ולכן $∢BCD = 180° - 4α$ ו-$\\sin∢BCD = \\sin 4α$. לפי משפט הסינוסים $\\frac{BD}{\\sin∢BCD} = 2R$, ולכן $R = \\frac{k\\sin α}{\\sin 4α}$. במשחק המטרה כתובה עם $\\sin∢BCD$ במקום $\\sin 4α$.",
+   "editor": {
+    "text": "ABCD דלתון (AB = AD, CB = CD). האלכסונים AC ו-BD נחתכים בנקודה M. הנקודות B, C ו-D על המעגל שמרכזו P. נתון: ∢BAD = ∢CDB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -3.420201433,
+       "y": 9.396926208,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 12.266815969,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 3.420201433,
+       "y": 9.396926208,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 0,
+       "y": 9.396926208,
+       "c": null
+      },
+      {
+       "id": "P",
+       "x": 0,
+       "y": 8.793852416,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "P",
+       "r": "B"
+      }
+     ]
+    },
+    "names": {
+     "k": "AB",
+     "α": "∢BAC"
+    },
+    "goal": "PB = k*sinα/sin∢BCD"
+   },
+   "solution": [
+    {
+     "text": "ABCD דלתון",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AMB = 90°",
+     "reason": "kite_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BM = MD",
+     "reason": "kite_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sinα = BM/k",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "BM + MD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BD/sin∢BCD = 2PB",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "PB = k*sinα/sin∢BCD",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "רדיוס המעגל החוסם את $△ABD$ גדול פי $\\frac{4}{3}$ מרדיוס המעגל החוסם את $△CDB$. מצאו את $∢BAD$.",
+   "answer": "$∢BAD = 48.19°$",
+   "explain": "נסמן $β = ∢BAD$. לפי משפט הסינוסים $BD = 2R_1\\sin β$ במשולש $ABD$ ו-$BD = 2R_2\\sin(180° - 2β) = 2R_2\\sin 2β$ במשולש $CDB$. מ-$3R_1 = 4R_2$ מקבלים $\\frac{3}{\\sin β} = \\frac{4}{2\\sin β\\cos β}$, כלומר $\\cos β = \\frac{2}{3}$ ו-$β \\approx 48.19°$.",
+   "editor": {
+    "text": "ABCD דלתון (AB = AD, CB = CD). האלכסונים AC ו-BD נחתכים בנקודה M. הנקודות A, B ו-D על המעגל שמרכזו O. הנקודות B, C ו-D על המעגל שמרכזו P. נתון: ∢BAD = ∢CDB, PB = AB*sin∢BAC/sin∢BCD, 3OA = 4PB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -5.897735129,
+       "y": 13.187736661,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 19.781604992,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 5.897735129,
+       "y": 13.187736661,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 0,
+       "y": 13.187736661,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 7.912641997,
+       "c": null
+      },
+      {
+       "id": "P",
+       "x": 0,
+       "y": 13.847123494,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      },
+      {
+       "o": "P",
+       "r": "B"
+      }
+     ]
+    },
+    "names": {
+     "k": "AB",
+     "α": "∢BAC"
+    },
+    "goal": "∢BAD = 48.19°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "3OA = 4PB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD/sin∢BAD = 2OA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "BD/sin∢BCD = 2PB",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "∢BAD = ∢CDB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CB = CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CBD = ∢CDB",
+     "reason": "iso_base",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "∢CBD + ∢CDB + ∢BCD = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢BAD = 48.19°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "$O$ מרכז המעגל החוסם את $△ABD$. הישר שעובר דרך $A$ במקביל ל-$BD$ חותך את המשך הצלע $CD$ בנקודה $E$, ושטח $△AOE$ הוא 70. מצאו את $k$.",
+   "answer": "$k \\approx 14.446$",
+   "explain": "מסעיף ב $\\cos 2α = \\frac{2}{3}$. $O$ על האלכסון $AC$, ו-$AO = \\frac{AD}{2\\sin∢ABD} = \\frac{k}{2\\cos α}$. $AE ∥ BD$, ולכן $∢DAE = ∢ADB = 90° - α$, וגם $∢ADE = 180° - ∢ADC = 90° - α$ ו-$∢AED = 2α$. לפי משפט הסינוסים $AE = \\frac{k\\cos α}{\\sin 2α} = \\frac{k}{2\\sin α}$. $∢OAE = α + (90° - α) = 90°$, ולכן $70 = \\frac{1}{2}·AO·AE = \\frac{k^2}{4\\sin 2α}$, ומכאן $k^2 = 280\\sin 2α = \\frac{280\\sqrt{5}}{3}$ ו-$k \\approx 14.446$.",
+   "editor": {
+    "text": "ABCD דלתון (AB = AD, CB = CD). האלכסונים AC ו-BD נחתכים בנקודה M. הנקודות A, B ו-D על המעגל שמרכזו O. הנקודה E על המשך הצלע CD. נתון: S△AOE = 70, cos∢BAD = 2/3, ∢BAD = ∢CDB, AE ∥ BD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -5.897735129,
+       "y": 13.187736661,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 19.781604992,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 5.897735129,
+       "y": 13.187736661,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 0,
+       "y": 13.187736661,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 7.912641997,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 17.693205387,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "E"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "k": "AB",
+     "α": "∢BAC"
+    },
+    "goal": "k = 14.446",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "cos∢BAD = 2/3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ABCD דלתון",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = ∢CAD",
+     "reason": "kite_diag",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢BAC + ∢CAD = ∢BAD",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "AE ∥ BD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢EAD = ∢ADB",
+     "reason": "alt_angles",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "AB = AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = ∢ADB",
+     "reason": "iso_base",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "∢ABD + ∢ADB + ∢BAD = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢ADC + ∢ADE = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢ADB + ∢BDC = ∢ADC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢BAD = ∢CDB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE/sin∢ADE = AD/sin∢AED",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢DAE + ∢ADE + ∢AED = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "AD/sin∢ABD = 2OA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "∢CAD + ∢DAE = ∢CAE",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "S△AOE = AO*AE*sin∢OAE/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△AOE = 70",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "k = 14.446",
+     "reason": "algebra",
+     "refs": [
+      1,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    }
+   ]
+  }
+ ]
+}

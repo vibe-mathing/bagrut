@@ -1,0 +1,848 @@
+{
+ "level": 5,
+ "code": "035581",
+ "curriculum": "old",
+ "year": 2017,
+ "moed": 8,
+ "number": "5",
+ "page": 5,
+ "title": "טרפז חסום במעגל",
+ "type": "גאומטריה וטריגונומטריה",
+ "hasKey": false,
+ "intro": "הטרפז $ABCD$ ($AB ∥ DC$) חסום במעגל. $AB = a$, $CD = b$ ($a < b$) ו-$∢C = 60°$. (בשרטוט שלנו $O$ מרכז המעגל החוסם. בסעיף א $P$ נקודה על $DC$ שבה $BP ∥ AD$, ובסעיף ג(3) $I$ מרכז המעגל החסום, $J$, $K$, $M$, $N$ נקודות ההשקה שלו עם $AB$, $DC$, $BC$, $AD$, ו-$BH$ הגובה ל-$DC$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 6.92820323,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 8,
+     "y": 6.92820323,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 12,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 6,
+     "y": 1.154700538,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "B",
+     "D"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L10",
+   "ask": "הביעו את שוקי הטרפז, $BC$ ו-$AD$, באמצעות $a$ ו-$b$.",
+   "answer": "$BC = AD = b - a$",
+   "explain": "במרובע החסום $∢BAD + ∢BCD = 180°$, ומהזוויות החד-צדדיות $∢BAD + ∢ADC = 180°$, ולכן $∢ADC = ∢BCD = 60°$. דרך $B$ נעביר מקביל ל-$AD$ שחותך את $DC$ ב-$P$. $ABPD$ מקבילית, ולכן $DP = a$ ו-$BP = AD$. במשולש $BPC$ שתי זוויות של $60°$, ולכן הוא שווה צלעות: $BC = BP = PC = b - a$. לכן $BC = AD = b - a$.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-DC. הנקודות A, B, C ו-D על המעגל שמרכזו O. הנקודה P על הקטע DC. נתון: CD > AB, ∢BCD = 60°, BP ∥ AD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 3,
+       "y": 5.196152423,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 7,
+       "y": 5.196152423,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 5,
+       "y": 0.577350269,
+       "c": null
+      },
+      {
+       "id": "P",
+       "x": 4,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "P"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "a": "AB",
+     "b": "CD"
+    },
+    "goal": "AD = b − a"
+   },
+   "solution": [
+    {
+     "text": "AB ∥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DAB + ∢ADC = 180°",
+     "reason": "cointerior",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢DAB + ∢BCD = 180°",
+     "reason": "cyclic_quad",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 60°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 60°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "text": "BP ∥ AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BPC = ∢ADC",
+     "reason": "corr_angles",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "∢PBC + ∢BCP + ∢BPC = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢PBC = ∢BPC",
+     "reason": "algebra",
+     "refs": [
+      4,
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "text": "CB = CP",
+     "reason": "iso_converse",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "ABPD מקבילית",
+     "reason": "para_def",
+     "refs": [
+      1,
+      6
+     ]
+    },
+    {
+     "text": "AB = DP",
+     "reason": "para_sides",
+     "refs": [
+      11
+     ]
+    },
+    {
+     "text": "AD = BP",
+     "reason": "para_sides",
+     "refs": [
+      11
+     ]
+    },
+    {
+     "text": "DP + PC = DC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BC = b − a",
+     "reason": "algebra",
+     "refs": [
+      10,
+      12,
+      14
+     ]
+    },
+    {
+     "text": "∢BCP = ∢BPC",
+     "reason": "algebra",
+     "refs": [
+      4,
+      5,
+      7
+     ]
+    },
+    {
+     "text": "BC = BP",
+     "reason": "iso_converse",
+     "refs": [
+      16
+     ]
+    },
+    {
+     "text": "AD = b − a",
+     "reason": "algebra",
+     "refs": [
+      13,
+      15,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "נתון $a = 4$, ואורך האלכסון $BD$ הוא $4\\sqrt{7}$. חשבו את $b$.",
+   "answer": "$b = 12$",
+   "explain": "מסעיף א $BC = b - 4$. לפי משפט הקוסינוסים במשולש $BCD$: $BD^2 = BC^2 + CD^2 - 2·BC·CD\\cos 60°$, כלומר $112 = (b - 4)^2 + b^2 - (b - 4)b$. מכאן $b^2 - 4b - 96 = 0$, והפתרון החיובי הוא $b = 12$.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-DC. הנקודות A, B, C ו-D על המעגל שמרכזו O. נתון: ∢BCD = 60°, AB = 4, BD = 4√7, BC = CD − AB, AD = CD − AB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 4,
+       "y": 6.92820323,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 8,
+       "y": 6.92820323,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 6,
+       "y": 1.154700538,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "a": "AB",
+     "b": "CD"
+    },
+    "goal": "b = 12"
+   },
+   "solution": [
+    {
+     "text": "BD² = BC² + CD² − 2BC*CD*cos∢BCD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 60°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 4√7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = CD − AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "b = 12",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(1)",
+   "stage": "L11",
+   "ask": "$R$ רדיוס המעגל החוסם את הטרפז. מצאו את $R$.",
+   "answer": "$R = \\frac{4\\sqrt{21}}{3} ≈ 6.11$",
+   "explain": "לפי משפט הסינוסים במשולש $BCD$ החסום במעגל: $\\frac{BD}{\\sin 60°} = 2R$, ולכן $R = \\frac{4\\sqrt{7}}{\\sqrt{3}} = \\frac{4\\sqrt{21}}{3}$.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-DC. הנקודות A, B, C ו-D על המעגל שמרכזו O. נתון: ∢BCD = 60°, AB = 4, BD = 4√7, BC = CD − AB, AD = CD − AB, CD = 12.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 4,
+       "y": 6.92820323,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 8,
+       "y": 6.92820323,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 6,
+       "y": 1.154700538,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "O",
+       "B"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "R": "OB"
+    },
+    "goal": "R = 4√21/3"
+   },
+   "solution": [
+    {
+     "text": "BD/sin∢BCD = 2R",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "BD = 4√7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 60°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "R = 4√21/3",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(2)",
+   "stage": "L10",
+   "ask": "הסבירו מדוע אפשר לחסום מעגל בטרפז $ABCD$.",
+   "answer": "סכומי הצלעות הנגדיות שווים: $AB + CD = AD + BC = 16$",
+   "explain": "מהסעיפים הקודמים $AB = 4$, $CD = 12$ והשוקיים $AD = BC = 12 - 4 = 8$. סכומי הצלעות הנגדיות שווים: $AB + CD = 16 = AD + BC$. במרובע קמור שבו סכומי הצלעות הנגדיות שווים אפשר לחסום מעגל, ולכן הטרפז $ABCD$ חוסם מעגל.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-DC. הנקודות A, B, C ו-D על המעגל שמרכזו O. נתון: ∢BCD = 60°, AB = 4, CD = 12, BC = CD − AB, AD = CD − AB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 4,
+       "y": 6.92820323,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 8,
+       "y": 6.92820323,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 6,
+       "y": 1.154700538,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "ABCD חוסם מעגל"
+   },
+   "solution": [
+    {
+     "text": "AB = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = CD − AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = CD − AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB + CD = AD + BC",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "text": "ABCD חוסם מעגל",
+     "reason": "tangential_test",
+     "refs": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(3)",
+   "stage": "L11",
+   "ask": "$r$ רדיוס המעגל החסום בטרפז. מצאו את $r$.",
+   "answer": "$r = 2\\sqrt{3}$",
+   "explain": "המעגל החסום משיק לשני הבסיסים המקבילים, ולכן הקוטר שלו $JK$ מאונך לבסיסים ושווה לגובה הטרפז. נוריד את הגובה $BH$: $JBHK$ מלבן, ו-$BH = BC\\sin 60° = 8·\\frac{\\sqrt{3}}{2} = 4\\sqrt{3}$. לכן $2r = 4\\sqrt{3}$ ו-$r = 2\\sqrt{3}$.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-DC. הנקודות J, K, M ו-N על המעגל שמרכזו I. AB משיק למעגל בנקודה J, DC משיק למעגל בנקודה K, BC משיק למעגל בנקודה M, AD משיק למעגל בנקודה N. הנקודה J על הקטע AB, הנקודות K ו-H על הקטע DC, והנקודה I על הקטע JK. נתון: ∢BCD = 60°, AB = 4, CD = 12, BC = CD − AB, BH ⊥ DC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 4,
+       "y": 6.92820323,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 8,
+       "y": 6.92820323,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 12,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "I",
+       "x": 6,
+       "y": 3.464101615,
+       "c": null
+      },
+      {
+       "id": "J",
+       "x": 6,
+       "y": 6.92820323,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 9,
+       "y": 5.196152423,
+       "c": null
+      },
+      {
+       "id": "N",
+       "x": 3,
+       "y": 5.196152423,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 8,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "J",
+       "K"
+      ],
+      [
+       "B",
+       "H"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "I",
+       "r": "K"
+      }
+     ]
+    },
+    "names": {
+     "r": "IK"
+    },
+    "goal": "r = 2√3"
+   },
+   "solution": [
+    {
+     "text": "IK ⊥ DC",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "∢JKH = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BH ⊥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BHK = 90°",
+     "reason": "perp_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "∢JKH + ∢BHK = 180°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      4
+     ]
+    },
+    {
+     "text": "JK ∥ BH",
+     "reason": "par_converse",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "AB ∥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "JBHK מקבילית",
+     "reason": "para_def",
+     "refs": [
+      6,
+      7
+     ]
+    },
+    {
+     "text": "JK = BH",
+     "reason": "para_sides",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "∢BHC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "sin∢BCD = BH/BC",
+     "reason": "sin_def",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "∢BCD = 60°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = CD − AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "JI + IK = JK",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "IJ = IK",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "r = 2√3",
+     "reason": "algebra",
+     "refs": [
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ]
+    }
+   ]
+  }
+ ]
+}

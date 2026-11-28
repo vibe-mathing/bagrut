@@ -1,0 +1,652 @@
+{
+ "level": 5,
+ "code": "035581",
+ "curriculum": "old",
+ "year": 2018,
+ "moed": 8,
+ "number": "5",
+ "page": 4,
+ "title": "חוצה זווית במשולש שווה שוקיים ומעגל חוסם",
+ "type": "טריגונומטריה",
+ "hasKey": true,
+ "intro": "$ABC$ משולש שווה שוקיים ($AB = AC$), ו-$∢ABC = 2β$. $BD$ חוצה את הזווית $ABC$ ($D$ על $AC$), והמשך $BD$ פוגש את המעגל החוסם את המשולש בנקודה $E$. (בשרטוט שלנו $O$ מרכז המעגל החוסם, ובסעיף ג $I$ מרכז המעגל החסום במשולש ו-$X$, $Y$, $Z$ נקודות ההשקה שלו עם $BC$, $AC$ ו-$AB$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 5,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -4.924038765,
+     "y": -0.868240888,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 4.924038765,
+     "y": -0.868240888,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 2.154398037,
+     "y": 2.4324884,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 3.830222216,
+     "y": 3.213938048,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "B",
+     "E"
+    ],
+    [
+     "A",
+     "E"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "הביעו באמצעות $β$ את היחס $\\frac{S_{△ABC}}{S_{△ADE}}$ (אין צורך לפשט).",
+   "answer": "$\\frac{\\sin 2β·\\sin 3β·\\sin 4β}{\\sin^3 β}$",
+   "explain": "זוויות המשולש: $∢B = ∢C = 2β$, $∢A = 180° - 4β$. זוויות היקפיות על אותה קשת: $∢AED = ∢ACB = 2β$ ו-$∢DAE = ∢EBC = β$, ולכן $∢ADE = 180° - 3β$. לפי משפט הסינוסים במשולש $ABE$: $AE = \\frac{AB\\sin β}{\\sin 2β}$, ובמשולש $ADE$: $AD = \\frac{AE\\sin 2β}{\\sin 3β}$. מכאן $\\frac{S△ABC}{S△ADE} = \\frac{AB^2\\sin 4β}{AE·AD·\\sin β} = \\frac{\\sin 2β·\\sin 3β·\\sin 4β}{\\sin^3 β}$. במשחק $\\sin 2β = \\sin∢ABC$, $\\sin 3β = \\sin∢ADB$ ו-$\\sin 4β = \\sin∢BAC$ (כי $∢BAC = 180° - 4β$).",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. BD חוצה את זווית ABC. הנקודות A, B, C ו-E על המעגל שמרכזו O. הנקודה D על הקטע AC, והנקודה D על הקטע BE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -4.924038765,
+       "y": -0.868240888,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4.924038765,
+       "y": -0.868240888,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 2.154398037,
+       "y": 2.4324884,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3.830222216,
+       "y": 3.213938048,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "β": "∢ABD"
+    },
+    "goal": "S△ABC/S△ADE = sin∢ABC*sin∢ADB*sin∢BAC/sinβ/sinβ/sinβ"
+   },
+   "solution": [
+    {
+     "text": "AB = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = ∢ACB",
+     "reason": "iso_base",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢ABD = ∢DBC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD + ∢DBC = ∢ABC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢AEB = ∢ACB",
+     "reason": "inscribed_same",
+     "refs": []
+    },
+    {
+     "text": "∢EAC = ∢EBC",
+     "reason": "inscribed_same",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AB*AC*sin∢BAC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△ADE = AD*AE*sin∢DAE/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "AD/sin∢AED = AE/sin∢ADE",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "AE/sin∢ABE = AB/sin∢AEB",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢BAC + ∢ABC + ∢ACB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢ABD + ∢BAD + ∢ADB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢ADB + ∢ADE = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "S△ABC/S△ADE = sin∢ABC*sin∢ADB*sin∢BAC/sinβ/sinβ/sinβ",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "נתון ש-$BE$ שווה לרדיוס המעגל החוסם את המשולש $ABC$. חשבו את היחס $\\frac{S_{△ABC}}{S_{△ADE}}$.",
+   "answer": "$≈ 20.99$",
+   "explain": "$∢BAE = ∢BAC + ∢CAE = (180° - 4β) + β = 180° - 3β$. לפי משפט הסינוסים במעגל: $BE = 2R\\sin∢BAE = 2R\\sin 3β$, ומהנתון $BE = R$, ולכן $\\sin 3β = \\frac{1}{2}$. מאחר ש-$4β < 180°$, $3β = 30°$ ו-$β = 10°$ (הפתרון $3β = 150°$ נותן $4β > 180°$). מסעיף א: $\\frac{\\sin 20°·\\sin 30°·\\sin 40°}{\\sin^3 10°} ≈ 20.99$.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. BD חוצה את זווית ABC. הנקודות A, B, C ו-E על המעגל שמרכזו O. הנקודה D על הקטע AC, והנקודה D על הקטע BE. נתון: BE = OB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -3.213938048,
+       "y": 3.830222216,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.213938048,
+       "y": 3.830222216,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 1.11618897,
+       "y": 4.593740439,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 1.710100717,
+       "y": 4.698463104,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "β": "∢ABD",
+     "R": "OB"
+    },
+    "goal": "S△ABC/S△ADE = 20.99",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AB = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = ∢ACB",
+     "reason": "iso_base",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢ABD = ∢DBC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD + ∢DBC = ∢ABC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢AEB = ∢ACB",
+     "reason": "inscribed_same",
+     "refs": []
+    },
+    {
+     "text": "∢EAC = ∢EBC",
+     "reason": "inscribed_same",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AB*AC*sin∢BAC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△ADE = AD*AE*sin∢DAE/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "AD/sin∢AED = AE/sin∢ADE",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "AE/sin∢ABE = AB/sin∢AEB",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢BAC + ∢ABC + ∢ACB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢ABD + ∢BAD + ∢ADB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢ADB + ∢ADE = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "BE = R",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BE/sin∢BAE = 2R",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "∢BAC + ∢CAE = ∢BAE",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "β = 10°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      6,
+      11,
+      14,
+      15,
+      16
+     ]
+    },
+    {
+     "text": "S△ABC/S△ADE = 20.99",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "נסמן $AB = a$. הביעו באמצעות $a$ את רדיוס המעגל החסום במשולש $ABC$.",
+   "answer": "$≈ 0.17a$",
+   "explain": "מסעיף ב $β = 10°$, כלומר $∢ABC = ∢ACB = 20°$ ו-$∢BAC = 140°$. לפי משפט הסינוסים $BC = \\frac{a\\sin 140°}{\\sin 20°} = 2a\\cos 20°$. המשיקים מקודקוד שווים זה לזה, ומכיוון ש-$AB = AC$ נקודת ההשקה $X$ היא אמצע $BC$: $BX = a\\cos 20°$. $BI$ חוצה את $∢ABC$, ולכן במשולש ישר הזווית $IXB$: $r = BX\\tan 10° = a\\cos 20°\\tan 10° ≈ 0.17a$.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. הנקודות X, Y ו-Z על המעגל שמרכזו I. BX משיק למעגל בנקודה X, BZ משיק למעגל בנקודה Z, CX משיק למעגל בנקודה X, CY משיק למעגל בנקודה Y, AY משיק למעגל בנקודה Y, AZ משיק למעגל בנקודה Z. נתון: ∢ABC = 20°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -3.213938048,
+       "y": 3.830222216,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.213938048,
+       "y": 3.830222216,
+       "c": null
+      },
+      {
+       "id": "I",
+       "x": 0,
+       "y": 4.396926208,
+       "c": null
+      },
+      {
+       "id": "X",
+       "x": 0,
+       "y": 3.830222216,
+       "c": null
+      },
+      {
+       "id": "Y",
+       "x": 0.193824181,
+       "y": 4.929453768,
+       "c": null
+      },
+      {
+       "id": "Z",
+       "x": -0.193824181,
+       "y": 4.929453768,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "I",
+       "X"
+      ],
+      [
+       "I",
+       "B"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "I",
+       "r": "X"
+      }
+     ]
+    },
+    "names": {
+     "a": "AB",
+     "r": "IX"
+    },
+    "goal": "r/a = 0.17",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢IXB = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "tan∢IBX = r/BX",
+     "reason": "tan_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢IBX = ∢IBZ",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢XBI + ∢IBZ = ∢XBZ",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "AZ = AY",
+     "reason": "tangents_eq",
+     "refs": []
+    },
+    {
+     "text": "BZ = BX",
+     "reason": "tangents_eq",
+     "refs": []
+    },
+    {
+     "text": "CX = CY",
+     "reason": "tangents_eq",
+     "refs": []
+    },
+    {
+     "text": "AZ + ZB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AY + YC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BX + XC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AB = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = ∢ACB",
+     "reason": "iso_base",
+     "refs": [
+      11
+     ]
+    },
+    {
+     "text": "∢BAC + ∢ABC + ∢ACB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "BC/sin∢BAC = AB/sin∢ACB",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 20°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "r/a = 0.17",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ]
+    }
+   ]
+  }
+ ]
+}

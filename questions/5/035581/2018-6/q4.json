@@ -1,0 +1,880 @@
+{
+ "level": 5,
+ "code": "035581",
+ "curriculum": "old",
+ "year": 2018,
+ "moed": 6,
+ "number": "4",
+ "page": 4,
+ "title": "מעוין ומרכזי מעגלים חוסמים",
+ "type": "גאומטריה",
+ "hasKey": true,
+ "intro": "$ABCD$ מעוין, ו-$K$ נקודת המפגש של האלכסונים שלו. $E$ ו-$F$ אמצעי הצלעות $AB$ ו-$BC$. האנך לצלע $AB$ בנקודה $E$ פוגש את המשך האלכסון $BD$ (מעבר ל-$D$) בנקודה $G$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 8.830222216,
+     "y": 3.213938048,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 3.830222216,
+     "y": 3.213938048,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 2.5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 6.915111108,
+     "y": 1.606969024,
+     "c": null
+    },
+    {
+     "id": "G",
+     "x": 2.5,
+     "y": 6.868693549,
+     "c": null
+    },
+    {
+     "id": "K",
+     "x": 4.415111108,
+     "y": 1.606969024,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "G"
+    ],
+    [
+     "G",
+     "E"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L06",
+   "ask": "הוכיחו ש-$G$ הוא מרכז המעגל החוסם את המשולש $ABC$.",
+   "answer": "הוכחה",
+   "explain": "$GE$ מאונך ל-$AB$ באמצעו, ולכן $△AEG ≅ △BEG$ (צ.ז.צ) ו-$GA = GB$. אלכסוני המעוין מאונכים וחוצים זה את זה, ולכן גם $△AKG ≅ △CKG$ (צ.ז.צ) ו-$GA = GC$. $G$ במרחק שווה מ-$A$, מ-$B$ ומ-$C$, ולכן הוא מרכז המעגל החוסם את $△ABC$. במשחק המטרה היא $GB = GC$, שמשלימה את $GA = GB = GC$.",
+   "editor": {
+    "text": "ABCD מעוין. E אמצע AB, F אמצע BC. הנקודה K על הקטע AC, והנקודות K ו-D על הקטע BG. נתון: GE ⊥ AB. הוכיחו: GB = GC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.830222216,
+       "y": 3.213938048,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 3.830222216,
+       "y": 3.213938048,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 6.915111108,
+       "y": 1.606969024,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 2.5,
+       "y": 6.868693549,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 4.415111108,
+       "y": 1.606969024,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "G"
+      ],
+      [
+       "G",
+       "E"
+      ],
+      [
+       "G",
+       "A"
+      ],
+      [
+       "G",
+       "C"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC ⊥ BD",
+     "reason": "rhombus_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AK = KC",
+     "reason": "para_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢AKG = 90°",
+     "reason": "perp_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢CKG = 90°",
+     "reason": "perp_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢AKG = ∢CKG",
+     "reason": "algebra",
+     "refs": [
+      4,
+      5
+     ]
+    },
+    {
+     "text": "KG = KG",
+     "reason": "common_side",
+     "refs": []
+    },
+    {
+     "text": "△AKG ≅ △CKG",
+     "reason": "SAS",
+     "refs": [
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "text": "GA = GC",
+     "reason": "cpct_side",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "AE = EB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "GE ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AEG = 90°",
+     "reason": "perp_def",
+     "refs": [
+      11
+     ]
+    },
+    {
+     "text": "∢BEG = 90°",
+     "reason": "perp_def",
+     "refs": [
+      11
+     ]
+    },
+    {
+     "text": "∢AEG = ∢BEG",
+     "reason": "algebra",
+     "refs": [
+      12,
+      13
+     ]
+    },
+    {
+     "text": "EG = EG",
+     "reason": "common_side",
+     "refs": []
+    },
+    {
+     "text": "△AEG ≅ △BEG",
+     "reason": "SAS",
+     "refs": [
+      10,
+      14,
+      15
+     ]
+    },
+    {
+     "text": "GA = GB",
+     "reason": "cpct_side",
+     "refs": [
+      16
+     ]
+    },
+    {
+     "text": "GB = GC",
+     "reason": "algebra",
+     "refs": [
+      9,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L09",
+   "ask": "הקטע $GF$ חותך את האלכסון $AC$ בנקודה $M$, ו-$M$ מרכז המעגל החוסם את המשולש $BDC$. הוכיחו שהמשולשים $BKC$, $MFC$ ו-$BFG$ דומים זה לזה.",
+   "answer": "הוכחה",
+   "explain": "$GB = GC$ (סעיף א) ו-$F$ אמצע $BC$, ולכן במשולש שווה השוקיים $GBC$ התיכון $GF$ הוא גם גובה: $GF ⊥ BC$. אלכסוני המעוין מאונכים, ולכן $∢BKC = 90°$. $△BKC ∼ △MFC$ (זווית ישרה וזווית $C$ משותפת), ו-$△BKC ∼ △BFG$ (זווית ישרה וזווית $B$ משותפת). מכאן גם $∢MCF = ∢BGF$, ו-$△MFC ∼ △BFG$. במשחק המטרה היא הדמיון האחרון, ושני הדמיונים האחרים הם שורות בדרך.",
+   "editor": {
+    "text": "ABCD מעוין. E אמצע AB, F אמצע BC. הנקודה K על הקטע AC, והנקודות K ו-D על הקטע BG. הנקודה M על הקטע GF, והנקודה M על הקטע AC. הנקודות B, D ו-C על המעגל שמרכזו M. נתון: GE ⊥ AB, GA = GB, GB = GC. הוכיחו: △MFC ∼ △BFG.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.830222216,
+       "y": 3.213938048,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 3.830222216,
+       "y": 3.213938048,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 6.915111108,
+       "y": 1.606969024,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 2.5,
+       "y": 6.868693549,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 4.415111108,
+       "y": 1.606969024,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 6.330222216,
+       "y": 2.304012463,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "G"
+      ],
+      [
+       "G",
+       "E"
+      ],
+      [
+       "G",
+       "F"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "B"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC ⊥ BD",
+     "reason": "rhombus_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢BKC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "GB = GC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BF = FC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "GF ⊥ BC",
+     "reason": "iso_median",
+     "refs": [
+      4,
+      5
+     ]
+    },
+    {
+     "text": "∢MFC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "∢BFG = 90°",
+     "reason": "perp_def",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "∢KCB = ∢FCM",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "∢BKC = ∢MFC",
+     "reason": "algebra",
+     "refs": [
+      3,
+      7
+     ]
+    },
+    {
+     "text": "△BKC ∼ △MFC",
+     "reason": "sim_aa",
+     "refs": [
+      9,
+      10
+     ]
+    },
+    {
+     "text": "∢KBC = ∢FBG",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "∢BKC = ∢BFG",
+     "reason": "algebra",
+     "refs": [
+      3,
+      8
+     ]
+    },
+    {
+     "text": "△BKC ∼ △BFG",
+     "reason": "sim_aa",
+     "refs": [
+      12,
+      13
+     ]
+    },
+    {
+     "text": "∢BCK = ∢BGF",
+     "reason": "sim_parts",
+     "refs": [
+      14
+     ]
+    },
+    {
+     "text": "∢MCF = ∢BGF",
+     "reason": "algebra",
+     "refs": [
+      9,
+      15
+     ]
+    },
+    {
+     "text": "∢MFC = ∢BFG",
+     "reason": "algebra",
+     "refs": [
+      7,
+      8
+     ]
+    },
+    {
+     "text": "△MFC ∼ △BFG",
+     "reason": "sim_aa",
+     "refs": [
+      16,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(1)",
+   "stage": "L09",
+   "ask": "$R$ רדיוס המעגל החוסם את $△ABC$, ו-$r$ רדיוס המעגל החוסם את $△BDC$. הוכיחו: $\\frac{MC}{GB} = \\frac{MF}{CF}$ וגם $\\frac{MF}{CF} = \\frac{BK}{CK}$.",
+   "answer": "הוכחה",
+   "explain": "מהדמיון $△MFC ∼ △BFG$: $\\frac{MC}{BG} = \\frac{MF}{BF}$, ו-$BF = CF$ ($F$ אמצע $BC$), ולכן $\\frac{MC}{GB} = \\frac{MF}{CF}$. מהדמיון $△BKC ∼ △MFC$: $\\frac{BK}{MF} = \\frac{KC}{FC}$, כלומר $\\frac{MF}{CF} = \\frac{BK}{CK}$. במשחק המטרה היא השוויון הראשון, והשני הוא שורה בדרך.",
+   "editor": {
+    "text": "ABCD מעוין. E אמצע AB, F אמצע BC. הנקודה K על הקטע AC, והנקודות K ו-D על הקטע BG. הנקודה M על הקטע GF, והנקודה M על הקטע AC. הנקודות B, D ו-C על המעגל שמרכזו M. נתון: GE ⊥ AB, GA = GB, GB = GC, △BKC ∼ △MFC, △MFC ∼ △BFG. הוכיחו: MC/GB = MF/CF.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.830222216,
+       "y": 3.213938048,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 3.830222216,
+       "y": 3.213938048,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 6.915111108,
+       "y": 1.606969024,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 2.5,
+       "y": 6.868693549,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 4.415111108,
+       "y": 1.606969024,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 6.330222216,
+       "y": 2.304012463,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "G"
+      ],
+      [
+       "G",
+       "E"
+      ],
+      [
+       "G",
+       "F"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "B"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "△BKC ∼ △MFC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BK/MF = KC/FC",
+     "reason": "sim_parts",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "MF/CF = BK/CK",
+     "reason": "algebra",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "△MFC ∼ △BFG",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "MC/BG = MF/BF",
+     "reason": "sim_parts",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "BF = FC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "MC/GB = MF/CF",
+     "reason": "algebra",
+     "refs": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(2)",
+   "stage": "L09",
+   "ask": "הראו שהיחס בין אלכסוני המעוין שווה ל-$\\frac{r}{R}$.",
+   "answer": "הוכחה",
+   "explain": "$R = GB$ ו-$r = MC$ (רדיוסים). מסעיף ג(1): $\\frac{r}{R} = \\frac{MC}{GB} = \\frac{MF}{CF} = \\frac{BK}{CK}$. אלכסוני המעוין חוצים זה את זה, ולכן $BD = 2BK$ ו-$AC = 2CK$, ומכאן $\\frac{BD}{AC} = \\frac{BK}{CK} = \\frac{r}{R}$.",
+   "editor": {
+    "text": "ABCD מעוין. E אמצע AB, F אמצע BC. הנקודה K על הקטע AC, והנקודות K ו-D על הקטע BG. הנקודה M על הקטע GF, והנקודה M על הקטע AC. הנקודות B, D ו-C על המעגל שמרכזו M. נתון: GE ⊥ AB, GA = GB, GB = GC, MC/GB = MF/CF, MF/CF = BK/CK.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.830222216,
+       "y": 3.213938048,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 3.830222216,
+       "y": 3.213938048,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 6.915111108,
+       "y": 1.606969024,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 2.5,
+       "y": 6.868693549,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 4.415111108,
+       "y": 1.606969024,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 6.330222216,
+       "y": 2.304012463,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "G"
+      ],
+      [
+       "G",
+       "E"
+      ],
+      [
+       "G",
+       "F"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "B"
+      }
+     ]
+    },
+    "names": {
+     "r": "MC",
+     "R": "GB"
+    },
+    "goal": "BD/AC = r/R"
+   },
+   "solution": [
+    {
+     "text": "MC/GB = MF/CF",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "MF/CF = BK/CK",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BK = KD",
+     "reason": "para_diag",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "AK = KC",
+     "reason": "para_diag",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "BK + KD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AK + KC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BD/AC = r/R",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  }
+ ]
+}

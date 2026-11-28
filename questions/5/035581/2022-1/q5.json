@@ -1,0 +1,755 @@
+{
+ "level": 5,
+ "code": "035581",
+ "curriculum": "old",
+ "year": 2022,
+ "moed": 1,
+ "number": "5",
+ "page": 4,
+ "title": "קוטר, מיתר ומשיק",
+ "type": "טריגונומטריה",
+ "intro": "$AB$ קוטר במעגל שמרכזו $O$ ורדיוסו $R$. המיתר $CD$ חותך את הקוטר $AB$ בנקודה $F$. המשיק למעגל בנקודה $D$ חותך את המשך הקוטר $BA$ (מעבר ל-$A$) בנקודה $E$. $∢ADE = α$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "A",
+     "x": -5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 5,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": -4.330127019,
+     "y": -2.5,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": -5.773502692,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": -2.886751346,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "E",
+     "B"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "A",
+     "D"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "E",
+     "D"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L10",
+   "ask": "הראו: $∢BAD = 90° - α$.",
+   "answer": "הוכחה",
+   "explain": "הזווית בין המשיק $ED$ למיתר $DA$ שווה לזווית ההיקפית $∢ABD$ הנשענת על $AD$, ולכן $∢ABD = α$. $∢ADB = 90°$ (זווית היקפית על קוטר), ולפי סכום הזוויות במשולש $ABD$: $∢BAD = 180° - 90° - α = 90° - α$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O, ו-AB קוטר. הנקודה F על הקטע CD, והנקודה F על הקטע AO. ED משיק למעגל בנקודה D. הנקודה A על הקטע EB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2.5,
+       "y": 4.330127019,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -6.527036447,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -1.133407985,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "E",
+       "B"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "E",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "α": "∢ADE",
+     "R": "OA"
+    },
+    "goal": "∢BAD = 90° − α"
+   },
+   "solution": [
+    {
+     "text": "∢EDA = ∢DBA",
+     "reason": "tangent_chord",
+     "refs": []
+    },
+    {
+     "text": "∢ADB = 90°",
+     "reason": "semicircle",
+     "refs": []
+    },
+    {
+     "text": "∢BAD + ∢ADB + ∢DBA = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢BAD = 90° − α",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L10",
+   "ask": "נתון: $ED = FD$. הביעו באמצעות $α$ את $∢CDA$.",
+   "answer": "$∢CDA = 3α$",
+   "explain": "$∢EAD = 180° - (90° - α) = 90° + α$ (זווית צמודה), ולכן במשולש $EDA$: $∢DEA = 180° - α - (90° + α) = 90° - 2α$. המשולש $EDF$ שווה שוקיים, ולכן $∢DFE = ∢DEF = 90° - 2α$ ו-$∢EDF = 180° - 2(90° - 2α) = 4α$. מכאן $∢CDA = ∢EDF - ∢EDA = 4α - α = 3α$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O, ו-AB קוטר. הנקודה F על הקטע CD, והנקודה F על הקטע AO. ED משיק למעגל בנקודה D. הנקודה A על הקטע EB. נתון: ED = FD, ∢BAD + ∢ADE = 90°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2.5,
+       "y": 4.330127019,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -6.527036447,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -1.133407985,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "E",
+       "B"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "E",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "α": "∢ADE",
+     "R": "OA"
+    },
+    "goal": "∢CDA = 3α"
+   },
+   "solution": [
+    {
+     "text": "ED = FD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DEF = ∢DFE",
+     "reason": "iso_base",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢BAD + ∢ADE = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢EAD + ∢DAB = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢DEA + ∢EAD + ∢ADE = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢EDF + ∢DEF + ∢DFE = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢EDA + ∢ADF = ∢EDF",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢CDA = 3α",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "הביעו באמצעות $R$ ו-$α$ את שטח $△AFD$.",
+   "answer": "$S△AFD = R^2 \\sin α \\tan 2α \\sin 3α$",
+   "explain": "במשולש ישר הזווית $ADB$: $AD = AB\\sin α = 2R\\sin α$. במשולש $AFD$: $∢FAD = 90° - α$, $∢ADF = 3α$ ולכן $∢AFD = 90° - 2α$. לפי משפט הסינוסים $DF = \\frac{AD\\sin(90° - α)}{\\sin(90° - 2α)} = \\frac{2R\\sin α\\cos α}{\\cos 2α} = R\\tan 2α$. השטח הוא $\\frac{1}{2}·AD·DF·\\sin 3α = R^2\\sin α\\tan 2α\\sin 3α$. (בבודק $2α$ היא הזווית המרכזית $∢AOD$.)",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O, ו-AB קוטר. הנקודה F על הקטע CD, והנקודה F על הקטע AO. ED משיק למעגל בנקודה D. הנקודה A על הקטע EB. נתון: ED = FD, ∢BAD + ∢ADE = 90°, ∢CDA = 3∢ADE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2.5,
+       "y": 4.330127019,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -6.527036447,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -1.133407985,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "E",
+       "B"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "E",
+       "D"
+      ],
+      [
+       "O",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "α": "∢ADE",
+     "R": "OA"
+    },
+    "goal": "S△AFD = R²*sinα*tan∢AOD*sin∢CDA"
+   },
+   "solution": [
+    {
+     "text": "∢EDA = ∢DBA",
+     "reason": "tangent_chord",
+     "refs": []
+    },
+    {
+     "text": "∢ADB = 90°",
+     "reason": "semicircle",
+     "refs": []
+    },
+    {
+     "text": "sin∢DBA = AD/AB",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AO + OB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OA = OB",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "2∢DBA = ∢DOA",
+     "reason": "inscribed_central",
+     "refs": []
+    },
+    {
+     "text": "∢BAD + ∢ADE = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CDA = 3∢ADE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢FAD + ∢ADF + ∢AFD = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "DF/sin∢FAD = AD/sin∢AFD",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "S△AFD = AD*DF*sin∢ADF/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△AFD = R²*sinα*tan∢AOD*sin∢CDA",
+     "reason": "algebra",
+     "refs": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד(1)",
+   "stage": "L11",
+   "ask": "הביעו באמצעות $α$ את היחס $\\frac{S△AFD}{S△AED}$.",
+   "answer": "$\\frac{S△AFD}{S△AED} = \\frac{\\sin 3α}{\\sin α}$",
+   "explain": "לשני המשולשים הצלע $AD$ משותפת, ו-$DF = DE$. לפי נוסחת השטח עם סינוס: $S△AFD = \\frac{1}{2}AD·DF\\sin 3α$ ו-$S△AED = \\frac{1}{2}AD·DE\\sin α$, ולכן היחס הוא $\\frac{\\sin 3α}{\\sin α}$. (בבודק $3α$ היא $∢CDA$, מסעיף ב.)",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O, ו-AB קוטר. הנקודה F על הקטע CD, והנקודה F על הקטע AO. ED משיק למעגל בנקודה D. הנקודה A על הקטע EB. נתון: ED = FD, ∢CDA = 3∢ADE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2.5,
+       "y": 4.330127019,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -6.527036447,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -1.133407985,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "E",
+       "B"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "E",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "α": "∢ADE",
+     "R": "OA"
+    },
+    "goal": "S△AFD/S△AED = sin∢CDA/sinα"
+   },
+   "solution": [
+    {
+     "text": "ED = FD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△AFD = AD*DF*sin∢ADF/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△AED = AD*DE*sin∢ADE/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△AFD/S△AED = sin∢CDA/sinα",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד(2)",
+   "stage": "L11",
+   "ask": "נתון: $\\frac{S△AFD}{S△AED} = 1 + \\sqrt{3}$. מצאו את $α$.",
+   "answer": "$α = 15°$",
+   "explain": "$\\frac{\\sin 3α}{\\sin α} = 3 - 4\\sin^2 α = 1 + 2\\cos 2α$. מהמשוואה $1 + 2\\cos 2α = 1 + \\sqrt{3}$ מקבלים $\\cos 2α = \\frac{\\sqrt{3}}{2}$, כלומר $2α = 30°$ ו-$α = 15°$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O, ו-AB קוטר. הנקודה F על הקטע CD, והנקודה F על הקטע AO. ED משיק למעגל בנקודה D. הנקודה A על הקטע EB. נתון: S△AFD/S△AED = 1 + √3, ED = FD, ∢CDA = 3∢ADE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -4.330127019,
+       "y": -2.5,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -5.773502692,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -2.886751346,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "E",
+       "B"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "E",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "α": "∢ADE",
+     "R": "OA"
+    },
+    "goal": "α = 15°"
+   },
+   "solution": [
+    {
+     "text": "S△AFD/S△AED = 1 + √3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ED = FD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CDA = 3∢ADE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△AFD = AD*DF*sin∢ADF/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△AED = AD*DE*sin∢ADE/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "α = 15°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  }
+ ]
+}

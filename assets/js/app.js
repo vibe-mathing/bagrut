@@ -1,0 +1,274 @@
+// The bagrut site: levels → papers → questions, a question page with every part and its proof, and
+// the list of theorems. Data comes from tools/build.mjs: data/index.json, data/q/<id>.json and
+// data/theorems.json. Questions are in Hebrew (our own wording of the Ministry's papers).
+import { L, esc, topbar, footer, lang } from './shell.js';
+
+const T = {
+  eyebrow: { he: 'vibe-mathing · בגרות', en: 'vibe-mathing · bagrut' },
+  title: { he: 'שאלות הבגרות בגאומטריה, טענה אחרי טענה', en: 'Bagrut geometry questions, one claim at a time' },
+  lede: {
+    he: 'שאלות הגאומטריה והטריגונומטריה מבחינות הבגרות במתמטיקה, 2017–2026, מנוסחות מחדש. כל סעיף נבנה בעורך השאלות של LEANgame ונפתר בטבלת טענה ונימוק, ואותו בודק של המשחק מאשר כל שורה. אפשר לקרוא את הפתרון, או לפתור בעצמכם ממש כאן.',
+    en: 'The geometry and trigonometry questions of the Israeli math Bagrut, 2017–2026, reworded. Every part is built in the LEANgame question editor and solved as a claim/reason proof, and the game\'s own checker approves every row. Read the solution, or solve it yourself right here. (The questions are in Hebrew.)',
+  },
+  levels: { he: 'לפי רמה', en: 'By level' },
+  units: { he: '{n} יח"ל', en: '{n} units' },
+  qs: { he: 'שאלות', en: 'questions' },
+  parts: { he: 'סעיפים', en: 'parts' },
+  thms: { he: 'משפטים', en: 'theorems' },
+  thmsTitle: { he: 'כל המשפטים', en: 'All the theorems' },
+  thmsLede: { he: 'כל משפט, הגדרה ונימוק שאפשר לכתוב בטבלת ההוכחה, לפי שלבי המשחק, ובאילו שאלות בגרות הוא מופיע.', en: 'Every theorem, definition and reason you can cite in a proof, by the game\'s stages, and the Bagrut questions that use it.' },
+  home: { he: 'בית', en: 'Home' },
+  search: { he: 'חיפוש משפט…', en: 'Search theorems…' },
+  usedIn: { he: 'מופיע ב-{n} שאלות', en: 'used in {n} questions' },
+  notUsed: { he: 'עוד לא בשאלות', en: 'not used yet' },
+  basic: { he: 'בסיס', en: 'Basics' },
+  newCur: { he: 'תוכנית חדשה', en: 'new curriculum' },
+  oldCur: { he: 'תוכנית קודמת', en: 'previous curriculum' },
+  question: { he: 'שאלה', en: 'Question' },
+  original: { he: 'השאלון המקורי באתר משרד החינוך, עמ\' {p}', en: 'The original paper on the Ministry\'s site, p. {p}' },
+  key: { he: 'הצעת הפתרון של המשרד', en: 'The Ministry\'s answer key' },
+  part: { he: 'סעיף', en: 'Part' },
+  answer: { he: 'תשובה', en: 'Answer' },
+  showAnswer: { he: 'הצגת התשובה', en: 'Show the answer' },
+  solution: { he: 'הפתרון', en: 'The solution' },
+  proof: { he: 'ההוכחה בטבלה', en: 'The proof as a table' },
+  claim: { he: 'טענה', en: 'Claim' },
+  reason: { he: 'נימוק', en: 'Reason' },
+  refs: { he: 'שורות', en: 'Rows' },
+  play: { he: 'פתרו בעצמכם', en: 'Solve it yourself' },
+  inGame: { he: 'במשחק LEANgame', en: 'In LEANgame' },
+  inEditor: { he: 'בעורך השאלות', en: 'In the question editor' },
+  editorTip: { he: 'פותח את המילים והשרטוט בעורך של LEANgame (למורים ולמנהלים)', en: 'Opens the words and the drawing in LEANgame\'s editor (teachers and admins)' },
+  same: { he: 'השאלה הזאת זהה לשאלה בשאלון אחר באותו מועד:', en: 'This question is the same as one in another paper of the same sitting:' },
+  notSolved: { he: 'עדיין בבנייה', en: 'Still being built' },
+  gap: { he: 'חסר בעורך:', en: 'Missing in the editor:' },
+  noData: { he: 'עוד אין כאן שאלות.', en: 'No questions here yet.' },
+  loadErr: { he: 'הנתונים לא נטענו.', en: 'The data did not load.' },
+  wording: {
+    he: 'השאלות מנוסחות מחדש בידינו: אותם נתונים, מספרים וסעיפים, במילים שלנו. הנוסח המקורי והשרטוט המקורי נמצאים בשאלון של משרד החינוך, שהקישור אליו מופיע בכל שאלה.',
+    en: 'We reworded the questions: the same data, numbers and parts, in our own words. The original wording and figure are in the Ministry\'s paper, linked from every question.',
+  },
+};
+const fmt = (o, vars) => L(o).replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+
+const PAPER = {
+  '035571': { level: 5, cur: 'new', he: 'שאלון ראשון' }, '035581': { level: 5, cur: 'old', he: 'שאלון ראשון' },
+  '035471': { level: 4, cur: 'new', he: 'שאלון ראשון' }, '035481': { level: 4, cur: 'old', he: 'שאלון ראשון' },
+  '035172': { level: 3, cur: 'new', he: 'שאלון ראשון' }, '035371': { level: 3, cur: 'new', he: 'שאלון שני' },
+  '035182': { level: 3, cur: 'old', he: 'שאלון ראשון' }, '035381': { level: 3, cur: 'old', he: 'שאלון שני' },
+};
+const STAGE_ORDER = [null, 'L01', 'L02', 'L03', 'L04', 'L05', 'L06', 'L07', 'L08', 'L09', 'L10', 'L11'];
+
+let INDEX = null;
+let THEOREMS = null;
+const QCACHE = new Map();
+async function get(p) {
+  const r = await fetch('data/' + p, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`${p}: ${r.status}`);
+  return r.json();
+}
+const loadIndex = async () => (INDEX ||= await get('index.json'));
+const loadTheorems = async () => (THEOREMS ||= await get('theorems.json'));
+async function loadQ(id) {
+  if (!QCACHE.has(id)) QCACHE.set(id, await get(`q/${encodeURIComponent(id)}.json`));
+  return QCACHE.get(id);
+}
+
+// Typeset $…$ with KaTeX (loaded with defer, so it may arrive after the first render).
+function typeset(el) {
+  const run = () => window.renderMathInElement(el, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false, strict: 'ignore' });
+  if (window.renderMathInElement) run(); else window.addEventListener('load', run, { once: true });
+}
+// A claim from the checker's notation, left to right.
+const claimHTML = (s) => `<span class="mathx" dir="ltr">${esc(s).replace(/\*/g, '·')}</span>`;
+
+const qLabel = (q) => `${q.sitting} ${q.year} · ${L(T.question)} ${q.number}`;
+const qHref = (id) => `#/q/${encodeURIComponent(id)}`;
+
+function shell(active) {
+  topbar(document.getElementById('topbar'), {
+    root: './',
+    nav: [
+      { href: '#/', label: T.home, active: active === 'home' },
+      ...[5, 4, 3].map((n) => ({ href: `#/level/${n}`, label: { he: `${n} יח"ל`, en: `${n} units` }, active: active === `level${n}` })),
+      { href: '#/theorems', label: T.thmsTitle, active: active === 'theorems' },
+    ],
+    onChange: route,
+  });
+  footer(document.getElementById('footer'));
+}
+
+// ---------------------------------------------------------------- pages
+
+async function pageHome(app) {
+  shell('home');
+  const idx = await loadIndex();
+  const th = await loadTheorems();
+  const full = idx.questions.filter((q) => !q.sameAs);
+  const parts = full.reduce((s, q) => s + q.parts, 0);
+  const byLevel = (n) => full.filter((q) => q.level === n);
+  app.innerHTML = `
+    <section class="hero"><div class="wrap">
+      <p class="eyebrow">${esc(L(T.eyebrow))}</p>
+      <h1>${esc(L(T.title))}</h1>
+      <p class="lede">${esc(L(T.lede))}</p>
+      <div class="stats">
+        <div class="stat"><b>${full.length}</b><span>${esc(L(T.qs))}</span></div>
+        <div class="stat"><b>${parts}</b><span>${esc(L(T.parts))}</span></div>
+        <div class="stat"><b>${th.length}</b><span>${esc(L(T.thms))}</span></div>
+      </div>
+    </div></section>
+    <section class="section"><div class="wrap">
+      <div class="section-head"><h2>${esc(L(T.levels))}</h2></div>
+      <div class="grid">
+        ${[5, 4, 3].map((n) => `<a class="card big" href="#/level/${n}">
+          <span class="badge stage">${esc(fmt(T.units, { n }))}</span>
+          <h3 style="font-size:1.5rem;margin-top:10px">${esc(fmt(T.units, { n }))}</h3>
+          <p>${byLevel(n).length} ${esc(L(T.qs))}</p></a>`).join('')}
+        <a class="card big" href="#/theorems"><span class="badge k-thm">${esc(L(T.thms))}</span>
+          <h3 style="font-size:1.5rem;margin-top:10px">${esc(L(T.thmsTitle))}</h3><p>${esc(L(T.thmsLede))}</p></a>
+      </div>
+      <p class="note">${esc(L(T.wording))}</p>
+    </div></section>`;
+}
+
+async function pageLevel(app, n) {
+  shell(`level${n}`);
+  const idx = await loadIndex();
+  const codes = Object.keys(PAPER).filter((c) => PAPER[c].level === n);
+  const blocks = codes.map((c) => {
+    const qs = idx.questions.filter((q) => q.code === c).sort((a, b) => b.year - a.year || b.moed - a.moed || String(a.number).localeCompare(String(b.number), 'he'));
+    if (!qs.length) return '';
+    const cur = PAPER[c].cur === 'new' ? T.newCur : T.oldCur;
+    return `<h2 class="group-title">${esc(c)} · ${esc(PAPER[c].he)} · ${esc(L(cur))}</h2>
+      <div class="items">${qs.map((q) => `<a class="item qrow" href="${qHref(q.sameAs || q.id)}">
+        <span class="qlabel">${esc(qLabel(q))}</span>
+        <span class="qtitle">${esc(q.title || '')}</span>
+        <span class="badge">${esc(q.type || '')}</span>
+        ${q.sameAs ? `<span class="badge k-note">= ${esc(q.sameAs)}</span>` : q.solved ? '' : `<span class="badge k-note">${esc(L(T.notSolved))}</span>`}
+      </a>`).join('')}</div>`;
+  }).join('');
+  app.innerHTML = `<section class="section"><div class="wrap">
+    <p class="crumbs"><a href="#/">${esc(L(T.home))}</a></p>
+    <h1>${esc(fmt(T.units, { n }))}</h1>
+    ${blocks || `<p class="empty">${esc(L(T.noData))}</p>`}
+  </div></section>`;
+}
+
+async function pageQuestion(app, id) {
+  shell('');
+  const q = await loadQ(id);
+  const th = await loadTheorems();
+  const thName = Object.fromEntries(th.map((x) => [x.id, x.short]));
+  document.title = `${qLabel(q)} · ${q.code} · בגרות`;
+  if (q.sameAs) {
+    app.innerHTML = `<section class="section"><div class="wrap"><h1>${esc(qLabel(q))}</h1>
+      <p>${esc(L(T.same))} <a href="${qHref(q.sameAs)}">${esc(q.sameAs)}</a></p></div></section>`;
+    return;
+  }
+  const pdf = q.pdf ? `<a href="${esc(q.pdf.url)}#page=${q.pdf.page || 1}" target="_blank" rel="noopener">${esc(fmt(T.original, { p: q.pdf.page || 1 }))} ↗</a>` : '';
+  const key = q.answersPdf && q.hasKey !== false ? ` · <a href="${esc(q.answersPdf.url)}" target="_blank" rel="noopener">${esc(L(T.key))} ↗</a>` : '';
+  app.innerHTML = `<section class="section"><div class="wrap qpage">
+    <p class="crumbs"><a href="#/">${esc(L(T.home))}</a> › <a href="#/level/${q.level}">${esc(fmt(T.units, { n: q.level }))}</a> › ${esc(q.code)}</p>
+    <h1>${esc(qLabel(q))}<span class="qsub">${esc(q.title || '')}</span></h1>
+    <div class="meta"><span class="badge">${esc(q.code)}</span><span class="badge">${esc(L(PAPER[q.code] && PAPER[q.code].cur === 'new' ? T.newCur : T.oldCur))}</span><span class="badge k-thm">${esc(q.type || '')}</span></div>
+    <p class="source">${pdf}${key}</p>
+    <div class="qtop">
+      <div class="qintro"><p>${esc(q.intro || '')}</p></div>
+      <div class="figure card" id="fig"></div>
+    </div>
+    <div class="parts">${(q.parts || []).map((p, i) => `<article class="part" id="part-${i}">
+      <div class="part-head"><span class="part-id">${esc(p.label)}</span><h3>${esc(p.ask || '')}</h3></div>
+      ${p.gap ? `<p class="note">${esc(L(T.gap))} ${esc(p.gap)}</p>` : ''}
+      <details class="outline"><summary>${esc(L(T.showAnswer))}</summary><div class="ans">${esc(p.answer || '')}</div></details>
+      <details class="outline"><summary>${esc(L(T.solution))}</summary>
+        <div class="explain">${esc(p.explain || '')}</div>
+        ${p.record ? `<h4>${esc(L(T.proof))}</h4>${proofTable(JSON.parse(p.record.solution), thName)}` : ''}
+      </details>
+      ${p.record ? `<div class="g-actions"><button class="btn-ghost play-btn" type="button" data-play="${i}">${esc(L(T.play))}</button>
+        <button class="btn-ghost" type="button" data-lg="${i}">${esc(L(T.inGame))} ↗</button>
+        <button class="btn-ghost" type="button" data-ed="${i}" title="${esc(L(T.editorTip))}">${esc(L(T.inEditor))} ↗</button></div>
+        <div class="player" id="player-${i}"></div>` : ''}
+    </article>`).join('')}</div>
+  </div></section>`;
+  typeset(app);
+  // the figure: LEANgame's own diagram, from the last part's problem (it has every point)
+  const last = [...(q.parts || [])].reverse().find((p) => p.record);
+  if (last) {
+    import('./player.js').then((m) => m.mountFigure(document.getElementById('fig'), last.record)).catch(() => {});
+  }
+  app.querySelectorAll('[data-lg]').forEach((b) => {
+    b.onclick = async () => (await import('./player.js')).playInLeangame(q.parts[+b.dataset.lg].record);
+  });
+  app.querySelectorAll('[data-ed]').forEach((b) => {
+    b.onclick = async () => (await import('./player.js')).openInEditor(q.parts[+b.dataset.ed].record);
+  });
+  app.querySelectorAll('[data-play]').forEach((b) => {
+    b.onclick = async () => {
+      const i = +b.dataset.play;
+      const host = document.getElementById(`player-${i}`);
+      b.hidden = true;
+      const m = await import('./player.js');
+      m.mountPlayer(host, q.parts[i].record);
+    };
+  });
+}
+
+function proofTable(rows, thName) {
+  return `<table class="proof"><thead><tr><th>#</th><th>${esc(L(T.claim))}</th><th>${esc(L(T.reason))}</th><th>${esc(L(T.refs))}</th></tr></thead><tbody>
+    ${rows.map((r, i) => `<tr><td class="n">${i + 1}</td><td>${claimHTML(r.text || '')}</td>
+      <td>${r.reason ? `<a href="#/theorems/${esc(r.reason)}">${esc(thName[r.reason] || r.reason)}</a>` : ''}</td>
+      <td class="n" dir="ltr">${(r.refs || []).join(', ')}</td></tr>`).join('')}
+  </tbody></table>`;
+}
+
+async function pageTheorems(app, focus) {
+  shell('theorems');
+  const th = await loadTheorems();
+  const idx = await loadIndex();
+  const byId = Object.fromEntries(idx.questions.map((q) => [q.id, q]));
+  const groups = STAGE_ORDER.map((s) => ({ s, items: th.filter((x) => (x.stage || null) === s && x.kind !== 'construction') })).filter((g) => g.items.length);
+  app.innerHTML = `<section class="section"><div class="wrap">
+    <p class="crumbs"><a href="#/">${esc(L(T.home))}</a></p>
+    <h1>${esc(L(T.thmsTitle))}</h1><p class="lede">${esc(L(T.thmsLede))}</p>
+    <div class="toolbar"><input class="search" type="search" placeholder="${esc(L(T.search))}" aria-label="${esc(L(T.search))}"></div>
+    ${groups.map((g) => `<h2 class="group-title">${esc(g.s ? `${g.s} · ${g.items[0].stageName}` : L(T.basic))}</h2>
+      <div class="reasons">${g.items.map((x) => `<div class="reason" id="th-${esc(x.id)}" data-text="${esc(`${x.name} ${x.short} ${x.statement} ${x.nameEn}`.toLowerCase())}">
+        <div class="top"><span class="name">${esc(lang() === 'en' ? x.nameEn : x.name)}</span>
+          <span class="count">${x.used.length ? esc(fmt(T.usedIn, { n: x.used.length })) : esc(L(T.notUsed))}</span></div>
+        <p class="st">${esc(lang() === 'en' ? x.statementEn : x.statement)}</p>
+        ${x.used.length ? `<details class="outline"><summary>${esc(fmt(T.usedIn, { n: x.used.length }))}</summary><div class="used">${x.used.map((id) => `<a href="${qHref(id)}">${esc(byId[id] ? `${byId[id].code} · ${qLabel(byId[id])}` : id)}</a>`).join('')}</div></details>` : ''}
+      </div>`).join('')}</div>`).join('')}
+  </div></section>`;
+  typeset(app);
+  const input = app.querySelector('.search');
+  input.oninput = () => {
+    const v = input.value.trim().toLowerCase();
+    app.querySelectorAll('.reason').forEach((el) => { el.hidden = !!v && !el.dataset.text.includes(v); });
+  };
+  if (focus) {
+    const el = document.getElementById(`th-${focus}`);
+    if (el) { el.classList.add('hit'); el.scrollIntoView({ block: 'center' }); }
+  }
+}
+
+// ---------------------------------------------------------------- router
+
+async function route() {
+  const app = document.getElementById('app');
+  const [a, b] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  document.title = lang() === 'he' ? 'vibe-mathing · בגרות' : 'vibe-mathing · bagrut';
+  try {
+    if (a === 'level' && b) await pageLevel(app, +b);
+    else if (a === 'q' && b) await pageQuestion(app, b);
+    else if (a === 'theorems') await pageTheorems(app, b);
+    else await pageHome(app);
+  } catch (e) {
+    console.error(e);
+    app.innerHTML = `<section class="section"><div class="wrap"><p class="empty">${esc(L(T.loadErr))}</p></div></section>`;
+  }
+  if (!(a === 'theorems' && b)) window.scrollTo(0, 0);
+}
+
+window.addEventListener('hashchange', route);
+route();

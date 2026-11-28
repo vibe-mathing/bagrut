@@ -1,0 +1,688 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2022,
+ "moed": 8,
+ "number": "5",
+ "page": 4,
+ "title": "משולש קהה-זווית וחוצה זווית חיצונית",
+ "type": "טריגונומטריה",
+ "intro": "במשולש $ABC$ הצלע $AB$ גדולה פי 3 מהצלע $BC$, ו-$∢ACB = 130°$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 12.070754261,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 8.783136679,
+     "y": -2.319656203,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 6.331876583,
+     "y": -4.049200636,
+     "c": null
+    },
+    {
+     "id": "M",
+     "x": 4.759948705,
+     "y": -3.043961307,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "F"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "A",
+     "F"
+    ],
+    [
+     "C",
+     "M"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "מצאו את גודל הזווית $BAC$.",
+   "answer": "$∢BAC ≈ 14.79°$",
+   "explain": "לפי משפט הסינוסים: $\\frac{AB}{\\sin 130°} = \\frac{BC}{\\sin∢BAC}$, ולכן $\\sin∢BAC = \\frac{\\sin 130°}{3} ≈ 0.2553$. הזווית חדה (במשולש יש כבר זווית קהה), ולכן $∢BAC ≈ 14.79°$.",
+   "editor": {
+    "text": "במשולש ABC נתון: AB = 3BC, ∢ACB = 130°. מצאו את ∢BAC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 12.070754261,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.783136679,
+       "y": -2.319656203,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢BAC = 14.79°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AB = 3BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACB = 130°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB/sin∢ACB = BC/sin∢BAC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = 14.79°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "שטח המשולש $ABC$ הוא 14. מצאו את אורך הצלע $BC$.",
+   "answer": "$BC ≈ 4.024$",
+   "explain": "$∢ABC = 180° - 130° - 14.79° ≈ 35.21°$. שטח המשולש: $14 = \\frac{1}{2}·AB·BC·\\sin∢ABC = \\frac{3}{2}BC^2\\sin 35.21°$, ולכן $BC ≈ 4.024$.",
+   "editor": {
+    "text": "במשולש ABC נתון: S△ABC = 14, AB = 3BC, ∢ACB = 130°. מצאו את BC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 12.070754261,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.783136679,
+       "y": -2.319656203,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "BC = 4.024",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AB = 3BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACB = 130°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB/sin∢ACB = BC/sin∢BAC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢BAC + ∢ABC + ∢ACB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AB*BC*sin∢ABC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "BC = 4.024",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "מאריכים את $BC$ מעבר ל-$C$ עד הנקודה $F$, כך ש-$FC = 3$. חשבו את אורך $AF$.",
+   "answer": "$AF ≈ 7.516$",
+   "explain": "לפי משפט הסינוסים $AC = \\frac{BC\\sin∢ABC}{\\sin∢BAC} ≈ 9.085$. $∢ACF = 180° - 130° = 50°$ (זוויות צמודות). לפי משפט הקוסינוסים במשולש $ACF$: $AF^2 = AC^2 + 3^2 - 2·3·AC·\\cos 50°$, ולכן $AF ≈ 7.516$.",
+   "editor": {
+    "text": "במשולש ABC נתון: S△ABC = 14, AB = 3BC, ∢ACB = 130°, FC = 3. הנקודה C על הקטע BF. חשבו את AF.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 12.070754261,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.783136679,
+       "y": -2.319656203,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 6.331876583,
+       "y": -4.049200636,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "F"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AF = 7.516",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AB = 3BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACB = 130°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB/sin∢ACB = BC/sin∢BAC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢BAC + ∢ABC + ∢ACB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AB*BC*sin∢ABC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "AC/sin∢ABC = BC/sin∢BAC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢ACB + ∢ACF = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "FC = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF² = AC² + CF² − 2AC*CF*cos∢ACF",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AF = 7.516",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד(1)",
+   "stage": "L11",
+   "ask": "הנקודה $M$ על $AF$, ו-$CM$ חוצה את $∢ACF$. מצאו את גודל הזווית $CAF$.",
+   "answer": "$∢CAF ≈ 17.8°$",
+   "explain": "לפי משפט הסינוסים במשולש $ACF$: $\\frac{CF}{\\sin∢CAF} = \\frac{AF}{\\sin 50°}$, ולכן $\\sin∢CAF = \\frac{3\\sin 50°}{7.516} ≈ 0.306$ ו-$∢CAF ≈ 17.8°$ (חדה, כי מולה הצלע הקטנה במשולש).",
+   "editor": {
+    "text": "במשולש ABC נתון: S△ABC = 14, AB = 3BC, ∢ACB = 130°, FC = 3, CM חוצה את ∢ACF. הנקודה C על הקטע BF, והנקודה M על הקטע AF. מצאו את ∢CAF.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 12.070754261,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.783136679,
+       "y": -2.319656203,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 6.331876583,
+       "y": -4.049200636,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 4.759948705,
+       "y": -3.043961307,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "F"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "F"
+      ],
+      [
+       "C",
+       "M"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢CAF = 17.8°",
+    "rounding": {
+     "min": 1
+    }
+   },
+   "solution": [
+    {
+     "text": "AB = 3BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACB = 130°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB/sin∢ACB = BC/sin∢BAC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢BAC + ∢ABC + ∢ACB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AB*BC*sin∢ABC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "AC/sin∢ABC = BC/sin∢BAC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢ACB + ∢ACF = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "FC = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF² = AC² + CF² − 2AC*CF*cos∢ACF",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "CF/sin∢CAF = AF/sin∢ACF",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢CAF = 17.8°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד(2)",
+   "stage": "L11",
+   "ask": "חשבו את אורך חוצה הזווית $CM$.",
+   "answer": "$CM ≈ 4.088$",
+   "explain": "$∢ACM = \\frac{50°}{2} = 25°$, ולכן במשולש $ACM$: $∢AMC = 180° - 25° - 17.8° ≈ 137.2°$. לפי משפט הסינוסים: $CM = \\frac{AC\\sin∢CAM}{\\sin∢AMC} ≈ 4.088$.",
+   "editor": {
+    "text": "במשולש ABC נתון: S△ABC = 14, AB = 3BC, ∢ACB = 130°, FC = 3, CM חוצה את ∢ACF. הנקודה C על הקטע BF, והנקודה M על הקטע AF. חשבו את CM.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 12.070754261,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.783136679,
+       "y": -2.319656203,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 6.331876583,
+       "y": -4.049200636,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 4.759948705,
+       "y": -3.043961307,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "F"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "F"
+      ],
+      [
+       "C",
+       "M"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "CM = 4.088",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AB = 3BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACB = 130°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB/sin∢ACB = BC/sin∢BAC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢BAC + ∢ABC + ∢ACB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AB*BC*sin∢ABC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "AC/sin∢ABC = BC/sin∢BAC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢ACB + ∢ACF = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "FC = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF² = AC² + CF² − 2AC*CF*cos∢ACF",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "CF/sin∢CAF = AF/sin∢ACF",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢ACM = ∢MCF",
+     "reason": "bisector_def",
+     "refs": []
+    },
+    {
+     "text": "∢ACM + ∢MCF = ∢ACF",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢CAM + ∢ACM + ∢AMC = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "CM/sin∢CAM = AC/sin∢AMC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "CM = 4.088",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ]
+    }
+   ]
+  }
+ ]
+}

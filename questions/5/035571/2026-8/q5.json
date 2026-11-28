@@ -1,0 +1,701 @@
+{
+ "level": 5,
+ "code": "035571",
+ "curriculum": "new",
+ "year": 2026,
+ "moed": 8,
+ "number": "5",
+ "page": 5,
+ "title": "אנכים מנקודה על בסיס משולש שווה שוקיים",
+ "type": "טריגונומטריה",
+ "intro": "משולש שווה שוקיים $ABC$ ($AB = AC$). $E$ נקודה על הבסיס $BC$, ו-$BE = 3EC$. $D$ נקודה על הצלע $AC$ ו-$ED ⊥ AC$; $M$ נקודה על הצלע $AB$ ו-$EM ⊥ AB$. מסמנים $∢ABC = α$ ו-$EC = k$, כאשר $30° < α < 90°$. (בסעיף ג הוספנו את $H$, אמצע $BC$, ואת $O$, מרכז המעגל החוסם את $△AED$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 57.073084378,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -20.655559987,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 20.655559987,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 10.327779993,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 19.459473494,
+     "y": 3.304889598,
+     "c": null
+    },
+    {
+     "id": "M",
+     "x": -17.067300508,
+     "y": 9.914668794,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "E",
+     "D"
+    ],
+    [
+     "E",
+     "M"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "הביעו באמצעות $k$ ו-$α$ את אורכי הקטעים $DE$ ו-$ME$.",
+   "answer": "$DE = k\\sin α$, $ME = 3k\\sin α$",
+   "explain": "זוויות הבסיס שוות, ולכן $∢ACB = α$. במשולש ישר הזווית $EDC$: $DE = EC\\sin α = k\\sin α$. במשולש ישר הזווית $EMB$: $ME = BE\\sin α = 3k\\sin α$. במשחק המטרה היא $ME = 3k\\sin α$, ו-$DE = k\\sin α$ הוא שורה בדרך.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. הנקודה E על הקטע BC, הנקודה D על הקטע AC, והנקודה M על הקטע AB. נתון: BE = 3EC, ED ⊥ AC, EM ⊥ AB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 12.867041523,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 5.464181415,
+       "y": 1.149066665,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": -4.392544244,
+       "y": 3.447199994,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "E",
+       "D"
+      ],
+      [
+       "E",
+       "M"
+      ]
+     ],
+     "circs": []
+    },
+    "names": {
+     "k": "EC",
+     "α": "∢ABC"
+    },
+    "goal": "ME = 3k*sinα"
+   },
+   "solution": [
+    {
+     "text": "ED ⊥ AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢EDC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sin∢DCE = DE/CE",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "AB = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = ∢ACB",
+     "reason": "iso_base",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "DE = k*sinα",
+     "reason": "algebra",
+     "refs": [
+      3,
+      5
+     ]
+    },
+    {
+     "text": "EM ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢EMB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "sinα = ME/BE",
+     "reason": "sin_def",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "BE = 3k",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ME = 3k*sinα",
+     "reason": "algebra",
+     "refs": [
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "סכום השטחים של $△CED$ ושל $△BEM$ הוא $1.6k^2$. מצאו את $α$.",
+   "answer": "$α \\approx 70.104°$",
+   "explain": "$DC = k\\cos α$ ו-$BM = 3k\\cos α$, ולכן $S△CED = \\frac{1}{2}k^2\\sin α\\cos α$ ו-$S△BEM = \\frac{9}{2}k^2\\sin α\\cos α$. הסכום הוא $5k^2\\sin α\\cos α = 2.5k^2\\sin 2α = 1.6k^2$, כלומר $\\sin 2α = 0.64$. מ-$30° < α < 90°$ נובע $60° < 2α < 180°$, ולכן $2α \\approx 140.21°$ ו-$α \\approx 70.104°$.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. הנקודה E על הקטע BC, הנקודה D על הקטע AC, והנקודה M על הקטע AB. נתון: S△CED + S△BEM = 1.6EC², BE = 3EC, ED ⊥ AC, EM ⊥ AB, DE = EC*sin∢ABC, ME = 3EC*sin∢ABC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 57.073084378,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -20.655559987,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 20.655559987,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 10.327779993,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 19.459473494,
+       "y": 3.304889598,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": -17.067300508,
+       "y": 9.914668794,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "E",
+       "D"
+      ],
+      [
+       "E",
+       "M"
+      ]
+     ],
+     "circs": []
+    },
+    "names": {
+     "k": "EC",
+     "α": "∢ABC"
+    },
+    "goal": "α = 70.104°",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "S△CED + S△BEM = 1.6k²",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DE = k*sinα",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ME = 3k*sinα",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ED ⊥ AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢EDC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "cos∢DCE = DC/CE",
+     "reason": "cos_def",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "S△CED = DC*DE/2",
+     "reason": "tri_area",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "EM ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢EMB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "cosα = BM/BE",
+     "reason": "cos_def",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "S△BEM = BM*ME/2",
+     "reason": "tri_area",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "AB = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = ∢ACB",
+     "reason": "iso_base",
+     "refs": [
+      12
+     ]
+    },
+    {
+     "text": "BE = 3k",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "α = 70.104°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      10,
+      11,
+      13,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "רדיוס המעגל החוסם את $△AED$ הוא 29. מצאו את $k$.",
+   "answer": "$k \\approx 10.328$",
+   "explain": "$∢ADE = 90°$, ולכן לפי משפט הסינוסים $AE = 2·29·\\sin 90° = 58$. הגובה $AH$ לבסיס הוא גם תיכון, ולכן $BH = 2k$, $HE = 3k - 2k = k$ ו-$AH = 2k\\tan α$. לפי פיתגורס במשולש $AHE$: $58^2 = 4k^2\\tan^2 α + k^2$, ועם $α$ מסעיף ב מקבלים $k \\approx 10.328$.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. הנקודה E על הקטע BC, הנקודה D על הקטע AC, והנקודה M על הקטע AB. הנקודות A, D ו-E על המעגל שמרכזו O. הנקודה H על הקטע BE, ו-H אמצע BC. נתון: S△CED + S△BEM = 1.6EC², BE = 3EC, ED ⊥ AC, EM ⊥ AB, DE = EC*sin∢ABC, ME = 3EC*sin∢ABC, OA = 29.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 57.073084378,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -20.655559987,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 20.655559987,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 10.327779993,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 19.459473494,
+       "y": 3.304889598,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": -17.067300508,
+       "y": 9.914668794,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 5.163889997,
+       "y": 28.536542189,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "E",
+       "D"
+      ],
+      [
+       "E",
+       "M"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "A",
+       "H"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "k": "EC",
+     "α": "∢ABC"
+    },
+    "goal": "k = 10.328",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "S△CED + S△BEM = 1.6k²",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DE = k*sinα",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ME = 3k*sinα",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ED ⊥ AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢EDC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "cos∢DCE = DC/CE",
+     "reason": "cos_def",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "S△CED = DC*DE/2",
+     "reason": "tri_area",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "EM ⊥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢EMB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "cosα = BM/BE",
+     "reason": "cos_def",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "S△BEM = BM*ME/2",
+     "reason": "tri_area",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "AB = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = ∢ACB",
+     "reason": "iso_base",
+     "refs": [
+      12
+     ]
+    },
+    {
+     "text": "BE = 3k",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADE = 90°",
+     "reason": "perp_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "AE/sin∢ADE = 2OA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "OA = 29",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BH = HC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AH ⊥ BC",
+     "reason": "iso_median",
+     "refs": [
+      12,
+      18
+     ]
+    },
+    {
+     "text": "∢AHB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      19
+     ]
+    },
+    {
+     "text": "tanα = AH/BH",
+     "reason": "tan_def",
+     "refs": [
+      20
+     ]
+    },
+    {
+     "text": "∢AHE = 90°",
+     "reason": "perp_def",
+     "refs": [
+      19
+     ]
+    },
+    {
+     "text": "AH² + HE² = AE²",
+     "reason": "pythagoras",
+     "refs": [
+      22
+     ]
+    },
+    {
+     "text": "BH + HE = BE",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BE + EC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BH + HC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "k = 10.328",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      21,
+      23,
+      24,
+      25,
+      26
+     ]
+    }
+   ]
+  }
+ ]
+}

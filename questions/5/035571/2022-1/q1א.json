@@ -1,0 +1,315 @@
+{
+ "level": 5,
+ "code": "035571",
+ "curriculum": "new",
+ "year": 2022,
+ "moed": 1,
+ "number": "1א",
+ "page": 2,
+ "title": "שטחי משולשים בטרפז",
+ "type": "גאומטריה",
+ "hasKey": false,
+ "intro": "$ABCD$ טרפז ($AB ∥ CD$). שטח $△ADC$ הוא 24, ושטח $△ADB$ הוא 12. (בסעיף (2) הוספנו לשרטוט את $H$, עקב הגובה מ-$A$ לבסיס $DC$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0.5,
+     "y": 6,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 4.5,
+     "y": 6,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 8,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "(1)",
+   "stage": "L11",
+   "ask": "חשבו את היחס בין אורך הבסיס הגדול לאורך הבסיס הקטן.",
+   "answer": "$\\frac{DC}{AB} = 2$",
+   "explain": "שני המשולשים חולקים את השוק $AD$. $∢DAB + ∢ADC = 180°$ (זוויות חד-צדדיות בין מקבילים), ולכן לשתי הזוויות אותו סינוס. מנוסחת השטח $S△ADC = \\frac{1}{2}AD·DC\\sin∢ADC$ ו-$S△ADB = \\frac{1}{2}AD·AB\\sin∢DAB$, ולכן $\\frac{DC}{AB} = \\frac{24}{12} = 2$. (אפשר גם: לשני המשולשים אותו גובה, גובה הטרפז.)",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-CD. נתון: S△ADC = 24 ו-S△ADB = 12.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0.5,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 4.5,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DC/AB = 2"
+   },
+   "solution": [
+    {
+     "text": "AB ∥ CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DAB + ∢ADC = 180°",
+     "reason": "cointerior",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "S△ADC = DA*DC*sin∢ADC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△ADB = AD*AB*sin∢DAB/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△ADC = 24",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ADB = 12",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DC/AB = 2",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "(2)",
+   "stage": "L06",
+   "ask": "חשבו את שטח הטרפז $ABCD$.",
+   "answer": "36",
+   "explain": "נסמן ב-$AH$ את גובה הטרפז ($H$ על $DC$). $S△ADC = \\frac{DC·AH}{2} = 24$, ומסעיף (1) $DC = 2AB$, ולכן $AB·AH = 24$. שטח הטרפז: $\\frac{(AB + DC)·AH}{2} = \\frac{3AB·AH}{2} = 36$. (בשרטוט של הבודק $H$ עקב הגובה מ-$A$.)",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-CD. הנקודה H על הצלע DC. נתון: S△ADC = 24 ו-S△ADB = 12, AH ⊥ DC, DC = 2AB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0.5,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 4.5,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 0.5,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "H"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S□ABCD = 36"
+   },
+   "solution": [
+    {
+     "text": "ABCD טרפז",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AH ⊥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□ABCD = AB*AH/2 + DC*AH/2",
+     "reason": "quad_area",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "S△ADC = DC*AH/2",
+     "reason": "tri_area",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "S△ADC = 24",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DC = 2AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB*AH = 24",
+     "reason": "algebra",
+     "refs": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "text": "S□ABCD = 36",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      7
+     ]
+    }
+   ]
+  }
+ ]
+}

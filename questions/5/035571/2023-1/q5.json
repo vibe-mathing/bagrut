@@ -1,0 +1,637 @@
+{
+ "level": 5,
+ "code": "035571",
+ "curriculum": "new",
+ "year": 2023,
+ "moed": 1,
+ "number": "5",
+ "page": 5,
+ "title": "משולש חסום במעגל וקוטר",
+ "type": "טריגונומטריה",
+ "intro": "המשולש $BCD$ חסום במעגל שמרכזו $O$ ורדיוסו $R$. הנקודות $O$ ו-$E$ על הצלע $BD$ ($E$ בין $O$ ל-$D$), ו-$OE = ED$. $∢CDB = α$ ו-$CD = m$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "B",
+     "x": -1.368080573,
+     "y": 3.758770483,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": -3.981434014,
+     "y": -0.384945698,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 1.368080573,
+     "y": -3.758770483,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 0.684040287,
+     "y": -1.879385242,
+     "c": null
+    },
+    {
+     "id": "G",
+     "x": 3.383330095,
+     "y": -2.133794149,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "C",
+     "E"
+    ],
+    [
+     "O",
+     "G"
+    ],
+    [
+     "E",
+     "G"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "B"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "הביעו את $cos α$ באמצעות $m$ ו-$R$.",
+   "answer": "$cos α = \frac{m}{2R}$",
+   "explain": "$O$ על $BD$, ולכן $BD$ קוטר ו-$∢BCD = 90°$ (זווית היקפית על קוטר). במשולש ישר הזווית $BCD$: $cos α = \frac{CD}{BD} = \frac{m}{2R}$.",
+   "editor": {
+    "text": "הנקודות B, C ו-D על המעגל שמרכזו O. הנקודות O ו-E על הקטע BD, והנקודה O על הקטע BE. נתון: OE = ED.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "B",
+       "x": -1.368080573,
+       "y": 3.758770483,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -3.464101615,
+       "y": -2,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 1.368080573,
+       "y": -3.758770483,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0.684040287,
+       "y": -1.879385242,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "B"
+      }
+     ]
+    },
+    "names": {
+     "α": "∢CDB",
+     "m": "CD",
+     "R": "OB"
+    },
+    "goal": "cosα = m/2/R"
+   },
+   "solution": [
+    {
+     "text": "∢BCD = 90°",
+     "reason": "semicircle",
+     "refs": []
+    },
+    {
+     "text": "cosα = m/BD",
+     "reason": "cos_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BO + OD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OB = OD",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "cosα = m/2/R",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "הוכיחו: $CE = \frac{1}{2}sqrt{2m^2 + R^2}$.",
+   "answer": "הוכחה",
+   "explain": "$ED = \frac{R}{2}$. לפי משפט הקוסינוסים במשולש $CED$: $CE^2 = m^2 + \frac{R^2}{4} - 2·m·\frac{R}{2}·cos α$, ועם $cos α = \frac{m}{2R}$ מסעיף א מקבלים $CE^2 = \frac{2m^2 + R^2}{4}$. בבודק המטרה היא הצורה בריבוע: $4CE^2 = 2m^2 + R^2$.",
+   "editor": {
+    "text": "הנקודות B, C ו-D על המעגל שמרכזו O. הנקודות O ו-E על הקטע BD, והנקודה O על הקטע BE. נתון: OE = ED.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "B",
+       "x": -1.368080573,
+       "y": 3.758770483,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -3.464101615,
+       "y": -2,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 1.368080573,
+       "y": -3.758770483,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0.684040287,
+       "y": -1.879385242,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "B"
+      }
+     ]
+    },
+    "names": {
+     "α": "∢CDB",
+     "m": "CD",
+     "R": "OB"
+    },
+    "goal": "4CE² = 2m² + R²"
+   },
+   "solution": [
+    {
+     "text": "∢BCD = 90°",
+     "reason": "semicircle",
+     "refs": []
+    },
+    {
+     "text": "cosα = m/BD",
+     "reason": "cos_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BO + OD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OB = OD",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "OE + ED = OD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OE = ED",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CE² = CD² + DE² − 2CD*DE*cos∢CDE",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "4CE² = 2m² + R²",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "נתון $BC = EC$. חשבו את $α$.",
+   "answer": "$α ≈ 37.76°$",
+   "explain": "במשולש ישר הזווית $BCD$: $BC^2 = BD^2 - CD^2 = 4R^2 - m^2$. מסעיף ב $EC^2 = \frac{2m^2 + R^2}{4}$. מהשוויון $4(4R^2 - m^2) = 2m^2 + R^2$ מקבלים $m^2 = 2.5R^2$, ולכן $cos^2 α = \frac{m^2}{4R^2} = 0.625$ ו-$α ≈ 37.76°$.",
+   "editor": {
+    "text": "הנקודות B, C ו-D על המעגל שמרכזו O. הנקודות O ו-E על הקטע BD, והנקודה O על הקטע BE. נתון: OE = ED, 4CE² = 2CD² + OB², BC = EC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "B",
+       "x": -1.368080573,
+       "y": 3.758770483,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -3.981434014,
+       "y": -0.384945698,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 1.368080573,
+       "y": -3.758770483,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0.684040287,
+       "y": -1.879385242,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "B"
+      }
+     ]
+    },
+    "names": {
+     "α": "∢CDB",
+     "m": "CD",
+     "R": "OB"
+    },
+    "goal": "α = 37.76°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "BC = EC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "4CE² = 2m² + R²",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "semicircle",
+     "refs": []
+    },
+    {
+     "text": "BC² + CD² = BD²",
+     "reason": "pythagoras",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "cosα = m/BD",
+     "reason": "cos_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "BO + OD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OB = OD",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "α = 37.76°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "הרדיוס $OG$ מקביל ל-$CD$ ($G$ על הקשת $BD$ שאינה מכילה את $C$). חשבו את $∢OEG$.",
+   "answer": "$∢OEG ≈ 115.38°$",
+   "explain": "$OG ∥ CD$, ולכן $∢GOD = ∢ODC = α$ (זוויות מתחלפות). במשולש $OEG$: $OG = R$, $OE = \frac{R}{2}$, והזווית ביניהן $α$. לפי משפט הקוסינוסים $EG^2 = R^2(1.25 - cos α)$, ושוב לפי משפט הקוסינוסים $cos∢OEG = \frac{OE^2 + EG^2 - OG^2}{2·OE·EG} ≈ -0.4287$, ולכן $∢OEG ≈ 115.38°$.",
+   "editor": {
+    "text": "הנקודות B, C, D ו-G על המעגל שמרכזו O. הנקודות O ו-E על הקטע BD, והנקודה O על הקטע BE. נתון: OE = ED, 4CE² = 2CD² + OB², BC = EC, OG ∥ CD. חשבו את זווית OEG.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "B",
+       "x": -1.368080573,
+       "y": 3.758770483,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -3.981434014,
+       "y": -0.384945698,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 1.368080573,
+       "y": -3.758770483,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0.684040287,
+       "y": -1.879385242,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 3.383330095,
+       "y": -2.133794149,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "C",
+       "E"
+      ],
+      [
+       "O",
+       "G"
+      ],
+      [
+       "E",
+       "G"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "B"
+      }
+     ]
+    },
+    "names": {
+     "α": "∢CDB",
+     "m": "CD",
+     "R": "OB"
+    },
+    "goal": "∢OEG = 115.38°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "BC = EC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "4CE² = 2m² + R²",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "semicircle",
+     "refs": []
+    },
+    {
+     "text": "BC² + CD² = BD²",
+     "reason": "pythagoras",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "cosα = m/BD",
+     "reason": "cos_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "BO + OD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OB = OD",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "OE + ED = OD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OE = ED",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OG ∥ CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢GOD = ∢ODC",
+     "reason": "alt_angles",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "OG = OB",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "EG² = OE² + OG² − 2OE*OG*cos∢EOG",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "OG² = OE² + EG² − 2OE*EG*cos∢OEG",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "∢OEG = 115.38°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  }
+ ]
+}

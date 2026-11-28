@@ -1,0 +1,796 @@
+{
+ "level": 5,
+ "code": "035581",
+ "curriculum": "old",
+ "year": 2018,
+ "moed": 1,
+ "number": "5",
+ "page": 4,
+ "title": "מקבילית ומעגל החסום במשולש",
+ "type": "טריגונומטריה",
+ "hasKey": false,
+ "intro": "$ABCD$ מקבילית, ו-$AC$ האלכסון הארוך שלה. במשולש $ABC$ חסום מעגל שמרכזו $O$. המרחק של $O$ מהישר $AD$ הוא 6, המרחק שלו מהישר $AC$ הוא 3, ו-$OA = 10$. (בשרטוט שלנו $E$, $F$ ו-$G$ נקודות ההשקה של המעגל עם $AB$, $BC$ ו-$AC$, ו-$H$ עקב האנך מ-$O$ לישר $AD$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 6.460607986,
+     "y": 9,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 25.539392014,
+     "y": 9,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 19.078784028,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 8,
+     "y": 6,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 5.562909437,
+     "y": 7.749454083,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 8,
+     "y": 9,
+     "c": null
+    },
+    {
+     "id": "G",
+     "x": 8.997090563,
+     "y": 3.170545917,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "A",
+     "C"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "E"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "חשבו את זוויות המקבילית.",
+   "answer": "$∢BAD ≈ 54.33°$, $∢ABC ≈ 125.67°$",
+   "explain": "הרדיוס $OG$ מאונך ל-$AC$, ולכן במשולש ישר הזווית $OGA$: $sin∢OAC = \frac{3}{10}$, כלומר $∢OAC ≈ 17.46°$. במשולש ישר הזווית $OHA$: $sin∢OAD = \frac{6}{10}$, כלומר $∢OAD ≈ 36.87°$. $AO$ חוצה את $∢BAC$ (מרכז המעגל החסום), ולכן $∢BAD = ∢BAO + ∢OAD ≈ 17.46° + 36.87° = 54.33°$, והזווית השנייה של המקבילית $∢ABC ≈ 125.67°$.",
+   "editor": {
+    "text": "ABCD מקבילית. הנקודות E, F ו-G על המעגל שמרכזו O. AE משיק למעגל בנקודה E, AG משיק למעגל בנקודה G, BE משיק למעגל בנקודה E, BF משיק למעגל בנקודה F, CF משיק למעגל בנקודה F, CG משיק למעגל בנקודה G. הנקודה E על הקטע AB, הנקודה F על הקטע BC, הנקודה G על הקטע AC, והנקודה H על הקטע AD. נתון: OH ⊥ AD, OH = 6, OG = 3, OA = 10. חשבו את זווית BAD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 6.460607986,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 25.539392014,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 19.078784028,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 8,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5.562909437,
+       "y": 7.749454083,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 8,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 8.997090563,
+       "y": 3.170545917,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 8,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "O",
+       "E"
+      ],
+      [
+       "O",
+       "F"
+      ],
+      [
+       "O",
+       "G"
+      ],
+      [
+       "O",
+       "H"
+      ],
+      [
+       "O",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "E"
+      }
+     ]
+    },
+    "goal": "∢BAD = 54.33°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢OGA = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "sin∢OAG = OG/OA",
+     "reason": "sin_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "OH ⊥ AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢OHA = 90°",
+     "reason": "perp_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "sin∢OAH = OH/OA",
+     "reason": "sin_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "∢OAE = ∢OAG",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢EAO + ∢OAH = ∢EAH",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "OG = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OH = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OA = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAD = 54.33°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "חשבו את אורך האלכסון $AC$.",
+   "answer": "$AC = 8 + 2sqrt{91} ≈ 27.08$",
+   "explain": "$∢CAD = ∢OAD - ∢OAC ≈ 19.41°$, ו-$∢ACB = ∢CAD$ (זוויות מתחלפות, $AD ∥ BC$). $CO$ חוצה את $∢ACB$, ולכן במשולש ישר הזווית $OGC$: $GC = \frac{3}{\tan(∢ACB/2)}$. לפי פיתגורס במשולש $OGA$: $AG = sqrt{100 - 9} = sqrt{91}$. לכן $AC = AG + GC = 8 + 2sqrt{91} ≈ 27.08$.",
+   "editor": {
+    "text": "ABCD מקבילית. הנקודות E, F ו-G על המעגל שמרכזו O. AE משיק למעגל בנקודה E, AG משיק למעגל בנקודה G, BE משיק למעגל בנקודה E, BF משיק למעגל בנקודה F, CF משיק למעגל בנקודה F, CG משיק למעגל בנקודה G. הנקודה E על הקטע AB, הנקודה F על הקטע BC, הנקודה G על הקטע AC, והנקודה H על הקטע AD. נתון: OH ⊥ AD, OH = 6, OG = 3, OA = 10. חשבו את AC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 6.460607986,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 25.539392014,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 19.078784028,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 8,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5.562909437,
+       "y": 7.749454083,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 8,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 8.997090563,
+       "y": 3.170545917,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 8,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "O",
+       "E"
+      ],
+      [
+       "O",
+       "F"
+      ],
+      [
+       "O",
+       "G"
+      ],
+      [
+       "O",
+       "H"
+      ],
+      [
+       "O",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "E"
+      }
+     ]
+    },
+    "goal": "AC = 8 + 2√91"
+   },
+   "solution": [
+    {
+     "text": "∢OGA = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "sin∢OAG = OG/OA",
+     "reason": "sin_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "OH ⊥ AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢OHA = 90°",
+     "reason": "perp_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "sin∢OAH = OH/OA",
+     "reason": "sin_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "∢OAG + ∢GAH = ∢OAH",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "ABCD מקבילית",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD ∥ BC",
+     "reason": "para_def",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "∢CAD = ∢ACB",
+     "reason": "alt_angles",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "∢OCG = ∢OCF",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢GCO + ∢OCF = ∢GCF",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢OGC = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "tan∢OCG = OG/GC",
+     "reason": "tan_def",
+     "refs": [
+      12
+     ]
+    },
+    {
+     "text": "AG² + OG² = OA²",
+     "reason": "pythagoras",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AG + GC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OG = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OH = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OA = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 8 + 2√91",
+     "reason": "algebra",
+     "refs": [
+      2,
+      5,
+      6,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "חשבו את שטח המקבילית.",
+   "answer": "$S = 18sqrt{91} ≈ 171.71$",
+   "explain": "שטח המקבילית הוא $AB·AD·sin∢BAD$. במשולש $ABC$ ידועות הזוויות ($∢BAC = 2∢OAC$, $∢ACB = ∢CAD$) והצלע $AC = 8 + 2sqrt{91}$, ולפי משפט הסינוסים $AB = 2sqrt{91} - 8$ ו-$BC = AD = 2sqrt{91}$. לכן השטח הוא $(2sqrt{91} - 8)·2sqrt{91}·sin∢BAD = 18sqrt{91} ≈ 171.71$. (אפשר גם: גובה המקבילית הוא $6 + 3 = 9$, והשטח $BC·9$.)",
+   "editor": {
+    "text": "ABCD מקבילית. הנקודות E, F ו-G על המעגל שמרכזו O. AE משיק למעגל בנקודה E, AG משיק למעגל בנקודה G, BE משיק למעגל בנקודה E, BF משיק למעגל בנקודה F, CF משיק למעגל בנקודה F, CG משיק למעגל בנקודה G. הנקודה E על הקטע AB, הנקודה F על הקטע BC, הנקודה G על הקטע AC, והנקודה H על הקטע AD. נתון: OH ⊥ AD, OH = 6, OG = 3, OA = 10, AC = 8 + 2√91.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 6.460607986,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 25.539392014,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 19.078784028,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 8,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5.562909437,
+       "y": 7.749454083,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 8,
+       "y": 9,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 8.997090563,
+       "y": 3.170545917,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 8,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "O",
+       "E"
+      ],
+      [
+       "O",
+       "F"
+      ],
+      [
+       "O",
+       "G"
+      ],
+      [
+       "O",
+       "H"
+      ],
+      [
+       "O",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "E"
+      }
+     ]
+    },
+    "goal": "S□ABCD = 18√91"
+   },
+   "solution": [
+    {
+     "text": "ABCD מקבילית",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□ABCD = AD*AB*sin∢DAB",
+     "reason": "quad_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢OGA = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "sin∢OAG = OG/OA",
+     "reason": "sin_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "OH ⊥ AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢OHA = 90°",
+     "reason": "perp_def",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "sin∢OAH = OH/OA",
+     "reason": "sin_def",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "∢OAE = ∢OAG",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢EAO + ∢OAH = ∢EAH",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢OAG + ∢GAH = ∢OAH",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢BAO + ∢OAC = ∢BAC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "AD ∥ BC",
+     "reason": "para_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢CAD = ∢ACB",
+     "reason": "alt_angles",
+     "refs": [
+      12
+     ]
+    },
+    {
+     "text": "∢BAC + ∢ABC + ∢ACB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "AB/sin∢ACB = AC/sin∢ABC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "BC/sin∢BAC = AC/sin∢ABC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "AD = BC",
+     "reason": "para_sides",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AC = 8 + 2√91",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OG = 3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OH = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OA = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD*AB*sin∢DAB = 18√91",
+     "reason": "algebra",
+     "refs": [
+      4,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ]
+    },
+    {
+     "text": "S□ABCD = 18√91",
+     "reason": "algebra",
+     "refs": [
+      2,
+      22
+     ]
+    }
+   ]
+  }
+ ]
+}

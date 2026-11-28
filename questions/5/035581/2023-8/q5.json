@@ -1,0 +1,683 @@
+{
+ "level": 5,
+ "code": "035581",
+ "curriculum": "old",
+ "year": 2023,
+ "moed": 8,
+ "number": "5",
+ "page": 4,
+ "title": "טרפז חסום במעגל והמשכי שוקיים",
+ "type": "טריגונומטריה",
+ "intro": "הטרפז $ABCD$ ($AB ∥ DC$) חסום במעגל. המשכי השוקיים $AD$ ו-$BC$ נפגשים בנקודה $E$ ($D$ בין $A$ ל-$E$, ו-$C$ בין $B$ ל-$E$). $∢ACB = 60°$, $∢CDE = α$ ו-$AC = k$. (בשרטוט שלנו $O$ מרכז המעגל.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": -0.896575472,
+     "y": -0.51763809,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0.896575472,
+     "y": -0.51763809,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 0.51763809,
+     "y": 0.896575472,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": -0.51763809,
+     "y": 0.896575472,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 0,
+     "y": 2.828427125,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "D",
+     "C"
+    ],
+    [
+     "A",
+     "E"
+    ],
+    [
+     "B",
+     "E"
+    ],
+    [
+     "A",
+     "C"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א(1)",
+   "stage": "L10",
+   "ask": "מצאו את זוויות המשולש $ACE$ (הביעו באמצעות $α$ אם צריך).",
+   "answer": "$∢ACE = 120°$, $∢AEC = 180° - 2α$, $∢CAE = 2α - 120°$",
+   "explain": "$∢ACE = 180° - 60° = 120°$ (זוויות צמודות). במרובע החסום $∢DAB + ∢BCD = 180°$, וגם $∢BCD + ∢DCE = 180°$, ולכן $∢DCE = ∢DAB$; מ-$AB ∥ DC$: $∢DAB = ∢EDC = α$. לכן במשולש $DCE$: $∢AEC = 180° - 2α$, ובמשולש $ACE$: $∢CAE = 2α - 120°$. בבודק המטרה היא $∢CAE = 2α - 120°$, ושתי הזוויות האחרות הן שורות בדרך.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. המרובע ABCD טרפז, והבסיסים שלו AB ו-CD. הנקודה D על הקטע AE, והנקודה C על הקטע BE. נתון: ∢ACB = 60°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -2.598076211,
+       "y": -1.5,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 2.598076211,
+       "y": -1.5,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 1.02606043,
+       "y": 2.819077862,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -1.02606043,
+       "y": 2.819077862,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": 5.638155725,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "D",
+       "C"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "α": "∢CDE",
+     "k": "AC"
+    },
+    "goal": "∢CAE = 2α − 120°"
+   },
+   "solution": [
+    {
+     "text": "∢ACB = 60°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACB + ∢ACE = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢ACE = 120°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "AB ∥ CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢EDC = ∢EAB",
+     "reason": "corr_angles",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "∢DAB + ∢BCD = 180°",
+     "reason": "cyclic_quad",
+     "refs": []
+    },
+    {
+     "text": "∢BCD + ∢DCE = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢EDC + ∢DCE + ∢CED = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢AEC = 180° − 2α",
+     "reason": "algebra",
+     "refs": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "text": "∢ACE + ∢CEA + ∢EAC = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢CAE = 2α − 120°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "א(2)",
+   "stage": "L11",
+   "ask": "הביעו באמצעות $α$ ו-$k$ את אורכי הצלעות $AB$ ו-$DC$.",
+   "answer": "$AB = \\frac{\\sqrt{3}k}{2\\sin α}$, $DC = \\frac{k\\sin(2α - 120°)}{\\sin α}$",
+   "explain": "במרובע החסום $∢ABC + ∢ADC = 180°$, ולכן $∢ABC = ∢CDE = α$ ו-$\\sin∢ADC = \\sin α$. לפי משפט הסינוסים במשולש $ABC$: $AB = \\frac{k\\sin 60°}{\\sin α} = \\frac{\\sqrt{3}k}{2\\sin α}$. במשולש $ADC$: $DC = \\frac{k\\sin∢DAC}{\\sin∢ADC} = \\frac{k\\sin(2α - 120°)}{\\sin α}$. בבודק הזווית $2α - 120°$ כתובה בשמה, $∢CAE$; $DC$ היא שורה בדרך, והמטרה היא $AB$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. המרובע ABCD טרפז, והבסיסים שלו AB ו-CD. הנקודה D על הקטע AE, והנקודה C על הקטע BE. נתון: ∢ACB = 60°, ∢CAE = 2∢CDE − 120°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -2.598076211,
+       "y": -1.5,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 2.598076211,
+       "y": -1.5,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 1.02606043,
+       "y": 2.819077862,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -1.02606043,
+       "y": 2.819077862,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": 5.638155725,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "D",
+       "C"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "α": "∢CDE",
+     "k": "AC"
+    },
+    "goal": "AB = √3*k/2/sinα"
+   },
+   "solution": [
+    {
+     "text": "∢ACB = 60°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC + ∢ADC = 180°",
+     "reason": "cyclic_quad",
+     "refs": []
+    },
+    {
+     "text": "∢ADC + ∢CDE = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "DC/sin∢DAC = AC/sin∢ADC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "DC = k*sin∢CAE/sinα",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "AB/sin∢ACB = AC/sin∢ABC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "AB = √3*k/2/sinα",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "נתון ששטח $△ABE$ גדול פי 3 משטח $△DCE$. מצאו את $α$.",
+   "answer": "$α = 75°$",
+   "explain": "מ-$AB ∥ DC$: $△EDC ∼ △EAB$, ויחס השטחים הוא ריבוע יחס הדמיון, ולכן $AB^2 = 3DC^2$. מסעיף א: $\\frac{3k^2}{4\\sin^2 α} = \\frac{3k^2\\sin^2(2α - 120°)}{\\sin^2 α}$, כלומר $\\sin(2α - 120°) = \\frac{1}{2}$. הזווית $2α - 120°$ היא זווית במשולש שסכומה עם $120°$ קטן מ-$180°$, ולכן $2α - 120° = 30°$ ו-$α = 75°$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. המרובע ABCD טרפז, והבסיסים שלו AB ו-CD. הנקודה D על הקטע AE, והנקודה C על הקטע BE. נתון: S△ABE = 3S△DCE, ∢ACB = 60°, ∢CAE = 2∢CDE − 120°, AB = √3*AC/2/sin∢CDE, DC = AC*sin∢CAE/sin∢CDE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -0.896575472,
+       "y": -0.51763809,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0.896575472,
+       "y": -0.51763809,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0.51763809,
+       "y": 0.896575472,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -0.51763809,
+       "y": 0.896575472,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": 2.828427125,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "D",
+       "C"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "α": "∢CDE",
+     "k": "AC"
+    },
+    "goal": "α = 75°"
+   },
+   "solution": [
+    {
+     "text": "AB ∥ CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢EDC = ∢EAB",
+     "reason": "corr_angles",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢DEC = ∢AEB",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "△EDC ∼ △EAB",
+     "reason": "sim_aa",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "S△EDC*AB² = S△EAB*DC²",
+     "reason": "sim_area",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "S△ABE = 3S△DCE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = √3*k/2/sinα",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DC = k*sin∢CAE/sinα",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CAE = 2α − 120°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "α = 75°",
+     "reason": "algebra",
+     "refs": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "מצאו את $k$ שעבורו אורך התיכון לצלע $EC$ במשולש $AEC$ הוא $\\sqrt{7}$.",
+   "answer": "$k = 2$",
+   "explain": "עם $α = 75°$ זוויות המשולש $ACE$ הן $120°$, $30°$ ו-$30°$, ולכן $CE = CA = k$. אם $N$ אמצע $EC$, אז לפי משפט הקוסינוסים במשולש $ACN$: $AN^2 = k^2 + \\frac{k^2}{4} - 2·k·\\frac{k}{2}\\cos 120° = \\frac{7k^2}{4}$. מ-$AN = \\sqrt{7}$ מקבלים $k = 2$. (בשרטוט שלנו $N$ אמצע $EC$.)",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. המרובע ABCD טרפז, והבסיסים שלו AB ו-CD. הנקודה D על הקטע AE, והנקודה C על הקטע BE. הנקודה N על הקטע EC. נתון: N אמצע EC, ∢CDE = 75°, ∢ACB = 60°, ∢CAE = 2∢CDE − 120°, ∢AEC + 2∢CDE = 180°, AN = √7.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -0.896575472,
+       "y": -0.51763809,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0.896575472,
+       "y": -0.51763809,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0.51763809,
+       "y": 0.896575472,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -0.51763809,
+       "y": 0.896575472,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": 2.828427125,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "N",
+       "x": 0.258819045,
+       "y": 1.862501298,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "D",
+       "C"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "A",
+       "N"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "α": "∢CDE",
+     "k": "AC"
+    },
+    "goal": "k = 2"
+   },
+   "solution": [
+    {
+     "text": "α = 75°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CAE = 2α − 120°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AEC + 2α = 180°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CAE = ∢AEC",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "CE = CA",
+     "reason": "iso_converse",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "∢ACB = 60°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACB + ∢ACE = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "CN = NE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CN + NE = CE",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AN² = AC² + CN² − 2AC*CN*cos∢ACN",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AN = √7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "k = 2",
+     "reason": "algebra",
+     "refs": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  }
+ ]
+}

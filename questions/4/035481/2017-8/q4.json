@@ -1,0 +1,569 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2017,
+ "moed": 8,
+ "number": "4",
+ "page": 4,
+ "title": "מעוין ומרובע בר-חסימה",
+ "type": "גאומטריה",
+ "hasKey": false,
+ "intro": "$ABCD$ מעוין. הנקודה $E$ על הצלע $DC$, והנקודה $F$ על האלכסון $DB$, כך שהמרובע $BCEF$ בר-חסימה במעגל.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 4.4064796,
+     "y": 5.251437894,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 11.261744906,
+     "y": 5.251437894,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 6.855265306,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 4.141986886,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 2.070993443,
+     "y": 0.965720102,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "D",
+     "B"
+    ],
+    [
+     "F",
+     "E"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א(1)",
+   "stage": "L10",
+   "ask": "הוכיחו: $∢FED = ∢CBD$.",
+   "answer": "הוכחה",
+   "explain": "במרובע בר-החסימה $BCEF$ הזוויות הנגדיות $∢FBC$ ו-$∢FEC$ משלימות ל-$180°$. גם $∢FED$ משלימה את $∢FEC$ (זוויות צמודות), ולכן $∢FED = ∢FBC = ∢CBD$.",
+   "editor": {
+    "text": "ABCD מעוין. הנקודה E על הצלע DC, והנקודה F על הקטע DB. BCEF בר חסימה. הוכיחו: ∢FED = ∢CBD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 4.4064796,
+       "y": 5.251437894,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 11.261744906,
+       "y": 5.251437894,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6.855265306,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5.218903476,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 2.609451738,
+       "y": 1.216807329,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "D",
+       "B"
+      ],
+      [
+       "F",
+       "E"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "BCEF בר חסימה",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢FBC + ∢FEC = 180°",
+     "reason": "cyclic_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢FED + ∢FEC = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢FED = ∢CBD",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "א(2)",
+   "stage": "L10",
+   "ask": "הוכיחו שהמשולש $DFE$ שווה שוקיים.",
+   "answer": "הוכחה",
+   "explain": "במעוין $CB = CD$, ולכן $∢CBD = ∢CDB$. מסעיף א(1) $∢FED = ∢CBD$, ולכן $∢FED = ∢FDE$, ומול זוויות שוות מונחות צלעות שוות: $FD = FE$. בבודק המטרה היא $FD = FE$.",
+   "editor": {
+    "text": "ABCD מעוין. הנקודה E על הצלע DC, והנקודה F על הקטע DB. BCEF בר חסימה. נתון: ∢FED = ∢CBD. הוכיחו: FD = FE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 4.4064796,
+       "y": 5.251437894,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 11.261744906,
+       "y": 5.251437894,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6.855265306,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5.218903476,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 2.609451738,
+       "y": 1.216807329,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "D",
+       "B"
+      ],
+      [
+       "F",
+       "E"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "∢FED = ∢CBD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CB = CD",
+     "reason": "quad_props",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢CBD = ∢CDB",
+     "reason": "iso_base",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "∢FED = ∢FDE",
+     "reason": "algebra",
+     "refs": [
+      1,
+      4
+     ]
+    },
+    {
+     "text": "FD = FE",
+     "reason": "iso_converse",
+     "refs": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L09",
+   "ask": "הוכיחו: $△DFE ∼ △DCB$.",
+   "answer": "הוכחה",
+   "explain": "הזווית $∢D$ משותפת לשני המשולשים, ו-$∢FED = ∢CBD$ (סעיף א(1)), ולכן המשולשים דומים לפי ז.ז.",
+   "editor": {
+    "text": "ABCD מעוין. הנקודה E על הצלע DC, והנקודה F על הקטע DB. BCEF בר חסימה. נתון: ∢FED = ∢CBD, FD = FE. הוכיחו: △DFE ∼ △DCB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 4.4064796,
+       "y": 5.251437894,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 11.261744906,
+       "y": 5.251437894,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6.855265306,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5.218903476,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 2.609451738,
+       "y": 1.216807329,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "D",
+       "B"
+      ],
+      [
+       "F",
+       "E"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "∢FED = ∢CBD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢FDE = ∢CDB",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "△DFE ∼ △DCB",
+     "reason": "sim_aa",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "נתון: $DB = 3DE$, ושטח המשולש $DFE$ הוא 2 סמ\"ר. חשבו את שטח המעוין $ABCD$.",
+   "answer": "36 סמ\"ר",
+   "explain": "יחס הדמיון בין $△DFE$ ל-$△DCB$ הוא $\\frac{DE}{DB} = \\frac{1}{3}$, ולכן $S_{△DCB} = 9·2 = 18$. האלכסון $DB$ מחלק את המעוין לשני משולשים בעלי שטח שווה, ולכן שטח המעוין $36$ סמ\"ר.",
+   "editor": {
+    "text": "ABCD מעוין. הנקודה E על הצלע DC, והנקודה F על הקטע DB. BCEF בר חסימה. נתון: S△DFE = 2 ו-DB = 3DE, ∢FED = ∢CBD, FD = FE, △DFE ∼ △DCB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 4.4064796,
+       "y": 5.251437894,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 11.261744906,
+       "y": 5.251437894,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 6.855265306,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 4.141986886,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 2.070993443,
+       "y": 0.965720102,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "D",
+       "B"
+      ],
+      [
+       "F",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S□ABCD = 36"
+   },
+   "solution": [
+    {
+     "text": "△DFE ∼ △DCB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DB = 3DE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△DCB = 9S△DFE",
+     "reason": "sim_area",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "S△DFE = 2",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = BC",
+     "reason": "quad_props",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "BC = CD",
+     "reason": "quad_props",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "CD = DA",
+     "reason": "quad_props",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "∢DAB = ∢BCD",
+     "reason": "para_angles",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "S△ABD = AB*AD*sin∢BAD/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△CBD = CB*CD*sin∢BCD/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S□BCDA = S△BCD + S△BDA",
+     "reason": "quad_area",
+     "refs": []
+    },
+    {
+     "text": "S□ABCD = 36",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   ]
+  }
+ ]
+}

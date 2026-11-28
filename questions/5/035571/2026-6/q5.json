@@ -1,0 +1,593 @@
+{
+ "level": 5,
+ "code": "035571",
+ "curriculum": "new",
+ "year": 2026,
+ "moed": 6,
+ "number": "5",
+ "page": 5,
+ "title": "טרפז ומעגל חסום",
+ "type": "טריגונומטריה",
+ "intro": "טרפז $ABCD$ ($AB ∥ DC$), שבו הבסיס $AB$ שווה לשוק $BC$. מסמנים $AB = BC = k$ ו-$∢ACB = α$, כאשר $0° < α < 90°$. (בסעיף ד $I$ מרכז המעגל החסום במשולש $EDC$, ו-$T$ ו-$V$ נקודות ההשקה שלו עם $DC$ ועם $CE$; את הנקודות האלה הוספנו. נקודת ההשקה עם $ED$ היא $A$, כפי שמוסבר בסעיף ד.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 16.8,
+     "y": 22.4,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 40.133333333,
+     "y": 22.4,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 46.666666667,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 33.6,
+     "y": 44.8,
+     "c": null
+    },
+    {
+     "id": "I",
+     "x": 28,
+     "y": 14,
+     "c": null
+    },
+    {
+     "id": "T",
+     "x": 28,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "V",
+     "x": 41.44,
+     "y": 17.92,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C",
+     "E"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "E"
+    ],
+    [
+     "A",
+     "C"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "I",
+     "r": "T"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "הראו: $AC = 2k\\cos α$.",
+   "answer": "הוכחה",
+   "explain": "$AB = BC$, ולכן $∢BAC = ∢BCA = α$ ו-$∢ABC = 180° - 2α$. לפי משפט הסינוסים במשולש $ABC$: $AC = \\frac{k\\sin(180° - 2α)}{\\sin α} = \\frac{2k\\sin α\\cos α}{\\sin α} = 2k\\cos α$.",
+   "editor": {
+    "text": "ABCD טרפז (AB ∥ DC). נתון: AB = BC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 16.8,
+       "y": 22.4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 40.133333333,
+       "y": 22.4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 46.666666667,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "names": {
+     "k": "AB",
+     "α": "∢ACB"
+    },
+    "goal": "AC = 2k*cosα"
+   },
+   "solution": [
+    {
+     "text": "AB = BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = ∢BCA",
+     "reason": "iso_base",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AC/sin∢ABC = AB/sin∢ACB",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢BAC + ∢ABC + ∢BCA = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "AC = 2k*cosα",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "נתון גם $DC = 2k$ ו-$AD = 1.2k$. מצאו את $α$.",
+   "answer": "$α = 36.87°$",
+   "explain": "$AB ∥ DC$, ולכן $∢ACD = ∢BAC = α$ (זוויות מתחלפות). לפי משפט הקוסינוסים במשולש $ACD$: $1.44k^2 = 4k^2\\cos^2 α + 4k^2 - 2·2k\\cos α·2k\\cos α$, כלומר $\\cos^2 α = 0.64$, $\\cos α = 0.8$ ו-$α \\approx 36.87°$.",
+   "editor": {
+    "text": "ABCD טרפז (AB ∥ DC). נתון: AB = BC, DC = 2AB, AD = 1.2AB, AC = 2AB*cos∢ACB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 16.8,
+       "y": 22.4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 40.133333333,
+       "y": 22.4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 46.666666667,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "names": {
+     "k": "AB",
+     "α": "∢ACB"
+    },
+    "goal": "α = 36.87°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AB = BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = ∢BCA",
+     "reason": "iso_base",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB ∥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = ∢ACD",
+     "reason": "alt_angles",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "AD² = AC² + DC² − 2AC*DC*cos∢ACD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AC = 2k*cosα",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DC = 2k",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = 1.2k",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "α = 36.87°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "מצאו את $∢ADC$.",
+   "answer": "$∢ADC = 53.13°$",
+   "explain": "מסעיף ב $\\cos α = 0.8$, ולכן $AC = 1.6k$. לפי משפט הקוסינוסים במשולש $ACD$: $\\cos∢ADC = \\frac{1.44k^2 + 4k^2 - 2.56k^2}{2·1.2k·2k} = 0.6$, ולכן $∢ADC \\approx 53.13°$. (אפשר גם לשים לב ש-$AD^2 + AC^2 = DC^2$, כלומר $∢DAC = 90°$ ו-$∢ADC = 90° - α$.)",
+   "editor": {
+    "text": "ABCD טרפז (AB ∥ DC). נתון: AB = BC, DC = 2AB, AD = 1.2AB, AC = 2AB*cos∢ACB, cos∢ACB = 0.8.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 16.8,
+       "y": 22.4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 40.133333333,
+       "y": 22.4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 46.666666667,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "circs": []
+    },
+    "names": {
+     "k": "AB",
+     "α": "∢ACB"
+    },
+    "goal": "∢ADC = 53.13°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "cosα = 0.8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 2k*cosα",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DC = 2k",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = 1.2k",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC² = DA² + DC² − 2DA*DC*cos∢ADC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 53.13°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "המשכי השוקיים $DA$ ו-$CB$ נחתכים בנקודה $E$, ורדיוס המעגל החסום במשולש $EDC$ הוא 14. מצאו את $k$.",
+   "answer": "$k = \\frac{70}{3}$",
+   "explain": "$AB ∥ DC$ ו-$AB = \\frac{DC}{2}$, ולכן $AB$ קטע אמצעים במשולש $EDC$: $EA = AD = 1.2k$ ו-$EC = 2BC = 2k = DC$. המשולש $EDC$ שווה שוקיים, והמעגל החסום בו משיק לבסיס $ED$ באמצעו, כלומר ב-$A$. מרכז המעגל $I$ על חוצה הזווית $∢ADC$, ולכן $IA = AD·\\tan\\frac{∢ADC}{2}$. מסעיף ג $\\cos∢ADC = 0.6$, ולכן $\\tan\\frac{∢ADC}{2} = \\frac{\\sin∢ADC}{1 + \\cos∢ADC} = 0.5$ ו-$r = 0.6k$. מ-$0.6k = 14$ מקבלים $k = \\frac{70}{3}$. (דרך אחרת: $S△EDC = 1.92k^2$, חצי ההיקף $3.2k$, ו-$r = \\frac{S}{p} = 0.6k$.)",
+   "editor": {
+    "text": "ABCD טרפז (AB ∥ DC). המשכי הצלעות DA ו-CB נחתכים בנקודה E. הנקודות T, V ו-A על המעגל שמרכזו I. DT משיק למעגל בנקודה T, CT משיק למעגל בנקודה T, CV משיק למעגל בנקודה V, EV משיק למעגל בנקודה V, DA משיק למעגל בנקודה A, EA משיק למעגל בנקודה A. נתון: AB = BC, DC = 2AB, AD = 1.2AB, cos∢ADC = 0.6, IT = 14.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 16.8,
+       "y": 22.4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 40.133333333,
+       "y": 22.4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 46.666666667,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 33.6,
+       "y": 44.8,
+       "c": null
+      },
+      {
+       "id": "I",
+       "x": 28,
+       "y": 14,
+       "c": null
+      },
+      {
+       "id": "T",
+       "x": 28,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "V",
+       "x": 41.44,
+       "y": 17.92,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "C",
+       "E"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "I",
+       "D"
+      ],
+      [
+       "I",
+       "A"
+      ],
+      [
+       "I",
+       "T"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "I",
+       "r": "T"
+      }
+     ]
+    },
+    "names": {
+     "k": "AB",
+     "α": "∢ACB"
+    },
+    "goal": "k = 70/3"
+   },
+   "solution": [
+    {
+     "text": "∢IDA = ∢IDT",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢ADI + ∢IDT = ∢ADT",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢IAD = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "tan∢IDA = IA/AD",
+     "reason": "tan_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "IA = IT",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "cos∢ADC = 0.6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = 1.2k",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "IT = 14",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "k = 70/3",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  }
+ ]
+}

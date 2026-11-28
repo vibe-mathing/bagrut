@@ -1,0 +1,685 @@
+{
+ "level": 5,
+ "code": "035571",
+ "curriculum": "new",
+ "year": 2025,
+ "moed": 1,
+ "number": "5",
+ "page": 5,
+ "title": "מעגל המשיק לשוקי זווית",
+ "type": "טריגונומטריה",
+ "intro": "מעגל שמרכזו $O$ ורדיוסו $R$. מהנקודה $A$ יוצאים שני ישרים, $AB$ ו-$AC$, המשיקים למעגל, ו-$E$ היא נקודת ההשקה של $AC$. נתון $BO ⊥ AO$ ו-$AE = CE$, ומסמנים $∢BAC = 2β$. (בשרטוטי הסעיפים $D$ היא נקודת ההשקה של $AB$, ובסעיף ד $M$ מרכז המעגל החוסם את $△ABC$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 5.997072457,
+     "y": 7.996096609,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 15.992193217,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 7.996096609,
+     "y": 3.998048304,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 7.996096609,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "O",
+     "B"
+    ],
+    [
+     "O",
+     "A"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "E"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "הביעו את $AB$ באמצעות $R$ ו-$β$.",
+   "answer": "$AB = \\frac{2R}{\\sin 2β}$",
+   "explain": "מרכז מעגל המשיק לשתי שוקי זווית נמצא על חוצה הזווית, ולכן $∢OAB = ∢OAE = β$. במשולש ישר הזווית $AEO$ (משיק מאונך לרדיוס) $AO = \\frac{R}{\\sin β}$, ובמשולש ישר הזווית $AOB$ ‏$AB = \\frac{AO}{\\cos β} = \\frac{R}{\\sin β \\cos β} = \\frac{2R}{\\sin 2β}$.",
+   "editor": {
+    "text": "הנקודות E ו-D על המעגל שמרכזו O. AC משיק למעגל בנקודה E, AB משיק למעגל בנקודה D. הנקודה E על הקטע AC, והנקודה D על הקטע AB. נתון: BO ⊥ AO, AE = CE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 7.203232354,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 17.968294191,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 8.984147096,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 8.984147096,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 6.011567794,
+       "y": 6.676522425,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "O",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "E"
+      }
+     ]
+    },
+    "names": {
+     "R": "OE",
+     "β": "∢OAE"
+    },
+    "goal": "AB = 2R/sin∢BAC"
+   },
+   "solution": [
+    {
+     "text": "∢OEA = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "sinβ = R/AO",
+     "reason": "sin_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BO ⊥ AO",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AOB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "cos∢OAB = AO/AB",
+     "reason": "cos_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "∢OAD = ∢OAE",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢BAO + ∢OAC = ∢BAC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "AB = 2R/sin∢BAC",
+     "reason": "algebra",
+     "refs": [
+      2,
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "נתון $AB = 2.5R$, והזווית $BAC$ חדה. מצאו את $β$.",
+   "answer": "$β ≈ 26.565°$",
+   "explain": "מסעיף א $\\frac{2R}{\\sin 2β} = 2.5R$, ולכן $\\sin 2β = 0.8$. הזווית $2β$ חדה, ולכן $2β ≈ 53.13°$ ו-$β ≈ 26.565°$.",
+   "editor": {
+    "text": "הנקודות E ו-D על המעגל שמרכזו O. AC משיק למעגל בנקודה E, AB משיק למעגל בנקודה D. הנקודה E על הקטע AC, והנקודה D על הקטע AB. נתון: BO ⊥ AO, AE = CE, AB = 2.5OE, 90° > ∢BAC, AB = 2OE/sin∢BAC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5.997072457,
+       "y": 7.996096609,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 15.992193217,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 7.996096609,
+       "y": 3.998048304,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 7.996096609,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4.797657965,
+       "y": 6.396877287,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "O",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "E"
+      }
+     ]
+    },
+    "names": {
+     "R": "OE",
+     "β": "∢OAE"
+    },
+    "goal": "β = 26.565°",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "AB = 2.5R",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 2R/sin∢BAC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢OAD = ∢OAE",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢BAO + ∢OAC = ∢BAC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "β = 26.565°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "מצאו את היחס בין שטח $△ABC$ לשטח $△AOB$.",
+   "answer": "$\\frac{16}{5}$",
+   "explain": "מ-$\\sin 2β = 0.8$ ו-$2β$ חדה: $\\cos 2β = 0.6$ ו-$\\tan β = 0.5$. לכן $AE = \\frac{R}{\\tan β} = 2R$, $AC = 4R$, $AO = \\frac{R}{\\sin β} = \\sqrt{5}R$ ו-$BO = AO·\\tan β = \\frac{\\sqrt{5}}{2}R$. $S△ABC = \\frac{1}{2}·2.5R·4R·0.8 = 4R^2$ ו-$S△AOB = \\frac{1}{2}·AO·BO = 1.25R^2$, והיחס הוא $\\frac{16}{5}$.",
+   "editor": {
+    "text": "הנקודות E ו-D על המעגל שמרכזו O. AC משיק למעגל בנקודה E, AB משיק למעגל בנקודה D. הנקודה E על הקטע AC, והנקודה D על הקטע AB. נתון: BO ⊥ AO, AE = CE, AB = 2.5OE, 90° > ∢BAC, AB = 2OE/sin∢BAC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5.997072457,
+       "y": 7.996096609,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 15.992193217,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 7.996096609,
+       "y": 3.998048304,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 7.996096609,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4.797657965,
+       "y": 6.396877287,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "O",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "E"
+      }
+     ]
+    },
+    "names": {
+     "R": "OE",
+     "β": "∢OAE"
+    },
+    "goal": "S△ABC/S△AOB = 16/5"
+   },
+   "solution": [
+    {
+     "text": "AB = 2.5R",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 2R/sin∢BAC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ABC = AB*AC*sin∢BAC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "∢OEA = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "tanβ = R/AE",
+     "reason": "tan_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "sinβ = R/AO",
+     "reason": "sin_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "AE = CE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE + EC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BO ⊥ AO",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△AOB = AO*BO/2",
+     "reason": "tri_area",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "∢AOB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "tan∢OAB = BO/AO",
+     "reason": "tan_def",
+     "refs": [
+      11
+     ]
+    },
+    {
+     "text": "∢OAD = ∢OAE",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢BAO + ∢OAC = ∢BAC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "S△ABC/S△AOB = 16/5",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "רדיוס המעגל החוסם את $△ABC$ הוא 8. מצאו את $R$.",
+   "answer": "$R ≈ 4$",
+   "explain": "מסעיף ג $AC = 4R$ ו-$\\cos 2β = 0.6$. לפי משפט הקוסינוסים $BC^2 = (2.5R)^2 + (4R)^2 - 2·2.5R·4R·0.6 = 10.25R^2$. לפי משפט הסינוסים $\\frac{BC}{\\sin 2β} = 2·8$, ולכן $BC = 12.8$ ו-$R = \\frac{12.8}{\\sqrt{10.25}} ≈ 4$ (ליתר דיוק $3.998$).",
+   "editor": {
+    "text": "הנקודות E ו-D על המעגל שמרכזו O. AC משיק למעגל בנקודה E, AB משיק למעגל בנקודה D. הנקודה E על הקטע AC, והנקודה D על הקטע AB. הנקודות A, B ו-C על המעגל שמרכזו M. נתון: MA = 8, BO ⊥ AO, AE = CE, AB = 2.5OE, 90° > ∢BAC, AB = 2OE/sin∢BAC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 5.997072457,
+       "y": 7.996096609,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 15.992193217,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 7.996096609,
+       "y": 3.998048304,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 7.996096609,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4.797657965,
+       "y": 6.396877287,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 7.996096609,
+       "y": 0.249878019,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "O",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "E"
+      },
+      {
+       "o": "M",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "R": "OE",
+     "β": "∢OAE"
+    },
+    "goal": "R = 4",
+    "rounding": {
+     "min": 0
+    }
+   },
+   "solution": [
+    {
+     "text": "AB = 2.5R",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 2R/sin∢BAC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = CE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE + EC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "∢OEA = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "tanβ = R/AE",
+     "reason": "tan_def",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "∢OAD = ∢OAE",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢BAO + ∢OAC = ∢BAC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "BC² = AB² + AC² − 2AB*AC*cos∢BAC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "BC/sin∢BAC = 2MA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "MA = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "R = 4",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  }
+ ]
+}

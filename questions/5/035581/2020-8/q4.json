@@ -1,0 +1,675 @@
+{
+ "level": 5,
+ "code": "035581",
+ "curriculum": "old",
+ "year": 2020,
+ "moed": 8,
+ "number": "4",
+ "page": 4,
+ "title": "רדיוס המקביל למיתר",
+ "type": "גאומטריה",
+ "hasKey": true,
+ "intro": "$AB$ מיתר במעגל שמרכזו $O$, והרדיוס $OC$ מקביל למיתר $AB$. $BD$ קוטר במעגל. הישרים $AB$ ו-$DC$ נפגשים בנקודה $E$ ($B$ בין $A$ ל-$E$, ו-$C$ בין $D$ ל-$E$).",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "A",
+     "x": 2.279507057,
+     "y": -1.316074013,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 2.279507057,
+     "y": 1.316074013,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 2.632148026,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": -2.279507057,
+     "y": -1.316074013,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 2.279507057,
+     "y": 6.580370065,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "E"
+    ],
+    [
+     "D",
+     "E"
+    ],
+    [
+     "O",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "C"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L10",
+   "ask": "הוכיחו: $∢AED = ∢CDO$.",
+   "answer": "הוכחה",
+   "explain": "$OC ∥ AE$, ולכן הזוויות המתאימות $∢DCO$ ו-$∢DEA$ שוות. $OC = OD$ (רדיוסים), ולכן במשולש שווה השוקיים $OCD$ זוויות הבסיס שוות: $∢OCD = ∢ODC$. מכאן $∢AED = ∢CDO$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O, ו-BD קוטר. הנקודה B על הקטע AE, והנקודה C על הקטע DE. נתון: OC ∥ AB. הוכיחו: ∢AED = ∢CDO.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 3,
+       "y": -4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -3,
+       "y": -4,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3,
+       "y": 14,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "E"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "C"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "OC ∥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DCO = ∢DEA",
+     "reason": "corr_angles",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "OC = OD",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "∢OCD = ∢ODC",
+     "reason": "iso_base",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "∢AED = ∢CDO",
+     "reason": "algebra",
+     "refs": [
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L10",
+   "ask": "הוכיחו ש-$CO$ חוצה את הזווית $DCA$.",
+   "answer": "הוכחה",
+   "explain": "מ-$OC ∥ AB$, הזוויות המתחלפות $∢OCA$ ו-$∢CAB$ שוות. הזוויות ההיקפיות $∢CAB$ ו-$∢CDB$ נשענות על אותה קשת $CB$, ולכן שוות. ומסעיף א, $∢CDO = ∢DCO$ (משולש שווה שוקיים). לכן $∢OCA = ∢DCO$, כלומר $CO$ חוצה את $∢DCA$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O, ו-BD קוטר. הנקודה B על הקטע AE, והנקודה C על הקטע DE. נתון: OC ∥ AB. הוכיחו: ∢DCO = ∢OCA.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 3,
+       "y": -4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -3,
+       "y": -4,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3,
+       "y": 14,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "E"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "C",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "C"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "OC ∥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢OCA = ∢CAB",
+     "reason": "alt_angles",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢CAB = ∢CDB",
+     "reason": "inscribed_same",
+     "refs": []
+    },
+    {
+     "text": "OC = OD",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "∢OCD = ∢ODC",
+     "reason": "iso_base",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "∢DCO = ∢OCA",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L09",
+   "ask": "נתון $\\frac{EB}{BA} = 2$. הוכיחו שהמשולש $ABO$ שווה צלעות.",
+   "answer": "הוכחה",
+   "explain": "$OC ∥ BE$, ולכן $△DOC ∼ △DBE$ (זוויות מתאימות וזווית משותפת). $O$ אמצע הקוטר $DB$, ולכן $\\frac{OC}{BE} = \\frac{DO}{DB} = \\frac{1}{2}$, כלומר $BE = 2r$. מהנתון $BA = \\frac{BE}{2} = r$. לכן $AB = OA = OB = r$, והמשולש $ABO$ שווה צלעות. (בבודק המטרה היא $AB = OA$; $OA = OB$ רדיוסים.)",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O, ו-BD קוטר. הנקודה B על הקטע AE, והנקודה C על הקטע DE. נתון: OC ∥ AB, EB/BA = 2. הוכיחו: AB = OA.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 2.279507057,
+       "y": -1.316074013,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 2.279507057,
+       "y": 1.316074013,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 2.632148026,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -2.279507057,
+       "y": -1.316074013,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2.279507057,
+       "y": 6.580370065,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "E"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "O",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "C"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "OC ∥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DOC = ∢DBE",
+     "reason": "corr_angles",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢ODC = ∢BDE",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "△DOC ∼ △DBE",
+     "reason": "sim_aa",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "DO/DB = OC/BE",
+     "reason": "sim_parts",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "OD = OB",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "OC = OB",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "OA = OB",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "DO + OB = DB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "EB/BA = 2",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = OA",
+     "reason": "algebra",
+     "refs": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "שטח הטרפז $COBE$ הוא 9. מצאו את סכום השטחים $S_{△COD} + S_{△ABO}$.",
+   "answer": "6",
+   "explain": "$C$ אמצע $DE$ (משפט תאלס, כי $O$ אמצע $DB$ ו-$OC ∥ BE$). לכן לפי גובה משותף $S_{△CBE} = S_{△CBD}$, ו-$CO$ תיכון במשולש $CBD$, כך ש-$S_{△COD} = S_{△COB}$. שטח הטרפז הוא $S_{△COB} + S_{△CBE} = 3S_{△COB} = 9$, ולכן $S_{△COB} = S_{△COD} = 3$. המשולש $ABO$ שווה צלעות, ו-$∢COB = ∢OBA = 60° = ∢AOB$ (זוויות מתחלפות), ולכן $S_{△ABO} = \\frac{r^2\\sin 60°}{2} = S_{△COB} = 3$. הסכום הוא $6$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O, ו-BD קוטר. הנקודה B על הקטע AE, והנקודה C על הקטע DE. נתון: S□COBE = 9, OC ∥ AB, EB/BA = 2, AB = OA.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 2.279507057,
+       "y": -1.316074013,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 2.279507057,
+       "y": 1.316074013,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 2.632148026,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -2.279507057,
+       "y": -1.316074013,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2.279507057,
+       "y": 6.580370065,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "E"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "O",
+       "A"
+      ],
+      [
+       "C",
+       "B"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "C"
+      }
+     ]
+    },
+    "goal": "S△COD + S△ABO = 6"
+   },
+   "solution": [
+    {
+     "text": "S□COBE = 9",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S□COBE = S△COB + S△CBE",
+     "reason": "quad_area",
+     "refs": []
+    },
+    {
+     "text": "OC ∥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DO/OB = DC/CE",
+     "reason": "thales",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "OD = OB",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "DC = CE",
+     "reason": "algebra",
+     "refs": [
+      4,
+      5
+     ]
+    },
+    {
+     "text": "S△BCE = S△BCD",
+     "reason": "same_height",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "S△CDB = S△CDO + S△COB",
+     "reason": "area_split",
+     "refs": []
+    },
+    {
+     "text": "S△COD = S△COB",
+     "reason": "same_height",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "AB = OA",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OA = OB",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "∢AOB = 60°",
+     "reason": "equi_angles",
+     "refs": [
+      10,
+      11
+     ]
+    },
+    {
+     "text": "∢OBA = 60°",
+     "reason": "equi_angles",
+     "refs": [
+      10,
+      11
+     ]
+    },
+    {
+     "text": "∢COB = ∢OBA",
+     "reason": "alt_angles",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "S△ABO = OA*OB*sin∢AOB/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△COB = OC*OB*sin∢COB/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "OC = OA",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "S△COB = 3",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "text": "S△ABO = S△COB",
+     "reason": "algebra",
+     "refs": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ]
+    },
+    {
+     "text": "S△COD + S△ABO = 6",
+     "reason": "algebra",
+     "refs": [
+      9,
+      18,
+      19
+     ]
+    }
+   ]
+  }
+ ]
+}

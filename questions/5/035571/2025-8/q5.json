@@ -1,0 +1,716 @@
+{
+ "level": 5,
+ "code": "035571",
+ "curriculum": "new",
+ "year": 2025,
+ "moed": 8,
+ "number": "5",
+ "page": 5,
+ "title": "משולש ישר זווית, מעגל חסום ומעגל חוסם",
+ "type": "טריגונומטריה",
+ "intro": "משולש $ABC$ ישר זווית ($∢ABC = 90°$). על הצלע $AC$ בנוי משולש $ACD$, כך ש-$AC$ חוצה את הזווית $BAD$ ($B$ ו-$D$ משני צדי $AC$). מסמנים $∢CAB = α$ ו-$AB = k$. (בשרטוטי הסעיפים ג–ד נקודות ההשקה של המעגל החסום עם $AB$, $BC$ ו-$AC$ הן $F$, $G$ ו-$H$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 11.591109915,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 20.07639129,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 20.284442352,
+     "y": 15.057293467,
+     "c": null
+    },
+    {
+     "id": "M",
+     "x": 4.242640687,
+     "y": 4.242640687,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 5.795554958,
+     "y": 10.038195645,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "M",
+     "E"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "M",
+     "r": "F"
+    },
+    {
+     "o": "E",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "הביעו את $AC$ באמצעות $k$ ו-$α$.",
+   "answer": "$AC = \\frac{k}{\\cos α}$",
+   "explain": "במשולש ישר הזווית $ABC$ הניצב $AB$ צמוד לזווית $α$ ו-$AC$ הוא היתר: $\\cos α = \\frac{k}{AC}$.",
+   "editor": {
+    "text": "במשולש ABC, ∢ABC = 90°. AC חוצה את ∢BAD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 7,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 8.959591425,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 9.20148925,
+       "y": 8.829691109,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "names": {
+     "k": "AB",
+     "α": "∢CAB",
+     "r": "MF"
+    },
+    "goal": "AC = k/cosα"
+   },
+   "solution": [
+    {
+     "text": "∢ABC = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "cosα = k/AC",
+     "reason": "cos_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AC = k/cosα",
+     "reason": "algebra",
+     "refs": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "נתון $CD = \\sqrt{3.25}·k$ ו-$AD = 1.5k$. חשבו את $α$.",
+   "answer": "$α = 60°$",
+   "explain": "$AC$ חוצה את $∢BAD$, ולכן $∢CAD = α$. לפי משפט הקוסינוסים במשולש $ACD$: $3.25k^2 = \\frac{k^2}{\\cos^2 α} + 2.25k^2 - 2·\\frac{k}{\\cos α}·1.5k·\\cos α$, כלומר $\\frac{1}{\\cos^2 α} = 4$. $α$ חדה, ולכן $\\cos α = \\frac{1}{2}$ ו-$α = 60°$.",
+   "editor": {
+    "text": "במשולש ABC, ∢ABC = 90°. AC חוצה את ∢BAD. נתון: CD = √3.25AB, AD = 1.5AB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 11.591109915,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 20.07639129,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 20.284442352,
+       "y": 15.057293467,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ]
+     ],
+     "circs": []
+    },
+    "names": {
+     "k": "AB",
+     "α": "∢CAB",
+     "r": "MF"
+    },
+    "goal": "α = 60°"
+   },
+   "solution": [
+    {
+     "text": "∢ABC = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "cosα = k/AC",
+     "reason": "cos_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢BAC = ∢CAD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD² = AC² + AD² − 2AC*AD*cos∢CAD",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "CD = √3.25k",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD = 1.5k",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "α = 60°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "מעתה $α = 60°$, ו-$M$ מרכז המעגל החסום במשולש $ABC$. הביעו באמצעות $k$ את רדיוס המעגל החסום.",
+   "answer": "$r = \\frac{(\\sqrt{3} - 1)k}{2}$",
+   "explain": "עם $α = 60°$: $AC = 2k$ ו-$BC = \\sqrt{3}k$. $M$ על חוצה הזווית הישרה $B$, ולכן $BF = BG = r$. שני משיקים מנקודה שווים: $AF = AH$ ו-$CG = CH$. לכן $AB + BC - AC = BF + BG = 2r$, ו-$r = \\frac{k + \\sqrt{3}k - 2k}{2} = \\frac{(\\sqrt{3} - 1)k}{2}$.",
+   "editor": {
+    "text": "במשולש ABC, ∢ABC = 90°. הנקודות F, G ו-H על המעגל שמרכזו M. AF משיק למעגל בנקודה F, BF משיק למעגל בנקודה F, BG משיק למעגל בנקודה G, CG משיק למעגל בנקודה G, CH משיק למעגל בנקודה H, AH משיק למעגל בנקודה H. הנקודה F על הקטע AB, הנקודה G על הקטע BC, והנקודה H על הקטע AC. נתון: ∢CAB = 60°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 11.591109915,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 20.07639129,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 4.242640687,
+       "y": 4.242640687,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 4.242640687,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 0,
+       "y": 4.242640687,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 7.916875301,
+       "y": 6.363961031,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "M",
+       "F"
+      ],
+      [
+       "M",
+       "G"
+      ],
+      [
+       "M",
+       "H"
+      ],
+      [
+       "M",
+       "B"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "F"
+      }
+     ]
+    },
+    "names": {
+     "k": "AB",
+     "α": "∢CAB",
+     "r": "MF"
+    },
+    "goal": "r = √3k/2 − k/2"
+   },
+   "solution": [
+    {
+     "text": "∢MFB = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "∢MBF = ∢MBG",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢FBM + ∢MBG = ∢FBG",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢MBF = r/BF",
+     "reason": "tan_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "BF = BG",
+     "reason": "tangents_eq",
+     "refs": []
+    },
+    {
+     "text": "AF = AH",
+     "reason": "tangents_eq",
+     "refs": []
+    },
+    {
+     "text": "CG = CH",
+     "reason": "tangents_eq",
+     "refs": []
+    },
+    {
+     "text": "AF + FB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BG + GC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AH + HC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "cosα = k/AC",
+     "reason": "cos_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "tanα = BC/k",
+     "reason": "tan_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "α = 60°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "r = √3k/2 − k/2",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "$E$ מרכז המעגל החוסם את המשולש $ABC$, ו-$ME = 6$. חשבו את $k$.",
+   "answer": "$k ≈ 11.59$",
+   "explain": "מרכז המעגל החוסם משולש ישר זווית הוא אמצע היתר, ולכן $AE = \\frac{AC}{2} = k$. $AH = AF = k - r$, ולכן $HE = AE - AH = r$. $MH ⊥ AC$, ובמשולש ישר הזווית $MHE$: $ME^2 = MH^2 + HE^2 = 2r^2$, כלומר $r = 3\\sqrt{2}$. מסעיף ג $k = \\frac{2r}{\\sqrt{3} - 1} = \\frac{6\\sqrt{2}}{\\sqrt{3} - 1} ≈ 11.59$.",
+   "editor": {
+    "text": "במשולש ABC, ∢ABC = 90°. הנקודות F, G ו-H על המעגל שמרכזו M. AF משיק למעגל בנקודה F, BF משיק למעגל בנקודה F, BG משיק למעגל בנקודה G, CG משיק למעגל בנקודה G, CH משיק למעגל בנקודה H, AH משיק למעגל בנקודה H. הנקודה F על הקטע AB, הנקודה G על הקטע BC, והנקודה H על הקטע AC. הנקודות A, B ו-C על המעגל שמרכזו E, והנקודה E על הקטע AC. נתון: ME = 6, ∢CAB = 60°, MF = √3AB/2 − AB/2.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 11.591109915,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 20.07639129,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 4.242640687,
+       "y": 4.242640687,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 4.242640687,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": 0,
+       "y": 4.242640687,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 7.916875301,
+       "y": 6.363961031,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 5.795554958,
+       "y": 10.038195645,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "M",
+       "F"
+      ],
+      [
+       "M",
+       "G"
+      ],
+      [
+       "M",
+       "H"
+      ],
+      [
+       "M",
+       "B"
+      ],
+      [
+       "M",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "F"
+      },
+      {
+       "o": "E",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "k": "AB",
+     "α": "∢CAB",
+     "r": "MF"
+    },
+    "goal": "k = 11.59",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢MFB = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "∢MBF = ∢MBG",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢FBM + ∢MBG = ∢FBG",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "tan∢MBF = r/BF",
+     "reason": "tan_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AF = AH",
+     "reason": "tangents_eq",
+     "refs": []
+    },
+    {
+     "text": "AF + FB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "EA = EC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "AE + EC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AH + HE = AE",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "∢MHE = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "MH² + HE² = ME²",
+     "reason": "pythagoras",
+     "refs": [
+      11
+     ]
+    },
+    {
+     "text": "MH = MF",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "cosα = k/AC",
+     "reason": "cos_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "α = 60°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "ME = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "r = √3k/2 − k/2",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "k = 11.59",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ]
+    }
+   ]
+  }
+ ]
+}

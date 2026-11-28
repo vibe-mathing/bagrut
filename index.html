@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vibe-mathing · בגרות</title>
+  <meta name="description" content="שאלות הגאומטריה והטריגונומטריה מבחינות הבגרות במתמטיקה, מנוסחות מחדש ונפתרות בטבלת טענה ונימוק שהמחשב בודק. Bagrut geometry questions, solved as claim/reason proofs the computer checks.">
+  <meta name="theme-color" content="#F7F3EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141C1A" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var d = document.documentElement, l, th;
+      try { l = JSON.parse(localStorage.getItem('lg.lang')); th = JSON.parse(localStorage.getItem('lg.theme')); } catch (e) {}
+      l = l === 'en' ? 'en' : 'he';
+      d.lang = l; d.dir = l === 'he' ? 'rtl' : 'ltr';
+      d.dataset.theme = th || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:wght@500&family=Noto+Sans+Math&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <main id="app" tabindex="-1"></main>
+  <footer class="footer" id="footer"></footer>
+  <noscript><p style="padding:2rem;text-align:center">האתר צריך JavaScript. · This site needs JavaScript.</p></noscript>
+</body>
+</html>

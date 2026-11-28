@@ -1,0 +1,626 @@
+{
+ "level": 5,
+ "code": "035571",
+ "curriculum": "new",
+ "year": 2026,
+ "moed": 8,
+ "number": "4",
+ "page": 5,
+ "title": "משולש שווה צלעות חסום במעגל",
+ "type": "גאומטריה",
+ "intro": "משולש שווה צלעות $ABC$ חסום במעגל. $D$ נקודה על המשך הצלע $BC$, מעבר ל-$C$, והקטע $AD$ חותך את המעגל בנקודה $E$. (בשרטוט של המשחק $O$ מרכז המעגל; את הנקודה הזאת הוספנו.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 3.464101615,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -3,
+     "y": -1.732050808,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": -1.732050808,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 7,
+     "y": -1.732050808,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 3.315789474,
+     "y": 1.002766257,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "D"
+    ],
+    [
+     "B",
+     "E"
+    ],
+    [
+     "C",
+     "E"
+    ]
+   ],
+   "circs": []
+  },
+  "decor": {
+   "circles": [
+    {
+     "through": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L10",
+   "ask": "הוכיחו: $∢AEB = ∢BEC = ∢CED = 60°$.",
+   "answer": "הוכחה",
+   "explain": "$∢AEB = ∢ACB = 60°$ ו-$∢BEC = ∢BAC = 60°$ (זוויות היקפיות הנשענות על אותה קשת). לכן $∢AEC = 120°$, והזווית הצמודה לה $∢CED = 60°$. במשחק המטרה היא $∢CED = 60°$, ושני השוויונות האחרים הם שורות בדרך.",
+   "editor": {
+    "text": "משולש ABC שווה צלעות. הנקודות A, B, C ו-E על המעגל שמרכזו O. הנקודה C על הקטע BD, והנקודה E על הקטע AD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 0,
+       "y": 3.464101615,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -3,
+       "y": -1.732050808,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3,
+       "y": -1.732050808,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 7,
+       "y": -1.732050808,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3.315789474,
+       "y": 1.002766257,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "∢CED = 60°"
+   },
+   "solution": [
+    {
+     "text": "AB = BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = CA",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = 60°",
+     "reason": "equi_angles",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "∢ACB = 60°",
+     "reason": "equi_angles",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "∢AEB = ∢ACB",
+     "reason": "inscribed_same",
+     "refs": []
+    },
+    {
+     "text": "∢AEB = 60°",
+     "reason": "algebra",
+     "refs": [
+      4,
+      5
+     ]
+    },
+    {
+     "text": "∢BEC = ∢BAC",
+     "reason": "inscribed_same",
+     "refs": []
+    },
+    {
+     "text": "∢BEC = 60°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      7
+     ]
+    },
+    {
+     "text": "∢AEB + ∢BEC = ∢AEC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢AEC + ∢CED = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢CED = 60°",
+     "reason": "algebra",
+     "refs": [
+      6,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L10",
+   "ask": "הוכיחו: $△AEB ∼ △CED$.",
+   "answer": "הוכחה",
+   "explain": "מסעיף א $∢AEB = ∢CED$. המרובע $ABCE$ חסום במעגל, ולכן $∢BAE + ∢BCE = 180°$; גם $∢BCE + ∢ECD = 180°$ (זוויות צמודות), ולכן $∢BAE = ∢ECD$. המשולשים דומים לפי ז.ז.",
+   "editor": {
+    "text": "משולש ABC שווה צלעות. הנקודות A, B, C ו-E על המעגל שמרכזו O. הנקודה C על הקטע BD, והנקודה E על הקטע AD. נתון: ∢AEB = ∢BEC = ∢CED = 60°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 0,
+       "y": 3.464101615,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -3,
+       "y": -1.732050808,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3,
+       "y": -1.732050808,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 7,
+       "y": -1.732050808,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3.315789474,
+       "y": 1.002766257,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "△AEB ∼ △CED"
+   },
+   "solution": [
+    {
+     "text": "∢AEB = ∢BEC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BEC = ∢CED",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AEB = ∢CED",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "∢BAE + ∢BCE = 180°",
+     "reason": "cyclic_quad",
+     "refs": []
+    },
+    {
+     "text": "∢BCE + ∢ECD = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "∢BAE = ∢ECD",
+     "reason": "algebra",
+     "refs": [
+      4,
+      5
+     ]
+    },
+    {
+     "text": "△AEB ∼ △CED",
+     "reason": "sim_aa",
+     "refs": [
+      3,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L09",
+   "ask": "הוכיחו: $\\frac{AE}{CE} = \\frac{BC}{CD}$.",
+   "answer": "הוכחה",
+   "explain": "מהדמיון בסעיף ב $\\frac{AE}{CE} = \\frac{AB}{CD}$, ו-$AB = BC$ כי המשולש שווה צלעות.",
+   "editor": {
+    "text": "משולש ABC שווה צלעות. הנקודות A, B, C ו-E על המעגל שמרכזו O. הנקודה C על הקטע BD, והנקודה E על הקטע AD. נתון: ∢AEB = ∢BEC = ∢CED = 60°, △AEB ∼ △CED.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 0,
+       "y": 3.464101615,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -3,
+       "y": -1.732050808,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3,
+       "y": -1.732050808,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 7,
+       "y": -1.732050808,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3.315789474,
+       "y": 1.002766257,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "AE/CE = BC/CD"
+   },
+   "solution": [
+    {
+     "text": "△AEB ∼ △CED",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE/CE = AB/CD",
+     "reason": "sim_parts",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE/CE = BC/CD",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "שטח $△AEB$ גדול פי 2.25 משטח $△CED$. פי כמה גדול שטח $△ABD$ משטח $△CED$?",
+   "answer": "פי 4.75",
+   "explain": "יחס השטחים של המשולשים הדומים הוא ריבוע יחס הדמיון, ולכן $\\frac{AB}{CD} = 1.5$, כלומר $BC = 1.5CD$. ל-$△EBC$ ול-$△ECD$ גובה משותף מ-$E$, ולכן $S△EBC = 1.5·S△CED$ ו-$S△EBD = 2.5·S△CED$. לבסוף $S△ABD = S△ABE + S△EBD = 2.25·S△CED + 2.5·S△CED = 4.75·S△CED$.",
+   "editor": {
+    "text": "משולש ABC שווה צלעות. הנקודות A, B, C ו-E על המעגל שמרכזו O. הנקודה C על הקטע BD, והנקודה E על הקטע AD. נתון: S△AEB = 2.25S△CED, ∢AEB = ∢BEC = ∢CED = 60°, △AEB ∼ △CED, AE/CE = BC/CD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 0,
+       "y": 3.464101615,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -3,
+       "y": -1.732050808,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3,
+       "y": -1.732050808,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 7,
+       "y": -1.732050808,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3.315789474,
+       "y": 1.002766257,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "D"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "S△ABD = 4.75S△CED"
+   },
+   "solution": [
+    {
+     "text": "△AEB ∼ △CED",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△AEB*CD² = S△CED*AB²",
+     "reason": "sim_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "S△AEB = 2.25S△CED",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 1.5CD",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "text": "S△EBC*CD = S△ECD*BC",
+     "reason": "same_height",
+     "refs": []
+    },
+    {
+     "text": "S△EBD = S△EBC + S△ECD",
+     "reason": "area_split",
+     "refs": []
+    },
+    {
+     "text": "S△BAD = S△BAE + S△BED",
+     "reason": "area_split",
+     "refs": []
+    },
+    {
+     "text": "S△ABD = 4.75S△CED",
+     "reason": "algebra",
+     "refs": [
+      3,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,937 @@
+{
+ "level": 5,
+ "code": "035581",
+ "curriculum": "old",
+ "year": 2019,
+ "moed": 6,
+ "number": "5",
+ "page": 4,
+ "title": "מעוין ומעגל החסום במשולש",
+ "type": "גאומטריה וטריגונומטריה",
+ "intro": "$ABCD$ מעוין שאורך צלעו $a$, ו-$∢BAD = 60°$. במשולש $ABD$ חסום מעגל שמרכזו $M$. מהקודקוד $C$ מעבירים משיק למעגל, הנוגע בו בנקודה $K$, והמשכו פוגש את הצלע $AB$ בנקודה $F$ ($K$ בין $C$ ל-$F$). (בשרטוט שלנו $X$, $Y$ ו-$Z$ נקודות ההשקה של המעגל עם $AD$, $BD$ ו-$AB$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 5.196152423,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 9,
+     "y": 5.196152423,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 6,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "M",
+     "x": 3,
+     "y": 1.732050808,
+     "c": null
+    },
+    {
+     "id": "X",
+     "x": 3,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "Y",
+     "x": 4.5,
+     "y": 2.598076211,
+     "c": null
+    },
+    {
+     "id": "Z",
+     "x": 1.5,
+     "y": 2.598076211,
+     "c": null
+    },
+    {
+     "id": "K",
+     "x": 2.536474508,
+     "y": 3.400925913,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 1.854101966,
+     "y": 3.211398808,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "C",
+     "F"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "M",
+     "r": "X"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "הביעו את רדיוס המעגל באמצעות $a$.",
+   "answer": "$\\frac{\\sqrt{3}}{6}a$",
+   "explain": "במעוין $AB = AD$ ו-$∢BAD = 60°$, ולכן המשולש $ABD$ שווה צלעות. קטעי המשיקים מכל קודקוד שווים, ולכן נקודת ההשקה $X$ היא אמצע $AD$: $AX = \\frac{a}{2}$. $AM$ חוצה את $∢BAD$, ולכן $∢MAX = 30°$, ובמשולש ישר הזווית $AXM$: $r = AX\\tan 30° = \\frac{a}{2}·\\frac{\\sqrt{3}}{3} = \\frac{\\sqrt{3}}{6}a$.",
+   "editor": {
+    "text": "הנקודות X, Y ו-Z על המעגל שמרכזו M. AX משיק למעגל בנקודה X, DX משיק למעגל בנקודה X, DY משיק למעגל בנקודה Y, BY משיק למעגל בנקודה Y, BZ משיק למעגל בנקודה Z, AZ משיק למעגל בנקודה Z. הנקודה X על הקטע AD, הנקודה Y על הקטע BD, והנקודה Z על הקטע AB. נתון: ABCD מעוין, ∢BAD = 60°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3,
+       "y": 5.196152423,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 9,
+       "y": 5.196152423,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 3,
+       "y": 1.732050808,
+       "c": null
+      },
+      {
+       "id": "X",
+       "x": 3,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "Y",
+       "x": 4.5,
+       "y": 2.598076211,
+       "c": null
+      },
+      {
+       "id": "Z",
+       "x": 1.5,
+       "y": 2.598076211,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "M",
+       "X"
+      ],
+      [
+       "M",
+       "A"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "X"
+      }
+     ]
+    },
+    "names": {
+     "a": "AB",
+     "r": "MX"
+    },
+    "goal": "r = √3a/6"
+   },
+   "solution": [
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = AD",
+     "reason": "quad_props",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢ABD = ∢ADB",
+     "reason": "iso_base",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢BAD + ∢ABD + ∢ADB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢BAD = 60°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAD = ∢BDA",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "text": "BA = BD",
+     "reason": "iso_converse",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "AX = AZ",
+     "reason": "tangents_eq",
+     "refs": []
+    },
+    {
+     "text": "BZ = BY",
+     "reason": "tangents_eq",
+     "refs": []
+    },
+    {
+     "text": "DY = DX",
+     "reason": "tangents_eq",
+     "refs": []
+    },
+    {
+     "text": "AZ + ZB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BY + YD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "DX + XA = DA",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "∢MXA = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "∢MAX = ∢MAZ",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢XAM + ∢MAZ = ∢XAZ",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "tan∢MAX = MX/AX",
+     "reason": "tan_def",
+     "refs": [
+      14
+     ]
+    },
+    {
+     "text": "r = √3a/6",
+     "reason": "algebra",
+     "refs": [
+      2,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב(1)",
+   "stage": "L10",
+   "ask": "הסבירו מדוע הנקודה $M$ נמצאת על האלכסון $AC$ של המעוין.",
+   "answer": "הסבר",
+   "explain": "$M$ מרכז המעגל החסום במשולש $ABD$, ולכן הוא על חוצה הזווית $∢BAD$ (הקטע מ-$A$ למרכז חוצה את הזווית שבין המשיקים $AB$ ו-$AD$). גם האלכסון $AC$ של המעוין חוצה את $∢BAD$. לזווית יש חוצה אחד, ולכן $M$ על $AC$. במשחק מוכיחים את הטענה שמאחורי ההסבר: $∢BAM = ∢MAD$, כלומר $AM$ חוצה את $∢BAD$ (כמו $AC$).",
+   "editor": {
+    "text": "הנקודות X, Y ו-Z על המעגל שמרכזו M. AX משיק למעגל בנקודה X, DX משיק למעגל בנקודה X, DY משיק למעגל בנקודה Y, BY משיק למעגל בנקודה Y, BZ משיק למעגל בנקודה Z, AZ משיק למעגל בנקודה Z. הנקודה X על הקטע AD, הנקודה Y על הקטע BD, הנקודה Z על הקטע AB, והנקודה M על הקטע AC. נתון: ABCD מעוין, ∢BAD = 60°, 6MX = √3AB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3,
+       "y": 5.196152423,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 9,
+       "y": 5.196152423,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 3,
+       "y": 1.732050808,
+       "c": null
+      },
+      {
+       "id": "X",
+       "x": 3,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "Y",
+       "x": 4.5,
+       "y": 2.598076211,
+       "c": null
+      },
+      {
+       "id": "Z",
+       "x": 1.5,
+       "y": 2.598076211,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "X"
+      }
+     ]
+    },
+    "goal": "∢BAM = ∢MAD"
+   },
+   "solution": [
+    {
+     "text": "∢MAZ = ∢MAX",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = ∢CAD",
+     "reason": "rhombus_diag",
+     "refs": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב(2)",
+   "stage": "L11",
+   "ask": "חשבו את גודל הזווית $∢ACF$.",
+   "answer": "$∢ACF ≈ 14.48°$",
+   "explain": "$∢MAX = 30°$, ולכן במשולש $AXM$: $AM = \\frac{r}{\\sin 30°} = 2r = \\frac{\\sqrt{3}}{3}a$. לפי משפט הקוסינוסים במשולש $ACD$ ($∢ADC = 120°$): $AC = \\sqrt{3}a$, ולכן $MC = AC - AM = \\frac{2\\sqrt{3}}{3}a$. המשיק מאונך לרדיוס, ובמשולש ישר הזווית $MKC$: $\\sin∢MCK = \\frac{r}{MC} = \\frac{1}{4}$, ולכן $∢ACF ≈ 14.48°$.",
+   "editor": {
+    "text": "הנקודות X, Y ו-Z על המעגל שמרכזו M. AX משיק למעגל בנקודה X, DX משיק למעגל בנקודה X, DY משיק למעגל בנקודה Y, BY משיק למעגל בנקודה Y, BZ משיק למעגל בנקודה Z, AZ משיק למעגל בנקודה Z. CK משיק למעגל בנקודה K. הנקודה X על הקטע AD, הנקודה Y על הקטע BD, הנקודות Z ו-F על הקטע AB, הנקודה M על הקטע AC, והנקודה K על הקטע CF. נתון: ABCD מעוין, ∢BAD = 60°, 6MX = √3AB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3,
+       "y": 5.196152423,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 9,
+       "y": 5.196152423,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 3,
+       "y": 1.732050808,
+       "c": null
+      },
+      {
+       "id": "X",
+       "x": 3,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "Y",
+       "x": 4.5,
+       "y": 2.598076211,
+       "c": null
+      },
+      {
+       "id": "Z",
+       "x": 1.5,
+       "y": 2.598076211,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 2.536474508,
+       "y": 3.400925913,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 1.854101966,
+       "y": 3.211398808,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "M",
+       "X"
+      ],
+      [
+       "M",
+       "K"
+      ],
+      [
+       "C",
+       "F"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "X"
+      }
+     ]
+    },
+    "names": {
+     "a": "AB",
+     "r": "MX"
+    },
+    "goal": "∢ACF = 14.48°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "∢MKC = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "sin∢MCK = MK/MC",
+     "reason": "sin_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "MK = MX",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "∢MXA = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "sin∢MAX = MX/AM",
+     "reason": "sin_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "∢MAX = ∢MAZ",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢XAM + ∢MAZ = ∢XAZ",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢BAD = 60°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AM + MC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB ∥ DC",
+     "reason": "para_def",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "∢BAD + ∢ADC = 180°",
+     "reason": "cointerior",
+     "refs": [
+      11
+     ]
+    },
+    {
+     "text": "AC² = AD² + DC² − 2AD*DC*cos∢ADC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB = AD",
+     "reason": "quad_props",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "DC = DA",
+     "reason": "quad_props",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "6MX = √3AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ACF = 14.48°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "הביעו באמצעות $a$ את שטח המשולש $ACF$.",
+   "answer": "$S_{△ACF} = \\frac{\\sqrt{15} - \\sqrt{3}}{8}a^2 ≈ 0.2676a^2$",
+   "explain": "במשולש $ACF$: $AC = \\sqrt{3}a$, $∢CAF = 30°$ ו-$\\sin∢ACF = \\frac{1}{4}$ (סעיף ב). לפי משפט הסינוסים $AF = \\frac{AC\\sin∢ACF}{\\sin∢AFC}$, כאשר $∢AFC = 150° - ∢ACF$, ומכאן $AF = \\frac{\\sqrt{5} - 1}{2}a$. השטח: $\\frac{1}{2}·AC·AF·\\sin 30° = \\frac{\\sqrt{15} - \\sqrt{3}}{8}a^2 ≈ 0.2676a^2$.",
+   "editor": {
+    "text": "הנקודות X, Y ו-Z על המעגל שמרכזו M. AX משיק למעגל בנקודה X, DX משיק למעגל בנקודה X, DY משיק למעגל בנקודה Y, BY משיק למעגל בנקודה Y, BZ משיק למעגל בנקודה Z, AZ משיק למעגל בנקודה Z. CK משיק למעגל בנקודה K. הנקודה X על הקטע AD, הנקודה Y על הקטע BD, הנקודות Z ו-F על הקטע AB, הנקודה M על הקטע AC, והנקודה K על הקטע CF. נתון: ABCD מעוין, ∢BAD = 60°, 6MX = √3AB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3,
+       "y": 5.196152423,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 9,
+       "y": 5.196152423,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 3,
+       "y": 1.732050808,
+       "c": null
+      },
+      {
+       "id": "X",
+       "x": 3,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "Y",
+       "x": 4.5,
+       "y": 2.598076211,
+       "c": null
+      },
+      {
+       "id": "Z",
+       "x": 1.5,
+       "y": 2.598076211,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 2.536474508,
+       "y": 3.400925913,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 1.854101966,
+       "y": 3.211398808,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "M",
+       "X"
+      ],
+      [
+       "M",
+       "K"
+      ],
+      [
+       "C",
+       "F"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "X"
+      }
+     ]
+    },
+    "names": {
+     "a": "AB",
+     "r": "MX"
+    },
+    "goal": "S△ACF = √15a²/8 − √3a²/8"
+   },
+   "solution": [
+    {
+     "text": "∢MKC = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "sin∢MCK = MK/MC",
+     "reason": "sin_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "MK = MX",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "∢MXA = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "sin∢MAX = MX/AM",
+     "reason": "sin_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "∢MAX = ∢MAZ",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢XAM + ∢MAZ = ∢XAZ",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢BAD = 60°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AM + MC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "ABCD מעוין",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB ∥ DC",
+     "reason": "para_def",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "∢BAD + ∢ADC = 180°",
+     "reason": "cointerior",
+     "refs": [
+      11
+     ]
+    },
+    {
+     "text": "AC² = AD² + DC² − 2AD*DC*cos∢ADC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AB = AD",
+     "reason": "quad_props",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "DC = DA",
+     "reason": "quad_props",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "6MX = √3AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ACF = AC*AF*sin∢CAF/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "AF/sin∢ACF = AC/sin∢AFC",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢CAF + ∢AFC + ∢FCA = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "S△ACF = √15a²/8 − √3a²/8",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ]
+    }
+   ]
+  }
+ ]
+}

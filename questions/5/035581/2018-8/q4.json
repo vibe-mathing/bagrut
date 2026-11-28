@@ -1,0 +1,915 @@
+{
+ "level": 5,
+ "code": "035581",
+ "curriculum": "old",
+ "year": 2018,
+ "moed": 8,
+ "number": "4",
+ "page": 4,
+ "title": "תיכונים מאונכים במשולש שווה שוקיים",
+ "type": "גאומטריה",
+ "hasKey": true,
+ "intro": "$ABC$ משולש שווה שוקיים ($AB = BC$). $AK$ ו-$CL$ תיכונים במשולש ($K$ על $BC$ ו-$L$ על $AB$), והם נחתכים בנקודה $D$. נתון: $AK ⊥ CL$. (בשרטוט שלנו $N$ אמצע $AC$, והתיכון השלישי $BN$ עובר גם הוא דרך $D$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": -2,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 6,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 2,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "K",
+     "x": 1,
+     "y": 3,
+     "c": null
+    },
+    {
+     "id": "L",
+     "x": -1,
+     "y": 3,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 2,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "A",
+     "K"
+    ],
+    [
+     "C",
+     "L"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L09",
+   "ask": "הוכיחו: $BD = AC$.",
+   "answer": "הוכחה",
+   "explain": "$N$ אמצע $AC$ ו-$K$ אמצע $BC$, ולכן $NK$ קטע אמצעים: $NK ∥ AB$ ו-$NK = \\frac{AB}{2}$. מהזוויות המתחלפות $△DNK ∼ △DBA$ ביחס $1 : 2$, ולכן $BD = 2DN$. $∢ADC = 90°$, ולכן במשולש ישר הזווית $ADC$ התיכון ליתר הוא חצי היתר: $DN = \\frac{AC}{2}$. מכאן $BD = 2DN = AC$.",
+   "editor": {
+    "text": "במשולש ABC, AB = BC. AK תיכון לצלע BC, CL תיכון לצלע AB, BN תיכון לצלע AC. הנקודה D על הקטע AK, הנקודה D על הקטע CL, והנקודה D על הקטע BN. נתון: AK ⊥ CL. הוכיחו: BD = AC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -2,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 1,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "L",
+       "x": -1,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 2,
+       "c": null
+      },
+      {
+       "id": "N",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "K"
+      ],
+      [
+       "C",
+       "L"
+      ],
+      [
+       "B",
+       "N"
+      ],
+      [
+       "N",
+       "K"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "AN = NC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BK = KC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "NK ∥ AB",
+     "reason": "midseg_tri",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "2NK = AB",
+     "reason": "midseg_tri",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "∢DNK = ∢DBA",
+     "reason": "alt_angles",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "∢DKN = ∢DAB",
+     "reason": "alt_angles",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "△DNK ∼ △DBA",
+     "reason": "sim_aa",
+     "refs": [
+      5,
+      6
+     ]
+    },
+    {
+     "text": "DN/DB = NK/BA",
+     "reason": "sim_parts",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "AK ⊥ CL",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "DN = AN",
+     "reason": "median_hyp",
+     "refs": [
+      10,
+      1
+     ]
+    },
+    {
+     "text": "AN + NC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BD = AC",
+     "reason": "algebra",
+     "refs": [
+      1,
+      4,
+      8,
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "חשבו את היחס $\\frac{S_{BLDK}}{S_{△ABC}}$.",
+   "answer": "$\\frac{1}{3}$",
+   "explain": "$LK$ קטע אמצעים, ולכן $LK ∥ AC$ ו-$LK = \\frac{AC}{2}$, ו-$△DLK ∼ △DCA$ ביחס $1 : 2$: $DK = \\frac{AK}{3}$ ו-$DL = \\frac{CL}{3}$. התיכון $AK$ מחלק את המשולש לשני חלקים שווי שטח, ולכן $S△ABK = \\frac{1}{2}S△ABC$, ולמשולשים $BDK$ ו-$BAK$ גובה משותף מ-$B$, ולכן $S△BDK = \\frac{1}{3}S△ABK = \\frac{1}{6}S△ABC$. באותו אופן $S△BDL = \\frac{1}{6}S△ABC$, ולכן $S_{BLDK} = \\frac{1}{3}S△ABC$.",
+   "editor": {
+    "text": "במשולש ABC, AB = BC. AK תיכון לצלע BC, CL תיכון לצלע AB. הנקודה D על הקטע AK, והנקודה D על הקטע CL. נתון: AK ⊥ CL.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -2,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 1,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "L",
+       "x": -1,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 2,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "K"
+      ],
+      [
+       "C",
+       "L"
+      ],
+      [
+       "L",
+       "K"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "S□BLDK/S△ABC = 1/3"
+   },
+   "solution": [
+    {
+     "text": "AL = LB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BK = KC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "LK ∥ AC",
+     "reason": "midseg_tri",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "2LK = AC",
+     "reason": "midseg_tri",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "∢DLK = ∢DCA",
+     "reason": "alt_angles",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "∢DKL = ∢DAC",
+     "reason": "alt_angles",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "△DLK ∼ △DCA",
+     "reason": "sim_aa",
+     "refs": [
+      5,
+      6
+     ]
+    },
+    {
+     "text": "DK/DA = LK/CA",
+     "reason": "sim_parts",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "DL/DC = LK/CA",
+     "reason": "sim_parts",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "AD + DK = AK",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "CD + DL = CL",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "S△BDK*AK = S△BAK*DK",
+     "reason": "same_height",
+     "refs": []
+    },
+    {
+     "text": "S△BDL*CL = S△BCL*DL",
+     "reason": "same_height",
+     "refs": []
+    },
+    {
+     "text": "S△ABK = S△AKC",
+     "reason": "same_height",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "S△CBL = S△CLA",
+     "reason": "same_height",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "S△ABC = S△ABK + S△AKC",
+     "reason": "area_split",
+     "refs": []
+    },
+    {
+     "text": "S△CAB = S△CAL + S△CLB",
+     "reason": "area_split",
+     "refs": []
+    },
+    {
+     "text": "S△BLD + S△BDK = S△ABC/3",
+     "reason": "algebra",
+     "refs": [
+      4,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ]
+    },
+    {
+     "text": "S□BLDK = S△BLD + S△BDK",
+     "reason": "quad_area",
+     "refs": []
+    },
+    {
+     "text": "S□BLDK/S△ABC = 1/3",
+     "reason": "algebra",
+     "refs": [
+      18,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(1)",
+   "stage": "L10",
+   "ask": "$M$ מרכז המעגל החוסם את המרובע $ALKC$. הוכיחו: $∢AML = 90°$.",
+   "answer": "הוכחה",
+   "explain": "$AL = CK$ (חצאי השוקיים השוות) ו-$∢LAC = ∢KCA$ (זוויות הבסיס), ולכן $△LAC ≅ △KCA$ (צ.ז.צ) ו-$∢LCA = ∢KAC$. במשולש $ADC$ הזווית $D$ ישרה, ולכן $∢ACL = 45°$. $∢ACL$ היא זווית היקפית הנשענת על הקשת $AL$, ו-$∢AML$ היא הזווית המרכזית הנשענת על אותה קשת, ולכן $∢AML = 2·45° = 90°$.",
+   "editor": {
+    "text": "במשולש ABC, AB = BC. AK תיכון לצלע BC, CL תיכון לצלע AB. הנקודה D על הקטע AK, והנקודה D על הקטע CL. הנקודות A, L, K ו-C על המעגל שמרכזו M. נתון: AK ⊥ CL. הוכיחו: ∢AML = 90°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -2,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 1,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "L",
+       "x": -1,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 2,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 0,
+       "y": 1,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "K"
+      ],
+      [
+       "C",
+       "L"
+      ],
+      [
+       "L",
+       "K"
+      ],
+      [
+       "M",
+       "A"
+      ],
+      [
+       "M",
+       "L"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "A"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "AB = BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAC = ∢BCA",
+     "reason": "iso_base",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AL = LB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BK = KC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AL + LB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BK + KC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AL = CK",
+     "reason": "algebra",
+     "refs": [
+      1,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "text": "AC = AC",
+     "reason": "common_side",
+     "refs": []
+    },
+    {
+     "text": "△LAC ≅ △KCA",
+     "reason": "SAS",
+     "refs": [
+      7,
+      2,
+      8
+     ]
+    },
+    {
+     "text": "∢LCA = ∢KAC",
+     "reason": "cpct_angle",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "AK ⊥ CL",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      11
+     ]
+    },
+    {
+     "text": "∢DAC + ∢DCA + ∢ADC = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢ACL = 45°",
+     "reason": "algebra",
+     "refs": [
+      10,
+      12,
+      13
+     ]
+    },
+    {
+     "text": "2∢ACL = ∢AML",
+     "reason": "inscribed_central",
+     "refs": []
+    },
+    {
+     "text": "∢AML = 90°",
+     "reason": "algebra",
+     "refs": [
+      14,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(2)",
+   "stage": "L08",
+   "ask": "מצאו את היחס $\\frac{AM}{AD}$ (אפשר להשאיר שורש).",
+   "answer": "$\\frac{\\sqrt{5}}{2\\sqrt{2}} ≈ 0.79$",
+   "explain": "נסמן $AN = a$, כלומר $AC = 2a$. במשולש ישר הזווית $ADC$: $DN = a$, ומסעיף א $BD = 2a$, ולכן $BN = 3a$. $BN ⊥ AC$ (תיכון לבסיס), ולפי פיתגורס $AD^2 = a^2 + a^2 = 2a^2$ ו-$AB^2 = a^2 + 9a^2 = 10a^2$, כלומר $AL^2 = \\frac{10a^2}{4}$. המשולש $AML$ ישר זווית ושווה שוקיים ($MA = ML$), ולכן $AM^2 = \\frac{AL^2}{2} = \\frac{5a^2}{4}$. מכאן $\\frac{AM}{AD} = \\sqrt{\\frac{5}{8}} = \\frac{\\sqrt{5}}{2\\sqrt{2}} ≈ 0.79$.",
+   "editor": {
+    "text": "במשולש ABC, AB = BC. AK תיכון לצלע BC, CL תיכון לצלע AB, BN תיכון לצלע AC. הנקודה D על הקטע AK, הנקודה D על הקטע CL, והנקודה D על הקטע BN. הנקודות A, L, K ו-C על המעגל שמרכזו M. נתון: AK ⊥ CL, BD = AC, ∢AML = 90°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -2,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 1,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "L",
+       "x": -1,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 2,
+       "c": null
+      },
+      {
+       "id": "N",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 0,
+       "y": 1,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "K"
+      ],
+      [
+       "C",
+       "L"
+      ],
+      [
+       "L",
+       "K"
+      ],
+      [
+       "B",
+       "N"
+      ],
+      [
+       "M",
+       "A"
+      ],
+      [
+       "M",
+       "L"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "M",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "AM/AD = √5/2/√2"
+   },
+   "solution": [
+    {
+     "text": "∢AML = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AM² + ML² = AL²",
+     "reason": "pythagoras",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "MA = ML",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "AL = LB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AL + LB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AB = BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AN = NC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BN ⊥ AC",
+     "reason": "iso_median",
+     "refs": [
+      6,
+      7
+     ]
+    },
+    {
+     "text": "∢ANB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "AN² + BN² = AB²",
+     "reason": "pythagoras",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "∢AND = 90°",
+     "reason": "perp_def",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "AN² + DN² = AD²",
+     "reason": "pythagoras",
+     "refs": [
+      11
+     ]
+    },
+    {
+     "text": "AK ⊥ CL",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 90°",
+     "reason": "perp_def",
+     "refs": [
+      13
+     ]
+    },
+    {
+     "text": "DN = AN",
+     "reason": "median_hyp",
+     "refs": [
+      14,
+      7
+     ]
+    },
+    {
+     "text": "BD + DN = BN",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BD = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AN + NC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AM/AD = √5/2/√2",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      10,
+      12,
+      15,
+      16,
+      17,
+      18
+     ]
+    }
+   ]
+  }
+ ]
+}

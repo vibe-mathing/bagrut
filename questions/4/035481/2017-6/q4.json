@@ -1,0 +1,588 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2017,
+ "moed": 6,
+ "number": "4",
+ "page": 4,
+ "title": "טרפז ישר זווית ואנך לאלכסון",
+ "type": "גאומטריה",
+ "hasKey": false,
+ "intro": "$ABCD$ טרפז ישר זווית ($AB ∥ DC$, $∢BCD = 90°$). הנקודה $E$ על המשך הצלע $BC$ (מעבר ל-$C$), כך ש-$AE ⊥ BD$. הקטע $AE$ חותך את האלכסון $BD$ בנקודה $F$ ואת הצלע $DC$ בנקודה $G$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": -4,
+     "y": 4,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 4,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": -5,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 0,
+     "y": -1,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": -2.43902439,
+     "y": 2.048780488,
+     "c": null
+    },
+    {
+     "id": "G",
+     "x": -0.8,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "E"
+    ],
+    [
+     "C",
+     "E"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L04",
+   "ask": "הוכיחו: $∢AEB = ∢BDC$.",
+   "answer": "הוכחה",
+   "explain": "במשולש $BFE$ הזווית $∢BFE$ ישרה, ולכן $∢AEB = 90° - ∢DBC$. במשולש $BCD$ הזווית $∢BCD$ ישרה, ולכן גם $∢BDC = 90° - ∢DBC$.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-CD. הנקודה C על הקטע BE. AE ו-BD נחתכים בנקודה F. הנקודה G על הקטע DC, והנקודה G על הקטע AE. נתון: ∢BCD = 90°, AE ⊥ BD. הוכיחו: ∢AEB = ∢BDC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -3,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -6,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": -0.5,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -2.076923077,
+       "y": 2.615384615,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": -0.333333333,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "AE ⊥ BD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BFE = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢FBE + ∢BFE + ∢BEF = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DBC + ∢BCD + ∢BDC = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢AEB = ∢BDC",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L02",
+   "ask": "נתון גם $DC = BE$. הוכיחו: $△DCB ≅ △EBA$.",
+   "answer": "הוכחה",
+   "explain": "$AB ∥ DC$ ו-$∢BCD = 90°$, ולכן גם $∢ABE = 90°$ (זוויות חד-צדדיות). במשולשים $DCB$ ו-$EBA$: $DC = EB$, $∢DCB = ∢EBA = 90°$ ו-$∢CDB = ∢BEA$ (סעיף א), והם חופפים לפי ז.צ.ז.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-CD. הנקודה C על הקטע BE. AE ו-BD נחתכים בנקודה F. הנקודה G על הקטע DC, והנקודה G על הקטע AE. נתון: ∢BCD = 90°, AE ⊥ BD, ∢AEB = ∢BDC, DC = BE. הוכיחו: △DCB ≅ △EBA.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -4,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -5.5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": -1.5,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -2.616216216,
+       "y": 2.097297297,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": -1.090909091,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "∢AEB = ∢BDC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DC = BE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BCD = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB ∥ CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC + ∢BCD = 180°",
+     "reason": "cointerior",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "∢ABE = ∢BCD",
+     "reason": "algebra",
+     "refs": [
+      3,
+      5
+     ]
+    },
+    {
+     "text": "△DCB ≅ △EBA",
+     "reason": "ASA",
+     "refs": [
+      1,
+      2,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(1)",
+   "stage": "L09",
+   "ask": "נתון גם $CB = 4CE$. הוכיחו: $△GCE ∼ △ABE$.",
+   "answer": "הוכחה",
+   "explain": "$GC ∥ AB$, ולכן $∢EGC = ∢EAB$ (זוויות מתאימות). הזווית $∢E$ משותפת לשני המשולשים, והם דומים לפי ז.ז.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-CD. הנקודה C על הקטע BE. AE ו-BD נחתכים בנקודה F. הנקודה G על הקטע DC, והנקודה G על הקטע AE. נתון: ∢BCD = 90°, AE ⊥ BD, ∢AEB = ∢BDC, DC = BE, CB = 4CE. הוכיחו: △GCE ∼ △ABE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -4,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": -1,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -2.43902439,
+       "y": 2.048780488,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": -0.8,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "AB ∥ CD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢EGC = ∢EAB",
+     "reason": "corr_angles",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢GEC = ∢AEB",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "△GCE ∼ △ABE",
+     "reason": "sim_aa",
+     "refs": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(2)",
+   "stage": "L09",
+   "ask": "מצאו את היחס $\\frac{GC}{AB}$.",
+   "answer": "$\\frac{GC}{AB} = \\frac{1}{5}$",
+   "explain": "מהדמיון $\\frac{GC}{AB} = \\frac{CE}{BE}$. $BE = BC + CE = 4CE + CE = 5CE$, ולכן $\\frac{GC}{AB} = \\frac{1}{5}$.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-CD. הנקודה C על הקטע BE. AE ו-BD נחתכים בנקודה F. הנקודה G על הקטע DC, והנקודה G על הקטע AE. נתון: ∢BCD = 90°, AE ⊥ BD, ∢AEB = ∢BDC, DC = BE, CB = 4CE, △GCE ∼ △ABE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -4,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -5,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": -1,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": -2.43902439,
+       "y": 2.048780488,
+       "c": null
+      },
+      {
+       "id": "G",
+       "x": -0.8,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "GC/AB = 1/5"
+   },
+   "solution": [
+    {
+     "text": "△GCE ∼ △ABE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "GC/AB = CE/BE",
+     "reason": "sim_parts",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "CB = 4CE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC + CE = BE",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "GC/AB = 1/5",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  }
+ ]
+}

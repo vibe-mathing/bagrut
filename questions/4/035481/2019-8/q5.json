@@ -1,0 +1,669 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2019,
+ "moed": 8,
+ "number": "5",
+ "page": 4,
+ "title": "טרפז ושוק השווה לבסיס",
+ "type": "טריגונומטריה",
+ "intro": "בטרפז $ABCD$ ($AB ∥ DC$) נתון: $BC = 4$, $DC = 7$, $BD = 6$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 1.276397516,
+     "y": 3.421868448,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 4.928571429,
+     "y": 3.421868448,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 7,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 4.67580804,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 2.33790402,
+     "y": 1.076924002,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "F"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "חשבו את גודל הזווית $∢BDC$.",
+   "answer": "$∢BDC ≈ 34.77°$",
+   "explain": "לפי משפט הקוסינוסים במשולש $BDC$: $4^2 = 6^2 + 7^2 - 2·6·7\\cos∢BDC$, ולכן $\\cos∢BDC = \\frac{69}{84}$ ו-$∢BDC ≈ 34.77°$.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-CD. נתון: BC = 4, DC = 7, BD = 6.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 1.276397516,
+       "y": 3.421868448,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 4.928571429,
+       "y": 3.421868448,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 7,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "∢BDC = 34.77°",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "BC² = BD² + DC² − 2BD*DC*cos∢BDC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "BC = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DC = 7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BDC = 34.77°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "נתון גם $AB = AD$. מצאו את אורך הצלע $AD$.",
+   "answer": "$AD ≈ 3.65$",
+   "explain": "$AB ∥ DC$, ולכן $∢ABD = ∢BDC$ (זוויות מתחלפות). המשולש $ABD$ שווה שוקיים, ולכן $∢ADB = ∢ABD ≈ 34.77°$ ו-$∢BAD ≈ 110.46°$. לפי משפט הסינוסים: $AD = \\frac{6\\sin∢ABD}{\\sin∢BAD} ≈ 3.65$.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-CD. נתון: BC = 4, DC = 7, BD = 6, AB = AD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 1.276397516,
+       "y": 3.421868448,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 4.928571429,
+       "y": 3.421868448,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 7,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "AD = 3.65",
+    "rounding": {
+     "min": 2
+    }
+   },
+   "solution": [
+    {
+     "text": "AB ∥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = ∢BDC",
+     "reason": "alt_angles",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = ∢ADB",
+     "reason": "iso_base",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "BC² = BD² + DC² − 2BD*DC*cos∢BDC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "BC = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DC = 7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAD + ∢ABD + ∢ADB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "AD/sin∢ABD = BD/sin∢BAD",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "AD = 3.65",
+     "reason": "algebra",
+     "refs": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(1)",
+   "stage": "L11",
+   "ask": "הנקודה $F$ על הצלע $DC$, ושטח המשולש $ADF$ הוא 8. מצאו את אורך הצלע $DF$.",
+   "answer": "$DF ≈ 4.676$",
+   "explain": "$∢ADF = ∢ADB + ∢BDC ≈ 69.54°$. מנוסחת השטח $8 = \\frac{AD·DF\\sin∢ADF}{2}$, ולכן $DF = \\frac{16}{AD\\sin∢ADF} ≈ 4.676$.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-CD. הנקודה F על הקטע DC. נתון: S△ADF = 8, BC = 4, DC = 7, BD = 6, AB = AD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 1.276397516,
+       "y": 3.421868448,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 4.928571429,
+       "y": 3.421868448,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 7,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 4.67580804,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "F"
+      ]
+     ],
+     "circs": []
+    },
+    "goal": "DF = 4.676",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "AB ∥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = ∢BDC",
+     "reason": "alt_angles",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = ∢ADB",
+     "reason": "iso_base",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "BC² = BD² + DC² − 2BD*DC*cos∢BDC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "BC = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DC = 7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAD + ∢ABD + ∢ADB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "AD/sin∢ABD = BD/sin∢BAD",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢ADB + ∢BDF = ∢ADF",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "S△ADF = DA*DF*sin∢ADF/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△ADF = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DF = 4.676",
+     "reason": "algebra",
+     "refs": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(2)",
+   "stage": "L11",
+   "ask": "מצאו את רדיוס המעגל החוסם את המשולש $ADF$. (בשרטוט שלנו $O$ מרכז המעגל הזה.)",
+   "answer": "$R ≈ 2.574$",
+   "explain": "לפי משפט הקוסינוסים במשולש $ADF$: $AF^2 = AD^2 + DF^2 - 2·AD·DF\\cos∢ADF$, כלומר $AF ≈ 4.824$. לפי משפט הסינוסים $2R = \\frac{AF}{\\sin∢ADF}$, ולכן $R ≈ 2.574$.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-CD. הנקודה F על הקטע DC. הנקודות A, D ו-F על המעגל שמרכזו O. נתון: S△ADF = 8, BC = 4, DC = 7, BD = 6, AB = AD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 1.276397516,
+       "y": 3.421868448,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 4.928571429,
+       "y": 3.421868448,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 7,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 4.67580804,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 2.33790402,
+       "y": 1.076924002,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "F"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "OA = 2.574",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "AB ∥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = ∢BDC",
+     "reason": "alt_angles",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = AD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = ∢ADB",
+     "reason": "iso_base",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "BC² = BD² + DC² − 2BD*DC*cos∢BDC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "BC = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DC = 7",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BD = 6",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAD + ∢ABD + ∢ADB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "AD/sin∢ABD = BD/sin∢BAD",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢ADB + ∢BDF = ∢ADF",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "S△ADF = DA*DF*sin∢ADF/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△ADF = 8",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AF² = AD² + DF² − 2AD*DF*cos∢ADF",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "AF/sin∢ADF = 2OA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "OA = 2.574",
+     "reason": "algebra",
+     "refs": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ]
+    }
+   ]
+  }
+ ]
+}

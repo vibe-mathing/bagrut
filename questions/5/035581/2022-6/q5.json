@@ -1,0 +1,603 @@
+{
+ "level": 5,
+ "code": "035581",
+ "curriculum": "old",
+ "year": 2022,
+ "moed": 6,
+ "number": "5",
+ "page": 4,
+ "title": "מרובע חסום במעגל ואלכסון חוצה זווית",
+ "type": "טריגונומטריה",
+ "intro": "המרובע $ABCD$ חסום במעגל שמרכזו $O$ ורדיוסו $R$, ו-$∢DAB = α$ היא זווית חדה.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "A",
+     "x": -2.5,
+     "y": 4.330127019,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": -2.5,
+     "y": -4.330127019,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 2.5,
+     "y": -4.330127019,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 4.330127019,
+     "y": 2.5,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "B",
+     "D"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L11",
+   "ask": "הביעו באמצעות $α$ ו-$R$ את אורך האלכסון $BD$.",
+   "answer": "$BD = 2R\\sin α$",
+   "explain": "לפי משפט הסינוסים במשולש $ABD$, החסום במעגל שרדיוסו $R$: $\\frac{BD}{\\sin α} = 2R$, ולכן $BD = 2R\\sin α$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -1.710100717,
+       "y": 4.698463104,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2.5,
+       "y": -4.330127019,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4.829629131,
+       "y": 1.294095226,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "R": "OA",
+     "α": "∢DAB"
+    },
+    "goal": "BD = 2R*sinα"
+   },
+   "solution": [
+    {
+     "text": "BD/sinα = 2R",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "BD = 2R*sinα",
+     "reason": "algebra",
+     "refs": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "נתון: $CD = R\\sqrt{2}$ ו-$BC = R$. מצאו את $α$.",
+   "answer": "$α = 75°$",
+   "explain": "לפי משפט הסינוסים במשולש $BCD$: $\\sin∢CBD = \\frac{CD}{2R} = \\frac{\\sqrt{2}}{2}$ ו-$\\sin∢BDC = \\frac{BC}{2R} = \\frac{1}{2}$. הזווית $∢BCD = 180° − α$ קהה (כי $α$ חדה), ולכן שתי האחרות חדות: $∢CBD = 45°$ ו-$∢BDC = 30°$. מכאן $∢BCD = 105°$, ובמרובע החסום $α = 180° − 105° = 75°$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. נתון: CD = √2OA, BC = OA.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -2.5,
+       "y": 4.330127019,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -2.5,
+       "y": -4.330127019,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2.5,
+       "y": -4.330127019,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4.330127019,
+       "y": 2.5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "R": "OA",
+     "α": "∢DAB"
+    },
+    "goal": "α = 75°"
+   },
+   "solution": [
+    {
+     "text": "CD = √2OA",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = OA",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD/sin∢CBD = 2R",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "BC/sin∢BDC = 2R",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "∢CBD + ∢BDC + ∢BCD = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢DAB + ∢BCD = 180°",
+     "reason": "cyclic_quad",
+     "refs": []
+    },
+    {
+     "text": "α = 75°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "נתון גם ש-$BD$ חוצה את $∢ABC$. מצאו את $∢ABD$.",
+   "answer": "$∢ABD = 45°$",
+   "explain": "מסעיף ב $∢CBD = 45°$ (משפט הסינוסים במשולש $BCD$). $BD$ חוצה את $∢ABC$, ולכן $∢ABD = ∢DBC = 45°$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. נתון: CD = √2OA, BC = OA, ∢DAB = 75°, BD חוצה את זווית ABC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -2.5,
+       "y": 4.330127019,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -2.5,
+       "y": -4.330127019,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2.5,
+       "y": -4.330127019,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4.330127019,
+       "y": 2.5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "R": "OA",
+     "α": "∢DAB"
+    },
+    "goal": "∢ABD = 45°"
+   },
+   "solution": [
+    {
+     "text": "CD = √2OA",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CD/sin∢CBD = 2R",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = ∢DBC",
+     "reason": "bisector_def",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = 45°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "$h_1$ הוא הגובה מהקודקוד $A$ במשולש $ABD$, ו-$h_2$ הגובה מהקודקוד $O$ במשולש $BOD$. מצאו את $\\frac{h_1}{h_2}$. (בשרטוט שלנו $H$ ו-$K$ עקבי הגבהים על $BD$, כלומר $h_1 = AH$ ו-$h_2 = OK$.)",
+   "answer": "$\\frac{h_1}{h_2} = 3 + \\sqrt{3} \\approx 4.73$",
+   "explain": "במשולש $ABD$: $∢ADB = 180° − 75° − 45° = 60°$, ולפי משפט הסינוסים $AB = 2R\\sin 60° = \\sqrt{3}R$. לכן $h_1 = AB\\sin 45° = \\frac{\\sqrt{6}}{2}R$. הזווית המרכזית $∢BOD = 2α = 150°$, והמשולש $BOD$ שווה שוקיים, ולכן $∢OBD = 15°$ ו-$h_2 = R\\sin 15°$. מכאן $\\frac{h_1}{h_2} = \\frac{\\sqrt{6}}{2\\sin 15°} = 3 + \\sqrt{3}$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O. הנקודות H ו-K על הקטע BD. נתון: CD = √2OA, BC = OA, ∢DAB = 75°, BD חוצה את זווית ABC, ∢ABD = 45°, AH ⊥ BD, OK ⊥ BD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -2.5,
+       "y": 4.330127019,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": -2.5,
+       "y": -4.330127019,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 2.5,
+       "y": -4.330127019,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 4.330127019,
+       "y": 2.5,
+       "c": null
+      },
+      {
+       "id": "H",
+       "x": 1.830127019,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 0.915063509,
+       "y": -0.915063509,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "H"
+      ],
+      [
+       "O",
+       "K"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "O",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "R": "OA",
+     "α": "∢DAB",
+     "h₁": "AH",
+     "h₂": "OK"
+    },
+    "goal": "h₁/h₂ = 3 + √3"
+   },
+   "solution": [
+    {
+     "text": "∢DAB = 75°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABD = 45°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DAB + ∢ABD + ∢ADB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "AH ⊥ BD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AHB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "sin∢ABH = AH/AB",
+     "reason": "sin_def",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "AB/sin∢ADB = 2R",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "2∢DAB = ∢DOB",
+     "reason": "inscribed_central",
+     "refs": []
+    },
+    {
+     "text": "OB = OD",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "∢OBD = ∢ODB",
+     "reason": "iso_base",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "∢OBD + ∢ODB + ∢BOD = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "OK ⊥ BD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢OKB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      12
+     ]
+    },
+    {
+     "text": "sin∢OBK = OK/OB",
+     "reason": "sin_def",
+     "refs": [
+      13
+     ]
+    },
+    {
+     "text": "OA = OB",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "h₁/h₂ = 3 + √3",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      10,
+      11,
+      14,
+      15
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,638 @@
+{
+ "level": 5,
+ "code": "035581",
+ "curriculum": "old",
+ "year": 2017,
+ "moed": 6,
+ "number": "4",
+ "page": 4,
+ "title": "טרפז ישר זווית ומעגל שקוטרו שוק",
+ "type": "גאומטריה",
+ "hasKey": false,
+ "intro": "נתון מעגל שמרכזו $O$. $ABCD$ טרפז ישר זווית ($AB ∥ DC$, $∢ADC = 90°$). השוק $AD$ משיקה למעגל בנקודה $E$, הקודקודים $B$ ו-$C$ על המעגל ו-$BC$ קוטר שלו. הבסיס $DC$ חותך את המעגל פעם נוספת בנקודה $F$, שבין $D$ ל-$C$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 8,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 8,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 8,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 0,
+     "y": 4,
+     "c": null
+    },
+    {
+     "id": "F",
+     "x": 2,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 5,
+     "y": 4,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "A"
+    ],
+    [
+     "O",
+     "E"
+    ],
+    [
+     "E",
+     "F"
+    ],
+    [
+     "E",
+     "C"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "B"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L10",
+   "ask": "הוכיחו: $∢BCD = 2∢DEF$.",
+   "answer": "הוכחה",
+   "explain": "הזווית בין המשיק $ED$ למיתר $EF$ היא חצי מהזווית המרכזית הנשענת על הקשת $EF$: $2∢DEF = ∢EOF$. הרדיוס $OE$ מאונך למשיק $AD$, וגם $DC ⊥ AD$, ולכן $OE ∥ DC$ ו-$∢EOF = ∢OFC$ (זוויות מתחלפות). המשולש $OFC$ שווה שוקיים ($OF = OC$), ולכן $∢OFC = ∢OCF = ∢BCD$. מכאן $∢BCD = 2∢DEF$.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-DC. הנקודות B, C, E ו-F על המעגל שמרכזו O, והנקודה O על הקטע BC. AD משיק למעגל בנקודה E. הנקודה E על הקטע AD, והנקודה F על הקטע DC. נתון: ∢ADC = 90°. הוכיחו: ∢BCD = 2∢DEF.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 2,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 2,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 5,
+       "y": 4,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "O",
+       "E"
+      ],
+      [
+       "O",
+       "F"
+      ],
+      [
+       "E",
+       "F"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "B"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "2∢DEF = ∢EOF",
+     "reason": "tangent_chord",
+     "refs": []
+    },
+    {
+     "text": "∢OED = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢OED + ∢EDC = 180°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "OE ∥ DC",
+     "reason": "par_converse",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "∢EOF = ∢OFC",
+     "reason": "alt_angles",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "OF = OC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "∢OFC = ∢OCF",
+     "reason": "iso_base",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "∢BCD = 2∢DEF",
+     "reason": "algebra",
+     "refs": [
+      1,
+      6,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L10",
+   "ask": "הוכיחו: $△ABE ≅ △DFE$.",
+   "answer": "הוכחה",
+   "explain": "לפי משפט הזווית בין משיק למיתר, $∢AEB = ∢ECB$ ו-$∢DEF = ∢ECF$. כמו בסעיף א, $OE ∥ DC$, ולכן $∢OEC = ∢ECF$, ובמשולש שווה השוקיים $OEC$ גם $∢OEC = ∢OCE$. לכן $CE$ חוצה את $∢BCD$ ו-$∢AEB = ∢DEF$. לפי אותו משפט $∢AEB = ∢EFB$ ו-$∢DEF = ∢EBF$, ולכן במשולש $EBF$ שתי זוויות שוות ו-$EB = EF$. הזוויות ב-$A$ וב-$D$ ישרות, ולכן גם $∢ABE = ∢DFE$, והמשולשים חופפים לפי ז.צ.ז.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-DC. הנקודות B, C, E ו-F על המעגל שמרכזו O, והנקודה O על הקטע BC. AD משיק למעגל בנקודה E. הנקודה E על הקטע AD, והנקודה F על הקטע DC. נתון: ∢ADC = 90°. הוכיחו: △ABE ≅ △DFE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 2,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 2,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 5,
+       "y": 4,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "O",
+       "E"
+      ],
+      [
+       "E",
+       "B"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "E",
+       "C"
+      ],
+      [
+       "B",
+       "F"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "B"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "∢AEB = ∢ECB",
+     "reason": "tangent_chord",
+     "refs": []
+    },
+    {
+     "text": "∢DEF = ∢ECF",
+     "reason": "tangent_chord",
+     "refs": []
+    },
+    {
+     "text": "∢OED = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "∢ADC = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢OED + ∢EDC = 180°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "OE ∥ DC",
+     "reason": "par_converse",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "∢OEC = ∢ECF",
+     "reason": "alt_angles",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "OE = OC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "∢OEC = ∢OCE",
+     "reason": "iso_base",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "∢AEB = ∢DEF",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      7,
+      9
+     ]
+    },
+    {
+     "text": "∢AEB = ∢EFB",
+     "reason": "tangent_chord",
+     "refs": []
+    },
+    {
+     "text": "∢DEF = ∢EBF",
+     "reason": "tangent_chord",
+     "refs": []
+    },
+    {
+     "text": "∢EFB = ∢EBF",
+     "reason": "algebra",
+     "refs": [
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "text": "EB = EF",
+     "reason": "iso_converse",
+     "refs": [
+      13
+     ]
+    },
+    {
+     "text": "AB ∥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAD + ∢ADC = 180°",
+     "reason": "cointerior",
+     "refs": [
+      15
+     ]
+    },
+    {
+     "text": "∢BAE + ∢ABE + ∢AEB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢FDE + ∢DFE + ∢DEF = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢ABE = ∢DFE",
+     "reason": "algebra",
+     "refs": [
+      4,
+      10,
+      16,
+      17,
+      18
+     ]
+    },
+    {
+     "text": "△ABE ≅ △DFE",
+     "reason": "ASA",
+     "refs": [
+      10,
+      14,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L07",
+   "ask": "הוכיחו: $BC = DF + DC$.",
+   "answer": "הוכחה",
+   "explain": "מהחפיפה שבסעיף ב: $AE = DE$ ו-$AB = DF$. $O$ אמצע השוק $BC$ ו-$E$ אמצע השוק $AD$, ולכן $OE$ קטע אמצעים בטרפז: $2OE = AB + DC$. $OE$ רדיוס ו-$BC$ קוטר, ולכן $BC = 2OE = AB + DC = DF + DC$.",
+   "editor": {
+    "text": "המרובע ABCD טרפז, והבסיסים שלו AB ו-DC. הנקודות B, C, E ו-F על המעגל שמרכזו O, והנקודה O על הקטע BC. AD משיק למעגל בנקודה E. הנקודה E על הקטע AD, והנקודה F על הקטע DC. נתון: ∢ADC = 90°, △ABE ≅ △DFE. הוכיחו: BC = DF + DC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 2,
+       "y": 8,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": 4,
+       "c": null
+      },
+      {
+       "id": "F",
+       "x": 2,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 5,
+       "y": 4,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "O",
+       "E"
+      ],
+      [
+       "E",
+       "B"
+      ],
+      [
+       "E",
+       "F"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "B"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "△ABE ≅ △DFE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AE = DE",
+     "reason": "cpct_side",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AB = DF",
+     "reason": "cpct_side",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "OB = OC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "AB ∥ DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "2OE = AB + DC",
+     "reason": "midseg_trap",
+     "refs": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "text": "BO + OC = BC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OE = OB",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "BC = DF + DC",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  }
+ ]
+}

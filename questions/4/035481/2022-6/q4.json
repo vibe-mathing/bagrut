@@ -1,0 +1,560 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2022,
+ "moed": 6,
+ "number": "4",
+ "page": 4,
+ "title": "זווית מרכזית, משיק ודמיון",
+ "type": "גאומטריה",
+ "intro": "$BA$ קוטר במעגל שמרכזו $O$. $C$ ו-$D$ נקודות על המעגל משני צדי הקוטר, ו-$∢BOC = 2·∢AOD$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "B",
+     "x": 0,
+     "y": 3,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": -2.88,
+     "y": -0.84,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 2.4,
+     "y": -1.8,
+     "c": null
+    },
+    {
+     "id": "A",
+     "x": 0,
+     "y": -3,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 0,
+     "y": -5,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "B",
+     "E"
+    ],
+    [
+     "O",
+     "C"
+    ],
+    [
+     "O",
+     "D"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "E",
+     "D"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L10",
+   "ask": "הוכיחו: $∢CAB = ∢AOD$.",
+   "answer": "הוכחה",
+   "explain": "הזווית ההיקפית $∢CAB$ והזווית המרכזית $∢BOC$ נשענות על אותה קשת $BC$, ולכן $∢CAB = \\frac{1}{2}∢BOC = ∢AOD$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O, ו-AB קוטר. נתון: ∢BOC = 2∢AOD. הוכיחו: ∢CAB = ∢AOD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "B",
+       "x": 0,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -2.954423259,
+       "y": -0.520944533,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 2.298133329,
+       "y": -1.928362829,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 0,
+       "y": -3,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "B",
+       "A"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "O",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "2∢CAB = ∢BOC",
+     "reason": "inscribed_central",
+     "refs": []
+    },
+    {
+     "text": "∢BOC = 2∢AOD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CAB = ∢AOD",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L10",
+   "ask": "הנקודה $E$ על המשך הקוטר $BA$ (מעבר ל-$A$), ו-$ED$ משיק למעגל בנקודה $D$. הוכיחו: $CB ∥ ED$.",
+   "answer": "הוכחה",
+   "explain": "$∢ACB = 90°$ (זווית היקפית על קוטר) ו-$∢ODE = 90°$ (משיק ורדיוס). במשולש $ACB$: $∢CBA = 90° - ∢CAB$, ובמשולש $ODE$: $∢OED = 90° - ∢DOE$. לפי סעיף א $∢CAB = ∢AOD = ∢DOE$, ולכן $∢CBE = ∢BED$: זוויות מתחלפות שוות, ו-$CB ∥ ED$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O, ו-AB קוטר. נתון: ∢BOC = 2∢AOD, ∢CAB = ∢AOD. הנקודה A על הקטע OE. ED משיק למעגל בנקודה D. הוכיחו: CB ∥ ED.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "B",
+       "x": 0,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -2.954423259,
+       "y": -0.520944533,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 2.298133329,
+       "y": -1.928362829,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 0,
+       "y": -3,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": -4.667171481,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "B",
+       "E"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "O",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "E",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ACB = 90°",
+     "reason": "semicircle",
+     "refs": []
+    },
+    {
+     "text": "∢ODE = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "∢CAB = ∢AOD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CAB + ∢ABC + ∢BCA = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢DOE + ∢OED + ∢EDO = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢CBE = ∢BED",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "text": "CB ∥ ED",
+     "reason": "par_converse",
+     "refs": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L09",
+   "ask": "הוכיחו: $BA·OD = OE·AC$.",
+   "answer": "הוכחה",
+   "explain": "המשולשים $CAB$ ו-$DOE$ דומים (ז.ז): $∢ACB = ∢ODE = 90°$, ו-$∢CAB = ∢DOE$ לפי סעיף א. מהדמיון $\\frac{CA}{DO} = \\frac{AB}{OE}$, ולכן $BA·OD = OE·AC$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O, ו-AB קוטר. נתון: ∢BOC = 2∢AOD, ∢CAB = ∢AOD. הנקודה A על הקטע OE. ED משיק למעגל בנקודה D. נתון: CB ∥ ED. הוכיחו: BA*OD = OE*AC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "B",
+       "x": 0,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -2.954423259,
+       "y": -0.520944533,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 2.298133329,
+       "y": -1.928362829,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 0,
+       "y": -3,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": -4.667171481,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "B",
+       "E"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "O",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "E",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ACB = 90°",
+     "reason": "semicircle",
+     "refs": []
+    },
+    {
+     "text": "∢ODE = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "∢CAB = ∢AOD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "△CAB ∼ △DOE",
+     "reason": "sim_aa",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "CA/DO = AB/OE",
+     "reason": "sim_parts",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "BA*OD = OE*AC",
+     "reason": "algebra",
+     "refs": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L09",
+   "ask": "שטח $△CAB$ גדול פי 1.44 משטח $△DOE$, ו-$R$ רדיוס המעגל. הביעו באמצעות $R$ את אורך הקטע $AE$.",
+   "answer": "$AE = \\frac{2}{3}R$",
+   "explain": "יחס השטחים של המשולשים הדומים $CAB$ ו-$DOE$ הוא ריבוע יחס הדמיון, ולכן $\\frac{AB}{OE} = \\sqrt{1.44} = 1.2$. $AB = 2R$, ולכן $OE = \\frac{2R}{1.2} = \\frac{5}{3}R$ ו-$AE = OE - OA = \\frac{2}{3}R$.",
+   "editor": {
+    "text": "הנקודות A, B, C ו-D על המעגל שמרכזו O, ו-AB קוטר. נתון: ∢BOC = 2∢AOD, ∢CAB = ∢AOD. הנקודה A על הקטע OE. ED משיק למעגל בנקודה D. נתון: S△CAB = 1.44S△DOE, CB ∥ ED, △CAB ∼ △DOE.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "B",
+       "x": 0,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": -2.88,
+       "y": -0.84,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 2.4,
+       "y": -1.8,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 0,
+       "y": -3,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 0,
+       "y": -5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "B",
+       "E"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "O",
+       "D"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "E",
+       "D"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "R": "OA"
+    },
+    "goal": "AE = 2R/3"
+   },
+   "solution": [
+    {
+     "text": "△CAB ∼ △DOE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△CAB = 1.44S△DOE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = 1.2OE",
+     "reason": "sim_area",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "AO + OB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OA = OB",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "OA + AE = OE",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AE = 2R/3",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  }
+ ]
+}

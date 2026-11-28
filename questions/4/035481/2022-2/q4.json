@@ -1,0 +1,508 @@
+{
+ "level": 4,
+ "code": "035481",
+ "curriculum": "old",
+ "year": 2022,
+ "moed": 2,
+ "number": "4",
+ "page": 4,
+ "title": "משיק ומיתר מקביל",
+ "type": "גאומטריה",
+ "hasKey": false,
+ "intro": "המשולש $ADB$ חסום במעגל. הנקודה $C$ מחוץ למעגל, $BC$ משיק למעגל בנקודה $B$, ו-$DC ∥ AB$. (בשרטוט שלנו $O$ מרכז המעגל.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "A",
+     "x": -4,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": -2,
+     "y": 3.464101615,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 4,
+     "y": 3.464101615,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "D"
+    ],
+    [
+     "D",
+     "B"
+    ],
+    [
+     "A",
+     "B"
+    ],
+    [
+     "D",
+     "C"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L10",
+   "ask": "הוכיחו: $△ADB ∼ △BCD$.",
+   "answer": "הוכחה",
+   "explain": "הזווית בין המשיק $BC$ למיתר $BD$ שווה לזווית ההיקפית הנשענת על המיתר מהצד השני: $∢CBD = ∢BAD$. מ-$DC ∥ AB$ הזוויות המתחלפות שוות: $∢CDB = ∢DBA$. לכן המשולשים דומים (ז.ז).",
+   "editor": {
+    "text": "הנקודות A, D ו-B על המעגל שמרכזו O. BC משיק למעגל בנקודה B. נתון: DC ∥ AB. הוכיחו: △ADB ∼ △BCD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -3.863703305,
+       "y": -1.03527618,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -2.294305745,
+       "y": 3.276608177,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3.863703305,
+       "y": -1.03527618,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5.019069237,
+       "y": 3.276608177,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "D"
+      ],
+      [
+       "D",
+       "B"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "D",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    }
+   },
+   "solution": [
+    {
+     "text": "∢CBD = ∢BAD",
+     "reason": "tangent_chord",
+     "refs": []
+    },
+    {
+     "text": "DC ∥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CDB = ∢DBA",
+     "reason": "alt_angles",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "△ADB ∼ △BCD",
+     "reason": "sim_aa",
+     "refs": [
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L10",
+   "ask": "נתון: $∢DAB + ∢CDB = 90°$. הוכיחו ש-$AB$ קוטר במעגל.",
+   "answer": "הוכחה",
+   "explain": "מ-$DC ∥ AB$: $∢CDB = ∢DBA$ (מתחלפות), ולכן $∢DAB + ∢DBA = 90°$. מסכום הזוויות במשולש $ADB$ נקבל $∢ADB = 90°$. זווית היקפית ישרה נשענת על קוטר, ולכן $AB$ קוטר. במשחק מוכיחים את הטענה שמאחורי זה, $∢ADB = 90°$ (בשרטוט של הסעיף אין את המעגל, כדי שלא ייראה ש-$AB$ עובר דרך המרכז).",
+   "editor": {
+    "text": "נתון: DC ∥ AB, ∢DAB + ∢CDB = 90°. הוכיחו: ∢ADB = 90°.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -1.368080573,
+       "y": 3.758770483,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 3.758770483,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "D"
+      ],
+      [
+       "D",
+       "B"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "D",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": []
+    }
+   },
+   "solution": [
+    {
+     "text": "DC ∥ AB",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢CDB = ∢DBA",
+     "reason": "alt_angles",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢DAB + ∢CDB = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢DAB + ∢ABD + ∢ADB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢ADB = 90°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(1)",
+   "stage": "L09",
+   "ask": "רדיוס המעגל 4 ס\"מ, והיחס בין שטח $△ADB$ לשטח $△BCD$ הוא $\\frac{4}{3}$. מצאו את אורך הצלע $DB$.",
+   "answer": "$DB = 4\\sqrt{3} ≈ 6.93$ ס\"מ",
+   "explain": "יחס השטחים של משולשים דומים הוא ריבוע יחס הדמיון, ולכן $\\frac{AB}{BD} = \\sqrt{\\frac{4}{3}} = \\frac{2}{\\sqrt{3}}$. $AB$ קוטר, כלומר $AB = 8$, ולכן $DB = \\frac{8\\sqrt{3}}{2} = 4\\sqrt{3}$.",
+   "editor": {
+    "text": "הנקודות A, D ו-B על המעגל שמרכזו O, ו-AB קוטר. BC משיק למעגל בנקודה B. נתון: S△ADB/S△BCD = 4/3, DC ∥ AB, ∢DAB + ∢CDB = 90°, OA = 4, △ADB ∼ △BCD.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -2,
+       "y": 3.464101615,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 3.464101615,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "D"
+      ],
+      [
+       "D",
+       "B"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "D",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "DB = 4√3"
+   },
+   "solution": [
+    {
+     "text": "△ADB ∼ △BCD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△ADB/S△BCD = 4/3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "√3AB = 2BD",
+     "reason": "sim_area",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "AO + OB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OA = OB",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "OA = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DB = 4√3",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג(2)",
+   "stage": "L09",
+   "ask": "מצאו את אורך הצלע $DC$.",
+   "answer": "$DC = 6$ ס\"מ",
+   "explain": "מהדמיון $△ADB ∼ △BCD$: $\\frac{AB}{BD} = \\frac{DB}{CD}$, ולכן $DC = \\frac{DB^2}{AB} = \\frac{48}{8} = 6$.",
+   "editor": {
+    "text": "הנקודות A, D ו-B על המעגל שמרכזו O, ו-AB קוטר. BC משיק למעגל בנקודה B. נתון: S△ADB/S△BCD = 4/3, DC ∥ AB, ∢DAB + ∢CDB = 90°, OA = 4, △ADB ∼ △BCD, DB = 4√3.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": -2,
+       "y": 3.464101615,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 4,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 3.464101615,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "D"
+      ],
+      [
+       "D",
+       "B"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "D",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "DC = 6"
+   },
+   "solution": [
+    {
+     "text": "△ADB ∼ △BCD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB/BD = DB/CD",
+     "reason": "sim_parts",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "AO + OB = AB",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OA = OB",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "OA = 4",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DB = 4√3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "DC = 6",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  }
+ ]
+}

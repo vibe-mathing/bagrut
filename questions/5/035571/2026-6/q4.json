@@ -1,0 +1,813 @@
+{
+ "level": 5,
+ "code": "035571",
+ "curriculum": "new",
+ "year": 2026,
+ "moed": 6,
+ "number": "4",
+ "page": 5,
+ "title": "דלתון בתוך מעגל וישרים מקבילים",
+ "type": "גאומטריה",
+ "intro": "$AB$ קוטר במעגל שמרכזו $O$, ו-$C$ נקודה על המעגל. $M$ נקודה מחוץ למעגל, והקטע $AM$ חותך את הקטע $CO$ בנקודה $K$. $E$ נקודה על הקטע $BO$, כך שהמרובע $EMKO$ הוא דלתון: $MK = ME$ ו-$OK = OE$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "O",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "A",
+     "x": -3.830222216,
+     "y": -3.213938048,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 3.830222216,
+     "y": 3.213938048,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 3.830222216,
+     "y": -3.213938048,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 2.298133329,
+     "y": 1.928362829,
+     "c": null
+    },
+    {
+     "id": "K",
+     "x": 2.298133329,
+     "y": -1.928362829,
+     "c": null
+    },
+    {
+     "id": "M",
+     "x": 11.490666647,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "O",
+     "C"
+    ],
+    [
+     "A",
+     "M"
+    ],
+    [
+     "O",
+     "M"
+    ],
+    [
+     "E",
+     "M"
+    ],
+    [
+     "E",
+     "K"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "A"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א",
+   "stage": "L10",
+   "ask": "הוכיחו: $BC ∥ EK$.",
+   "answer": "הוכחה",
+   "explain": "המשולשים $OEK$ ($OK = OE$) ו-$OBC$ ($OB = OC$, רדיוסים) שווי שוקיים, ולהם זווית ראש משותפת $∢BOC$. לכן זוויות הבסיס שלהם שוות: $∢OEK = ∢OBC = \\frac{180° - ∢BOC}{2}$. אלה זוויות מתאימות, ולכן $EK ∥ BC$.",
+   "editor": {
+    "text": "AB קוטר במעגל שמרכזו O, והנקודה C על המעגל. הנקודה K על הקטע OC, והנקודה E על הקטע OB. הנקודה K על הקטע AM. המרובע MKOE דלתון (MK = ME, OK = OE).",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3.830222216,
+       "y": 3.213938048,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2.298133329,
+       "y": 1.928362829,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 2.298133329,
+       "y": -1.928362829,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 11.490666647,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "A",
+       "M"
+      ],
+      [
+       "O",
+       "M"
+      ],
+      [
+       "E",
+       "M"
+      ],
+      [
+       "E",
+       "K"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "EK ∥ BC"
+   },
+   "solution": [
+    {
+     "text": "OK = OE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢OKE = ∢OEK",
+     "reason": "iso_base",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "OB = OC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "∢OBC = ∢OCB",
+     "reason": "iso_base",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "∢EOK + ∢OKE + ∢OEK = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢BOC + ∢OBC + ∢OCB = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢OEK = ∢OBC",
+     "reason": "algebra",
+     "refs": [
+      2,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "text": "EK ∥ BC",
+     "reason": "par_converse",
+     "refs": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L10",
+   "ask": "הוכיחו: $OM ∥ AC$.",
+   "answer": "הוכחה",
+   "explain": "האלכסון הראשי $OM$ של הדלתון חוצה את $∢KOE$, ולכן $∢MOE = \\frac{1}{2}∢BOC$. $∢BOC$ זווית חיצונית למשולש שווה השוקיים $AOC$ ($OA = OC$), ולכן $∢BOC = 2∢OAC$. מכאן $∢MOB = ∢CAB$, ואלה זוויות מתאימות, ולכן $OM ∥ AC$.",
+   "editor": {
+    "text": "AB קוטר במעגל שמרכזו O, והנקודה C על המעגל. הנקודה K על הקטע OC, והנקודה E על הקטע OB. הנקודה K על הקטע AM. המרובע MKOE דלתון (MK = ME, OK = OE). נתון: EK ∥ BC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3.830222216,
+       "y": 3.213938048,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2.298133329,
+       "y": 1.928362829,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 2.298133329,
+       "y": -1.928362829,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 11.490666647,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "A",
+       "M"
+      ],
+      [
+       "O",
+       "M"
+      ],
+      [
+       "E",
+       "M"
+      ],
+      [
+       "E",
+       "K"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "OM ∥ AC"
+   },
+   "solution": [
+    {
+     "text": "MKOE דלתון",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢KOM = ∢MOE",
+     "reason": "kite_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢KOM + ∢MOE = ∢KOE",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "OA = OC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "∢OAC = ∢OCA",
+     "reason": "iso_base",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "∢BOC = ∢OAC + ∢OCA",
+     "reason": "ext_angle",
+     "refs": []
+    },
+    {
+     "text": "∢MOE = ∢OAC",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      5,
+      6
+     ]
+    },
+    {
+     "text": "OM ∥ AC",
+     "reason": "par_converse",
+     "refs": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L09",
+   "ask": "נתון: $\\frac{BC}{EK} = \\frac{5}{3}$. מצאו את $\\frac{OM}{AC}$.",
+   "answer": "$\\frac{OM}{AC} = \\frac{3}{2}$",
+   "explain": "$EK ∥ BC$, ולכן $△OEK ∼ △OBC$ ו-$\\frac{OE}{OB} = \\frac{EK}{BC} = \\frac{3}{5}$. לכן $OK = OE = \\frac{3}{5}r$ ו-$KC = \\frac{2}{5}r$. $OM ∥ AC$, ולכן $△KOM ∼ △KCA$ (זוויות מתחלפות וזוויות קודקודיות), ו-$\\frac{OM}{AC} = \\frac{KO}{KC} = \\frac{3}{2}$.",
+   "editor": {
+    "text": "AB קוטר במעגל שמרכזו O, והנקודה C על המעגל. הנקודה K על הקטע OC, והנקודה E על הקטע OB. הנקודה K על הקטע AM. המרובע MKOE דלתון (MK = ME, OK = OE). נתון: BC/EK = 5/3, EK ∥ BC, OM ∥ AC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3.830222216,
+       "y": 3.213938048,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2.298133329,
+       "y": 1.928362829,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 2.298133329,
+       "y": -1.928362829,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 11.490666647,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "A",
+       "M"
+      ],
+      [
+       "O",
+       "M"
+      ],
+      [
+       "E",
+       "M"
+      ],
+      [
+       "E",
+       "K"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "OM/AC = 3/2"
+   },
+   "solution": [
+    {
+     "text": "EK ∥ BC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢OEK = ∢OBC",
+     "reason": "corr_angles",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢EOK = ∢BOC",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "△OEK ∼ △OBC",
+     "reason": "sim_aa",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "OE/OB = EK/BC",
+     "reason": "sim_parts",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "BC/EK = 5/3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OK = OE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OB = OC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "OK + KC = OC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "OM ∥ AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢KOM = ∢KCA",
+     "reason": "alt_angles",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "∢OKM = ∢CKA",
+     "reason": "vert_angles",
+     "refs": []
+    },
+    {
+     "text": "△KOM ∼ △KCA",
+     "reason": "sim_aa",
+     "refs": [
+      11,
+      12
+     ]
+    },
+    {
+     "text": "KO/KC = OM/CA",
+     "reason": "sim_parts",
+     "refs": [
+      13
+     ]
+    },
+    {
+     "text": "OM/AC = 3/2",
+     "reason": "algebra",
+     "refs": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "$S$ הוא שטח הדלתון $EMKO$. הביעו את שטח $△AOC$ באמצעות $S$.",
+   "answer": "$\\frac{5}{9}S$",
+   "explain": "האלכסון $OM$ מחלק את הדלתון לשני משולשים שווי שטח, ולכן $S△MKO = \\frac{S}{2}$. $△KOM ∼ △KCA$ ביחס $\\frac{3}{2}$, ולכן $S△KCA = \\frac{4}{9}·S△KOM = \\frac{2}{9}S$. ל-$△AOK$ ול-$△AKC$ גובה משותף מ-$A$, ו-$\\frac{OK}{KC} = \\frac{3}{2}$, ולכן $S△AOK = \\frac{3}{2}·S△AKC$. בסך הכול $S△AOC = \\frac{5}{2}·\\frac{2}{9}S = \\frac{5}{9}S$. במשחק שטח הדלתון כתוב $S□EMKO$.",
+   "editor": {
+    "text": "AB קוטר במעגל שמרכזו O, והנקודה C על המעגל. הנקודה K על הקטע OC, והנקודה E על הקטע OB. הנקודה K על הקטע AM. המרובע MKOE דלתון (MK = ME, OK = OE). נתון: BC/EK = 5/3, OM/AC = 3/2, EK ∥ BC, OM ∥ AC.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "O",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": -3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 3.830222216,
+       "y": 3.213938048,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 3.830222216,
+       "y": -3.213938048,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2.298133329,
+       "y": 1.928362829,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": 2.298133329,
+       "y": -1.928362829,
+       "c": null
+      },
+      {
+       "id": "M",
+       "x": 11.490666647,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "A",
+       "M"
+      ],
+      [
+       "O",
+       "M"
+      ],
+      [
+       "E",
+       "M"
+      ],
+      [
+       "E",
+       "K"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "goal": "S△AOC = 5S□EMKO/9"
+   },
+   "solution": [
+    {
+     "text": "MKOE דלתון",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢KOM = ∢MOE",
+     "reason": "kite_diag",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "OK = OE",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△MKO = OK*OM*sin∢KOM/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△MEO = OE*OM*sin∢EOM/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△MKO = S△MEO",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "text": "S□EMKO = S△EMO + S△MKO",
+     "reason": "quad_area",
+     "refs": []
+    },
+    {
+     "text": "OM ∥ AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢KOM = ∢KCA",
+     "reason": "alt_angles",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "∢OKM = ∢CKA",
+     "reason": "vert_angles",
+     "refs": []
+    },
+    {
+     "text": "△KOM ∼ △KCA",
+     "reason": "sim_aa",
+     "refs": [
+      9,
+      10
+     ]
+    },
+    {
+     "text": "OM/AC = 3/2",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△KOM = 2.25S△KCA",
+     "reason": "sim_area",
+     "refs": [
+      11,
+      12
+     ]
+    },
+    {
+     "text": "KO/KC = OM/CA",
+     "reason": "sim_parts",
+     "refs": [
+      11
+     ]
+    },
+    {
+     "text": "S△AOK*KC = S△AKC*OK",
+     "reason": "same_height",
+     "refs": []
+    },
+    {
+     "text": "S△AOK = 1.5S△AKC",
+     "reason": "algebra",
+     "refs": [
+      12,
+      14,
+      15
+     ]
+    },
+    {
+     "text": "S△AOC = S△AOK + S△AKC",
+     "reason": "area_split",
+     "refs": []
+    },
+    {
+     "text": "S△AOC = 5S□EMKO/9",
+     "reason": "algebra",
+     "refs": [
+      6,
+      7,
+      13,
+      16,
+      17
+     ]
+    }
+   ]
+  }
+ ]
+}

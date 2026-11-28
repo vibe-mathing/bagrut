@@ -1,0 +1,926 @@
+{
+ "level": 5,
+ "code": "035571",
+ "curriculum": "new",
+ "year": 2025,
+ "moed": 6,
+ "number": "5",
+ "page": 6,
+ "title": "מעגל חסום במשולש שווה שוקיים",
+ "type": "טריגונומטריה",
+ "intro": "במשולש שווה שוקיים $ABC$ ($AB = AC$) חסום מעגל שמרכזו $O$ ורדיוסו $r$, ו-$∢ACB = 2α$. (בשרטוט שלנו נקודות ההשקה של המעגל עם הצלעות הן $X$, $Y$ ו-$Z$.)",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "B",
+     "x": -8.660254038,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 8.660254038,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "A",
+     "x": 0,
+     "y": 15,
+     "c": null
+    },
+    {
+     "id": "X",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "O",
+     "x": 0,
+     "y": 5,
+     "c": null
+    },
+    {
+     "id": "Y",
+     "x": 4.330127019,
+     "y": 7.5,
+     "c": null
+    },
+    {
+     "id": "Z",
+     "x": -4.330127019,
+     "y": 7.5,
+     "c": null
+    },
+    {
+     "id": "K",
+     "x": -4.330127019,
+     "y": 2.5,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": -5.739745962,
+     "y": 0,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "A",
+     "X"
+    ],
+    [
+     "O",
+     "B"
+    ],
+    [
+     "O",
+     "C"
+    ],
+    [
+     "O",
+     "Y"
+    ],
+    [
+     "C",
+     "K"
+    ],
+    [
+     "K",
+     "E"
+    ]
+   ],
+   "circs": [
+    {
+     "o": "O",
+     "r": "X"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "א(1)",
+   "stage": "L11",
+   "ask": "הביעו את $CO$ באמצעות $r$ ו-$α$.",
+   "answer": "$CO = r / \\sin α$",
+   "explain": "$OX ⊥ BC$ (משיק ורדיוס), ו-$CO$ חוצה את $∢ACB$ (מרכז המעגל החסום), ולכן $∢OCX = α$. במשולש ישר הזווית $OXC$: $\\sin α = r / CO$.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. הנקודות X, Y ו-Z על המעגל שמרכזו O. CX משיק למעגל בנקודה X, CY משיק למעגל בנקודה Y, BX משיק למעגל בנקודה X, BZ משיק למעגל בנקודה Z, AY משיק למעגל בנקודה Y, AZ משיק למעגל בנקודה Z.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "B",
+       "x": -10.722534603,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10.722534603,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 0,
+       "y": 12.778619134,
+       "c": null
+      },
+      {
+       "id": "X",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "Y",
+       "x": 3.830222216,
+       "y": 8.213938048,
+       "c": null
+      },
+      {
+       "id": "Z",
+       "x": -3.830222216,
+       "y": 8.213938048,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "X"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "O",
+       "Y"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "X"
+      }
+     ]
+    },
+    "names": {
+     "r": "OX",
+     "α": "∢OCX"
+    },
+    "goal": "CO = r/sinα"
+   },
+   "solution": [
+    {
+     "text": "∢OXC = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "sinα = r/CO",
+     "reason": "sin_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "CO = r/sinα",
+     "reason": "algebra",
+     "refs": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "א(2)",
+   "stage": "L11",
+   "ask": "הביעו את $AC$ באמצעות $r$ ו-$α$.",
+   "answer": "$AC = r\\cos α / (\\sin α \\cos 2α)$",
+   "explain": "במשולש $OXC$: $CX = r / \\tan α$. התיכון $AX$ לבסיס מאונך ל-$BC$, ולכן במשולש $AXC$: $AC = CX / \\cos 2α = r\\cos α / (\\sin α \\cos 2α)$.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. הנקודות X, Y ו-Z על המעגל שמרכזו O. CX משיק למעגל בנקודה X, CY משיק למעגל בנקודה Y, BX משיק למעגל בנקודה X, BZ משיק למעגל בנקודה Z, AY משיק למעגל בנקודה Y, AZ משיק למעגל בנקודה Z.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "B",
+       "x": -10.722534603,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 10.722534603,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 0,
+       "y": 12.778619134,
+       "c": null
+      },
+      {
+       "id": "X",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "Y",
+       "x": 3.830222216,
+       "y": 8.213938048,
+       "c": null
+      },
+      {
+       "id": "Z",
+       "x": -3.830222216,
+       "y": 8.213938048,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "X"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "O",
+       "Y"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "X"
+      }
+     ]
+    },
+    "names": {
+     "r": "OX",
+     "α": "∢OCX"
+    },
+    "goal": "AC = r*cosα/sinα/cos∢ACB"
+   },
+   "solution": [
+    {
+     "text": "∢OXC = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "tanα = r/CX",
+     "reason": "tan_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢AXC = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "cos∢ACB = CX/AC",
+     "reason": "cos_def",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "AC = r*cosα/sinα/cos∢ACB",
+     "reason": "algebra",
+     "refs": [
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "נתון $AC = \\sqrt{3}·CO$. מצאו את $α$.",
+   "answer": "$α = 30°$",
+   "explain": "מסעיף א: $r\\cos α / (\\sin α \\cos 2α) = \\sqrt{3} r / \\sin α$, כלומר $\\cos α = \\sqrt{3}\\cos 2α$. זו משוואה ריבועית ב-$\\cos α$: $2\\sqrt{3}\\cos^2 α - \\cos α - \\sqrt{3} = 0$. הפתרון החיובי הוא $\\cos α = \\sqrt{3}/2$, כלומר $α = 30°$.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. הנקודות X, Y ו-Z על המעגל שמרכזו O. CX משיק למעגל בנקודה X, CY משיק למעגל בנקודה Y, BX משיק למעגל בנקודה X, BZ משיק למעגל בנקודה Z, AY משיק למעגל בנקודה Y, AZ משיק למעגל בנקודה Z. נתון: AC = √3CO.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "B",
+       "x": -8.660254038,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.660254038,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 0,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "X",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "Y",
+       "x": 4.330127019,
+       "y": 7.5,
+       "c": null
+      },
+      {
+       "id": "Z",
+       "x": -4.330127019,
+       "y": 7.5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "X"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "O",
+       "Y"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "X"
+      }
+     ]
+    },
+    "names": {
+     "r": "OX",
+     "α": "∢OCX"
+    },
+    "goal": "α = 30°"
+   },
+   "solution": [
+    {
+     "text": "AC = √3CO",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢OXC = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "sinα = r/CO",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "tanα = r/CX",
+     "reason": "tan_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢AXC = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "cos∢ACB = CX/AC",
+     "reason": "cos_def",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "∢OCX = ∢OCY",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢XCO + ∢OCY = ∢XCY",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "α = 30°",
+     "reason": "algebra",
+     "refs": [
+      1,
+      3,
+      4,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "מעתה $α = 30°$. המעגל חותך את $BO$ בנקודה $K$, ו-$CK = \\sqrt{175}$. מצאו את $r$.",
+   "answer": "$r = 5$",
+   "explain": "$CO = r / \\sin 30° = 2r$ ו-$OK = r$. זוויות הבסיס במשולש $ABC$ הן $60°$, ולכן $∢OBC = ∢OCB = 30°$ ו-$∢BOC = 120°$. לפי משפט הקוסינוסים במשולש $KOC$: $175 = r^2 + 4r^2 - 2·r·2r·\\cos 120° = 7r^2$, ולכן $r = 5$.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. הנקודות X, Y ו-Z על המעגל שמרכזו O. CX משיק למעגל בנקודה X, CY משיק למעגל בנקודה Y, BX משיק למעגל בנקודה X, BZ משיק למעגל בנקודה Z, AY משיק למעגל בנקודה Y, AZ משיק למעגל בנקודה Z. הנקודה K על הקטע BO. נתון: ∢OCX = 30°, CK = √175, OK = OX.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "B",
+       "x": -8.660254038,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.660254038,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 0,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "X",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "Y",
+       "x": 4.330127019,
+       "y": 7.5,
+       "c": null
+      },
+      {
+       "id": "Z",
+       "x": -4.330127019,
+       "y": 7.5,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": -4.330127019,
+       "y": 2.5,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "X"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "O",
+       "Y"
+      ],
+      [
+       "C",
+       "K"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "X"
+      }
+     ]
+    },
+    "names": {
+     "r": "OX",
+     "α": "∢OCX"
+    },
+    "goal": "r = 5"
+   },
+   "solution": [
+    {
+     "text": "∢OXC = 90°",
+     "reason": "tangent_radius",
+     "refs": []
+    },
+    {
+     "text": "sinα = r/CO",
+     "reason": "sin_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "α = 30°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "CO = 2r",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "OK = r",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AB = AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ABC = ∢ACB",
+     "reason": "iso_base",
+     "refs": [
+      6
+     ]
+    },
+    {
+     "text": "∢OCX = ∢OCY",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢XCO + ∢OCY = ∢XCY",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢OBX = ∢OBZ",
+     "reason": "tangents_center",
+     "refs": []
+    },
+    {
+     "text": "∢XBO + ∢OBZ = ∢XBZ",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢OBC + ∢OCB + ∢BOC = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢KOC = 120°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "text": "CK² = OK² + OC² − 2OK*OC*cos∢KOC",
+     "reason": "law_cosines",
+     "refs": []
+    },
+    {
+     "text": "CK = √175",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "r = 5",
+     "reason": "algebra",
+     "refs": [
+      4,
+      5,
+      13,
+      14,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "הנקודה $E$ על הצלע $CB$, ושטח $△CKE$ הוא 18. חשבו את $BE$.",
+   "answer": "$BE = 10\\sqrt{3} - 14.4$",
+   "explain": "$BO = CO = 10$ ולכן $BK = BO - OK = 5$. שטח $△BKC = \\frac{1}{2}·BK·BC·\\sin 30°$, ושטח $△BKE = \\frac{1}{2}·BK·BE·\\sin 30°$. ההפרש ביניהם הוא שטח $△CKE = 18$, ומכאן $BE = 10\\sqrt{3} - 14.4$.",
+   "editor": {
+    "text": "במשולש ABC, AB = AC. הנקודות X, Y ו-Z על המעגל שמרכזו O. CX משיק למעגל בנקודה X, CY משיק למעגל בנקודה Y, BX משיק למעגל בנקודה X, BZ משיק למעגל בנקודה Z, AY משיק למעגל בנקודה Y, AZ משיק למעגל בנקודה Z. הנקודה K על הקטע BO, והנקודה E על הקטע BC. נתון: OX = 5, OK = OX, ∢OBX = 30°, OB = 10, BC = 10√3, S△CKE = 18.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "B",
+       "x": -8.660254038,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8.660254038,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "A",
+       "x": 0,
+       "y": 15,
+       "c": null
+      },
+      {
+       "id": "X",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "Y",
+       "x": 4.330127019,
+       "y": 7.5,
+       "c": null
+      },
+      {
+       "id": "Z",
+       "x": -4.330127019,
+       "y": 7.5,
+       "c": null
+      },
+      {
+       "id": "K",
+       "x": -4.330127019,
+       "y": 2.5,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": -5.739745962,
+       "y": 0,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "X"
+      ],
+      [
+       "O",
+       "B"
+      ],
+      [
+       "O",
+       "C"
+      ],
+      [
+       "O",
+       "Y"
+      ],
+      [
+       "C",
+       "K"
+      ],
+      [
+       "K",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "X"
+      }
+     ]
+    },
+    "names": {
+     "r": "OX",
+     "α": "∢OCX"
+    },
+    "goal": "BE = 10√3 − 14.4"
+   },
+   "solution": [
+    {
+     "text": "OB = 10",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OX = 5",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "OK = OX",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BK + KO = BO",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "BK = 5",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "text": "∢OBX = 30°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BC = 10√3",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "S△BKC = BK*BC*sin∢KBC/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△BKE = BK*BE*sin∢KBE/2",
+     "reason": "tri_area",
+     "refs": []
+    },
+    {
+     "text": "S△KBC = S△KBE + S△KEC",
+     "reason": "area_split",
+     "refs": []
+    },
+    {
+     "text": "S△CKE = 18",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BE = 10√3 − 14.4",
+     "reason": "algebra",
+     "refs": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,763 @@
+{
+ "level": 5,
+ "code": "035571",
+ "curriculum": "new",
+ "year": 2024,
+ "moed": 6,
+ "number": "5",
+ "page": 5,
+ "title": "תיכון וחותך במשולש, מעגלים חוסמים",
+ "type": "טריגונומטריה",
+ "intro": "במשולש $ABC$, $BD$ הוא התיכון לצלע $AC$, והנקודה $E$ על הצלע $BC$. $BD$ ו-$AE$ נחתכים בנקודה $P$, ו-$BP = 3PD$. נסמן $AB = k$, $∢BAP = α$, $∢ABP = β$, כאשר $α < β$.",
+ "figure": {
+  "drawing": {
+   "pts": [
+    {
+     "id": "A",
+     "x": -2.404825855,
+     "y": 4.383698508,
+     "c": null
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "C",
+     "x": 5.702946942,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "D",
+     "x": 1.649060543,
+     "y": 2.191849254,
+     "c": null
+    },
+    {
+     "id": "E",
+     "x": 3.421768165,
+     "y": 0,
+     "c": null
+    },
+    {
+     "id": "P",
+     "x": 1.236795408,
+     "y": 1.64388694,
+     "c": null
+    }
+   ],
+   "segs": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "A"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "A",
+     "E"
+    ]
+   ],
+   "circs": []
+  }
+ },
+ "parts": [
+  {
+   "label": "א(1)",
+   "stage": "L11",
+   "ask": "הביעו באמצעות $α$, $β$ ו-$k$ את אורך הקטע $AP$.",
+   "answer": "$AP = \\frac{k\\sin β}{\\sin(α + β)}$",
+   "explain": "במשולש $ABP$ הזווית $∢APB = 180° - α - β$, ולפי משפט הסינוסים $\\frac{AP}{\\sin β} = \\frac{k}{\\sin∢APB}$. $\\sin∢APB = \\sin(α + β)$, ולכן $AP = \\frac{k\\sin β}{\\sin(α + β)}$. (בבודק $\\sin(α + β)$ נכתב $\\sin∢APD$: $∢APD$ צמודה ל-$∢APB$, והיא זווית חיצונית למשולש $ABP$, כלומר $∢APD = α + β$.)",
+   "editor": {
+    "text": "במשולש ABC, BD תיכון לצלע AC. הנקודה E על הצלע BC. AE ו-BD נחתכים בנקודה P. נתון: BP = 3PD, ∢BAP < ∢ABP.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -1,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 3.5,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 4.8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "P",
+       "x": 2.625,
+       "y": 2.25,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "names": {
+     "k": "AB",
+     "α": "∢BAP",
+     "β": "∢ABP"
+    },
+    "goal": "AP = k*sinβ/sin∢APD"
+   },
+   "solution": [
+    {
+     "text": "AP/sinβ = k/sin∢APB",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢APB + ∢APD = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "AP = k*sinβ/sin∢APD",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "א(2)",
+   "stage": "L11",
+   "ask": "הביעו באמצעות $α$, $β$ ו-$k$ את אורך הקטע $BP$.",
+   "answer": "$BP = \\frac{k\\sin α}{\\sin(α + β)}$",
+   "explain": "לפי משפט הסינוסים במשולש $ABP$: $\\frac{BP}{\\sin α} = \\frac{k}{\\sin∢APB}$, ו-$\\sin∢APB = \\sin(α + β)$. (בבודק $\\sin(α + β)$ נכתב $\\sin∢APD$, כמו בתת-סעיף הקודם.)",
+   "editor": {
+    "text": "במשולש ABC, BD תיכון לצלע AC. הנקודה E על הצלע BC. AE ו-BD נחתכים בנקודה P. נתון: BP = 3PD, ∢BAP < ∢ABP.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -1,
+       "y": 6,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 3.5,
+       "y": 3,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 4.8,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "P",
+       "x": 2.625,
+       "y": 2.25,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "names": {
+     "k": "AB",
+     "α": "∢BAP",
+     "β": "∢ABP"
+    },
+    "goal": "BP = k*sinα/sin∢APD"
+   },
+   "solution": [
+    {
+     "text": "BP/sinα = k/sin∢APB",
+     "reason": "law_sines",
+     "refs": []
+    },
+    {
+     "text": "∢APB + ∢APD = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "BP = k*sinα/sin∢APD",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ב",
+   "stage": "L11",
+   "ask": "נתון ש-$AE$ ו-$BD$ מאונכים זה לזה, ושטח המשולש $ABD$ הוא $\\frac{1}{4}k^2$. מצאו את $α$.",
+   "answer": "$α \\approx 24.3°$",
+   "explain": "במשולש ישר הזווית $APB$: $BP = k\\sin α$ ו-$AP = k\\cos α$. $BD = BP + PD = \\frac{4}{3}BP$, ו-$AP$ הגובה ל-$BD$, ולכן $S_{ABD} = \\frac{1}{2}·\\frac{4}{3}k\\sin α·k\\cos α = \\frac{1}{3}k^2\\sin 2α$. מ-$\\frac{1}{3}k^2\\sin 2α = \\frac{1}{4}k^2$: $\\sin 2α = \\frac{3}{4}$, כלומר $2α \\approx 48.6°$ או $2α \\approx 131.4°$. מ-$α < β$ ו-$α + β = 90°$ נקבל $α < 45°$, ולכן $α \\approx 24.3°$.",
+   "editor": {
+    "text": "במשולש ABC, BD תיכון לצלע AC. הנקודה E על הצלע BC. AE ו-BD נחתכים בנקודה P. נתון: BP = 3PD, ∢BAP < ∢ABP, AE ⊥ BD. נתון: S△ABD = 0.25AB².",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -2.404825855,
+       "y": 4.383698508,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5.702946942,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 1.649060543,
+       "y": 2.191849254,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3.421768165,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "P",
+       "x": 1.236795408,
+       "y": 1.64388694,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": []
+    },
+    "names": {
+     "k": "AB",
+     "α": "∢BAP",
+     "β": "∢ABP"
+    },
+    "goal": "α = 24.3°",
+    "rounding": {
+     "min": 1
+    }
+   },
+   "solution": [
+    {
+     "text": "AE ⊥ BD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢APB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sinα = BP/k",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "cosα = AP/k",
+     "reason": "cos_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "BP = 3PD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BP + PD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "S△ABD = BD*AP/2",
+     "reason": "tri_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "S△ABD = 0.25k²",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "α < β",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "α = 24.3°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ג",
+   "stage": "L11",
+   "ask": "מצאו את היחס בין רדיוס המעגל החוסם את המשולש $AEC$ לבין רדיוס המעגל החוסם את המשולש $AEB$. (בשרטוט שלנו $O$ ו-$Q$ מרכזי המעגלים האלה.)",
+   "answer": "$\\approx 1.843$",
+   "explain": "לפי משפט הסינוסים $2R_{AEC} = \\frac{AC}{\\sin∢AEC}$ ו-$2R_{AEB} = \\frac{AB}{\\sin∢AEB}$. הזוויות $∢AEC$ ו-$∢AEB$ צמודות, ולכן הסינוסים שלהן שווים, והיחס הוא $\\frac{AC}{AB}$. במשולש ישר הזווית $APD$: $AP = k\\cos α$ ו-$PD = \\frac{1}{3}k\\sin α$, ולכן $AC = 2AD = 2k\\sqrt{\\cos^2 α + \\frac{1}{9}\\sin^2 α}$, ועם $α$ מסעיף ב היחס הוא $\\approx 1.843$.",
+   "editor": {
+    "text": "במשולש ABC, BD תיכון לצלע AC. הנקודה E על הצלע BC. AE ו-BD נחתכים בנקודה P. נתון: BP = 3PD, ∢BAP < ∢ABP, AE ⊥ BD. נתון: S△ABD = 0.25AB². הנקודות A, E ו-C על המעגל שמרכזו O. הנקודות A, E ו-B על המעגל שמרכזו Q.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": -2.404825855,
+       "y": 4.383698508,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 5.702946942,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "D",
+       "x": 1.649060543,
+       "y": 2.191849254,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 3.421768165,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "P",
+       "x": 1.236795408,
+       "y": 1.64388694,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 4.562357554,
+       "y": 7.580073424,
+       "c": null
+      },
+      {
+       "id": "Q",
+       "x": 1.710884083,
+       "y": 3.790036712,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      },
+      {
+       "o": "Q",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "k": "AB",
+     "α": "∢BAP",
+     "β": "∢ABP"
+    },
+    "goal": "OA/QA = 1.843",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "AE ⊥ BD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢APB = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢APD = 90°",
+     "reason": "perp_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "sinα = BP/k",
+     "reason": "sin_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "cosα = AP/k",
+     "reason": "cos_def",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "BP = 3PD",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "BP + PD = BD",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "S△ABD = BD*AP/2",
+     "reason": "tri_area",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "S△ABD = 0.25k²",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "α < β",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AP² + PD² = AD²",
+     "reason": "pythagoras",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "AD = DC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AD + DC = AC",
+     "reason": "segment_add",
+     "refs": []
+    },
+    {
+     "text": "AC/sin∢AEC = 2OA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "AB/sin∢AEB = 2QA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "∢AEB + ∢AEC = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "OA/QA = 1.843",
+     "reason": "algebra",
+     "refs": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ד",
+   "stage": "L11",
+   "ask": "מצאו את רדיוס המעגל החוסם את המשולש $AEC$ כאשר $∢ABC = 90°$. הביעו באמצעות $k$.",
+   "answer": "$\\approx 1.011k$ (מהצעת הפתרון של 035581; בהצעת הפתרון של 035571 אין תשובה לסעיף הזה)",
+   "explain": "כאשר $∢ABC = 90°$, במשולש ישר הזווית $ABE$: $∢AEB = 90° - α$, ולכן $∢AEC = 90° + α$ ו-$\\sin∢AEC = \\cos α$. לפי משפט הסינוסים $R_{AEC} = \\frac{AC}{2\\cos α}$, ועם $α \\approx 24.3°$ ו-$AC \\approx 1.843k$ מסעיפים ב–ג: $R_{AEC} \\approx 1.011k$. שימו לב: עם $∢ABC = 90°$ אי אפשר לקיים את כל נתוני סעיף ב ($BP = 3PD$, $AE ⊥ BD$ והשטח), ולכן בבודק הסעיף בנוי רק מהנתונים שהפתרון משתמש בהם: $∢ABC = 90°$, $∢BAE = 24.3°$ ו-$AC = 1.843k$.",
+   "editor": {
+    "text": "במשולש ABC הנקודה E על הצלע BC. הנקודות A, E ו-C על המעגל שמרכזו O. נתון: ∢ABC = 90°, ∢BAE = 24.3°, AC = 1.843AB.",
+    "drawing": {
+     "pts": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 5,
+       "c": null
+      },
+      {
+       "id": "B",
+       "x": 0,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "C",
+       "x": 7.74055715,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "E",
+       "x": 2.257586565,
+       "y": 0,
+       "c": null
+      },
+      {
+       "id": "O",
+       "x": 4.999071858,
+       "y": 4.247497783,
+       "c": null
+      }
+     ],
+     "segs": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "circs": [
+      {
+       "o": "O",
+       "r": "A"
+      }
+     ]
+    },
+    "names": {
+     "k": "AB",
+     "α": "∢BAE"
+    },
+    "goal": "OA/k = 1.011",
+    "rounding": {
+     "min": 3
+    }
+   },
+   "solution": [
+    {
+     "text": "∢ABE = 90°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "α = 24.3°",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "AC = 1.843k",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢AEB + α + ∢ABE = 180°",
+     "reason": "tri_sum",
+     "refs": []
+    },
+    {
+     "text": "∢AEB + ∢AEC = 180°",
+     "reason": "adj_angles",
+     "refs": []
+    },
+    {
+     "text": "AC/sin∢AEC = 2OA",
+     "reason": "law_sines_2r",
+     "refs": []
+    },
+    {
+     "text": "OA/k = 1.011",
+     "reason": "algebra",
+     "refs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  }
+ ]
+}
