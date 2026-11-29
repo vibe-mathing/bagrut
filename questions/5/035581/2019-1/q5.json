@@ -101,6 +101,7 @@
    "answer": "$∢ABF = \\frac{α}{2} + β$",
    "explain": "האלכסון $AF$ של המעוין חוצה את זווית המעוין $∢DAE = α$, ולכן $∢CAF = \\frac{α}{2}$. הזוויות ההיקפיות $∢CBF$ ו-$∢CAF$ נשענות על אותה קשת $CF$, ולכן $∢CBF = \\frac{α}{2}$, ו-$∢ABF = ∢ABC + ∢CBF = β + \\frac{α}{2}$.",
    "editor": {
+    "pendingCollinear": ["DOE"],
     "text": "הנקודות A, B, C ו-F על המעגל שמרכזו O. הנקודה D על הקטע AB, והנקודה E על הקטע AC. נתון: ADFE מעוין.",
     "drawing": {
      "pts": [
@@ -238,6 +239,7 @@
    "answer": "$AF = 2R\\sin(\\frac{α}{2} + β)$",
    "explain": "לפי משפט הסינוסים במשולש $ABF$, החסום באותו מעגל: $\\frac{AF}{\\sin∢ABF} = 2R$, ולפי סעיף א(1) $∢ABF = \\frac{α}{2} + β$. (במטרה של המשחק הזווית $\\frac{α}{2} + β$ מופיעה בשמה, $∢ABF$.)",
    "editor": {
+    "pendingCollinear": ["DOE"],
     "text": "הנקודות A, B, C ו-F על המעגל שמרכזו O. הנקודה D על הקטע AB, והנקודה E על הקטע AC. נתון: ADFE מעוין, ∢ABF = ∢BAC/2 + ∢ABC.",
     "drawing": {
      "pts": [
@@ -354,6 +356,7 @@
    "answer": "$\\frac{R\\sin(\\frac{α}{2} + β)}{\\cos\\frac{α}{2}}$",
    "explain": "$DF ∥ AE$, ולכן $∢AFD = ∢FAE = \\frac{α}{2} = ∢DAF$, ו-$∢ADF = 180° - α$. לפי משפט הסינוסים במשולש $ADF$: $AD = \\frac{AF\\sin\\frac{α}{2}}{\\sin α} = \\frac{AF}{2\\cos\\frac{α}{2}}$, ועם $AF$ מסעיף א(2) מקבלים $AD = \\frac{R\\sin(\\frac{α}{2} + β)}{\\cos\\frac{α}{2}}$. (במטרה של המשחק $\\frac{α}{2} + β$ היא $∢ABF$ ו-$\\frac{α}{2}$ היא $∢BAF$.)",
    "editor": {
+    "pendingCollinear": ["DOE"],
     "text": "הנקודות A, B, C ו-F על המעגל שמרכזו O. הנקודה D על הקטע AB, והנקודה E על הקטע AC. נתון: ADFE מעוין, ∢ABF = ∢BAC/2 + ∢ABC, AF = 2OA*sin∢ABF.",
     "drawing": {
      "pts": [

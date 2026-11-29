@@ -69,7 +69,7 @@ export async function openInEditor(record) {
   Object.assign(review, {
     title: record.title, intro: problem.intro.he, text: src.text, stage: record.stage,
     goal: { claim: problem.goal }, additionalGoals: problem.additionalGoals, conclusion: problem.conclusion,
-    axisLines: problem.axisLines, appliedPrice: problem.appliedPrice,
+    axisLines: problem.axisLines, appliedPrice: problem.appliedPrice, pendingCollinear: problem.pendingCollinear, statedCircleMembers: true,
     names: problem.names, rounding: problem.rounding, mixedUnits: problem.mixedUnits,
   });
   const draft = { key: 'new', id: null, baseUpdatedAt: null, step: 2, text: src.text, drawing: src.drawing, review, reviewFor: JSON.stringify([src.text, src.drawing]), checked: {}, status: 'draft', at: Date.now() };
@@ -276,6 +276,13 @@ export async function mountPlayer(host, question, labels, onProved) {
       el.dataset.scoped = String(!!r?.ok);
       const feedback = el.querySelector('.g-msg');
       const status = el.querySelector('.g-status');
+      if (r?.carriedFrom != null) {
+        const label = question.parts[r.carriedFrom].label;
+        el.dataset.state = 'other';
+        status.textContent = '—';
+        feedback.textContent = L({he:`התוצאה הוכחה בסעיף ${label} ואפשר לצטט אותה כאן.`, en:`This result was proved in part ${label} and can be cited here.`});
+        return;
+      }
       // Keep an earlier part's verified work readable in the combined table.
       // The worked solution displays all parts, including later ones.
       if (r && !r.ok) {

@@ -54,20 +54,29 @@ export function checkExamProof(geo, problems, rows, focus = 0, findTrigSubstitut
     const line = row.lineName ?? (Object.hasOwn(problems[focus].names || {}, variable) ? '' : geo.requestedLine(problems[focus]));
     return line ? { ...row, text: line + ': ' + row.text } : row;
   });
-  const earlier = rows.map(() => false);
-  const checks = problems.map(source => {
+  const earlier = rows.map(() => new Map());
+  const checks = problems.map((source, part) => {
     const problem = Object.assign(Object.create(source), { examMode: true, allowImplicitLine: false });
     const view = geo.withConstructions(problem, rows);
     const givens = new Set(view.givensParsed.filter(Boolean).map(geo.claimKey));
+    const ordinary = checkPartRows(geo, problem, rows, findTrigSubstitution);
+    const carried = new Map();
     const scoped = rows.map((row, i) => {
-      if (!earlier[i] || row.cons || row.reason === 'given') return row;
-      const parsed = geo.parseClaim(row.text, view);
-      // A result established earlier may be cited directly in a part that
-      // explicitly carries that result forward as an assumption.
-      return parsed.ok && givens.has(geo.claimKey(parsed.claim)) ? { ...row, reason: 'given', refs: [] } : row;
+      if (ordinary[i].ok || row.cons || row.reason === 'given' || !earlier[i].size) return row;
+      const origin = earlier[i].get(geo.expandNames(row.text, view));
+      if (origin === undefined || !givens.has(geo.claimKey(ordinary[i].parsed?.claim))) return row;
+      carried.set(i, origin);
+      return { ...row, reason: 'given', refs: [] };
     });
-    const results = checkPartRows(geo, problem, scoped, findTrigSubstitution);
-    results.forEach((r, i) => { if (r.ok && !r.rounded) earlier[i] = true; });
+    const results = carried.size ? checkPartRows(geo, problem, scoped, findTrigSubstitution) : ordinary;
+    results.forEach((r, i) => {
+      if (!r.ok || r.rounded) return;
+      if (carried.has(i)) r.carriedFrom = carried.get(i);
+      else if (!rows[i].cons && rows[i].reason !== 'given') {
+        const text = geo.expandNames(rows[i].text, view);
+        if (!earlier[i].has(text)) earlier[i].set(text, part);
+      }
+    });
     return results;
   });
   // A combined solution can span parts. Its individual ticks and citations

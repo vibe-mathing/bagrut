@@ -43,7 +43,15 @@ export function buildPart(part, q) {
     const review = buildReview(ed.drawing, ed.text, { title: `${q.title} · ${part.label}` });
     const rep = reviewReport(review, ed.drawing);
     if (ed.goal) review.goal = { claim: ed.goal };
-    const problem = buildProblem({ ...review, config: rep.config }, ed.drawing);
+    const problem = buildProblem({ ...review, config: rep.config, statedCircleMembers: true }, ed.drawing);
+    if (ed.pendingCollinear) {
+      for (const t of ed.pendingCollinear) {
+        if (!/^[A-Z]{3}$/.test(t) || new Set(t).size !== 3 || ![...t].every(p => problem.points[p])) {
+          throw new Error('Invalid unproved point on line: ' + t);
+        }
+      }
+      problem.pendingCollinear = ed.pendingCollinear;
+    }
     problem.title = { he: `${q.title} · סעיף ${part.label}`, en: '' };
     problem.intro = { he: part.ask || '', en: '' };
     if (ed.axisLines) problem.axisLines = ed.axisLines;
