@@ -16,9 +16,11 @@ function readPackage(request, file) {
 async function warmLibrary(folder) {
   // The compiler reads packs in order. Download a few ahead while it mounts
   // them so the first check does not pay a network round trip for each pack.
-  if (!(await caches.open('bagrut-geometry-' + release).catch(() => null))) return;
+  const bucket = await caches.open('bagrut-geometry-' + release).catch(() => null);
+  if (!bucket) return;
+  const stored = new Set((await bucket.keys()).map((entry) => entry.url));
   const remaining = Object.keys(self.mathlibIntegrity)
-    .filter((file) => file.endsWith('.pack'))
+    .filter((file) => file.endsWith('.pack') && !stored.has(new URL(file, folder).href))
     .values();
   async function next() {
     for (const file of remaining) {

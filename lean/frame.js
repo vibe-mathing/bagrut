@@ -25,11 +25,16 @@ function check(data) {
   queue = queue.then(async () => {
     active = id;
     try {
-      let answer = await run(source);
+      let answer;
+      try {
+        answer = await run(source);
+      } catch {
+        /* Retry in a new worker below. */
+      }
       // A worker that exhausted its heap can exit before Lean prints a diagnostic.
       // Recheck in a fresh worker so a runtime failure never becomes a proof verdict.
-      if (answer.exitCode !== 0 && !answer.output && !answer.errors?.length) {
-        compiler.dispose();
+      if (!answer || (answer.exitCode !== 0 && !answer.output && !answer.errors?.length)) {
+        compiler?.dispose();
         compiler = null;
         answer = await run(source);
       }
@@ -39,6 +44,12 @@ function check(data) {
       compiler = null;
       send({ type: 'bagrut-result', id, error: true });
     } finally {
+      // Mathlib elaboration retains a large wasm heap. Finished checks are
+      // cached by the editor, and their static libraries are cached locally.
+      if (source.startsWith('import Mathlib')) {
+        compiler?.dispose();
+        compiler = null;
+      }
       active = null;
     }
   });
