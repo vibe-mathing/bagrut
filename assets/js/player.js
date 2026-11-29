@@ -145,7 +145,7 @@ export async function mountPlayer(host, question, labels, onProved) {
         const old = el.proofEntry, input = el.querySelector('[data-f="claim"]');
         if (old?.notation && input.value === old.notation) input.value = variables.display(old);
       }
-      if (rowsEl.querySelector('.g-row[data-state="ok"], .g-row[data-state="bad"]')) check();
+      if (rowsEl.querySelector('.g-row:not([data-state=""])')) check();
     },
   });
   let currentView = p;
@@ -259,9 +259,9 @@ export async function mountPlayer(host, question, labels, onProved) {
     let res = checkRows();
     rows.forEach((row, i) => {
       if (showingModel || res.results[i].ok || row.refs.length || (row.reason && row.reason !== 'equi_angles')) return;
-      const claim = res.checks[focus][i].parsed?.claim;
+      const claim = res.results[i].parsed?.claim;
       if (!claim) return;
-      const a = geo.autoReason(view, res.checks[focus], claim, i);
+      const a = geo.autoReason(view, res.results, claim, i);
       if (a?.reason !== 'equi_angles') return;
       Object.assign(row, a);
       rowsEl.children[i].querySelector('[data-f="reason"]').value = a.reason;
@@ -269,15 +269,33 @@ export async function mountPlayer(host, question, labels, onProved) {
       res = checkRows();
     });
     currentView = view;
-    variables.update(Object.assign(Object.create(view), { consSig: focus + '/' + view.consSig }), res.checks[focus]);
+    variables.update(Object.assign(Object.create(view), { consSig: focus + '/' + view.consSig }), res.results);
     rowsEl.querySelectorAll('.g-row').forEach((el, i) => {
       const r = res.results[i];
       el.proofEntry = rows[i];
-      el.dataset.scoped = String(!!res.checks[focus][i]?.ok);
-      el.dataset.state = !r ? '' : r.ok ? 'ok' : 'bad';
-      el.querySelector('.g-status').textContent = !r ? '' : r.ok ? '✓' : '✗';
+      el.dataset.scoped = String(!!r?.ok);
       const feedback = el.querySelector('.g-msg');
+      const status = el.querySelector('.g-status');
+      // Keep an earlier part's verified work readable in the combined table.
+      // The worked solution displays all parts, including later ones.
+      if (r && !r.ok) {
+        const other = res.checks.findIndex((part, j) => (showingModel || j < focus) && part[i].ok);
+        if (other >= 0) {
+          const label = question.parts[other].label;
+          el.dataset.state = 'other';
+          status.textContent = '—';
+          feedback.textContent = L({he:`השורה תקפה בסעיף ${label}.`, en:`This row is valid in part ${label}.`});
+          showCitations(el, rows[i].refs);
+          return;
+        }
+      }
+      el.dataset.state = !r ? '' : r.ok ? 'ok' : 'bad';
+      status.textContent = !r ? '' : r.ok ? '✓' : '✗';
       feedback.innerHTML = r && !r.ok ? msg(r.msg) : rowMethodLabel(r?.rounded ? 'rounded' : r?.numeric ? 'numeric' : '');
+      if (r?.msg?.key === 'notGiven') {
+        const label = question.parts[focus].label;
+        feedback.textContent = L({he:`הטענה אינה נתון בסעיף ${label}.`, en:`This claim is not a given in part ${label}.`});
+      }
       showCitations(el, rows[i]?.refs);
       if (r && !r.ok && rows[i]?.refs?.includes(0)) {
         feedback.textContent = L({he:'מספור לא תקין. הזינו מספרי שורות קודמות, למשל 1, 3–5.', en:'Invalid row numbers. Enter earlier rows, for example 1, 3–5.'});
@@ -294,7 +312,7 @@ export async function mountPlayer(host, question, labels, onProved) {
     updateCitationButtons();
     const available = host.querySelector('.g-available');
     available.replaceChildren();
-    res.checks[focus].forEach((r,i) => {
+    res.results.forEach((r,i) => {
       if (!r.ok || r.rounded || !r.parsed?.claim) return;
       const link = document.createElement('button');
       link.type = 'button';

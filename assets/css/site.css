@@ -301,6 +301,7 @@ details.aside h4 { margin: 10px 0 4px; font-size: .95rem; }
 .g-del:hover { color: var(--ink); background: var(--code-bg); }
 .g-msg { grid-column: 2 / -1; font-size: .88rem; color: #B23A3A; }
 [data-theme="dark"] .g-msg { color: #FF9C9C; }
+.g-row[data-state="other"] :is(.g-status, .g-msg) { color: var(--muted); }
 .g-msg:empty { display: none; }
 .g-trig-steps { color: var(--ink); }
 .g-trig-steps summary { cursor: pointer; }

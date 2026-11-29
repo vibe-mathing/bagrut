@@ -70,14 +70,14 @@ export function checkExamProof(geo, problems, rows, focus = 0, findTrigSubstitut
     results.forEach((r, i) => { if (r.ok && !r.rounded) earlier[i] = true; });
     return results;
   });
-  const results = rows.map((_, i) => checks[focus][i].ok ? checks[focus][i] :
-    checks.find(context => context[i].ok)?.[i] || checks[focus][i]);
-  const firstError = results.findIndex(r => !r.ok);
+  // A combined solution can span parts. Its individual ticks and citations
+  // must still use the verdict from the selected part.
+  const valid = rows.every((_, i) => checks.some(context => context[i].ok));
   const proved = checks.map((context, part) => {
     return [problems[part].goal, ...(problems[part].additionalGoals || [])].every((_, goal) =>
       context.some(r => r.ok && (goal ? r.goalMatches?.includes(goal) : r.goal)));
   });
-  return { results, proved, checks, valid: firstError === -1 };
+  return { results: checks[focus], proved, checks, valid };
 }
 
 export function citationNumbers(text, limit) {
