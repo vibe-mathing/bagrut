@@ -46,6 +46,8 @@ export function buildPart(part, q) {
     const problem = buildProblem({ ...review, config: rep.config }, ed.drawing);
     problem.title = { he: `${q.title} · סעיף ${part.label}`, en: '' };
     problem.intro = { he: part.ask || '', en: '' };
+    if (ed.axisLines) problem.axisLines = ed.axisLines;
+    if (ed.appliedPrice) problem.appliedPrice = ed.appliedPrice;
     if (ed.names) problem.names = ed.names;
     if (ed.goal) problem.goal = ed.goal;
     if (ed.additionalGoals) problem.additionalGoals = ed.additionalGoals;

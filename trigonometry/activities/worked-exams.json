@@ -22,7 +22,7 @@
               "en": "Length of AC"
             },
             "value": "5*sqrt(10)",
-            "min": 2
+            "min": 2, "quantityName": "AC"
           }
         ]
       },
@@ -55,7 +55,7 @@
               "en": "Angle in degrees"
             },
             "value": "acosd(sqrt(10)/8)",
-            "min": 2
+            "min": 2, "unit": "deg"
           }
         ]
       },
@@ -73,7 +73,7 @@
           {
             "ask": "SO",
             "value": "15*sqrt(6)/2",
-            "min": 2
+            "min": 2, "quantityName": "SO"
           }
         ]
       },
@@ -119,7 +119,7 @@
         "steps": [
           {
             "ask": "AB",
-            "value": 4
+            "value": 4, "quantityName": "AB"
           }
         ]
       },
@@ -148,7 +148,7 @@
               "en": "Angle in degrees"
             },
             "value": "atand(7.2/(2*sqrt(2)))",
-            "min": 2
+            "min": 2, "unit": "deg"
           }
         ]
       },
@@ -166,7 +166,7 @@
           {
             "ask": "FO",
             "value": "2*sqrt(6)",
-            "min": 2
+            "min": 2, "quantityName": "FO"
           }
         ]
       },
@@ -463,17 +463,17 @@
         "steps": [
           {
             "ask": {
-              "he": "הציבו x = 0 וחשבו את אגף שמאל.",
-              "en": "Evaluate the left side at x = 0."
+              "he": "ערך אגף שמאל בנקודה שבחרתם",
+              "en": "Value of the left side at your chosen point"
             },
-            "value": 1
+            "value": 1, "counterSide": "left"
           },
           {
             "ask": {
-              "he": "חשבו את אגף ימין באותה נקודה.",
-              "en": "Evaluate the right side at the same point."
+              "he": "ערך אגף ימין בנקודה שבחרתם",
+              "en": "Value of the right side at your chosen point"
             },
-            "value": -1
+            "value": -1, "counterSide": "right"
           },
           {
             "ask": {
@@ -487,7 +487,7 @@
             ],
             "correct": 2
           }
-        ]
+        ], "parameter": "counterexample"
       }
     ]
   }

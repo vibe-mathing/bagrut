@@ -513,7 +513,15 @@
      ],
      "circs": []
     },
-    "goal": "530AB + 530AC + 530DC + 530DE = 76320"
+    "goal": "530AB + 530AC + 530DC + 530DE = 76320",
+    "appliedPrice": {
+     "rate": 530,
+     "quantity": 144,
+     "label": {
+      "he": "המחיר הכולל",
+      "en": "Total cost"
+     }
+    }
    },
    "solution": [
     {

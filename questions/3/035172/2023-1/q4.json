@@ -408,7 +408,15 @@
      ],
      "circs": []
     },
-    "goal": "14*1.15*S□ABCD/S□AEFG − 14*S□ABCD/S□AEFG = 126"
+    "goal": "14*1.15*S□ABCD/S□AEFG − 14*S□ABCD/S□AEFG = 126",
+    "appliedPrice": {
+     "rate": 14,
+     "quantity": 9,
+     "label": {
+      "he": "מחיר המרצפות הנוספות",
+      "en": "Extra tiles cost"
+     }
+    }
    },
    "solution": [
     {

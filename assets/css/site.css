@@ -422,3 +422,10 @@ table.proof td.n { font-family: var(--font-mono); color: var(--muted); white-spa
   .qtop, .g-top { grid-template-columns: 1fr; }
   .qrow .qlabel { min-width: 0; }
 }
+
+.g-n { align-self: start; background: none; border: 0; font: inherit; }
+.g-n:enabled, .g-available button { color: var(--pen); text-decoration: underline; cursor: pointer; }
+.g-available { display: flex; flex-wrap: wrap; gap: .5em; }
+.g-available button { font: inherit; background: none; border: 0; }
+.g-reference-list { display: inline-block; color: var(--muted); }
+.g-reference-list bdi { display: inline-block; padding: 0 .4em; margin-inline-start: .25em; border: 1px solid var(--line); border-radius: .35em; }

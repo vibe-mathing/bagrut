@@ -1,3 +1,4 @@
+import { numberValue } from './numbers.js';
 // Coordinates are normalized to the labelled plotting window, with y increasing upwards.
 const point = p => Array.isArray(p) && p.length === 2 && p.every(n => Number.isFinite(n) && n >= 0 && n <= 1);
 const distance = (a,b) => Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -18,7 +19,27 @@ function validLayer(l) {
     l.paths.reduce((n,p)=>n+p.length,0)<=900;
 }
 function covered(a,b,tol) { return a.every(p=>b.some(q=>distance(p,q)<=tol)); }
-export function checkSketch(spec, answer) {
+function familySketch(spec, parameter) {
+  if (!spec.family) return spec;
+  const a = numberValue(parameter ?? 2);
+  if (!Number.isFinite(a) || a <= 1 || !Number.isFinite(4*a)) return null;
+  if (a === 2) return spec;
+  const [xmin,xmax] = spec.bounds;
+  const derivative = spec.family === 'derivative';
+  const pad = Math.max(.5, .12*a);
+  const ymin = (derivative ? 1-2*a : 1-a) - pad;
+  const ymax = (derivative ? 2*a-1 : a) + pad;
+  const path = Array.from({length:193}, (_,i) => {
+    const u = i/192, x = xmin+(xmax-xmin)*u;
+    const y = derivative ? (1-2*a)*Math.sin(2*x) : a*Math.cos(2*x)+Math.sin(x)**2;
+    return [u,(y-ymin)/(ymax-ymin)];
+  });
+  return {...spec, bounds:[xmin,xmax,ymin,ymax], layers:[{...spec.layers[0],paths:[path]}]};
+}
+
+export function checkSketch(spec, answer, parameter) {
+  spec = familySketch(spec,parameter);
+  if (!spec) return false;
   if (typeof answer !== 'string' || !answer || answer.length>50000) return false;
   let layers;
   try { layers=JSON.parse(answer); } catch { return false; }
@@ -33,7 +54,9 @@ export function checkSketch(spec, answer) {
 }
 const colors=['#095e89','#ac4522'];
 const svgNS='http://www.w3.org/2000/svg';
-export function mountSketch(host,spec,field,w) {
+export function mountSketch(host,spec,field,w,parameter) {
+  spec = familySketch(spec,parameter);
+  if (!spec) { host.textContent = w('בחרו ערך סופי של a גדול מ־1.', 'Choose a finite value of a greater than 1.'); return; }
   let layers;
   try { layers=JSON.parse(field.value); } catch { /* A new or older draft. */ }
   if (!Array.isArray(layers) || layers.length!==spec.layers.length || !layers.every(validLayer))
@@ -63,7 +86,7 @@ export function mountSketch(host,spec,field,w) {
   button(w('ביטול פעולה','Undo'),()=>{if(!undo.length)return;layers=JSON.parse(undo.pop());fresh=true;changed();});
   const xy=document.createElement('div');xy.dir='ltr';host.append(xy);
   const nums=['x','y'].map(axis=>{const label=document.createElement('label');label.textContent=axis+' ';
-    const input=document.createElement('input');input.type='number';input.step='any';input.style.width='6em';label.append(input);xy.append(label,' ');return input;});
+    const input=document.createElement('input');input.type='text';input.maxLength=180;input.dir='ltr';input.style.width='6em';label.append(input);xy.append(label,' ');return input;});
   const add=document.createElement('button');add.type='button';add.className='btn-ghost';add.textContent=w('הוספת נקודה','Add point');xy.append(add);
   const node=(tag,attrs,text)=>{const n=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text!=null)n.textContent=text;svg.append(n);return n;};
   const x=n=>left+W*n,y=n=>top+H*(1-n);
@@ -107,6 +130,13 @@ export function mountSketch(host,spec,field,w) {
   svg.onpointerdown=e=>{const p=fromEvent(e);if(!point(p))return;remember();const isHole=open;if(!place(p))return;draw();drawing=isHole?null:e.pointerId;moved=true;svg.setPointerCapture(e.pointerId);if(isHole){changed();moved=false;}};
   svg.onpointermove=e=>{if(drawing===e.pointerId && place(fromEvent(e))){draw();moved=true;}};
   svg.onpointerup=svg.onpointercancel=()=>{drawing=null;if(moved)changed();moved=false;};
-  add.onclick=()=>{if(nums.some(n=>!n.value.trim()))return;const p=[(nums[0].valueAsNumber-xmin)/(xmax-xmin),(nums[1].valueAsNumber-ymin)/(ymax-ymin)];if(!point(p))return;remember();if(place(p))changed();};
+  const coordinateMessage=document.createElement('span');coordinateMessage.setAttribute('role','status');xy.append(coordinateMessage);
+  add.onclick=()=>{
+    const [x,y]=nums.map(n=>numberValue(n.value));
+    const p=[(x-xmin)/(xmax-xmin),(y-ymin)/(ymax-ymin)];
+    coordinateMessage.textContent=point(p)?'':w('הזינו שתי קואורדינטות בתחום הצירים. אפשר להשתמש בשברים ובשורשים.', 'Enter two coordinates within the axes. Fractions and radicals are accepted.');
+    if(!point(p))return;
+    remember();if(place(p))changed();
+  };
   draw();
 }

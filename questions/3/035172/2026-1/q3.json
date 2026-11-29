@@ -509,7 +509,15 @@
      ],
      "circs": []
     },
-    "goal": "82*AF + 82*DE = 319.8"
+    "goal": "82*AF + 82*DE = 319.8",
+    "appliedPrice": {
+     "rate": 82,
+     "quantity": 3.9,
+     "label": {
+      "he": "מחיר האלכסונים",
+      "en": "Cost of the diagonals"
+     }
+    }
    },
    "solution": [
     {

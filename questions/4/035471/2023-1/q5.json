@@ -167,6 +167,9 @@
        "r": "E"
       }
      ]
+    },
+    "axisLines": {
+     "y": "BC"
     }
    },
    "solution": [
@@ -750,7 +753,9 @@
      ]
     },
     "goal": "C(0, 9)",
-    "additionalGoals": ["B(0, 1)"]
+    "additionalGoals": [
+     "B(0, 1)"
+    ]
    },
    "solution": [
     {

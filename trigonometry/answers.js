@@ -1,77 +1,5 @@
-// Arithmetic entered by a student or supplied as an exact answer by an author.
-// Trig functions use radians. The explicit d variants use degrees.
-const rad = x => x * Math.PI / 180;
-const deg = x => x * 180 / Math.PI;
-const tangent = x => Math.abs(Math.cos(x)) <= Number.EPSILON ? NaN : Math.tan(x);
-const functions = {
-  sqrt: Math.sqrt, abs: Math.abs, ln: Math.log, exp: Math.exp,
-  sin: Math.sin, cos: Math.cos, tan: tangent,
-  asin: Math.asin, acos: Math.acos, atan: Math.atan,
-  sind: x => Math.sin(rad(x)), cosd: x => Math.cos(rad(x)), tand: x => tangent(rad(x)),
-  asind: x => deg(Math.asin(x)), acosd: x => deg(Math.acos(x)), atand: x => deg(Math.atan(x)), rad, deg,
-};
-
-export function numberValue(source) {
-  if (typeof source === 'number') return Number.isFinite(source) ? source : NaN;
-  const s = String(source).trim().toLowerCase().replace(/[−–]/g, '-').replace(/[×·⋅]/g, '*')
-    .replace(/÷/g, '/').replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/²/g, '^2')
-    .replace(/³/g, '^3').replace(/,/g, '.').replace(/[°º]$/, '');
-  if (!s.length || s.length > 180) return NaN;
-  const tokens = s.match(/(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|[a-z]+|[^\s]/g) || [];
-  let i = 0;
-  function atom() {
-    const token = tokens[i++];
-    if (token === '(') {
-      const result = sum();
-      if (tokens[i++] !== ')') throw new Error();
-      return result;
-    }
-    if (token === 'pi') return Math.PI;
-    if (token === 'e') return Math.E;
-    if (Object.hasOwn(functions, token)) {
-      const result = functions[token](atom());
-      if (!Number.isFinite(result)) throw new Error();
-      return result;
-    }
-    if (token && /^(?:\d|\.\d)/.test(token)) return Number(token);
-    throw new Error();
-  }
-  function power() {
-    let x = atom();
-    if (tokens[i] === '^') { i++; x **= unary(); }
-    if (!Number.isFinite(x)) throw new Error();
-    return x;
-  }
-  function unary() {
-    if (tokens[i] === '-') { i++; return -unary(); }
-    if (tokens[i] === '+') { i++; return unary(); }
-    return power();
-  }
-  function product() {
-    let x = unary();
-    while (i < tokens.length) {
-      const op = tokens[i];
-      if (op === '*' || op === '/') { i++; const y = unary(); x = op === '*' ? x * y : x / y; }
-      else if (op === '(' || op === 'pi' || op === 'e' || Object.hasOwn(functions, op)) x *= unary();
-      else break;
-      if (!Number.isFinite(x)) throw new Error();
-    }
-    return x;
-  }
-  function sum() {
-    let x = product();
-    while (tokens[i] === '+' || tokens[i] === '-') {
-      const op = tokens[i++], y = product();
-      x = op === '+' ? x + y : x - y;
-    }
-    return x;
-  }
-  try {
-    const result = sum();
-    return i === tokens.length && Number.isFinite(result) ? result : NaN;
-  } catch { return NaN; }
-}
-
+import { numberValue } from './numbers.js';
+export { numberValue } from './numbers.js';
 import { checkSketch } from './sketch.js';
 
 function coordinates(answer, count) {
@@ -114,8 +42,99 @@ function apex(answer){
   const p=coordinates(answer,3);
   return p && near(p[1],3.5) && near(p[2]-p[0],2) && !near(p[0],-1.5) ? p : null;
 }
-export function checkStep(step, answer, answers=[]) {
-  if (step.sketch) return checkSketch(step.sketch, answer);
+export function numericUnit(step) {
+  const ask = step.ask?.he ?? step.ask ?? '';
+  if (step.unit) return step.unit;
+  if (/במעלות|degrees|(?:acosd|asind|atand)\(/i.test(ask + ' ' + step.value)) return 'deg';
+  if (/ברדיאנים|radians/i.test(ask)) return 'rad';
+  return '';
+}
+
+function inputNumber(step, answer) {
+  let source = String(answer ?? '').trim();
+  const ask = step.ask?.he ?? step.ask ?? '';
+  const name = step.quantityName || ask.match(/^(?:אורך\s+)?([A-Z]{2}|[A-Za-zα-ω])(?:\s+(?:במעלות|ברדיאנים))?$/)?.[1];
+  if (source.includes('=')) {
+    const sides = source.split('=');
+    const label = sides[0].trim();
+    const reversed = /^[A-Z]{2}$/.test(name || '') && label === [...name].reverse().join('');
+    if (sides.length !== 2 || (!reversed && label !== name)) return { error:'name' };
+    source = sides[1].trim();
+  }
+  const unit = numericUnit(step);
+  const suffix = source.match(/\s*(°|º|degrees?|מעלות|rad(?:ians?)?|רדיאנים|cm|ס["״”]?מ|mm|מ["״”]?מ|מטר(?:ים)?|m)\s*$/i);
+  if (suffix) {
+    const u = suffix[1].toLowerCase(), actual = /^(?:°|º|deg|מעלות)/.test(u) ? 'deg'
+      : /^(?:rad|רדיאנ)/.test(u) ? 'rad' : /^(?:cm|ס)/.test(u) ? 'cm' : /^(?:mm|מ["״”]?מ)/.test(u) ? 'mm' : 'm';
+    if (actual !== unit) return { error:'unit' };
+    source = source.slice(0,suffix.index).trim();
+  }
+  const value = numberValue(source,unit);
+  return Number.isFinite(value) ? { value, source } : { error:'syntax' };
+}
+
+export function answerIssue(step, answer) {
+  if (step.sketch || step.options || step.spatial) return '';
+  return inputNumber(step, answer).error || 'value';
+}
+
+// Each interchangeable block is a complete answer (e.g. an angle and its
+// coefficient). Pick one assignment for the entire pair to preserve linkage.
+export function partVerdicts(part, answers = [], parameter) {
+  const grade = (source, target) => checkStep(part.steps[target], answers[source], answers, parameter);
+  const verdicts = part.steps.map((_, i) => grade(i,i));
+  if (part.unordered) {
+    const [a,b] = part.unordered;
+    const original = [...a,...b].filter(i => verdicts[i]).length;
+    const swapped = [...a.map((i,k) => grade(i,b[k])), ...b.map((i,k) => grade(i,a[k]))];
+    if (swapped.filter(Boolean).length > original) [...a,...b].forEach((i,k) => { verdicts[i] = swapped[k]; });
+  }
+  return verdicts;
+}
+
+// Coordinates of these two lines are affine in the problem parameter a.
+// Compare both coefficients symbolically, including the membership of the base
+// point. The nonzero x direction fixes the scale of the candidate direction.
+function affineCoordinate(text) {
+  const s = text.replace(/\s/g,'').replace(/[−–]/g,'-');
+  if (!s.includes('a')) {
+    const v = numberValue(s);
+    return Number.isFinite(v) ? [v,0] : null;
+  }
+  const terms = s.match(/[+-]?[^+-]+/g);
+  if (!terms || terms.join('') !== s) return null;
+  let constant = 0, slope = 0;
+  for (const term of terms) {
+    if (!term.includes('a')) { constant += numberValue(term); continue; }
+    const m = term.match(/^([+-]?)(?:(\d+(?:\.\d+)?(?:\/\d+)?)\*?)?a(?:\/(\d+))?$/);
+    if (!m) return null;
+    slope += (m[1] === '-' ? -1 : 1) * numberValue(m[2] || 1) / Number(m[3] || 1);
+  }
+  return [constant,slope].every(Number.isFinite) ? [constant,slope] : null;
+}
+
+function onParametricLine(kind, answer) {
+  const match = String(answer).trim().match(/^(?:\(\s*x\s*,\s*y\s*,\s*z\s*\)\s*=\s*)?\(([^()]+)\)\s*\+\s*([a-zλμ])\s*\*?\s*\(([^()]+)\)$/);
+  if (!match || match[2] === 'a') return false;
+  const vector = text => text.split(',').map(affineCoordinate);
+  const p = vector(match[1]), v = vector(match[3]);
+  if ([p,v].some(t => t.length !== 3 || !t.every(Boolean))) return false;
+  const base = kind === 'NK' ? [0,5,0] : [4,0,2];
+  const dir = kind === 'NK' ? [[4,0],[-1,0],[3,0]] : [[-2,0],[0,1],[-2,0]];
+  const parallel = (w, nonzero) => {
+    const scale = w[0].map(x => x / dir[0][0]);
+    // a is a positive length. A linear scale must never vanish for a > 0.
+    if (nonzero && (scale.every(x=>x === 0) || scale[0]*scale[1] < 0)) return false;
+    const magnitude = nonzero ? Math.max(...w.flat().map(Math.abs)) : 1;
+    if (!magnitude) return false;
+    return w.every(([c,m],i) => near(c/magnitude,scale[0]*dir[i][0]/magnitude) &&
+      near(m/magnitude,(scale[0]*dir[i][1]+scale[1]*dir[i][0])/magnitude) && scale[1]*dir[i][1] === 0);
+  };
+  return parallel(p.map(([c,m],i) => [c-base[i],m]),false) && parallel(v,true);
+}
+
+export function checkStep(step, answer, answers=[], parameter) {
+  if (step.sketch) return checkSketch(step.sketch, answer, parameter);
   if(step.multiple) {
     const n=numberValue(answer);
     return Number.isSafeInteger(n) && n>step.multiple.above && n%step.multiple.of===0;
@@ -136,8 +155,16 @@ export function checkStep(step, answer, answers=[]) {
     }
     return false;
   }
+  if (step.line) return onParametricLine(step.line,answer);
+  if (step.counterSide) {
+    const x = numberValue(parameter ?? 0);
+    const side = (step.counterSide === 'left' ? 1 : -1) * Math.cos(x);
+    const value = numberValue(answer);
+    return Number.isFinite(side) && Math.abs(side) > 1e-12 &&
+      Number.isFinite(value) && Math.abs(value-side) <= 1e-8*Math.abs(side);
+  }
   if (step.options) return answer === step.options[step.correct];
-  const v = numberValue(answer);
+  const {value:v, source} = inputNumber(step,answer);
   if (!Number.isFinite(v)) return false;
   if (step.range) {
     const { lo, hi, openLo, openHi } = step.range;
@@ -148,7 +175,7 @@ export function checkStep(step, answer, answers=[]) {
   const epsilon = 8 * Number.EPSILON * Math.max(1, Math.abs(x), Math.abs(v));
   if (Math.abs(x - v) <= epsilon) return true;
   if (!Number.isInteger(step.min)) return false;
-  const decimal = String(answer).trim().match(/^[+−-]?(?:\d+(?:[.,](\d+))?|[.,](\d+))[°º]?$/);
+  const decimal = source.match(/^[+−-]?(?:\d+(?:[.,](\d+))?|[.,](\d+))[°º]?$/);
   if (!decimal) return false;
   const places = (decimal[1] || decimal[2] || '').length;
   return places >= step.min && Math.abs(x - v) <= 10 ** -places + epsilon;

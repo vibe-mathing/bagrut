@@ -3,7 +3,7 @@
 // vibe-mathing.github.io; locally, serve the LEANgame folder so ../website/ is next to ../bagrut/.
 import { esc, L, rowMethodLabel, rowClaim, playableReason } from './shell.js';
 import { showDiagram } from './figures.js';
-import { checkExamProof, examDrawing, examModel } from './exam-proof.js';
+import { citationNumbers, checkExamProof, examDrawing, examModel } from './exam-proof.js';
 
 const BASE = location.hostname.endsWith('github.io')
   ? `${location.origin}/LEANgame/assets/js/`
@@ -69,6 +69,7 @@ export async function openInEditor(record) {
   Object.assign(review, {
     title: record.title, intro: problem.intro.he, text: src.text, stage: record.stage,
     goal: { claim: problem.goal }, additionalGoals: problem.additionalGoals, conclusion: problem.conclusion,
+    axisLines: problem.axisLines, appliedPrice: problem.appliedPrice,
     names: problem.names, rounding: problem.rounding, mixedUnits: problem.mixedUnits,
   });
   const draft = { key: 'new', id: null, baseUpdatedAt: null, step: 2, text: src.text, drawing: src.drawing, review, reviewFor: JSON.stringify([src.text, src.drawing]), checked: {}, status: 'draft', at: Date.now() };
@@ -152,10 +153,10 @@ export async function mountPlayer(host, question, labels, onProved) {
   const result = host.querySelector('.g-result');
 
   const rowHTML = (n, r = {}) => `<div class="g-row" data-state="">
-    <span class="g-n">${n}</span>
+    <button type="button" class="g-n" data-cite-row="${n}" disabled title="${esc(L({he:'ציטוט השורה',en:'Cite row'}))}">${n}</button>
     <input class="g-claim" data-f="claim" dir="ltr" spellcheck="false" autocomplete="off" value="${esc(rowClaim(r))}" aria-label="${esc(L(W.claim))} ${n}">
     <select data-f="reason" aria-label="${esc(L(W.reason))} ${n}"><option value="">${esc(L(W.pick))}</option>${options}</select>
-    <input class="g-cite" data-f="refs" dir="ltr" inputmode="numeric" value="${esc((r.refs || []).join(', '))}" aria-label="${esc(L(W.refs))} ${n}">
+    <input class="g-cite" data-f="refs" dir="ltr" value="${esc(r.refsText ?? (r.refs || []).join(', '))}" aria-label="${esc(L(W.refs))} ${n}">
     <span class="g-status-wrap"><span class="g-status"></span></span>
     <div class="g-msg"></div></div>`;
   const setConstructionInput = (el) => {
@@ -166,6 +167,7 @@ export async function mountPlayer(host, question, labels, onProved) {
   const setRows = (rows) => {
     rowsEl.innerHTML = rows.map((r, i) => rowHTML(i + 1, r.notation ? { ...r, text: variables.display(r) } : r)).join('');
     rowsEl.querySelectorAll('.g-row').forEach((el, i) => {
+      el.lineName = rows[i].lineName;
       el.querySelector('select').value = rows[i].reason || '';
       setConstructionInput(el);
     });
@@ -181,8 +183,10 @@ export async function mountPlayer(host, question, labels, onProved) {
       const ends = text.trim().match(/^([A-Z])\s*([A-Z])$/i);
       return { text, reason, refs: [], cons: { kind: reason, args: ends ? ends.slice(1).map(x => x.toUpperCase()) : [], news: [] } };
     }
-    const refs = el.querySelector('[data-f="refs"]').value.split(/[^0-9]+/).filter(Boolean).map(Number);
-    return variables.proofRow({ text, reason, refs });
+    const refsText = el.querySelector('[data-f="refs"]').value;
+    const refs = citationNumbers(refsText, rowsEl.children.length);
+    const lineName = /^\s*[xy]\s*=/i.test(text) ? (el.lineName ??= geo.requestedLine(p)) : undefined;
+    return variables.proofRow({ text, reason, refs, refsText, lineName });
   });
   let showingModel = false;
   let studentRows = [];
@@ -203,6 +207,43 @@ export async function mountPlayer(host, question, labels, onProved) {
     const state = { rows: readRows(), focus, answers: conclusions.map(c => c?.read()) };
     try { localStorage.setItem(draftKey, JSON.stringify(state)); } catch { /* Keep the current proof in memory. */ }
   }
+  function showCitations(el, refs = []) {
+    el.querySelector('.g-reference-list')?.remove();
+    if (!refs.length || refs.includes(0)) return;
+    const group = document.createElement('span');
+    group.className = 'g-reference-list';
+    group.setAttribute('aria-label', L(W.refs));
+    for (const n of refs) {
+      const chip = document.createElement('bdi');
+      chip.textContent = n;
+      group.append(chip);
+    }
+    el.querySelector('.g-msg').append(group);
+  }
+  let editingRow;
+  const updateCitationButtons = () => {
+    [...rowsEl.children].forEach((el,i) => {
+      el.querySelector('[data-cite-row]').disabled = !editingRow || !rowsEl.contains(editingRow) ||
+        i >= Array.prototype.indexOf.call(rowsEl.children, editingRow) || el.dataset.scoped !== 'true' ||
+        editingRow.querySelector('[data-f="refs"]').disabled;
+    });
+  };
+  rowsEl.addEventListener('focusin', event => {
+    if (!event.target.matches('[data-f]')) return;
+    editingRow = event.target.closest('.g-row');
+    updateCitationButtons();
+  });
+  rowsEl.addEventListener('click', event => {
+    const button = event.target.closest('[data-cite-row]');
+    if (!button || button.disabled || !editingRow) return;
+    const input = editingRow.querySelector('[data-f="refs"]');
+    const refs = new Set(citationNumbers(input.value, rowsEl.children.length).filter(Boolean));
+    const n = Number(button.dataset.citeRow);
+    if (refs.has(n)) refs.delete(n); else refs.add(n);
+    input.value = [...refs].sort((a,b) => a-b).join(', ');
+    input.focus();
+    check();
+  });
   const check = () => {
     let rows = readRows();
     while (rows.length && !rows.at(-1).text.trim() && !rows.at(-1).reason) rows.pop();
@@ -232,10 +273,15 @@ export async function mountPlayer(host, question, labels, onProved) {
     rowsEl.querySelectorAll('.g-row').forEach((el, i) => {
       const r = res.results[i];
       el.proofEntry = rows[i];
+      el.dataset.scoped = String(!!res.checks[focus][i]?.ok);
       el.dataset.state = !r ? '' : r.ok ? 'ok' : 'bad';
       el.querySelector('.g-status').textContent = !r ? '' : r.ok ? '✓' : '✗';
       const feedback = el.querySelector('.g-msg');
       feedback.innerHTML = r && !r.ok ? msg(r.msg) : rowMethodLabel(r?.rounded ? 'rounded' : r?.numeric ? 'numeric' : '');
+      showCitations(el, rows[i]?.refs);
+      if (r && !r.ok && rows[i]?.refs?.includes(0)) {
+        feedback.textContent = L({he:'מספור לא תקין. הזינו מספרי שורות קודמות, למשל 1, 3–5.', en:'Invalid row numbers. Enter earlier rows, for example 1, 3–5.'});
+      }
       const claim = r?.parsed?.claim;
       if (r?.msg?.key === 'noReason' && !rows[i].refs.length && claim?.type === 'eq' &&
           [claim.left, claim.right].some(t => t?.kind === 'trig') &&
@@ -245,16 +291,41 @@ export async function mountPlayer(host, question, labels, onProved) {
         feedback.insertAdjacentHTML('beforeend', `<details class="g-trig-steps"><summary>${esc(L(W.trigSteps))}</summary><ul>${steps}</ul></details>`);
       }
     });
+    updateCitationButtons();
+    const available = host.querySelector('.g-available');
+    available.replaceChildren();
+    res.checks[focus].forEach((r,i) => {
+      if (!r.ok || r.rounded || !r.parsed?.claim) return;
+      const link = document.createElement('button');
+      link.type = 'button';
+      link.textContent = (i+1) + ' · ' + rows[i].text;
+      link.onclick = () => rowsEl.children[i].querySelector('[data-f="claim"]').focus();
+      available.append(link);
+    });
     const proved = res.proved.map((done,i) => conclusions[i] ? conclusions[i].check(done) && done : done);
-    const solved = res.valid && proved.every(Boolean);
+    const solved = proved.every(Boolean);
     result.innerHTML = solved && !showingModel ? `<div class="g-solved"><b>${esc(L({he:'פתרתם את כל השאלה!',en:'You solved the whole question!'}))}</b></div>` : '';
     if (!showingModel) { onProved(proved); save(); }
   };
   function showFocus() {
     page.querySelectorAll('[data-focus]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.focus) === focus)));
+    const lineName = geo.requestedLine(p);
     const names = Object.entries(p.names || {}).map(([k,v]) => k + ' = ' + v).join(', ');
     host.querySelector('.g-task').innerHTML = `<div><b>${esc(L(W.givens))} · ${esc(question.parts[focus].label)}</b> ${p.givens.map(g => i18n.mathSpan(g.claim)).join(', ') || '—'}</div>
-      ${names ? `<div><b>${esc(L(W.names))}</b> ${i18n.mathSpan(names)}</div>` : ''}`;
+      ${names ? `<div><b>${esc(L(W.names))}</b> ${i18n.mathSpan(names)}</div>` : ''}
+      ${lineName ? '<div>' + esc(L({he:'ישר למשוואה',en:'Line for the equation'})) + ' <bdi>' + esc(lineName) + '</bdi></div>' : ''}
+      ${p.appliedPrice ? '<button type="button" data-price>' + esc(L(p.appliedPrice.label)) + ' (₪)</button>' : ''}
+      <details><summary>${esc(L({he:'נתונים ותוצאות זמינים לפי שורה',en:'Available facts by row'}))}</summary><div class="g-available"></div></details>`;
+    const price = host.querySelector('[data-price]');
+    if (price) price.onclick = () => {
+      let el = [...rowsEl.children].find(el => !el.querySelector('[data-f="claim"]').value.trim());
+      if (!el) { host.querySelector('[data-a="add"]').click(); el = rowsEl.lastElementChild; }
+      const field = el.querySelector('[data-f="claim"]');
+      field.value = L({he:'מחיר',en:'Price'}) + ': ';
+      el.querySelector('select').value = 'algebra';
+      field.dispatchEvent(new Event('input',{bubbles:true}));
+      field.focus();
+    };
   }
   page.querySelectorAll('[data-focus]').forEach(b => { b.onclick = () => {
     focus = Number(b.dataset.focus);
@@ -267,6 +338,7 @@ export async function mountPlayer(host, question, labels, onProved) {
   check();
   rowsEl.addEventListener('input', (event) => {
     const row = event.target.closest('.g-row');
+    if (event.target.dataset.f === 'claim') row.lineName = geo.requestedLine(p);
     const wasConstruction = row.querySelector('[data-f="refs"]').disabled;
     if (event.target.dataset.f === 'reason') setConstructionInput(row);
     if (wasConstruction || row.querySelector('[data-f="refs"]').disabled) {
@@ -275,10 +347,16 @@ export async function mountPlayer(host, question, labels, onProved) {
     }
     variables.update(currentView);
     for (const el of rowsEl.querySelectorAll('.g-row[data-state]:not([data-state=""])')) {
+      if (el.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING) continue;
       el.dataset.state = '';
+      el.dataset.scoped = 'false';
+      el.querySelector('[data-cite-row]').disabled = true;
       el.querySelector('.g-status').textContent = '';
       el.querySelector('.g-msg').textContent = '';
     }
+    showCitations(row, citationNumbers(row.querySelector('[data-f="refs"]').value,rowsEl.children.length));
+    updateCitationButtons();
+    host.querySelector('.g-available').replaceChildren();
     result.textContent = '';
     save();
   });

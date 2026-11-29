@@ -32,10 +32,17 @@ export function draftSignature(data) {
 export function proofSignatures(data) {
   const signature = draftSignature(data);
   const problem = JSON.parse(data);
-  if (!problem.mixedUnits) return signature;
-  // Allow a proof completed before numerical length substitutions were enabled.
-  delete problem.mixedUnits;
-  return [signature, draftSignature(JSON.stringify(problem))];
+  const signatures = [signature];
+  if (problem.axisLines || problem.appliedPrice) {
+    delete problem.axisLines;
+    delete problem.appliedPrice;
+    signatures.push(draftSignature(JSON.stringify(problem)));
+  }
+  if (problem.mixedUnits) {
+    delete problem.mixedUnits;
+    signatures.push(draftSignature(JSON.stringify(problem)));
+  }
+  return signatures.length === 1 ? signature : signatures;
 }
 export function restoreProofHistory(questions) {
   let saved;

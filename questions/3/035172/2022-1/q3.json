@@ -468,7 +468,15 @@
      ],
      "circs": []
     },
-    "goal": "0.2*AB + 0.2*BC + 0.2*CA + 0.2*DE + 0.2*EF + 0.2*FD = 15.6"
+    "goal": "0.2*AB + 0.2*BC + 0.2*CA + 0.2*DE + 0.2*EF + 0.2*FD = 15.6",
+    "appliedPrice": {
+     "rate": 20,
+     "quantity": 0.78,
+     "label": {
+      "he": "מחיר הסרט",
+      "en": "Ribbon price"
+     }
+    }
    },
    "solution": [
     {

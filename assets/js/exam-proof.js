@@ -46,8 +46,17 @@ function checkPartRows(geo, problem, rows, findTrigSubstitution) {
 // All citations use the student's one row numbering. Each goal keeps its own
 // diagram hypotheses, givens, named quantities and rounding requirements.
 export function checkExamProof(geo, problems, rows, focus = 0, findTrigSubstitution) {
+  // Bind bare line equations to the line the student was answering about
+  // before checking the same rows in other parts' mathematical contexts.
+  rows = rows.map(row => {
+    if (!/^\s*[xy]\s*=/i.test(row.text)) return row;
+    const variable = row.text.trim()[0];
+    const line = row.lineName ?? (Object.hasOwn(problems[focus].names || {}, variable) ? '' : geo.requestedLine(problems[focus]));
+    return line ? { ...row, text: line + ': ' + row.text } : row;
+  });
   const earlier = rows.map(() => false);
-  const checks = problems.map(problem => {
+  const checks = problems.map(source => {
+    const problem = Object.assign(Object.create(source), { examMode: true, allowImplicitLine: false });
     const view = geo.withConstructions(problem, rows);
     const givens = new Set(view.givensParsed.filter(Boolean).map(geo.claimKey));
     const scoped = rows.map((row, i) => {
@@ -65,19 +74,40 @@ export function checkExamProof(geo, problems, rows, focus = 0, findTrigSubstitut
     checks.find(context => context[i].ok)?.[i] || checks[focus][i]);
   const firstError = results.findIndex(r => !r.ok);
   const proved = checks.map((context, part) => {
-    const prefix = firstError < 0 ? context : context.slice(0, firstError);
     return [problems[part].goal, ...(problems[part].additionalGoals || [])].every((_, goal) =>
-      prefix.some(r => r.ok && (goal ? r.goalMatches?.includes(goal) : r.goal)));
+      context.some(r => r.ok && (goal ? r.goalMatches?.includes(goal) : r.goal)));
   });
   return { results, proved, checks, valid: firstError === -1 };
 }
 
+export function citationNumbers(text, limit) {
+  const source = text.trim();
+  if (!source) return [];
+  const values = new Set();
+  for (const token of source.replace(/\s*[-–—־]\s*/g, '-').split(/\s*[,;،]\s*|\s+/)) {
+    const match = token.match(/^(\d+)(?:-(\d+))?$/);
+    if (!match) return [0];
+    const first = Number(match[1]), last = Number(match[2] ?? first);
+    if (first < 1 || last < first || last > limit) return [0];
+    for (let n = first; n <= last; n++) values.add(n);
+  }
+  return [...values];
+}
+
 export function examModel(parts) {
   const rows = [];
+  const givens = new Map();
   for (const part of parts) {
-    const offset = rows.length;
+    const numbers = [];
     for (const row of JSON.parse(part.record.solution)) {
-      rows.push({ ...row, refs: (row.refs || []).map(n => offset + n) });
+      const given = row.reason === 'given' && !row.cons && !row.refs?.length;
+      if (given && givens.has(row.text)) {
+        numbers.push(givens.get(row.text));
+        continue;
+      }
+      rows.push({ ...row, refs: (row.refs || []).map(n => numbers[n - 1]) });
+      numbers.push(rows.length);
+      if (given) givens.set(row.text, rows.length);
     }
   }
   return rows;
