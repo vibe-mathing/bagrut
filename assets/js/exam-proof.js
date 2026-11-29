@@ -1,6 +1,51 @@
+// Check shorthand within one part. Only the student's last line of each
+// expansion is available by row number or counted towards an exam goal.
+function checkPartRows(geo, problem, rows, findTrigSubstitution) {
+  const ordinary = geo.checkProof(problem, rows).results;
+  const needsShortcut = (row, i) => !ordinary[i].ok && /sin|cos|tan/i.test(row.text) &&
+    (!row.reason || ['sin_def', 'cos_def', 'tan_def', 'algebra'].includes(row.reason));
+  if (!findTrigSubstitution || !rows.some(needsShortcut)) return ordinary;
+
+  const expanded = [], ends = [], owners = [], plans = new Map();
+  rows.forEach((row, i) => {
+    // An unavailable citation still points to a future row, even after expansion.
+    const refs = (row.refs || []).map(n => ends[n - 1] ?? expanded.length + 1);
+    let plan;
+    if (needsShortcut(row, i)) {
+      const view = geo.withConstructions(problem, expanded);
+      plan = findTrigSubstitution(view, expanded, expanded.length, row.text, row.reason, refs);
+    }
+    const steps = plan?.rows || [{ ...row, refs }];
+    if (plan) {
+      // A later shortcut can reuse a side or definition checked for an earlier
+      // line. Show those premises too, with no internal row numbers in the UI.
+      const priorRefs = new Set(steps.flatMap(step => step.refs).filter(n => n <= expanded.length));
+      plans.set(i, [...Array.from(priorRefs, n => expanded[n - 1]), ...steps]);
+    }
+    for (const step of steps) {
+      expanded.push(step);
+      owners.push(i + 1);
+    }
+    ends.push(expanded.length);
+  });
+  if (!plans.size) return ordinary;
+  const checked = geo.checkProof(problem, expanded).results;
+  return ends.map((end, i) => {
+    const r = { ...checked[end - 1], n: i + 1 };
+    if (r.ok && plans.has(i)) r.trigSteps = plans.get(i);
+    if (r.msg?.vars) {
+      const vars = { ...r.msg.vars };
+      if (['refBad', 'notBuiltYet', 'notTransversal', 'cpctSideNotCorr', 'cpctAngleNotCorr'].includes(r.msg.key)) vars.n = owners[vars.n - 1];
+      if (r.msg.key === 'algebraFail') vars.rows = (rows[i].refs || []).join(', ');
+      r.msg = { ...r.msg, vars };
+    }
+    return r;
+  });
+}
+
 // All citations use the student's one row numbering. Each goal keeps its own
 // diagram hypotheses, givens, named quantities and rounding requirements.
-export function checkExamProof(geo, problems, rows, focus = 0) {
+export function checkExamProof(geo, problems, rows, focus = 0, findTrigSubstitution) {
   const earlier = rows.map(() => false);
   const checks = problems.map(problem => {
     const view = geo.withConstructions(problem, rows);
@@ -12,9 +57,9 @@ export function checkExamProof(geo, problems, rows, focus = 0) {
       // explicitly carries that result forward as an assumption.
       return parsed.ok && givens.has(geo.claimKey(parsed.claim)) ? { ...row, reason: 'given', refs: [] } : row;
     });
-    const check = geo.checkProof(view, scoped);
-    check.results.forEach((r, i) => { if (r.ok && !r.rounded) earlier[i] = true; });
-    return check.results;
+    const results = checkPartRows(geo, problem, scoped, findTrigSubstitution);
+    results.forEach((r, i) => { if (r.ok && !r.rounded) earlier[i] = true; });
+    return results;
   });
   const results = rows.map((_, i) => checks[focus][i].ok ? checks[focus][i] :
     checks.find(context => context[i].ok)?.[i] || checks[focus][i]);

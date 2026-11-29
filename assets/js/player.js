@@ -12,8 +12,8 @@ const BASE = location.hostname.endsWith('github.io')
 let mods = null;
 export async function leangame() {
   if (!mods) {
-    mods = Promise.all(['geo.js', 'diagram.js', 'i18n.js', 'data.js', 'diagram-variables.js'].map((f) => import(BASE + f)))
-      .then(([geo, diagram, i18n, data, variables]) => ({ geo, diagram, i18n, data, variables }));
+    mods = Promise.all(['geo.js', 'diagram.js', 'i18n.js', 'data.js', 'diagram-variables.js', 'trig-substitution.js'].map((f) => import(BASE + f)))
+      .then(([geo, diagram, i18n, data, variables, trig]) => ({ geo, diagram, i18n, data, variables, trig }));
   }
   return mods;
 }
@@ -26,6 +26,8 @@ const W = {
   reason: { he: 'נימוק', en: 'Reason' },
   refs: { he: 'שורות', en: 'Rows' },
   pick: { he: 'בחרו נימוק', en: 'Pick a reason' },
+  trigSteps: { he: 'איך נבדק היחס?', en: 'How was the ratio checked?' },
+  trigEvidence: { he: 'בדקו שהזווית הישרה ידועה ושבחרתם את הצלעות המתאימות לזווית. להזנת ערך צריך לדעת גם את שני האורכים.', en: 'Check that the right angle is established and that the sides match your angle. A numerical value also needs both side lengths.' },
   endpoints: { he: 'שמות קצות הקטע, למשל AB', en: 'Segment endpoints, e.g. AB' },
   add: { he: 'שורה נוספת', en: 'Add a row' },
   check: { he: 'בדיקה', en: 'Check' },
@@ -212,7 +214,8 @@ export async function mountPlayer(host, question, labels, onProved) {
       view = geo.withConstructions(p, rows);
     }
     dg.sync(display(view));
-    let res = checkExamProof(geo, problems, rows, focus);
+    const checkRows = () => checkExamProof(geo, problems, rows, focus, M.trig.findTrigSubstitution);
+    let res = checkRows();
     rows.forEach((row, i) => {
       if (showingModel || res.results[i].ok || row.refs.length || (row.reason && row.reason !== 'equi_angles')) return;
       const claim = res.checks[focus][i].parsed?.claim;
@@ -222,7 +225,7 @@ export async function mountPlayer(host, question, labels, onProved) {
       Object.assign(row, a);
       rowsEl.children[i].querySelector('[data-f="reason"]').value = a.reason;
       rowsEl.children[i].querySelector('[data-f="refs"]').value = a.refs.join(', ');
-      res = checkExamProof(geo, problems, rows, focus);
+      res = checkRows();
     });
     currentView = view;
     variables.update(Object.assign(Object.create(view), { consSig: focus + '/' + view.consSig }), res.checks[focus]);
@@ -231,7 +234,16 @@ export async function mountPlayer(host, question, labels, onProved) {
       el.proofEntry = rows[i];
       el.dataset.state = !r ? '' : r.ok ? 'ok' : 'bad';
       el.querySelector('.g-status').textContent = !r ? '' : r.ok ? '✓' : '✗';
-      el.querySelector('.g-msg').innerHTML = r && !r.ok ? msg(r.msg) : rowMethodLabel(r?.rounded ? 'rounded' : r?.numeric ? 'numeric' : '');
+      const feedback = el.querySelector('.g-msg');
+      feedback.innerHTML = r && !r.ok ? msg(r.msg) : rowMethodLabel(r?.rounded ? 'rounded' : r?.numeric ? 'numeric' : '');
+      const claim = r?.parsed?.claim;
+      if (r?.msg?.key === 'noReason' && !rows[i].refs.length && claim?.type === 'eq' &&
+          [claim.left, claim.right].some(t => t?.kind === 'trig') &&
+          [claim.left, claim.right].some(t => t?.kind === 'num' || t?.kind === 'mono')) feedback.textContent = L(W.trigEvidence);
+      if (r?.trigSteps) {
+        const steps = r.trigSteps.map(s => `<li>${i18n.mathSpan(s.text)} · ${esc(labels[s.reason]?.short || L(R[s.reason].short))}</li>`).join('');
+        feedback.insertAdjacentHTML('beforeend', `<details class="g-trig-steps"><summary>${esc(L(W.trigSteps))}</summary><ul>${steps}</ul></details>`);
+      }
     });
     const proved = res.proved.map((done,i) => conclusions[i] ? conclusions[i].check(done) && done : done);
     const solved = res.valid && proved.every(Boolean);

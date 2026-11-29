@@ -302,6 +302,8 @@ details.aside h4 { margin: 10px 0 4px; font-size: .95rem; }
 .g-msg { grid-column: 2 / -1; font-size: .88rem; color: #B23A3A; }
 [data-theme="dark"] .g-msg { color: #FF9C9C; }
 .g-msg:empty { display: none; }
+.g-trig-steps { color: var(--ink); }
+.g-trig-steps summary { cursor: pointer; }
 .row-method { display: inline-block; padding: .08em .45em; border-radius: .3em; background: var(--code-bg); color: var(--muted); font-size: .76rem; line-height: 1.45; }
 .g-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
 .g-solved { margin-top: 14px; background: var(--ok-soft); border-radius: var(--radius-sm); padding: 12px 16px; }

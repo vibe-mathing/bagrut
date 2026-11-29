@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as geo from '../../website/assets/js/geo.js';
 import { REASONS } from '../../website/assets/js/data.js';
+import { findTrigSubstitution } from '../../website/assets/js/trig-substitution.js';
 import { checkExamProof, examModel } from '../assets/js/exam-proof.js';
 
 const dir = new URL('../data/q/', import.meta.url);
@@ -15,7 +16,7 @@ for (const file of fs.readdirSync(dir)) {
     return p;
   });
   const rows = examModel(q.parts);
-  const result = checkExamProof(geo, problems, rows);
+  const result = checkExamProof(geo, problems, rows, 0, findTrigSubstitution);
   assert.ok(result.valid && result.proved.every(Boolean), q.id + ': ' +
     JSON.stringify(result.results.flatMap((r, i) => r.ok ? [] : [i + 1])) + ', goals ' + result.proved);
   questions++;
