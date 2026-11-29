@@ -210,7 +210,8 @@
         "goal": "∢BAD = 54.33°",
         "rounding": {
           "min": 2
-        }
+        },
+        "additionalGoals": ["∢ABC = 125.67°", "∢BCD = 54.33°", "∢ADC = 125.67°"]
       },
       "solution": [
         {
@@ -281,7 +282,15 @@
             9,
             10
           ]
-        }
+        },
+        {"text": "ABCD מקבילית", "reason": "given", "refs": []},
+        {"text": "AD ∥ BC", "reason": "para_def", "refs": [12]},
+        {"text": "∢DAB + ∢ABC = 180°", "reason": "cointerior", "refs": [13]},
+        {"text": "∢DAB = ∢BCD", "reason": "para_angles", "refs": [12]},
+        {"text": "∢ABC = ∢ADC", "reason": "para_angles", "refs": [12]},
+        {"text": "∢ABC = 125.67°", "reason": "algebra", "refs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14]},
+        {"text": "∢BCD = 54.33°", "reason": "algebra", "refs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 15]},
+        {"text": "∢ADC = 125.67°", "reason": "algebra", "refs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 16]}
       ]
     },
     {

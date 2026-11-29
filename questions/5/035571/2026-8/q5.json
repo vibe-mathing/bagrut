@@ -80,7 +80,7 @@
    "stage": "L11",
    "ask": "הביעו באמצעות $k$ ו-$α$ את אורכי הקטעים $DE$ ו-$ME$.",
    "answer": "$DE = k\\sin α$, $ME = 3k\\sin α$",
-   "explain": "זוויות הבסיס שוות, ולכן $∢ACB = α$. במשולש ישר הזווית $EDC$: $DE = EC\\sin α = k\\sin α$. במשולש ישר הזווית $EMB$: $ME = BE\\sin α = 3k\\sin α$. במשחק המטרה היא $ME = 3k\\sin α$, ו-$DE = k\\sin α$ הוא שורה בדרך.",
+   "explain": "זוויות הבסיס שוות, ולכן $∢ACB = α$. במשולש ישר הזווית $EDC$: $DE = EC\\sin α = k\\sin α$. במשולש ישר הזווית $EMB$: $ME = BE\\sin α = 3k\\sin α$.",
    "editor": {
     "text": "במשולש ABC, AB = AC. הנקודה E על הקטע BC, הנקודה D על הקטע AC, והנקודה M על הקטע AB. נתון: BE = 3EC, ED ⊥ AC, EM ⊥ AB.",
     "drawing": {
@@ -150,7 +150,8 @@
      "k": "EC",
      "α": "∢ABC"
     },
-    "goal": "ME = 3k*sinα"
+    "goal": "ME = 3k*sinα",
+    "additionalGoals": ["DE = k*sinα"]
    },
    "solution": [
     {

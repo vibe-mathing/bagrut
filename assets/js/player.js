@@ -56,9 +56,17 @@ export function playInLeangame(record) {
 
 // Open the part's words and drawing in LEANgame's teacher editor (staff only there): the editor
 // restores its "new question" draft from localStorage.
-export function openInEditor(record) {
+export async function openInEditor(record) {
   const src = JSON.parse(record.source || '{}');
-  const draft = { key: 'new', id: null, baseUpdatedAt: null, step: 1, text: src.text || '', drawing: src.drawing || { pts: [], segs: [], circs: [] }, review: null, reviewFor: '', checked: {}, status: 'draft', at: Date.now() };
+  const problem = JSON.parse(record.data);
+  const { buildReview } = await import(BASE + 'qparse.js');
+  const review = buildReview(src.drawing, src.text);
+  Object.assign(review, {
+    title: record.title, intro: problem.intro.he, text: src.text, stage: record.stage,
+    goal: { claim: problem.goal }, additionalGoals: problem.additionalGoals, conclusion: problem.conclusion,
+    names: problem.names, rounding: problem.rounding, mixedUnits: problem.mixedUnits,
+  });
+  const draft = { key: 'new', id: null, baseUpdatedAt: null, step: 2, text: src.text, drawing: src.drawing, review, reviewFor: JSON.stringify([src.text, src.drawing]), checked: {}, status: 'draft', at: Date.now() };
   localStorage.setItem('lg.authorDraft.new', JSON.stringify(draft));
   location.href = `${LEANGAME}#/author`;
 }

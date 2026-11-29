@@ -326,7 +326,8 @@
      "R": "OA",
      "α": "∢EAD"
     },
-    "goal": "α > 45°"
+    "goal": "α > 45°",
+    "additionalGoals": ["α < 90°"]
    },
    "solution": [
     {
@@ -399,7 +400,8 @@
       9,
       10
      ]
-    }
+    },
+    {"text": "α < 90°", "reason": "algebra", "refs": [9, 10]}
    ]
   },
   {

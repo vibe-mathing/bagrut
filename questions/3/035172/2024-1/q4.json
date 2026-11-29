@@ -166,7 +166,8 @@
     "goal": "BC = 1.6",
     "rounding": {
      "min": 1
-    }
+    },
+    "additionalGoals": ["AB = 2.3"]
    },
    "solution": [
     {
@@ -404,7 +405,8 @@
       13
      ]
     }
-   ]
+   ],
+   "conclusion": {"prompt": "האם השטיח עומד בדרישה?", "options": ["כן", "לא"], "correct": 1}
   }
  ]
 }

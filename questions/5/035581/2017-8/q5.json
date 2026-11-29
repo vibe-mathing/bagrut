@@ -155,7 +155,8 @@
      "a": "AB",
      "b": "CD"
     },
-    "goal": "AD = b − a"
+    "goal": "AD = b − a",
+    "additionalGoals": ["BC = b − a"]
    },
    "solution": [
     {

@@ -167,7 +167,8 @@
      ],
      "circs": []
     },
-    "goal": "AB = 25"
+    "goal": "AB = 25",
+    "additionalGoals": ["AD = 5"]
    },
    "solution": [
     {

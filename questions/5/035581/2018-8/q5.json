@@ -160,7 +160,8 @@
     "names": {
      "β": "∢ABD"
     },
-    "goal": "S△ABC/S△ADE = sin∢ABC*sin∢ADB*sin∢BAC/sinβ/sinβ/sinβ"
+    "goal": "S△ABC/S△ADE = sin∢ABC*sin∢ADB*sin∢BAC/sinβ/sinβ/sinβ",
+    "additionalGoals": ["∢ABC = 2β", "∢ADB = 3β", "∢BAC = 180° − 4β"]
    },
    "solution": [
     {
@@ -248,7 +249,10 @@
       12,
       13
      ]
-    }
+    },
+    {"text": "∢ABC = 2β", "reason": "algebra", "refs": [3, 4]},
+    {"text": "∢ADB = 3β", "reason": "algebra", "refs": [2, 3, 4, 11, 12]},
+    {"text": "∢BAC = 180° − 4β", "reason": "algebra", "refs": [2, 3, 4, 11]}
    ]
   },
   {

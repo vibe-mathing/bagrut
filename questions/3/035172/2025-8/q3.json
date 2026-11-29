@@ -190,7 +190,8 @@
       5
      ]
     }
-   ]
+   ],
+   "conclusion": {"prompt": "האם שטח הבד יכול להיות 15 מ״ר?", "options": ["כן", "לא"], "correct": 1}
   },
   {
    "label": "ב",
@@ -375,7 +376,8 @@
      ],
      "circs": []
     },
-    "goal": "AE = 6"
+    "goal": "AE = 6",
+    "additionalGoals": ["AG = 4.5"]
    },
    "solution": [
     {

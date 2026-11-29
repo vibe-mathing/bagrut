@@ -210,7 +210,8 @@
      "R": "OA",
      "α": "∢BAC"
     },
-    "goal": "S△ABC = √3*R²*sinα*sin∢ACB"
+    "goal": "S△ABC = √3*R²*sinα*sin∢ACB",
+    "additionalGoals": ["∢ACB = 120° − α"]
    },
    "solution": [
     {
@@ -242,7 +243,9 @@
       3,
       4
      ]
-    }
+    },
+    {"text": "∢ABC + ∢BAC + ∢ACB = 180°", "reason": "tri_sum", "refs": []},
+    {"text": "∢ACB = 120° − α", "reason": "algebra", "refs": [4, 6]}
    ]
   },
   {

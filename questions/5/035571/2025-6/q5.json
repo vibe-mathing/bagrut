@@ -326,7 +326,8 @@
      "r": "OX",
      "α": "∢OCX"
     },
-    "goal": "AC = r*cosα/sinα/cos∢ACB"
+    "goal": "AC = r*cosα/sinα/cos∢ACB",
+    "additionalGoals": ["∢ACB = 2α"]
    },
    "solution": [
     {
@@ -360,7 +361,10 @@
       2,
       4
      ]
-    }
+    },
+    {"text": "∢BCO = ∢OCA", "reason": "tangents_center", "refs": []},
+    {"text": "∢BCO + ∢OCA = ∢ACB", "reason": "angle_add", "refs": []},
+    {"text": "∢ACB = 2α", "reason": "algebra", "refs": [6, 7]}
    ]
   },
   {

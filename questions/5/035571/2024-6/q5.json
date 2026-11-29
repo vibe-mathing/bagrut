@@ -151,7 +151,8 @@
      "α": "∢BAP",
      "β": "∢ABP"
     },
-    "goal": "AP = k*sinβ/sin∢APD"
+    "goal": "AP = k*sinβ/sin∢APD",
+    "additionalGoals": ["∢APD = α + β"]
    },
    "solution": [
     {
@@ -171,7 +172,8 @@
       1,
       2
      ]
-    }
+    },
+    {"text": "∢APD = α + β", "reason": "ext_angle", "refs": []}
    ]
   },
   {
@@ -250,7 +252,8 @@
      "α": "∢BAP",
      "β": "∢ABP"
     },
-    "goal": "BP = k*sinα/sin∢APD"
+    "goal": "BP = k*sinα/sin∢APD",
+    "additionalGoals": ["∢APD = α + β"]
    },
    "solution": [
     {
@@ -270,7 +273,8 @@
       1,
       2
      ]
-    }
+    },
+    {"text": "∢APD = α + β", "reason": "ext_angle", "refs": []}
    ]
   },
   {

@@ -490,7 +490,7 @@
    "stage": "L11",
    "ask": "מצאו את אורכי הצלעות $OE$ ו-$CF$.",
    "answer": "$OE = 4$, $CF = 8$",
-   "explain": "$E$ היא נקודת החיתוך של $x = 4$ עם ציר $x$, ולכן $E(4, 0)$ ו-$OE = 4$. מהדמיון $\\frac{CF}{OE} = \\frac{OC}{AO} = 2$, ולכן $CF = 8$. (המטרה בבודק היא $CF = 8$.)",
+   "explain": "$E$ היא נקודת החיתוך של $x = 4$ עם ציר $x$, ולכן $E(4, 0)$ ו-$OE = 4$. מהדמיון $\\frac{CF}{OE} = \\frac{OC}{AO} = 2$, ולכן $CF = 8$.",
    "editor": {
     "text": "OABC מקבילית. הנקודה O על הקטע FE. נתון: S△OCF = 4S△AOE, ∢AOE = ∢COB, OB ⊥ FE, AE ⊥ FE, CF ⊥ FE, △OCF ∼ △AOE, AE: x = 4, CF: x = −4, O(0, 0), OC = 2AO.",
     "drawing": {
@@ -568,7 +568,8 @@
      ],
      "circs": []
     },
-    "goal": "CF = 8"
+    "goal": "CF = 8",
+    "additionalGoals": ["OE = 4"]
    },
    "solution": [
     {
@@ -629,7 +630,7 @@
    "stage": "L11",
    "ask": "מצאו את שיעורי הקודקודים $C$ ו-$A$.",
    "answer": "$C(-4, 8)$, $A(4, 2)$",
-   "explain": "$F(-4, 0)$ ו-$C$ מעליה במרחק $CF = 8$, ולכן $C(-4, 8)$. מהדמיון $\\frac{OF}{AE} = 2$ ו-$OF = 4$, ולכן $AE = 2$ ו-$A(4, 2)$. (המטרה בבודק היא $A(4, 2)$.)",
+   "explain": "$F(-4, 0)$ ו-$C$ מעליה במרחק $CF = 8$, ולכן $C(-4, 8)$. מהדמיון $\\frac{OF}{AE} = 2$ ו-$OF = 4$, ולכן $AE = 2$ ו-$A(4, 2)$.",
    "editor": {
     "text": "OABC מקבילית. הנקודה O על הקטע FE. נתון: S△OCF = 4S△AOE, ∢AOE = ∢COB, OB ⊥ FE, AE ⊥ FE, CF ⊥ FE, △OCF ∼ △AOE, AE: x = 4, CF: x = −4, O(0, 0), OC = 2AO, OE = 4, CF = 8.",
     "drawing": {
@@ -707,7 +708,8 @@
      ],
      "circs": []
     },
-    "goal": "A(4, 2)"
+    "goal": "A(4, 2)",
+    "additionalGoals": ["C(−4, 8)"]
    },
    "solution": [
     {

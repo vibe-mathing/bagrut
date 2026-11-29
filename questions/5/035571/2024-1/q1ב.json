@@ -432,7 +432,8 @@
       7
      ]
     }
-   ]
+   ],
+   "conclusion": {"prompt": "האם BE הוא קוטר?", "options": ["כן", "לא"], "correct": 0}
   }
  ]
 }

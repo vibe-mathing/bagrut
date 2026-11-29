@@ -541,7 +541,8 @@
      ],
      "circs": []
     },
-    "goal": "C(10, 0)"
+    "goal": "C(10, 0)",
+    "additionalGoals": ["OC = 10"]
    },
    "solution": [
     {

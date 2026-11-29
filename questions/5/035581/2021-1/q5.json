@@ -253,7 +253,8 @@
     "goal": "∢ABC = 38.21°",
     "rounding": {
      "min": 2
-    }
+    },
+    "additionalGoals": ["∢ACB = 21.79°"]
    },
    "solution": [
     {

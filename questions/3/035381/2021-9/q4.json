@@ -365,7 +365,8 @@
     "goal": "∢DBF = 22.38°",
     "rounding": {
      "min": 2
-    }
+    },
+    "additionalGoals": ["∢BDF = 45°", "∢BFD = 112.62°"]
    },
    "solution": [
     {
@@ -439,7 +440,9 @@
       9,
       10
      ]
-    }
+    },
+    {"text": "∢BDF = 45°", "reason": "algebra", "refs": [6, 7, 8]},
+    {"text": "∢BFD = 112.62°", "reason": "algebra", "refs": [3, 4, 5, 9]}
    ]
   },
   {

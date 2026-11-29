@@ -592,7 +592,8 @@
     "goal": "∢ABD = 63.43°",
     "rounding": {
      "min": 2
-    }
+    },
+    "additionalGoals": ["∢CBD = 45°"]
    },
    "solution": [
     {

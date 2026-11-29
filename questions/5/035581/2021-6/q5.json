@@ -476,7 +476,8 @@
           "d₁": "OD",
           "d₂": "DC"
         },
-        "goal": "2KA = R/cosα/cos∢BOC"
+        "goal": "2KA = R/cosα/cos∢BOC",
+        "additionalGoals": ["d₁ = R/cosα", "d₂ = R*tanα", "∢BOC = 2α"]
       },
       "solution": [
         {

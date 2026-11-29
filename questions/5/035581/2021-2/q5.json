@@ -193,7 +193,8 @@
      "a": "AB",
      "b": "CD"
     },
-    "goal": "BC = b − a"
+    "goal": "BC = b − a",
+    "additionalGoals": ["AD = b − a"]
    },
    "solution": [
     {

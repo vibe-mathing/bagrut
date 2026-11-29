@@ -266,7 +266,8 @@
     "goal": "∢BMC = 133.43°",
     "rounding": {
      "min": 2
-    }
+    },
+    "additionalGoals": ["∢MBC = 23.28°", "∢MCB = 23.28°"]
    },
    "solution": [
     {

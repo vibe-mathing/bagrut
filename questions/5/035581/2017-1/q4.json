@@ -418,7 +418,8 @@
       }
      ]
     },
-    "goal": "2GH = BD + CE"
+    "goal": "GB = GC",
+    "additionalGoals": ["HD = HE"]
    },
    "solution": [
     {
@@ -534,22 +535,9 @@
       10,
       17
      ]
-    },
-    {
-     "text": "BDEC טרפז שווה שוקיים",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "2GH = BD + CE",
-     "reason": "midseg_trap",
-     "refs": [
-      9,
-      18,
-      19
-     ]
     }
-   ]
+   ],
+   "conclusion": {"prompt": "מדוע הקטע הוא קטע אמצעים?", "options": ["הוא מחבר את אמצעי שתי השוקיים", "אורכו שווה לאורך אחד הבסיסים", "הוא מאונך לאחד הבסיסים"], "correct": 0}
   },
   {
    "label": "ג",

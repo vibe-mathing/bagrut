@@ -431,7 +431,8 @@
      "α": "∢ADE",
      "R": "OA"
     },
-    "goal": "S△AFD = R²*sinα*tan∢AOD*sin∢CDA"
+    "goal": "S△AFD = R²*sinα*tan∢AOD*sin∢CDA",
+    "additionalGoals": ["∢AOD = 2α", "∢CDA = 3α"]
    },
    "solution": [
     {
@@ -506,7 +507,8 @@
       10,
       11
      ]
-    }
+    },
+    {"text": "∢AOD = 2α", "reason": "algebra", "refs": [1, 6]}
    ]
   },
   {
@@ -595,7 +597,8 @@
      "α": "∢ADE",
      "R": "OA"
     },
-    "goal": "S△AFD/S△AED = sin∢CDA/sinα"
+    "goal": "S△AFD/S△AED = sin∢CDA/sinα",
+    "additionalGoals": ["∢CDA = 3α"]
    },
    "solution": [
     {
@@ -621,7 +624,8 @@
       2,
       3
      ]
-    }
+    },
+    {"text": "∢CDA = 3α", "reason": "given", "refs": []}
    ]
   },
   {

@@ -197,7 +197,7 @@
    "stage": "L11",
    "ask": "יהי $k = \\frac{PO}{BC}$. מצאו את היחס $\\frac{S_{△PBC}}{S_{△OPC}}$ כביטוי ב-$k$.",
    "answer": "$\\frac{S_{△PBC}}{S_{△OPC}} = \\frac{1}{k}$",
-   "explain": "$∢BCP = ∢OPC$, כי אלה זוויות מתחלפות בין המקבילים $PO$ ו-$BC$. לפי נוסחת השטח עם סינוס $S_{△PBC} = \\frac{1}{2}·CB·CP·\\sin∢BCP$ ו-$S_{△OPC} = \\frac{1}{2}·PO·PC·\\sin∢OPC$. בחלוקה נשאר $\\frac{S_{△PBC}}{S_{△OPC}} = \\frac{BC}{PO} = \\frac{1}{k}$. (בבודק המטרה כתובה בלי שברים: $PO·S_{△PBC} = BC·S_{△OPC}$.)",
+   "explain": "$∢BCP = ∢OPC$, כי אלה זוויות מתחלפות בין המקבילים $PO$ ו-$BC$. לפי נוסחת השטח עם סינוס $S_{△PBC} = \\frac{1}{2}·CB·CP·\\sin∢BCP$ ו-$S_{△OPC} = \\frac{1}{2}·PO·PC·\\sin∢OPC$. בחלוקה נשאר $\\frac{S_{△PBC}}{S_{△OPC}} = \\frac{BC}{PO} = \\frac{1}{k}$.",
    "editor": {
     "text": "הנקודות A, B ו-C על המעגל שמרכזו O. PA ו-PB משיקים למעגל בנקודות A ו-B. AC קוטר. נתון: PO ∥ BC.",
     "drawing": {
@@ -266,7 +266,7 @@
       }
      ]
     },
-    "goal": "PO*S△PBC = BC*S△OPC"
+    "goal": "S△PBC/S△OPC = BC/PO"
    },
    "solution": [
     {
@@ -299,15 +299,17 @@
       2,
       4
      ]
-    }
-   ]
+    },
+    {"text": "S△PBC/S△OPC = BC/PO", "reason": "algebra", "refs": [5]}
+   ],
+   "conclusion": {"prompt": "מהו יחס השטחים במונחי k?", "options": ["k", "k²", "1/k"], "correct": 2}
   },
   {
    "label": "ג",
    "stage": "L11",
    "ask": "יהי $S$ שטח המשולש $PAO$. מצאו את שטח המרובע $PACB$ כביטוי ב-$S$ וב-$k$.",
    "answer": "$S_{PACB} = 2S + \\frac{S}{k} = \\frac{(2k + 1)S}{k}$",
-   "explain": "$O$ אמצע הקוטר $AC$, ולכן $PO$ תיכון במשולש $PAC$: $S_{△POC} = S_{△PAO} = S$ ו-$S_{△PAC} = 2S$. מסעיף ב $S_{△PBC} = \\frac{S_{△OPC}}{k} = \\frac{S}{k}$. האלכסון $PC$ מחלק את המרובע לשני המשולשים האלה, ולכן $S_{PACB} = 2S + \\frac{S}{k}$. (בבודק המטרה כתובה כפול $BC$, בלי שברים: $PO·S_{△PAC} + PO·S_{△PCB} = 2PO·S + BC·S$.)",
+   "explain": "$O$ אמצע הקוטר $AC$, ולכן $PO$ תיכון במשולש $PAC$: $S_{△POC} = S_{△PAO} = S$ ו-$S_{△PAC} = 2S$. מסעיף ב $S_{△PBC} = \\frac{S_{△OPC}}{k} = \\frac{S}{k}$. האלכסון $PC$ מחלק את המרובע לשני המשולשים האלה, ולכן $S_{PACB} = 2S + \\frac{S}{k}$.",
    "editor": {
     "text": "הנקודות A, B ו-C על המעגל שמרכזו O. PA ו-PB משיקים למעגל בנקודות A ו-B. AC קוטר. נתון: PO ∥ BC, PO*S△PBC = BC*S△OPC.",
     "drawing": {
@@ -379,7 +381,7 @@
     "names": {
      "S": "S△PAO"
     },
-    "goal": "PO*S△PAC + PO*S△PCB = 2PO*S + BC*S"
+    "goal": "S□PACB = 2S + BC*S/PO"
    },
    "solution": [
     {
@@ -412,8 +414,11 @@
       3,
       4
      ]
-    }
-   ]
+    },
+    {"text": "S□PACB = S△PAC + S△PCB", "reason": "quad_area", "refs": []},
+    {"text": "S□PACB = 2S + BC*S/PO", "reason": "algebra", "refs": [5, 6]}
+   ],
+   "conclusion": {"prompt": "מהו שטח המרובע PACB במונחי S ו־k?", "options": ["2S + S/k", "2S + kS", "S/k"], "correct": 0}
   }
  ]
 }

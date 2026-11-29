@@ -672,7 +672,8 @@
      "R": "OA",
      "α": "∢EDA"
     },
-    "goal": "DE = 2R*sinα*sin∢DAE/sin∢DEC"
+    "goal": "DE = 2R*sinα*sin∢DAE/sin∢DEC",
+    "additionalGoals": ["∢DAE = 60° + α", "∢DEC = 120° − 2α"]
    },
    "solution": [
     {
@@ -704,7 +705,10 @@
       3,
       4
      ]
-    }
+    },
+    {"text": "∢DEC = 120° − 2α", "reason": "given", "refs": []},
+    {"text": "∢DAE + ∢ADE + ∢DEA = 180°", "reason": "tri_sum", "refs": []},
+    {"text": "∢DAE = 60° + α", "reason": "algebra", "refs": [6, 7]}
    ]
   },
   {

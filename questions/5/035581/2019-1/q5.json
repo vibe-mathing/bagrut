@@ -326,7 +326,8 @@
      "α": "∢BAC",
      "β": "∢ABC"
     },
-    "goal": "AF = 2R*sin∢ABF"
+    "goal": "AF = 2R*sin∢ABF",
+    "additionalGoals": ["∢ABF = α/2 + β"]
    },
    "solution": [
     {
@@ -340,7 +341,8 @@
      "refs": [
       1
      ]
-    }
+    },
+    {"text": "∢ABF = α/2 + β", "reason": "given", "refs": []}
    ]
   },
   {
@@ -438,7 +440,8 @@
      "α": "∢BAC",
      "β": "∢ABC"
     },
-    "goal": "AD = R*sin∢ABF/cos∢BAF"
+    "goal": "AD = R*sin∢ABF/cos∢BAF",
+    "additionalGoals": ["∢ABF = α/2 + β", "∢BAF = α/2"]
    },
    "solution": [
     {
@@ -492,7 +495,10 @@
       6,
       7
      ]
-    }
+    },
+    {"text": "∢ABF = α/2 + β", "reason": "given", "refs": []},
+    {"text": "∢BAF + ∢FAE = ∢BAC", "reason": "angle_add", "refs": []},
+    {"text": "∢BAF = α/2", "reason": "algebra", "refs": [3, 10]}
    ]
   },
   {
@@ -594,7 +600,8 @@
      "α": "∢BAC",
      "β": "∢ABC"
     },
-    "goal": "S□ADFE = 2R²*tan∢BAF"
+    "goal": "S□ADFE = 2R²*tan∢BAF",
+    "additionalGoals": ["∢BAF = α/2"]
    },
    "solution": [
     {
@@ -688,7 +695,10 @@
       11,
       12
      ]
-    }
+    },
+    {"text": "∢BAF = ∢FAE", "reason": "rhombus_diag", "refs": [1]},
+    {"text": "∢BAF + ∢FAE = ∢BAC", "reason": "angle_add", "refs": []},
+    {"text": "∢BAF = α/2", "reason": "algebra", "refs": [14, 15]}
    ]
   },
   {

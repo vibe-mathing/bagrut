@@ -154,7 +154,8 @@
      "R": "OE",
      "β": "∢OAE"
     },
-    "goal": "AB = 2R/sin∢BAC"
+    "goal": "AB = 2R/sin∢BAC",
+    "additionalGoals": ["∢BAC = 2β"]
    },
    "solution": [
     {
@@ -207,7 +208,8 @@
       6,
       7
      ]
-    }
+    },
+    {"text": "∢BAC = 2β", "reason": "algebra", "refs": [6, 7]}
    ]
   },
   {

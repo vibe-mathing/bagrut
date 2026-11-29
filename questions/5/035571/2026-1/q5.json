@@ -109,7 +109,7 @@
    "stage": "L11",
    "ask": "הביעו באמצעות $k$ ו-$α$ את רדיוס המעגל החוסם את המשולש $CDB$.",
    "answer": "$\\frac{k\\sin α}{\\sin 4α}$",
-   "explain": "האלכסון $AC$ של הדלתון מאונך ל-$BD$ וחוצה אותו, ולכן $BM = k\\sin α$ ו-$BD = 2k\\sin α$. במשולש $CDB$ זוויות הבסיס הן $2α$, ולכן $∢BCD = 180° - 4α$ ו-$\\sin∢BCD = \\sin 4α$. לפי משפט הסינוסים $\\frac{BD}{\\sin∢BCD} = 2R$, ולכן $R = \\frac{k\\sin α}{\\sin 4α}$. במשחק המטרה כתובה עם $\\sin∢BCD$ במקום $\\sin 4α$.",
+   "explain": "האלכסון $AC$ של הדלתון מאונך ל-$BD$ וחוצה אותו, ולכן $BM = k\\sin α$ ו-$BD = 2k\\sin α$. במשולש $CDB$ זוויות הבסיס הן $2α$, ולכן $∢BCD = 180° - 4α$ ו-$\\sin∢BCD = \\sin 4α$. לפי משפט הסינוסים $\\frac{BD}{\\sin∢BCD} = 2R$, ולכן $R = \\frac{k\\sin α}{\\sin 4α}$.",
    "editor": {
     "text": "ABCD דלתון (AB = AD, CB = CD). האלכסונים AC ו-BD נחתכים בנקודה M. הנקודות B, C ו-D על המעגל שמרכזו P. נתון: ∢BAD = ∢CDB.",
     "drawing": {
@@ -188,7 +188,8 @@
      "k": "AB",
      "α": "∢BAC"
     },
-    "goal": "PB = k*sinα/sin∢BCD"
+    "goal": "PB = k*sinα/sin∢BCD",
+    "additionalGoals": ["∢BCD = 180° − 4α"]
    },
    "solution": [
     {
@@ -236,7 +237,14 @@
       5,
       6
      ]
-    }
+    },
+    {"text": "∢BAM = ∢MAD", "reason": "kite_diag", "refs": [1]},
+    {"text": "∢BAM + ∢MAD = ∢BAD", "reason": "angle_add", "refs": []},
+    {"text": "∢BAD = ∢CDB", "reason": "given", "refs": []},
+    {"text": "CB = CD", "reason": "given", "refs": []},
+    {"text": "∢CBD = ∢CDB", "reason": "iso_base", "refs": [11]},
+    {"text": "∢CBD + ∢CDB + ∢BCD = 180°", "reason": "tri_sum", "refs": []},
+    {"text": "∢BCD = 180° − 4α", "reason": "algebra", "refs": [8, 9, 10, 12, 13]}
    ]
   },
   {

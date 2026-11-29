@@ -394,7 +394,7 @@
    "stage": "L11",
    "ask": "$S$ הוא שטח $△DEF$. הביעו באמצעות $S$ את השטחים של $△DFC$ ושל $△BFC$.",
    "answer": "$S_{DFC} = 2S$, $S_{BFC} = 4S$",
-   "explain": "למשולשים $DEF$ ו-$DFC$ גובה משותף מ-$D$, ו-$FC = 2EF$, ולכן $S_{DFC} = 2S$. $△DEF ∼ △BCF$ ביחס $1 : 2$, ולכן $S_{BFC} = 4S$. (בבודק המטרה היא $S_{BFC} = 4S$, ו-$S_{DFC} = 2S$ מוכח בשורה שלפניה.)",
+   "explain": "למשולשים $DEF$ ו-$DFC$ גובה משותף מ-$D$, ו-$FC = 2EF$, ולכן $S_{DFC} = 2S$. $△DEF ∼ △BCF$ ביחס $1 : 2$, ולכן $S_{BFC} = 4S$.",
    "editor": {
     "text": "ABCD מלבן. הנקודה E על הקטע AD. הקטעים CE ו-BD נחתכים בנקודה F. הנקודות E, A, B ו-F על המעגל שמרכזו M. נתון: ∢DAB = 90°, △DAB ∼ △BFC, DE = EA, FC = 2EF.",
     "drawing": {
@@ -478,7 +478,8 @@
     "names": {
      "S": "S△DEF"
     },
-    "goal": "S△BFC = 4S"
+    "goal": "S△BFC = 4S",
+    "additionalGoals": ["S△DFC = 2S"]
    },
    "solution": [
     {

@@ -166,7 +166,7 @@
    "stage": "L09",
    "ask": "פי כמה הצלע הארוכה של משטח העץ גדולה מהצלע הארוכה של משטח הזכוכית?",
    "answer": "פי 2",
-   "explain": "$\\frac{DF}{AC} = \\frac{2.5}{1.25} = 2$. (בבודק המטרה היא $DF = 2AC$.)",
+   "explain": "$\\frac{DF}{AC} = \\frac{2.5}{1.25} = 2$.",
    "editor": {
     "text": "נתון: ∢DEF = 90°, DF = 2.5, DE = 1.5, EF = 2, ∢ABC = 90°, AC = 1.25, △ABC ∼ △DEF.",
     "drawing": {
@@ -236,7 +236,7 @@
      ],
      "circs": []
     },
-    "goal": "DF = 2AC"
+    "goal": "DF/AC = 2"
    },
    "solution": [
     {
@@ -256,7 +256,8 @@
       1,
       2
      ]
-    }
+    },
+    {"text": "DF/AC = 2", "reason": "algebra", "refs": [1, 2]}
    ]
   },
   {

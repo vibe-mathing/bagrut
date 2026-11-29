@@ -756,7 +756,8 @@
       }
      ]
     },
-    "goal": "N(5, 2.5)"
+    "goal": "N(5, 2.5)",
+    "additionalGoals": ["OMDB בר חסימה", "MN = NB", "ON = MN", "DN = MN"]
    },
    "solution": [
     {

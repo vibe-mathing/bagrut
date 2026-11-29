@@ -78,7 +78,7 @@
    "stage": "L11",
    "ask": "הביעו באמצעות $α$ את שטח המשולש $BAD$.",
    "answer": "$75\\sin α$",
-   "explain": "במקבילית $AD = BC = 10$, ולכן $S_{△BAD} = \\frac{AB·AD·\\sin α}{2} = \\frac{15·10·\\sin α}{2} = 75\\sin α$. בבודק המטרה כתובה כ-$\\frac{S_{△BAD}}{\\sin α} = 75$, כי הבודק לא משווה שטח למספר כפול סינוס.",
+   "explain": "במקבילית $AD = BC = 10$, ולכן $S_{△BAD} = \\frac{AB·AD·\\sin α}{2} = \\frac{15·10·\\sin α}{2} = 75\\sin α$.",
    "editor": {
     "text": "ABCD מקבילית. נתון: AB = 15, BC = 10, ∢DAB < 90°.",
     "drawing": {
@@ -135,7 +135,8 @@
     "names": {
      "α": "∢DAB"
     },
-    "goal": "S△BAD/sinα = 75"
+    "goal": "S△BAD = 75sinα",
+    "mixedUnits": true
    },
    "solution": [
     {
@@ -174,7 +175,8 @@
       4,
       5
      ]
-    }
+    },
+    {"text": "S△BAD = 75sinα", "reason": "algebra", "refs": [1, 2, 4, 5]}
    ]
   },
   {

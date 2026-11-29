@@ -17,6 +17,7 @@ const WEB = pathToFileURL(path.resolve(process.env.LEANGAME_WEBSITE || path.join
 const { buildReview, reviewReport, buildProblem, validateProblem } = await import(WEB + 'qparse.js');
 const { prepareProblem, checkProof } = await import(WEB + 'geo.js');
 const { REASONS, STAGES } = await import(WEB + 'data.js');
+const { validConclusion } = await import(WEB + 'proof-conclusion.js');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const QDIR = path.join(ROOT, 'questions');
@@ -46,6 +47,8 @@ export function buildPart(part, q) {
     problem.intro = { he: part.ask || '', en: '' };
     if (ed.names) problem.names = ed.names;
     if (ed.goal) problem.goal = ed.goal;
+    if (ed.additionalGoals) problem.additionalGoals = ed.additionalGoals;
+    if (part.conclusion) problem.conclusion = part.conclusion;
     if (ed.marks) problem.marks = ed.marks;
     if (ed.rounding) problem.rounding = ed.rounding;
     if (ed.mixedUnits) problem.mixedUnits = true;
@@ -58,12 +61,17 @@ export function buildPart(part, q) {
     const prepared = prepareProblem(JSON.parse(JSON.stringify(stored)), part.stage || 'L11');
     prepared.allowed = Object.keys(REASONS);
     if (!prepared.goalParsed) errors.push(`goal not readable: ${prepared.goal}`);
+    for (const [i, claim] of (prepared.otherGoalsParsed || []).entries()) {
+      if (!claim) errors.push(`goal not readable: ${ed.additionalGoals[i]}`);
+    }
     const rows = (part.solution || []).map((r) => ({ text: r.text || '', reason: r.reason, refs: r.refs || [], ...(r.cons ? { cons: r.cons } : {}) }));
     const res = checkProof(prepared, rows);
+    const validAnswer = !part.conclusion || validConclusion(part.conclusion);
+    if (!validAnswer) errors.push('invalid final response');
     const rowReport = res.results.map((r, i) => ({ n: i + 1, text: rows[i].text, reason: rows[i].reason, refs: rows[i].refs, ok: r.ok, msg: r.ok ? null : r.msg, numeric: false }));
     if (res.solvedAt < 0) errors.push(res.blocked ? 'the goal row is reached, but an earlier row is wrong' : 'the solution never reaches the goal');
     rowReport.filter((r) => !r.ok).forEach((r) => errors.push(`row ${r.n} ✗ ${r.text} [${r.reason}] ${JSON.stringify(r.msg)}`));
-    return { stored, rows, rowReport, solved: res.solvedAt >= 0 && rowReport.every((r) => r.ok), errors, givens: review.givens.map((g) => g.claim), goal: prepared.goal };
+    return { stored, rows, rowReport, solved: validAnswer && res.solvedAt >= 0 && rowReport.every((r) => r.ok), errors, givens: review.givens.map((g) => g.claim), goal: prepared.goal };
   } finally { console.error = quiet; }
 }
 
@@ -145,4 +153,4 @@ function main() {
   if (failures.length) { console.log('not solved:', failures.join(', ')); process.exit(1); }
 }
 
-main();
+if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) await main();

@@ -516,7 +516,8 @@
     "goal": "α = 100.84°",
     "rounding": {
      "min": 2
-    }
+    },
+    "additionalGoals": ["BC = 73.38"]
    },
    "solution": [
     {

@@ -86,15 +86,16 @@ function checkPart(part, report) {
     givens++;
     if (!matches(c)) report('Given disagrees with the drawing: ' + p.givens[i].claim);
   }
-  if (!matches(p.goalParsed)) {
+  for (const [i, goal] of [p.goal, ...(p.additionalGoals || [])].entries()) {
+    if (matches(i ? p.otherGoalsParsed[i - 1] : p.goalParsed)) continue;
     // Measure a rounded answer in its stated last digit, including a dimensionless ratio.
-    const m = p.goal.match(/^(.+?)\s*=\s*(-?\d+(?:\.\d+)?)\s*(°?)$/);
-    const decimals = answerDecimals(p.goal);
+    const m = goal.match(/^(.+?)\s*=\s*(-?\d+(?:\.\d+)?)\s*(°?)$/);
+    const decimals = answerDecimals(goal);
     const within = m && p.rounding && decimals !== null && decimals >= p.rounding.min && ['>', '<'].every(op => {
       const bound = Number(m[2]) + (op === '>' ? -1 : 1) * (10 ** -decimals + 1e-12);
       return matches(parseClaim(`${m[1]} ${op} ${bound}${m[3]}`, p).claim);
     });
-    if (!within) report('Goal disagrees with the drawing: ' + p.goal);
+    if (!within) report('Goal disagrees with the drawing: ' + goal);
   }
   for (const c of p.config) {
     if (c.type === 'tangent' && Math.abs(angDeg(p.points, c.o, c.t, c.p) - 90) > 0.1) report('Invalid tangency at ' + c.t);

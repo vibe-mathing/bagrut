@@ -71,7 +71,7 @@
    "answer": "$BC = x + 7$",
    "explain": "$BC$ ארוכה ב-7 מ-$AB = x$, ולכן $BC = x + 7$.",
    "editor": {
-    "text": "ABCD מלבן. נתון: BC = AB + 7.",
+    "text": "ABCD מלבן. נתון: BC − AB = 7.",
     "drawing": {
      "pts": [
       {
@@ -129,7 +129,9 @@
      "text": "BC = x + 7",
      "reason": "given",
      "refs": []
-    }
+    },
+    {"text": "BC − AB = 7", "reason": "given", "refs": []},
+    {"text": "BC = x + 7", "reason": "algebra", "refs": [1]}
    ]
   },
   {
