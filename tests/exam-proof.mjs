@@ -4,6 +4,7 @@ import * as geo from '../../website/assets/js/geo.js';
 import { REASONS } from '../../website/assets/js/data.js';
 import { findTrigSubstitution } from '../../website/assets/js/trig-substitution.js';
 import { checkExamProof, examModel } from '../assets/js/exam-proof.js';
+import './given-scope.mjs';
 
 const dir = new URL('../data/q/', import.meta.url);
 const row = (text, reason, refs = []) => ({ text, reason, refs });
