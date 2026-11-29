@@ -52,9 +52,23 @@ export function checkActivities(questions, write = false) {
       parts++;
       for (const step of part.steps) {
         assert(hasText(step.ask), where);
-        assert.equal(['options', 'value', 'range'].filter(k => Object.hasOwn(step, k)).length, 1, where);
+        assert.equal(['options', 'value', 'range', 'sketch','multiple','spatial'].filter(k => Object.hasOwn(step, k)).length, 1, where);
         assert(!checkStep(step, '') && !checkStep(step, undefined), where);
-        if (step.options) {
+        if (step.sketch) {
+          const {bounds, layers} = step.sketch;
+          assert(bounds.length === 4 && bounds.every(Number.isFinite) && bounds[0]<bounds[1] && bounds[2]<bounds[3], where);
+          assert(layers.length > 0 && layers.every(l => l.paths.length && l.paths.every(p=>p.length >= 2)), where);
+          assert(checkStep(step, JSON.stringify(layers)), where + ' reference sketch');
+          assert(!checkStep(step, JSON.stringify(layers.map(l=>({paths:l.paths.map(p=>p.slice(0,1)), holes:l.holes})))), where + ' incomplete sketch');
+        } else if (step.multiple) {
+          assert(checkStep(step, '9') && checkStep(step, '24') && !checkStep(step,'6') && !checkStep(step,'8'),where);
+        } else if (step.spatial) {
+          const answers=[];
+          if(Number.isInteger(step.from))answers[step.from]='0,3.5,2';
+          const examples={volumeBase:'2,0,4,0,2,4',apex:'0,3.5,2',reflection:'-3,3.5,-1',apexAngle:'acosd(2/sqrt(10))'};
+          assert(checkStep(step,examples[step.spatial],answers),where);
+          assert(!checkStep(step,'0',answers),where);
+        } else if (step.options) {
           assert(step.options.length >= 2 && step.options.every(x => typeof x === 'string' && x.trim()), where);
           assert.equal(new Set(step.options).size, step.options.length, where);
           assert(Number.isInteger(step.correct) && step.correct >= 0 && step.correct < step.options.length, where);

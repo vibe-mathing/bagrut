@@ -114,7 +114,7 @@
      ],
      "circs": []
     },
-    "goal": "CA = 1.95",
+    "goal": "CA = 5*cos67°",
     "rounding": {
      "min": 2
     }
@@ -150,7 +150,7 @@
      ]
     },
     {
-     "text": "CA = 1.95",
+     "text": "CA = 5*cos67°",
      "reason": "algebra",
      "refs": [
       3,
@@ -215,7 +215,7 @@
      ],
      "circs": []
     },
-    "goal": "AB = 4.6",
+    "goal": "AB = 5*sin67°",
     "rounding": {
      "min": 1
     }
@@ -251,7 +251,7 @@
      ]
     },
     {
-     "text": "AB = 4.6",
+     "text": "AB = 5*sin67°",
      "reason": "algebra",
      "refs": [
       3,

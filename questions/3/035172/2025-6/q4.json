@@ -147,7 +147,7 @@
       }
      ]
     },
-    "goal": "π*OC²/2 = 981.75",
+    "goal": "π*OC²/2 = 312.5π",
     "rounding": {
      "min": 2
     }
@@ -191,7 +191,7 @@
      ]
     },
     {
-     "text": "π*OC²/2 = 981.75",
+     "text": "π*OC²/2 = 312.5π",
      "reason": "algebra",
      "refs": [
       6
@@ -265,7 +265,7 @@
       }
      ]
     },
-    "goal": "S□ABCD + π*OC²/2 = 4981.75",
+    "goal": "S□ABCD + π*OC²/2 = 4000 + 312.5π",
     "rounding": {
      "min": 2
     }
@@ -328,7 +328,7 @@
      "refs": []
     },
     {
-     "text": "S□ABCD + π*OC²/2 = 4981.75",
+     "text": "S□ABCD + π*OC²/2 = 4000 + 312.5π",
      "reason": "algebra",
      "refs": [
       3,
@@ -406,7 +406,7 @@
       }
      ]
     },
-    "goal": "AB + BC + DA + π*OC = 288.54",
+    "goal": "AB + BC + DA + π*OC = 210 + 25π",
     "rounding": {
      "min": 2
     }
@@ -462,7 +462,7 @@
      "refs": []
     },
     {
-     "text": "AB + BC + DA + π*OC = 288.54",
+     "text": "AB + BC + DA + π*OC = 210 + 25π",
      "reason": "algebra",
      "refs": [
       3,

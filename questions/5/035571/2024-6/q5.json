@@ -174,7 +174,8 @@
      ]
     },
     {"text": "∢APD = α + β", "reason": "ext_angle", "refs": []}
-   ]
+   ],
+   "conclusion": {"prompt": "מהו הביטוי עבור AP בפרמטרים שבשאלה?", "options": ["k·sin(β)/sin(α+β)", "k·sin(α)/sin(α+β)", "k·sin(α+β)/sin(β)"], "correct": 0}
   },
   {
    "label": "א(2)",
@@ -275,7 +276,8 @@
      ]
     },
     {"text": "∢APD = α + β", "reason": "ext_angle", "refs": []}
-   ]
+   ],
+   "conclusion": {"prompt": "מהו הביטוי עבור BP בפרמטרים שבשאלה?", "options": ["k·sin(β)/sin(α+β)", "k·sin(α)/sin(α+β)", "k·sin(α+β)/sin(α)"], "correct": 1}
   },
   {
    "label": "ב",

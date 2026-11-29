@@ -333,7 +333,8 @@
       9
      ]
     }
-   ]
+   ],
+   "conclusion": {"prompt": "מהו הביטוי עבור שטח ACD בפרמטרים שבשאלה?", "options": ["R²·cos(α)·tan(2α)", "R²·sin²(α)·tan(2α)", "R²·cos²(α)·tan(2α)"], "correct": 2}
   },
   {
    "label": "ג(1)",

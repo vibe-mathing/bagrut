@@ -114,7 +114,7 @@
      ],
      "circs": []
     },
-    "goal": "BC = 3.18",
+    "goal": "BC = 6*sin32°",
     "rounding": {
      "min": 2
     }
@@ -150,7 +150,7 @@
      ]
     },
     {
-     "text": "BC = 3.18",
+     "text": "BC = 6*sin32°",
      "reason": "algebra",
      "refs": [
       3,
@@ -215,7 +215,7 @@
      ],
      "circs": []
     },
-    "goal": "AB = 5.09",
+    "goal": "AB = 6*cos32°",
     "rounding": {
      "min": 2
     }
@@ -251,7 +251,7 @@
      ]
     },
     {
-     "text": "AB = 5.09",
+     "text": "AB = 6*cos32°",
      "reason": "algebra",
      "refs": [
       3,

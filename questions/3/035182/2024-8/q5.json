@@ -110,7 +110,7 @@
      ],
      "circs": []
     },
-    "goal": "AC = 7.42",
+    "goal": "AC = 14*sin32°",
     "rounding": {
      "min": 2
     }
@@ -139,7 +139,7 @@
      "refs": []
     },
     {
-     "text": "AC = 7.42",
+     "text": "AC = 14*sin32°",
      "reason": "algebra",
      "refs": [
       2,

@@ -163,7 +163,7 @@
      ],
      "circs": []
     },
-    "goal": "BC = 1.6",
+    "goal": "BC = √2.55",
     "rounding": {
      "min": 1
     },
@@ -200,7 +200,7 @@
      "refs": []
     },
     {
-     "text": "BC = 1.6",
+     "text": "BC = √2.55",
      "reason": "algebra",
      "refs": [
       3,

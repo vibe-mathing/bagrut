@@ -154,7 +154,7 @@
      ],
      "circs": []
     },
-    "goal": "DE = 9.02",
+    "goal": "DE = 5*tan61°",
     "rounding": {
      "min": 2
     }
@@ -190,7 +190,7 @@
      "refs": []
     },
     {
-     "text": "DE = 9.02",
+     "text": "DE = 5*tan61°",
      "reason": "algebra",
      "refs": [
       3,

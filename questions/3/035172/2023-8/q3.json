@@ -426,7 +426,7 @@
      ],
      "circs": []
     },
-    "goal": "BD/1.5 = 8.67",
+    "goal": "BD/1.5 = 26/3",
     "rounding": {
      "min": 2
     }
@@ -438,7 +438,7 @@
      "refs": []
     },
     {
-     "text": "BD/1.5 = 8.67",
+     "text": "BD/1.5 = 26/3",
      "reason": "algebra",
      "refs": [
       1

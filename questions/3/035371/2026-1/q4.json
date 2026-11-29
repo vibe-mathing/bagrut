@@ -142,7 +142,7 @@
      ],
      "circs": []
     },
-    "goal": "AE = 57.04",
+    "goal": "AE = 102*sin34°",
     "rounding": {
      "min": 2
     }
@@ -178,7 +178,7 @@
      ]
     },
     {
-     "text": "AE = 57.04",
+     "text": "AE = 102*sin34°",
      "reason": "algebra",
      "refs": [
       3,

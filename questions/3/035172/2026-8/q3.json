@@ -249,7 +249,7 @@
             }
           ]
         },
-        "goal": "OA²/PB² = 1.28",
+        "goal": "OA²/PB² = 676/529",
         "rounding": {
           "min": 2
         }
@@ -266,7 +266,7 @@
           "refs": []
         },
         {
-          "text": "OA²/PB² = 1.28",
+          "text": "OA²/PB² = 676/529",
           "reason": "algebra",
           "refs": [
             1,

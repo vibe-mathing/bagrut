@@ -363,7 +363,8 @@
      ]
     },
     {"text": "∢CAE = 2α − 120°", "reason": "given", "refs": []}
-   ]
+   ],
+   "conclusion": {"prompt": "מהו הביטוי עבור DC בפרמטרים שבשאלה?", "options": ["k·sin(2α−120°)/sin(α)", "k·sin(120°−2α)/sin(α)", "k·sin(2α−120°)·sin(α)"], "correct": 0}
   },
   {
    "label": "ב",

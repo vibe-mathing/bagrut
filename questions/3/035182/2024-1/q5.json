@@ -104,7 +104,7 @@
      ],
      "circs": []
     },
-    "goal": "AB = 8.23",
+    "goal": "AB = 14*cos54°",
     "rounding": {
      "min": 2
     }
@@ -133,7 +133,7 @@
      "refs": []
     },
     {
-     "text": "AB = 8.23",
+     "text": "AB = 14*cos54°",
      "reason": "algebra",
      "refs": [
       2,

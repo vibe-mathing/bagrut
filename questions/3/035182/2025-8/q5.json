@@ -114,7 +114,7 @@
      ],
      "circs": []
     },
-    "goal": "BH = 6.79",
+    "goal": "BH = 16*tan23°",
     "rounding": {
      "min": 2
     }
@@ -150,7 +150,7 @@
      "refs": []
     },
     {
-     "text": "BH = 6.79",
+     "text": "BH = 16*tan23°",
      "reason": "algebra",
      "refs": [
       3,
@@ -316,7 +316,7 @@
      ],
      "circs": []
     },
-    "goal": "CH = 19.21",
+    "goal": "CH = 3√41",
     "rounding": {
      "min": 2
     }
@@ -352,7 +352,7 @@
      "refs": []
     },
     {
-     "text": "CH = 19.21",
+     "text": "CH = 3√41",
      "reason": "algebra",
      "refs": [
       3,

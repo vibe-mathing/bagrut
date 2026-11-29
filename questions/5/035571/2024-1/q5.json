@@ -709,7 +709,8 @@
     {"text": "∢DEC = 120° − 2α", "reason": "given", "refs": []},
     {"text": "∢DAE + ∢ADE + ∢DEA = 180°", "reason": "tri_sum", "refs": []},
     {"text": "∢DAE = 60° + α", "reason": "algebra", "refs": [6, 7]}
-   ]
+   ],
+   "conclusion": {"prompt": "מהו הביטוי עבור DE בפרמטרים שבשאלה?", "options": ["2R·sin(α)·sin(60°+α)/sin(120°−α)", "2R·sin(α)·sin(60°+α)/sin(120°−2α)", "2R·sin(α)·sin(120°−2α)/sin(60°+α)"], "correct": 1}
   },
   {
    "label": "ג",

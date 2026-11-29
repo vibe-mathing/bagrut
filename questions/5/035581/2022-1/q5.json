@@ -509,7 +509,8 @@
      ]
     },
     {"text": "∢AOD = 2α", "reason": "algebra", "refs": [1, 6]}
-   ]
+   ],
+   "conclusion": {"prompt": "מהו הביטוי עבור שטח AFD בפרמטרים שבשאלה?", "options": ["R²·sin(α)·tan(2α)·sin(3α)", "R²·sin(α)·tan(3α)·sin(2α)", "R²·sin(α)·tan(2α)/sin(3α)"], "correct": 0}
   },
   {
    "label": "ד(1)",
@@ -626,7 +627,8 @@
      ]
     },
     {"text": "∢CDA = 3α", "reason": "given", "refs": []}
-   ]
+   ],
+   "conclusion": {"prompt": "מהו הביטוי עבור יחס השטחים בפרמטרים שבשאלה?", "options": ["sin(α)/sin(3α)", "sin(3α)/sin(α)", "3sin(α)"], "correct": 1}
   },
   {
    "label": "ד(2)",

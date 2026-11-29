@@ -115,7 +115,7 @@
      ],
      "circs": []
     },
-    "goal": "BH = 5.66",
+    "goal": "BH = 14*tan22°",
     "rounding": {
      "min": 2
     }
@@ -151,7 +151,7 @@
      "refs": []
     },
     {
-     "text": "BH = 5.66",
+     "text": "BH = 14*tan22°",
      "reason": "algebra",
      "refs": [
       3,

@@ -114,7 +114,7 @@
      ],
      "circs": []
     },
-    "goal": "AD = 6.76",
+    "goal": "AD = 16*sin25°",
     "rounding": {
      "min": 2
     }
@@ -150,7 +150,7 @@
      ]
     },
     {
-     "text": "AD = 6.76",
+     "text": "AD = 16*sin25°",
      "reason": "algebra",
      "refs": [
       3,

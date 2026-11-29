@@ -143,7 +143,7 @@
      ],
      "circs": []
     },
-    "goal": "DE = 7.88",
+    "goal": "DE = 10*sin52°",
     "rounding": {
      "min": 2
     }
@@ -179,7 +179,7 @@
      "refs": []
     },
     {
-     "text": "DE = 7.88",
+     "text": "DE = 10*sin52°",
      "reason": "algebra",
      "refs": [
       3,

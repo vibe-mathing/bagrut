@@ -365,7 +365,8 @@
     {"text": "∢BCO = ∢OCA", "reason": "tangents_center", "refs": []},
     {"text": "∢BCO + ∢OCA = ∢ACB", "reason": "angle_add", "refs": []},
     {"text": "∢ACB = 2α", "reason": "algebra", "refs": [6, 7]}
-   ]
+   ],
+   "conclusion": {"prompt": "מהו הביטוי עבור AC בפרמטרים שבשאלה?", "options": ["r·cos(α)/(sin(α)·cos(2α))", "r·cos(α)·cos(2α)/sin(α)", "r·sin(α)/(cos(α)·cos(2α))"], "correct": 0}
   },
   {
    "label": "ב",

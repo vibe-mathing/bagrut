@@ -132,7 +132,8 @@
     },
     {"text": "BC − AB = 7", "reason": "given", "refs": []},
     {"text": "BC = x + 7", "reason": "algebra", "refs": [1]}
-   ]
+   ],
+   "conclusion": {"prompt": "מהו הביטוי עבור BC בפרמטרים שבשאלה?", "options": ["x+7", "x−7", "7x"], "correct": 0}
   },
   {
    "label": "ב",

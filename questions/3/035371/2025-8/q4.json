@@ -104,7 +104,7 @@
      ],
      "circs": []
     },
-    "goal": "BC = 4.848",
+    "goal": "BC = 12/tan68°",
     "rounding": {
      "min": 3
     }
@@ -140,7 +140,7 @@
      ]
     },
     {
-     "text": "BC = 4.848",
+     "text": "BC = 12/tan68°",
      "reason": "algebra",
      "refs": [
       3,
@@ -195,7 +195,7 @@
      ],
      "circs": []
     },
-    "goal": "AB = 12.942",
+    "goal": "AB = 12/sin68°",
     "rounding": {
      "min": 3
     }
@@ -231,7 +231,7 @@
      ]
     },
     {
-     "text": "AB = 12.942",
+     "text": "AB = 12/sin68°",
      "reason": "algebra",
      "refs": [
       3,

@@ -150,7 +150,7 @@
      ],
      "circs": []
     },
-    "goal": "AE = 17.89",
+    "goal": "AE = 8√5",
     "rounding": {
      "min": 2
     }
@@ -205,7 +205,7 @@
      "refs": []
     },
     {
-     "text": "AE = 17.89",
+     "text": "AE = 8√5",
      "reason": "algebra",
      "refs": [
       3,
@@ -439,7 +439,7 @@
      ],
      "circs": []
     },
-    "goal": "AF = 11.89",
+    "goal": "AF = 8√5 − 6",
     "rounding": {
      "min": 2
     }
@@ -504,7 +504,7 @@
      "refs": []
     },
     {
-     "text": "AF = 11.89",
+     "text": "AF = 8√5 − 6",
      "reason": "algebra",
      "refs": [
       3,

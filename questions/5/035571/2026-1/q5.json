@@ -245,7 +245,8 @@
     {"text": "∢CBD = ∢CDB", "reason": "iso_base", "refs": [11]},
     {"text": "∢CBD + ∢CDB + ∢BCD = 180°", "reason": "tri_sum", "refs": []},
     {"text": "∢BCD = 180° − 4α", "reason": "algebra", "refs": [8, 9, 10, 12, 13]}
-   ]
+   ],
+   "conclusion": {"prompt": "מהו הביטוי עבור רדיוס המעגל החוסם בפרמטרים שבשאלה?", "options": ["k·sin(4α)/sin(α)", "2k·sin(α)/sin(4α)", "k·sin(α)/sin(4α)"], "correct": 2}
   },
   {
    "label": "ב",

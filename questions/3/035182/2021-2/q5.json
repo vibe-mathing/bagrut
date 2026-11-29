@@ -115,7 +115,7 @@
      ],
      "circs": []
     },
-    "goal": "AK = 6.13",
+    "goal": "AK = 8*sin50°",
     "rounding": {
      "min": 2
     }
@@ -144,7 +144,7 @@
      ]
     },
     {
-     "text": "AK = 6.13",
+     "text": "AK = 8*sin50°",
      "reason": "algebra",
      "refs": [
       2,
@@ -209,7 +209,7 @@
      ],
      "circs": []
     },
-    "goal": "KB = 5.14",
+    "goal": "KB = 8*cos50°",
     "rounding": {
      "min": 2
     }
@@ -238,7 +238,7 @@
      ]
     },
     {
-     "text": "KB = 5.14",
+     "text": "KB = 8*cos50°",
      "reason": "algebra",
      "refs": [
       2,

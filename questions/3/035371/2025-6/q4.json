@@ -114,7 +114,7 @@
      ],
      "circs": []
     },
-    "goal": "AB = 48.826",
+    "goal": "AB = 4√149",
     "rounding": {
      "min": 3
     }
@@ -150,7 +150,7 @@
      ]
     },
     {
-     "text": "AB = 48.826",
+     "text": "AB = 4√149",
      "reason": "algebra",
      "refs": [
       3,

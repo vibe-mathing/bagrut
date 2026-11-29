@@ -143,7 +143,7 @@
      ],
      "circs": []
     },
-    "goal": "DC = 20.474",
+    "goal": "DC = 8/cos67°",
     "rounding": {
      "min": 2
     }
@@ -179,7 +179,7 @@
      ]
     },
     {
-     "text": "DC = 20.474",
+     "text": "DC = 8/cos67°",
      "reason": "algebra",
      "refs": [
       3,
@@ -258,7 +258,7 @@
      ],
      "circs": []
     },
-    "goal": "EC = 3.126",
+    "goal": "EC = 8*cos67°",
     "rounding": {
      "min": 2
     }
@@ -294,7 +294,7 @@
      "refs": []
     },
     {
-     "text": "EC = 3.126",
+     "text": "EC = 8*cos67°",
      "reason": "algebra",
      "refs": [
       3,

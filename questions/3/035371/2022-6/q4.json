@@ -105,7 +105,7 @@
      ],
      "circs": []
     },
-    "goal": "AB = 70.02",
+    "goal": "AB = 100*tan35°",
     "rounding": {
      "min": 2
     }
@@ -134,7 +134,7 @@
      "refs": []
     },
     {
-     "text": "AB = 70.02",
+     "text": "AB = 100*tan35°",
      "reason": "algebra",
      "refs": [
       2,

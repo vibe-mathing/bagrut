@@ -2,6 +2,7 @@ import { esc, L, md } from '../assets/js/shell.js';
 import { checkStep } from './answers.js';
 import { markPart, partSolved, nextLink } from '../assets/js/progress.js';
 import { guidedHints, mountHints } from '../assets/js/hints.js';
+import { mountSketch } from './sketch.js';
 
 const w = (he, en) => L({ he, en });
 const banks = new Map();
@@ -75,11 +76,11 @@ export async function renderActivity(app, q, questions, returnHref, route, nextH
       ${part.steps.map((step, s) => {
         const answer = draft.answers[p]?.[s] ?? '';
         const id = `trig-${p}-${s}`;
-        const fields = step.options ? orderedOptions(step.options, q.id + ':' + id).map(opt => `<label class="trig-option">
+        const fields = step.sketch ? `<div data-sketch></div><input type="hidden" name="${id}" value="${esc(answer)}">` : step.options ? orderedOptions(step.options, q.id + ':' + id).map(opt => `<label class="trig-option">
           <input type="radio" name="${id}" value="${esc(opt)}"${answer === opt ? ' checked' : ''}> <span dir="auto">${prose(opt)}</span></label>`).join('')
           : `<input class="trig-number" type="text" name="${id}" aria-labelledby="${id}-label" dir="ltr" autocomplete="off" maxlength="180" value="${esc(answer)}">
             <small>${Number.isInteger(step.min) ? w(`ערך מדויק או עיגול ל־${step.min} ספרות לפחות אחרי הנקודה`, `Exact value or at least ${step.min} decimal places`) : w('ערך מדויק. אפשר להזין שברים, π ושורשים.', 'Exact value. Fractions, π and square roots are accepted.')}</small>`;
-        const method = step.options ? w('בדיקת הבחירה בדפדפן', 'Browser · choice check')
+        const method = step.sketch ? w('בדיקת השרטוט בדפדפן','Browser · sketch check') : step.options ? w('בדיקת הבחירה בדפדפן', 'Browser · choice check')
           : Number.isInteger(step.min) ? w('בדיקה מספרית ועיגול בדפדפן', 'Browser · numeric and rounding check')
           : w('בדיקה מספרית בדפדפן', 'Browser · numeric check');
         return `<fieldset class="trig-step" data-step="${s}"><legend id="${id}-label" dir="auto">${prose(step.ask)}</legend>${fields}<small class="row-method">${method}</small><div data-feedback></div></fieldset>`;
@@ -89,6 +90,10 @@ export async function renderActivity(app, q, questions, returnHref, route, nextH
     ${nextLink(nextHref)}<a href="${esc(returnHref)}">${w('חזרה לשאלות הטריגונומטריה', 'Back to trigonometry questions')}</a></div></section>`;
   const forms = [...app.querySelectorAll('[data-part]')];
   const answers = app.querySelector('.exam-answers');
+  for (const host of answers.querySelectorAll('[data-sketch]')) {
+    const section = host.closest('[data-part]'), field = host.closest('[data-step]');
+    mountSketch(host, exercise.parts[Number(section.dataset.part)].steps[Number(field.dataset.step)].sketch, field.querySelector('input[type=hidden]'), w);
+  }
   const paperPanel = app.querySelector('.paper-figure');
   if (paperPanel) paperPanel.ontoggle = () => {
     if (!paperPanel.open || paperPanel.querySelector('iframe')) return;
@@ -107,7 +112,7 @@ export async function renderActivity(app, q, questions, returnHref, route, nextH
     let good = 0;
     [...form.querySelectorAll('[data-step]')].forEach((field, s) => {
       const answer = draft.answers[p]?.[s];
-      const ok = checkStep(part.steps[s], answer);
+      const ok = checkStep(part.steps[s], answer, draft.answers[p]);
       if (ok) good++;
       const checked = draft.checked[p];
       field.querySelector('[data-feedback]').innerHTML = !checked ? '' : ok

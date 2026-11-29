@@ -133,7 +133,7 @@
      ],
      "circs": []
     },
-    "goal": "BC = 7.981",
+    "goal": "BC = 17*sin28°",
     "rounding": {
      "min": 2
     }
@@ -169,7 +169,7 @@
      "refs": []
     },
     {
-     "text": "BC = 7.981",
+     "text": "BC = 17*sin28°",
      "reason": "algebra",
      "refs": [
       3,
@@ -238,7 +238,7 @@
      ],
      "circs": []
     },
-    "goal": "DC = 15.01",
+    "goal": "DC = 17*cos28°",
     "rounding": {
      "min": 2
     }
@@ -274,7 +274,7 @@
      "refs": []
     },
     {
-     "text": "DC = 15.01",
+     "text": "DC = 17*cos28°",
      "reason": "algebra",
      "refs": [
       3,

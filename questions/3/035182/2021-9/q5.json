@@ -216,7 +216,7 @@
      ],
      "circs": []
     },
-    "goal": "DB = 1.46",
+    "goal": "DB = 4/tan70°",
     "rounding": {
      "min": 2
     }
@@ -252,7 +252,7 @@
      "refs": []
     },
     {
-     "text": "DB = 1.46",
+     "text": "DB = 4/tan70°",
      "reason": "algebra",
      "refs": [
       2,

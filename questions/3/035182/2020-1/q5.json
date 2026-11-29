@@ -235,7 +235,7 @@
      ],
      "circs": []
     },
-    "goal": "AE = 7.55",
+    "goal": "AE = √57",
     "rounding": {
      "min": 2
     }
@@ -289,7 +289,7 @@
      ]
     },
     {
-     "text": "AE = 7.55",
+     "text": "AE = √57",
      "reason": "algebra",
      "refs": [
       3,
@@ -356,7 +356,7 @@
      ],
      "circs": []
     },
-    "goal": "S△AEC = 30.2",
+    "goal": "S△AEC = 4√57",
     "rounding": {
      "min": 1
     }
@@ -417,7 +417,7 @@
      ]
     },
     {
-     "text": "S△AEC = 30.2",
+     "text": "S△AEC = 4√57",
      "reason": "algebra",
      "refs": [
       3,

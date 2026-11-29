@@ -142,7 +142,7 @@
      ],
      "circs": []
     },
-    "goal": "AD = 29.91",
+    "goal": "AD = 18/sin37°",
     "rounding": {
      "min": 2
     }
@@ -178,7 +178,7 @@
      "refs": []
     },
     {
-     "text": "AD = 29.91",
+     "text": "AD = 18/sin37°",
      "reason": "algebra",
      "refs": [
       3,

@@ -135,7 +135,7 @@
      ],
      "circs": []
     },
-    "goal": "BE = 16.43",
+    "goal": "BE = 35*sin28°",
     "rounding": {
      "min": 2
     }
@@ -171,7 +171,7 @@
      "refs": []
     },
     {
-     "text": "BE = 16.43",
+     "text": "BE = 35*sin28°",
      "reason": "algebra",
      "refs": [
       3,
@@ -377,7 +377,7 @@
      ],
      "circs": []
     },
-    "goal": "AE = 30.9",
+    "goal": "AE = 35*cos28°",
     "rounding": {
      "min": 1
     }
@@ -413,7 +413,7 @@
      "refs": []
     },
     {
-     "text": "AE = 30.9",
+     "text": "AE = 35*cos28°",
      "reason": "algebra",
      "refs": [
       3,

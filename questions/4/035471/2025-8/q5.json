@@ -1047,7 +1047,7 @@
       }
      ]
     },
-    "goal": "BC + CE + EM + MB = 20.562",
+    "goal": "BC + CE + EM + MB = 10.5 + 4.5√5",
     "rounding": {
      "min": 3
     }
@@ -1115,7 +1115,7 @@
      "refs": []
     },
     {
-     "text": "BC + CE + EM + MB = 20.562",
+     "text": "BC + CE + EM + MB = 10.5 + 4.5√5",
      "reason": "algebra",
      "refs": [
       2,

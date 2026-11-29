@@ -149,7 +149,7 @@
      ],
      "circs": []
     },
-    "goal": "AE = 3.106",
+    "goal": "AE = 12*cos75°",
     "rounding": {
      "min": 2
     }
@@ -185,7 +185,7 @@
      ]
     },
     {
-     "text": "AE = 3.106",
+     "text": "AE = 12*cos75°",
      "reason": "algebra",
      "refs": [
       3,
@@ -260,7 +260,7 @@
      ],
      "circs": []
     },
-    "goal": "DE = 11.591",
+    "goal": "DE = 12*sin75°",
     "rounding": {
      "min": 2
     }
@@ -296,7 +296,7 @@
      ]
     },
     {
-     "text": "DE = 11.591",
+     "text": "DE = 12*sin75°",
      "reason": "algebra",
      "refs": [
       3,

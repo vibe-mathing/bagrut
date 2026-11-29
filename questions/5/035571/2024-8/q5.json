@@ -246,7 +246,8 @@
     },
     {"text": "∢ABC + ∢BAC + ∢ACB = 180°", "reason": "tri_sum", "refs": []},
     {"text": "∢ACB = 120° − α", "reason": "algebra", "refs": [4, 6]}
-   ]
+   ],
+   "conclusion": {"prompt": "מהו הביטוי עבור שטח ABC בפרמטרים שבשאלה?", "options": ["√3·R²·sin(α)·cos(120°−α)", "√3·R²·sin(α)·sin(120°−α)", "√3·R·sin(α)·sin(120°−α)"], "correct": 1}
   },
   {
    "label": "א(2)",

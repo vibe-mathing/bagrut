@@ -145,7 +145,7 @@
      ],
      "circs": []
     },
-    "goal": "AH = 11.26",
+    "goal": "AH = 13√3/2",
     "rounding": {
      "min": 2
     }
@@ -207,7 +207,7 @@
      ]
     },
     {
-     "text": "AH = 11.26",
+     "text": "AH = 13√3/2",
      "reason": "algebra",
      "refs": [
       1,
@@ -274,7 +274,7 @@
      ],
      "circs": []
     },
-    "goal": "2S△ABC = 146.36",
+    "goal": "2S△ABC = 169√3/2",
     "rounding": {
      "min": 2
     }
@@ -308,7 +308,7 @@
      "refs": []
     },
     {
-     "text": "2S△ABC = 146.36",
+     "text": "2S△ABC = 169√3/2",
      "reason": "algebra",
      "refs": [
       2,

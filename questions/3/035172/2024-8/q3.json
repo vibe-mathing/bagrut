@@ -163,7 +163,7 @@
      ],
      "circs": []
     },
-    "goal": "BC = 44.9",
+    "goal": "BC = 12√14",
     "rounding": {
      "min": 1
     }
@@ -199,7 +199,7 @@
      "refs": []
     },
     {
-     "text": "BC = 44.9",
+     "text": "BC = 12√14",
      "reason": "algebra",
      "refs": [
       3,
@@ -268,7 +268,7 @@
      ],
      "circs": []
     },
-    "goal": "S□ABCD = 3502.2",
+    "goal": "S□ABCD = 936√14",
     "rounding": {
      "min": 1
     }
@@ -320,7 +320,7 @@
      ]
     },
     {
-     "text": "S□ABCD = 3502.2",
+     "text": "S□ABCD = 936√14",
      "reason": "algebra",
      "refs": [
       4,
@@ -429,7 +429,7 @@
      ],
      "circs": []
     },
-    "goal": "100*S□EFGH/S□ABCD = 45.69",
+    "goal": "100*S□EFGH/S□ABCD = 160000/936/√14",
     "rounding": {
      "min": 2
     }
@@ -515,7 +515,7 @@
      ]
     },
     {
-     "text": "100*S□EFGH/S□ABCD = 45.69",
+     "text": "100*S□EFGH/S□ABCD = 160000/936/√14",
      "reason": "algebra",
      "refs": [
       8,

@@ -114,7 +114,7 @@
      ],
      "circs": []
     },
-    "goal": "AE = 5.959",
+    "goal": "AE = 5*tan50°",
     "rounding": {
      "min": 2
     }
@@ -150,7 +150,7 @@
      "refs": []
     },
     {
-     "text": "AE = 5.959",
+     "text": "AE = 5*tan50°",
      "reason": "algebra",
      "refs": [
       3,

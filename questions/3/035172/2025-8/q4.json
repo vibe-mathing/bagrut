@@ -113,7 +113,7 @@
             }
           ]
         },
-        "goal": "π*OA² = 78.54",
+        "goal": "π*OA² = 25π",
         "rounding": {
           "min": 2
         }
@@ -125,7 +125,7 @@
           "refs": []
         },
         {
-          "text": "π*OA² = 78.54",
+          "text": "π*OA² = 25π",
           "reason": "algebra",
           "refs": [
             1
@@ -183,7 +183,7 @@
             }
           ]
         },
-        "goal": "π*OA² − π*OB² = 50.27",
+        "goal": "π*OA² − π*OB² = 16π",
         "rounding": {
           "min": 2
         }
@@ -200,7 +200,7 @@
           "refs": []
         },
         {
-          "text": "π*OA² − π*OB² = 50.27",
+          "text": "π*OA² − π*OB² = 16π",
           "reason": "algebra",
           "refs": [
             1,
@@ -259,7 +259,7 @@
             }
           ]
         },
-        "goal": "60π*OB² + 85π*OA² − 85π*OB² = 5969",
+        "goal": "60π*OB² + 85π*OA² − 85π*OB² = 1900π",
         "rounding": {
           "min": 0
         }
@@ -276,7 +276,7 @@
           "refs": []
         },
         {
-          "text": "60π*OB² + 85π*OA² − 85π*OB² = 5969",
+          "text": "60π*OB² + 85π*OA² − 85π*OB² = 1900π",
           "reason": "algebra",
           "refs": [
             1,
@@ -335,7 +335,7 @@
             }
           ]
         },
-        "goal": "2π*OB = 18.85",
+        "goal": "2π*OB = 6π",
         "rounding": {
           "min": 2
         }
@@ -354,7 +354,7 @@
           ]
         },
         {
-          "text": "2π*OB = 18.85",
+          "text": "2π*OB = 6π",
           "reason": "algebra",
           "refs": [
             2

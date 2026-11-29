@@ -134,7 +134,7 @@
      ],
      "circs": []
     },
-    "goal": "AD = 18.68",
+    "goal": "AD = 12.5/sin42°",
     "rounding": {
      "min": 2
     }
@@ -170,7 +170,7 @@
      ]
     },
     {
-     "text": "AD = 18.68",
+     "text": "AD = 12.5/sin42°",
      "reason": "algebra",
      "refs": [
       3,
@@ -385,7 +385,7 @@
      ],
      "circs": []
     },
-    "goal": "DE = 13.88",
+    "goal": "DE = 12.5/tan42°",
     "rounding": {
      "min": 2
     }
@@ -421,7 +421,7 @@
      ]
     },
     {
-     "text": "DE = 13.88",
+     "text": "DE = 12.5/tan42°",
      "reason": "algebra",
      "refs": [
       3,

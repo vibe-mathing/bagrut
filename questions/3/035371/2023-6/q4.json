@@ -142,7 +142,7 @@
      ],
      "circs": []
     },
-    "goal": "BC = 14",
+    "goal": "BC = 20*tan35°",
     "rounding": {
      "min": 0
     }
@@ -178,7 +178,7 @@
      "refs": []
     },
     {
-     "text": "BC = 14",
+     "text": "BC = 20*tan35°",
      "reason": "algebra",
      "refs": [
       3,

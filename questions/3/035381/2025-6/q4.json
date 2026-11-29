@@ -454,7 +454,7 @@
      ],
      "circs": []
     },
-    "goal": "AB = 19.21",
+    "goal": "AB = 3√41",
     "rounding": {
      "min": 2
     }
@@ -555,7 +555,7 @@
      ]
     },
     {
-     "text": "AB = 19.21",
+     "text": "AB = 3√41",
      "reason": "algebra",
      "refs": [
       8,
@@ -634,7 +634,7 @@
      ],
      "circs": []
     },
-    "goal": "S□ABCD = 384.19",
+    "goal": "S□ABCD = 60√41",
     "rounding": {
      "min": 2
     }
@@ -741,7 +741,7 @@
      ]
     },
     {
-     "text": "S□ABCD = 384.19",
+     "text": "S□ABCD = 60√41",
      "reason": "algebra",
      "refs": [
       8,

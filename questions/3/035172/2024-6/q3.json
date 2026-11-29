@@ -203,7 +203,7 @@
             }
           ]
         },
-        "goal": "PB = 1.8",
+        "goal": "PB = 11.3/2/π",
         "rounding": {
           "min": 1
         }
@@ -215,7 +215,7 @@
           "refs": []
         },
         {
-          "text": "PB = 1.8",
+          "text": "PB = 11.3/2/π",
           "reason": "algebra",
           "refs": [
             1

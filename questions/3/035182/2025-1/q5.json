@@ -114,7 +114,7 @@
      ],
      "circs": []
     },
-    "goal": "BD = 10.876",
+    "goal": "BD = 12*sin65°",
     "rounding": {
      "min": 3
     }
@@ -150,7 +150,7 @@
      "refs": []
     },
     {
-     "text": "BD = 10.876",
+     "text": "BD = 12*sin65°",
      "reason": "algebra",
      "refs": [
       3,

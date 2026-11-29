@@ -124,7 +124,7 @@
      ],
      "circs": []
     },
-    "goal": "BC = 11.47",
+    "goal": "BC = 20*sin35°",
     "rounding": {
      "min": 2
     }
@@ -160,7 +160,7 @@
      ]
     },
     {
-     "text": "BC = 11.47",
+     "text": "BC = 20*sin35°",
      "reason": "algebra",
      "refs": [
       3,
@@ -225,7 +225,7 @@
      ],
      "circs": []
     },
-    "goal": "AB = 16.38",
+    "goal": "AB = 20*cos35°",
     "rounding": {
      "min": 2
     }
@@ -261,7 +261,7 @@
      ]
     },
     {
-     "text": "AB = 16.38",
+     "text": "AB = 20*cos35°",
      "reason": "algebra",
      "refs": [
       3,

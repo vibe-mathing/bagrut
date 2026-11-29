@@ -145,7 +145,7 @@
      ],
      "circs": []
     },
-    "goal": "CE = 25.22",
+    "goal": "CE = 32*sin52°",
     "rounding": {
      "min": 2
     }
@@ -181,7 +181,7 @@
      "refs": []
     },
     {
-     "text": "CE = 25.22",
+     "text": "CE = 32*sin52°",
      "reason": "algebra",
      "refs": [
       3,

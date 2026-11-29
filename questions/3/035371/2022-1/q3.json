@@ -115,7 +115,7 @@
      ],
      "circs": []
     },
-    "goal": "CD = 1084.32",
+    "goal": "CD = 1265*sin59°",
     "rounding": {
      "min": 2
     }
@@ -151,7 +151,7 @@
      "refs": []
     },
     {
-     "text": "CD = 1084.32",
+     "text": "CD = 1265*sin59°",
      "reason": "algebra",
      "refs": [
       3,

@@ -363,7 +363,7 @@
      ],
      "circs": []
     },
-    "goal": "AD = 13.82",
+    "goal": "AD = 4.5/cos71°",
     "rounding": {
      "min": 2
     }
@@ -399,7 +399,7 @@
      "refs": []
     },
     {
-     "text": "AD = 13.82",
+     "text": "AD = 4.5/cos71°",
      "reason": "algebra",
      "refs": [
       3,

@@ -114,7 +114,7 @@
      ],
      "circs": []
     },
-    "goal": "AB = 6.1",
+    "goal": "AB = √149/2",
     "rounding": {
      "min": 1
     }
@@ -150,7 +150,7 @@
      "refs": []
     },
     {
-     "text": "AB = 6.1",
+     "text": "AB = √149/2",
      "reason": "algebra",
      "refs": [
       3,
@@ -215,7 +215,7 @@
      ],
      "circs": []
     },
-    "goal": "BC = 7.78",
+    "goal": "BC = 5/sin40°",
     "rounding": {
      "min": 2
     }
@@ -251,7 +251,7 @@
      "refs": []
     },
     {
-     "text": "BC = 7.78",
+     "text": "BC = 5/sin40°",
      "reason": "algebra",
      "refs": [
       3,

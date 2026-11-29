@@ -142,7 +142,7 @@
      ],
      "circs": []
     },
-    "goal": "BE = 2.407",
+    "goal": "BE = 4*sin37°",
     "rounding": {
      "min": 3
     }
@@ -178,7 +178,7 @@
      ]
     },
     {
-     "text": "BE = 2.407",
+     "text": "BE = 4*sin37°",
      "reason": "algebra",
      "refs": [
       3,

@@ -234,7 +234,7 @@
      ],
      "circs": []
     },
-    "goal": "AC = 49.5",
+    "goal": "AC = 35√2",
     "rounding": {
      "min": 1
     }
@@ -272,7 +272,7 @@
      "refs": []
     },
     {
-     "text": "AC = 49.5",
+     "text": "AC = 35√2",
      "reason": "algebra",
      "refs": [
       3,

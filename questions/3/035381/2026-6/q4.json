@@ -114,7 +114,7 @@
      ],
      "circs": []
     },
-    "goal": "AC = 4.792",
+    "goal": "AC = 6*sin53°",
     "rounding": {
      "min": 3
     }
@@ -143,7 +143,7 @@
      ]
     },
     {
-     "text": "AC = 4.792",
+     "text": "AC = 6*sin53°",
      "reason": "algebra",
      "refs": [
       2,
@@ -208,7 +208,7 @@
      ],
      "circs": []
     },
-    "goal": "AE = 3.611",
+    "goal": "AE = 6*cos53°",
     "rounding": {
      "min": 3
     }
@@ -237,7 +237,7 @@
      ]
     },
     {
-     "text": "AE = 3.611",
+     "text": "AE = 6*cos53°",
      "reason": "algebra",
      "refs": [
       2,

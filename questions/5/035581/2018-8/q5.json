@@ -253,7 +253,8 @@
     {"text": "∢ABC = 2β", "reason": "algebra", "refs": [3, 4]},
     {"text": "∢ADB = 3β", "reason": "algebra", "refs": [2, 3, 4, 11, 12]},
     {"text": "∢BAC = 180° − 4β", "reason": "algebra", "refs": [2, 3, 4, 11]}
-   ]
+   ],
+   "conclusion": {"prompt": "מהו הביטוי עבור יחס השטחים בפרמטרים שבשאלה?", "options": ["sin(2β)·sin(3β)·sin(4β)/sin(β)", "sin³(β)/(sin(2β)·sin(3β)·sin(4β))", "sin(2β)·sin(3β)·sin(4β)/sin³(β)"], "correct": 2}
   },
   {
    "label": "ב",
