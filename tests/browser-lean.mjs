@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as geo from '../../website/assets/js/geo.js';
-import { REASONS } from '../../website/assets/js/data.js';
+import { REASONS, PROBLEMS } from '../../website/assets/js/data.js';
+import { bearingPlan } from '../assets/js/bearing-proof.js';
 import { checkExamProof } from '../assets/js/exam-proof.js';
 import { planPart, planRow, accepted } from '../assets/js/plane-proof.js';
 
@@ -41,4 +42,49 @@ assert(!audit("'_private.0.examGoal' depends on axioms: [sorryAx]"));
 assert(!audit("'another' does not depend on any axioms"));
 assert(!audit("'examGoal' depends on axioms: [unverifiedRule]"));
 assert(!audit("'examGoal' does not depend on any axioms", ['error: unsolved goals'], 1));
+const school = (stage, n) => geo.prepareProblem({
+  ...structuredClone(PROBLEMS[stage].find(p => p.n === n)),
+  schoolGeometry: true, allowed: Object.keys(REASONS)
+}, stage);
+const crossing = school('L01', 1);
+const rows = [
+  {text:'∢AOC=40', reason:'given', refs:[]},
+  {text:'∢AOC=∢BOD', reason:'vert_angles', refs:[]},
+  {text:'∢BOD=40', reason:'algebra', refs:[1,2]}
+];
+const checks = geo.checkProof(crossing, rows).results;
+const verticals = bearingPlan(geo, crossing, rows, checks, 2, crossing.goal);
+assert.deepEqual(verticals.rows, [0,1,2]);
+assert.match(verticals.source, /rayAngle/);
+assert.doesNotMatch(verticals.source, /\b(?:axiom|sorry|admit)\b/);
+assert.equal(bearingPlan(geo,{...crossing,config:[]},rows,checks,2,crossing.goal),null);
+const wrong = [...rows.slice(0,2), {...rows[2], text:'∢BOD=41'}];
+assert.equal(bearingPlan(geo,crossing,wrong,geo.checkProof(crossing,wrong).results,2,crossing.goal),null);
+const congruence = school('L02', 2);
+const kiteRows = [
+  {text:'AB=AD',reason:'given',refs:[]}, {text:'CB=CD',reason:'given',refs:[]},
+  {text:'AC=AC',reason:'common_side',refs:[]}, {text:'ABC≅ADC',reason:'SSS',refs:[1,2,3]},
+  {text:'∢BAC=∢DAC',reason:'cpct_angle',refs:[4]}
+];
+assert.match(planRow(geo,congruence,kiteRows,4).source,/cosineOfSides/);
+const height = school('L11', 10);
+const area = planRow(geo,height,[
+  {text:'AB ⊥ AC',reason:'given',refs:[]},
+  {text:'S△ABC = AB*AC/2',reason:'tri_area',refs:[1]}
+],1);
+assert.match(area.source,/perpendicularFact := \(perpSwap h0\)/);
+const bisected = school('L03',7);
+const altitude = [
+  {text:'AB=AC',reason:'given',refs:[]},
+  {text:'∢BAD=∢DAC',reason:'given',refs:[]},
+  {text:'AD ⊥ BC',reason:'iso_median',refs:[1,2]}
+];
+assert.match(planRow(geo,bisected,altitude,2).source,/oppositeFromSAS/);
+const trigonometry = school('L11',11);
+const ratios = [
+  {text:'∢ACB=90°',reason:'given',refs:[]},
+  {text:'sin∢BAC=BC/AB',reason:'sin_def',refs:[1]}
+];
+assert.match(planRow(geo,trigonometry,ratios,1).source,/rightRatios/);
+assert.equal(planRow(geo,trigonometry,[ratios[0],{...ratios[1],refs:[]}],1),null);
 console.log('Browser Lean goal, scope, notation, citation and kernel-audit controls passed.');

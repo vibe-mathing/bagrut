@@ -1,9 +1,10 @@
 import { planeClaim, at, length } from './plane-claims.js';
+import { bearingPlan } from './bearing-proof.js';
 
 // A certificate for one goal contains only the selected part's givens, its
 // positional hypotheses and the transitive citations of its witness row.
 const solveEq =
-  'by first | assumption | exact Eq.symm (by assumption) | (simp_all only [lenSymmetry] <;> first | assumption | symm <;> assumption)';
+  'by first | rfl | assumption | exact Eq.symm (by assumption) | (simp_all only [lenSymmetry] <;> first | assumption | symm <;> assumption)';
 const finish =
   '  try simp only [areaFirst, areaLast, cosFlip, lenSymmetry] at *\n  all_goals first | assumption | (symm <;> assumption) | (simp_all <;> done) | nlinarith';
 const eqSides = (x, y) => x + ' = ' + y;
@@ -112,6 +113,15 @@ function rowStep(problem, row, c, refs, givens) {
   const done = () => ({ facts, code: code.join('\n') + '\n' + finish });
   const bad = () => ({ invalid: true });
   const exact = (term) => ({ facts, code: code.join('\n') + '\n  exact ' + term });
+  function sasSide(a,v,b,d,w,e) {
+    if (!distinct(a,v) || !distinct(b,v)) return null;
+    const positivity = [a,b].map(x=>'(by simpa only [lenSymmetry] using '+fact('0 < '+length(x,v))+')');
+    const equalities = [[a,v,d,w],[b,v,e,w]].map(xs=>
+      '(by simpa only [lenSymmetry] using '+have(eqLen(...xs))+')');
+    const angle = '(by first | rfl | assumption | (symm <;> assumption) | (simp_all only [cosFlip] <;> first | rfl | assumption | symm <;> assumption))';
+    return have(eqLen(a,b,d,e),'by simpa only [lenSymmetry] using (oppositeFromSAS '+
+      names(a,v,b,d,w,e)+' '+[...positivity,...equalities,angle].join(' ')+')');
+  }
   function radii(o, a, b) {
     const i = diagram.findIndex(
       (d) => d.type === 'circle' && d.o === o && d.on.includes(a) && d.on.includes(b)
@@ -135,7 +145,7 @@ function rowStep(problem, row, c, refs, givens) {
     return done();
   }
   if (row.reason === 'given') return bad();
-  if (row.reason === 'algebra' && c.kind === 'eq' && refs.every((r) => r.kind === 'eq')) {
+  if (row.reason === 'algebra' && c.kind === 'eq' && refs.every((r) => r.terms)) {
     const sign = (t) =>
       t.startsWith('len ')
         ? '(' + t.replace(/^len /, 'lenNonneg ') + ')'
@@ -144,6 +154,28 @@ function rowStep(problem, row, c, refs, givens) {
           : null;
     const signs = c.terms.map(sign);
     const { rules: usable, known } = substitutions(refs);
+    refs.forEach((r,i) => {
+      if (r.kind === 'sixty' || r.kind === 'oneTwenty') usable.push('h' + i);
+      if (r.kind === 'acuteValue') usable.push('h' + i + '.1');
+    });
+    if (problem.schoolGeometry && refs.some(r => r.trig?.length || r.kind === 'acuteValue')) {
+      const equations = [...refs.map(r=>r.prop), c.prop];
+      const denominators = new Set(equations.flatMap(eq => [...eq.matchAll(/\/ (len p[A-Z] p[A-Z])/g)].map(m=>m[1])));
+      const sideFacts = [...denominators].map(s => {
+        const [a,b]=s.match(/p[A-Z]/g).map(x=>x[1]);
+        return distinct(a,b) && fact('0 < '+s);
+      }).filter(Boolean);
+      const values = refs.flatMap((r,i) => {
+        if (r.kind === 'acuteValue') return ['h'+i+'.1'];
+        if (r.kind === 'sixty' || r.kind === 'oneTwenty') return ['h'+i];
+        const numeric = x=>/^\(?-?\d+(?:\.\d+)?(?: \/ \d+)?\)?$/.test(x);
+        if (numeric(r.terms[1])) return ['h'+i];
+        if (numeric(r.terms[0])) return ['← h'+i];
+        return [];
+      });
+      const rewrite = values.length ? '    try simp only ['+values.join(', ')+'] at *\n' : '';
+      code.push('  first\n  | (\n'+rewrite+'    field_simp ['+sideFacts.map(h=>h+".ne'").join(', ')+'] at * <;> nlinarith)\n  | skip');
+    }
     const subst = usable.length
       ? ' | (simp only [' + usable.join(', ') + '] at * <;> norm_num at * <;> nlinarith)'
       : '';
@@ -185,7 +217,32 @@ function rowStep(problem, row, c, refs, givens) {
         calculation +
         ')'
       : '';
-    return { facts, code: '  first | (' + calculation + ')' + square + supplemental };
+    return { facts, code: (code.length ? code.join('\n')+'\n  all_goals ' : '  ') + 'first | (' + calculation + ')' + square + supplemental };
+  }
+  const ratioDefinition = {sin_def:'sine',cos_def:'cosine',tan_def:'tangent'}[row.reason];
+  if (problem.schoolGeometry && ratioDefinition && c.trig?.length === 1 && refs.length === 1 && refs[0].kind === 'right') {
+    const {fn,angle} = c.trig[0], [a,v,b] = angle;
+    const [x,r,y] = refs[0].ang;
+    if (fn !== ratioDefinition || v === r || !angle.includes(r) || ![a,v,b].every(p=>refs[0].ang.includes(p))) return null;
+    const o = a === r ? b : a;
+    if (!distinct(r,v) || !distinct(o,v)) return null;
+    const hr = x === v && y === o ? 'h0' : '(rightReverse h0)';
+    const hp = (i,j) => '(by simpa only [lenSymmetry] using '+fact('0 < '+length(i,j))+')';
+    const theorem = '(rightRatios '+names(r,v,o)+' '+hr+' '+hp(r,v)+' '+hp(o,v)+')';
+    const component = {sine:'.1',cosine:'.2.1',tangent:'.2.2'}[fn];
+    code.push('  have ratio := '+theorem+component,
+      '  simp only [sineFlip,cosFlip,tanFlip,lenSymmetry] at ratio ⊢',
+      '  first | exact ratio | exact ratio.symm');
+    return {facts,code:code.join('\n')};
+  }
+  if (problem.schoolGeometry && row.reason === 'tri_area' && !refs.length && c.triangles?.length === 1 && c.trig?.length === 1) {
+    const {fn,angle} = c.trig[0], [a,v,b] = angle;
+    if (fn !== 'sine' || ![a,v,b].every(x=>c.triangles[0].includes(x)) || !distinct(a,v) || !distinct(b,v)) return null;
+    code.push('  have area := areaSine '+names(a,v,b)+' '+
+      [a,b].map(x=>'(by simpa only [lenSymmetry] using '+fact('0 < '+length(x,v))+')').join(' '),
+      '  simp only [areaFirst,areaLast,lenSymmetry,sineFlip] at area ⊢',
+      '  nlinarith only [area]');
+    return {facts,code:code.join('\n')};
   }
   if (row.reason === 'common_side' && c.segs && !refs.length) return exact('rfl');
   if (row.reason === 'common_angle' && c.kind === 'angles' && !refs.length)
@@ -385,7 +442,9 @@ function rowStep(problem, row, c, refs, givens) {
     return done();
   }
   if (row.reason === 'iso_median' && c.kind === 'perp') {
-    if (refs.length !== 2 || !refs.every((x) => x.segs)) return bad();
+    const bisected = problem.schoolGeometry && refs.length === 2 &&
+      refs.some(x=>x.segs) && refs.some(x=>x.kind === 'angles');
+    if (refs.length !== 2 || (!bisected && !refs.every((x) => x.segs))) return bad();
     for (const [om, ab] of [c.lines, [...c.lines].reverse()]) {
       for (const [o, m] of [om, [...om].reverse().join('')]) {
         const [a, b] = ab;
@@ -398,8 +457,9 @@ function rowStep(problem, row, c, refs, givens) {
         const omNe = distinct(o, m),
           abNe = distinct(a, b);
         if (!omNe || !abNe) continue;
-        const h = have(eqLen(m, a, m, b)),
+        const h = bisected ? sasSide(m,o,a,m,o,b) : have(eqLen(m, a, m, b)),
           k = have(eqLen(o, a, o, b));
+        if (!h) return null;
         code.push(
           '  have theoremFact := isoAltitude ' +
             names(o, m, a, b) +
@@ -443,8 +503,17 @@ function rowStep(problem, row, c, refs, givens) {
     code.push('  obtain ⟨_, sidesA, sidesC⟩ := h0');
     return done();
   }
-  if (row.reason === 'SSS' && c.kind === 'cong') {
-    if (refs.length !== 3 || !refs.every((x) => x.segs)) return bad();
+  if (problem.schoolGeometry && row.reason === 'SAS' && c.kind === 'cong') {
+    const angle = refs.find(r=>r.kind === 'angles');
+    if (refs.length !== 3 || !angle || refs.filter(r=>r.segs).length !== 2) return null;
+    const canonical = s => [s,[...s].reverse().join('')].sort()[0];
+    const match = orders.map(o=>rotation(c.tri,o)).find(t=>
+      [canonical(t.slice(0,3)),canonical(t.slice(3))].sort().join('/') ===
+      angle.angles.map(canonical).sort().join('/'));
+    if (!match || !sasSide(...match)) return null;
+  }
+  if ((row.reason === 'SSS' || (problem.schoolGeometry && row.reason === 'SAS')) && c.kind === 'cong') {
+    if (row.reason === 'SSS' && (refs.length !== 3 || !refs.every((x) => x.segs))) return bad();
     const [a, b, k, d, e, f] = c.tri;
     const hs = [
       [a, b, d, e],
@@ -460,15 +529,18 @@ function rowStep(problem, row, c, refs, givens) {
   if (row.reason === 'cpct_angle' && c.kind === 'angles' && refs.length === 1 && refs[0].kind === 'cong') {
     const rotations = orders.map((o) => rotation(refs[0].tri, o));
     const sameAngle = (a, b) => a === b || a === [...b].reverse().join('');
-    if (
-      !rotations.some((t) =>
-        [c.angles, [...c.angles].reverse()].some(
-          ([a, b]) => sameAngle(a, t.slice(0, 3)) && sameAngle(b, t.slice(3))
-        )
+    const order = rotations.find((t) =>
+      [c.angles, [...c.angles].reverse()].some(
+        ([a, b]) => sameAngle(a, t.slice(0, 3)) && sameAngle(b, t.slice(3))
       )
-    )
-      return null;
-    code.push('  obtain ⟨side1, side2, side3⟩ := h0', '  unfold cosine');
+    );
+    if (!order) return null;
+    const [a, v, b, d, w, e] = order;
+    code.push('  obtain ⟨side1, side2, side3⟩ := h0');
+    const sides = [[v, a, w, d], [v, b, w, e], [a, b, d, e]].map(
+      ends => '(by simpa only [lenSymmetry] using ' + have(eqLen(...ends)) + ')'
+    );
+    code.push('  have corresponding := cosineOfSides ' + names(...order) + ' ' + sides.join(' '));
     return done();
   }
   if (row.reason === 'tangents_eq' && c.segs && !refs.length) {
@@ -501,7 +573,7 @@ function rowStep(problem, row, c, refs, givens) {
 }
 function orient(wanted, raw, term = 'theoremFact') {
   let [u, v] = [raw.slice(0, 2), raw.slice(2)];
-  if (!u.includes(wanted[0])) {
+  if (!(u.includes(wanted[0]) && u.includes(wanted[1]))) {
     [u, v] = [v, u];
     term = '(perpSwap ' + term + ')';
   }
@@ -700,11 +772,14 @@ export function planPart(geo, problem, rows, checks) {
     givens = problem.givens.map((g) => ({ ...g, c: parse(g.claim) }));
   return [problem.goal, ...(problem.additionalGoals || [])].map((goal, j) => {
     const target = parse(goal);
-    if (!target) return [];
     const attempts = [];
     rows.forEach((row, i) => {
+      if (problem.schoolGeometry && problem.stage === 'L01' && matchesGoal(checks[i], j)) {
+        const plan = bearingPlan(geo, problem, rows, checks, i, goal);
+        if (plan) { attempts.push(plan); return; }
+      }
       if (
-        !parsed[i] ||
+        !target || !parsed[i] ||
         (parsed[i].key !== target.key &&
           !(checks[i]?.ok && (j ? checks[i].goalMatches?.includes(j) : checks[i].goal)))
       )
@@ -726,12 +801,19 @@ export function planPart(geo, problem, rows, checks) {
   });
 }
 export function planRow(geo, problem, rows, i) {
+  if (problem.schoolGeometry && problem.stage === 'L01' && rows[i]?.reason !== 'given' && geo.checkProof) {
+    const plan = bearingPlan(geo, problem, rows, geo.checkProof(problem, rows).results, i, rows[i].text);
+    if (plan) return plan;
+  }
   const parsed = rows.map((r) => planeClaim(geo, problem, r.text)),
     claim = parsed[i];
   if (!claim || rows[i].reason === 'given') return null;
   const givens = problem.givens.map((g) => ({ ...g, c: planeClaim(geo, problem, g.claim) }));
   const plan = candidate(geo, problem, rows, claim, i, parsed, givens);
   return plan && { ...plan, witness: i };
+}
+function matchesGoal(check, j) {
+  return check?.ok && (j ? check.goalMatches?.includes(j) : check.goal);
 }
 export function accepted(result) {
   if (

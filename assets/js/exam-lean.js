@@ -55,6 +55,10 @@ export function examLean(geo, problems, host) {
   async function check(rows, res, explicit, focus, apply) {
     reset();
     const token = version;
+    const school = !!problems[focus]?.schoolGeometry;
+    const fallbackMessage = () => school
+      ? message('הפתרון התקבל בבודק המשחק. אין עדיין תעודת Lean ליעד הזה.', 'The game checker accepted the proof. No Lean certificate is available for this goal yet.')
+      : message('הסעיף נבדק בבודק הבגרות המובנה.', 'This part was checked by the exam checker.');
     const plans = problems.map((problem, i) => planPart(geo, problem, rows, res.checks[i]));
     const jobs = plans.flatMap((goals, part) =>
       goals
@@ -68,6 +72,8 @@ export function examLean(geo, problems, host) {
         goals.every((attempts, j) => {
           const local = res.checks[part].some((r) => r.ok && (j ? r.goalMatches?.includes(j) : r.goal));
           if (!attempts.length) return local;
+          if (school && attempts.some(a => a.source))
+            return attempts.some(a => a.source && cache.get(a.source) === 'verified');
           return attempts.some((a) => a.legacy || cache.get(a.source) === 'verified');
         })
       );
@@ -89,8 +95,10 @@ export function examLean(geo, problems, host) {
       else if (res.proved[focus])
         show(
           'browser',
-          message('הסעיף נבדק בבודק הבגרות המובנה.', 'This part was checked by the exam checker.')
+          fallbackMessage()
         );
+      else if (school && rows.length)
+        show('browser', message('אין עדיין תעודת Lean לשורה הזאת.', 'No Lean certificate is available for this row yet.'));
       return;
     }
     const megabytes = jobs.some((job) => !job.core) ? 300 : 50;
@@ -164,6 +172,13 @@ export function examLean(geo, problems, host) {
         if (current()) void check(rows, res, true, focus, apply);
       };
       status.append(retry);
+    } else if (school && completed[focus] &&
+      plans[focus].some(goal => !goal.some(a => a.source && cache.get(a.source) === 'verified'))) {
+      const verifiedGoals = plans[focus].filter(goal => goal.some(a => a.source && cache.get(a.source) === 'verified')).length;
+      show('browser', verifiedGoals
+        ? message('Lean אימת ' + verifiedGoals + ' מתוך ' + plans[focus].length + ' יעדים. בודק המשחק קיבל את הפתרון.',
+          'Lean verified ' + verifiedGoals + ' of ' + plans[focus].length + ' goals. The game checker accepted the proof.')
+        : fallbackMessage());
     } else if (
       completed[focus] &&
       jobs.some((job) => job.part === focus && !job.intermediate && cache.get(job.source) === 'verified')
@@ -192,7 +207,7 @@ export function examLean(geo, problems, host) {
     else if (completed[focus])
       show(
         'browser',
-        message('הסעיף נבדק בבודק הבגרות המובנה.', 'This part was checked by the exam checker.')
+        fallbackMessage()
       );
     else
       show(

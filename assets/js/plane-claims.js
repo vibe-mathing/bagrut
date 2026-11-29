@@ -21,20 +21,22 @@ function expressionKey(s) {
   }
   return s;
 }
-function equation(source, allowed) {
+function equation(source, allowed, school) {
   const halves = source.split('=');
   if (halves.length !== 2 || !halves.every(Boolean)) return null;
   const triangles = [],
     quads = [],
-    cosines = [];
+    cosines = [], trig = [];
   function side(s) {
-    const tokens = s.match(/COS[∠∢][A-Z]{3}|S△[A-Z]{3}|S□[A-Z]{4}|[A-Z]{2}|\d+(?:\.\d+)?|./gu) || [];
+    const tokens = s.match(/(?:COS|SIN|TAN)[∠∢][A-Z]{3}|S△[A-Z]{3}|S□[A-Z]{4}|[A-Z]{2}|\d+(?:\.\d+)?|./gu) || [];
     let i = 0;
     function atom() {
       const t = tokens[i++];
       let v;
-      if (t?.startsWith('S△') || t?.startsWith('S□') || t?.startsWith('COS')) {
-        const letters = t.slice(t.startsWith('COS') ? 4 : 2);
+      const fn = {COS:'cosine',SIN:'sine',TAN:'tangent'}[t?.slice(0,3)];
+      if (fn && fn !== 'cosine' && !school) throw 0;
+      if (t?.startsWith('S△') || t?.startsWith('S□') || fn) {
+        const letters = t.slice(fn ? 4 : 2);
         if (![...letters].every((x) => allowed.has(x)) || new Set(letters).size !== letters.length) throw 0;
         if (t.startsWith('S△')) {
           const tri = [...letters].sort().join('');
@@ -45,8 +47,9 @@ function equation(source, allowed) {
           v = at('area4', ...letters);
         } else {
           const a = angle(letters);
-          cosines.push(a);
-          v = at('cosine', ...a);
+          if (fn === 'cosine') cosines.push(a);
+          trig.push({fn, angle:a});
+          v = at(fn, ...a);
         }
       } else if (/^[A-Z]{2}$/.test(t || '') && [...t].every((p) => allowed.has(p)) && t[0] !== t[1])
         v = length(...t);
@@ -107,6 +110,7 @@ function equation(source, allowed) {
       triangles,
       quads,
       cosines,
+      trig,
       segs: halves.every((x) => /^[A-Z]{2}$/.test(x)) ? halves : null
     };
   } catch {
@@ -141,11 +145,20 @@ export function planeClaim(geo, problem, text) {
       const t = angle(angles.find(Boolean)),
         other = pair[angles[0] ? 1 : 0].replace(/°$/, '');
       if (other === '90') return { kind: 'right', ang: t, prop: at('rightAt', ...t), key: 'right' + t };
-      if (other === '60')
-        return { kind: 'sixty', ang: t, prop: at('cosine', ...t) + ' = 1/2', key: 'sixty' + t };
+      if (other === '60' || (problem.schoolGeometry && other === '120')) {
+        const kind = other === '60' ? 'sixty' : 'oneTwenty';
+        const terms = [at('cosine', ...t), other === '60' ? '1/2' : '-(1/2)'];
+        return { kind, ang: t, terms, prop: terms.join(' = '), key: kind + t };
+      }
+      if (problem.schoolGeometry && (other === '30' || other === '45')) {
+        const fn = other === '30' ? 'sine' : 'tangent';
+        const terms = [at(fn,...t), other === '30' ? '1/2' : '1'];
+        return {kind:'acuteValue',ang:t,terms,prop:'(' + terms.join(' = ') +
+          ' ∧ 0 < ' + at('cosine',...t) + ')',key:'degrees' + other + t};
+      }
       return null;
     }
-    return equation(raw, pts);
+    return equation(raw, pts, problem.schoolGeometry);
   }
   const c = geo.parseClaim(text, problem)?.claim;
   if (c?.type === 'equi' && c.P.every((x) => pts.has(x))) {

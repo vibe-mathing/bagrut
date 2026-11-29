@@ -31,6 +31,8 @@ noncomputable def area3 (a b c : Pt) : ℝ := |turn a b c|/2
 noncomputable def area4 (a b c d : Pt) : ℝ := |turn a b c + turn a c d|/2
 noncomputable def cosine (a v b : Pt) : ℝ :=
   (len a v ^ 2 + len b v ^ 2 - len a b ^ 2) / (2 * len a v * len b v)
+noncomputable def sine (a v b : Pt) : ℝ := 2 * area3 a v b / (len a v * len b v)
+noncomputable def tangent (a v b : Pt) : ℝ := sine a v b / cosine a v b
 
 theorem lenSq (a b : Pt) : len a b ^ 2 = sqd a b :=
   Real.sq_sqrt (add_nonneg (sq_nonneg _) (sq_nonneg _))
@@ -60,6 +62,11 @@ theorem cosFlip (a v b : Pt) : cosine a v b = cosine b v a := by
   unfold cosine
   rw [lenSymmetry a b]
   ring
+theorem cosineOfSides (a v b d w e : Pt)
+    (ha : len a v = len d w) (hb : len b v = len e w) (hc : len a b = len d e) :
+    cosine a v b = cosine d w e := by
+  unfold cosine
+  rw [ha, hb, hc]
 theorem perpReverse {a b c d : Pt} (h : perpendicular a b c d) : perpendicular b a c d := by
   obtain ⟨hab,hcd,h⟩ := h
   refine ⟨hab.symm,hcd,?_⟩
@@ -131,6 +138,32 @@ theorem segmentAdd (a m b : Pt) (h : between a m b) : len a m + len m b = len a 
   ring
 theorem rightReverse {a v b : Pt} (h : rightAt a v b) : rightAt b v a := by
   simpa only [rightAt,dot,mul_comm] using h
+theorem sineFlip (a v b : Pt) : sine a v b = sine b v a := by
+  simp only [sine,areaFirst,areaLast,mul_comm]
+theorem tanFlip (a v b : Pt) : tangent a v b = tangent b v a := by
+  simp only [tangent,sineFlip,cosFlip]
+theorem areaSine (a v b : Pt) (ha : 0 < len a v) (hb : 0 < len b v) :
+    area3 a v b = len a v * len b v * sine a v b / 2 := by
+  unfold sine
+  field_simp [ha.ne',hb.ne'] <;> ring
+theorem rightRatios (r v o : Pt) (h : rightAt v r o) (ha : 0 < len r v) (hh : 0 < len o v) :
+    sine r v o = len r o / len o v ∧ cosine r v o = len r v / len o v ∧
+    tangent r v o = len r o / len r v := by
+  have base := heightArea o r v r (by unfold turn; ring) (rightReverse h)
+  have area : area3 r v o = len r v * len r o / 2 := by
+    simpa only [areaFirst,areaLast,lenSymmetry] using base
+  have sides := pyth v r o h
+  rw [lenSymmetry v o] at sides
+  have hs : sine r v o = len r o / len o v := by
+    unfold sine
+    rw [area]
+    field_simp [ha.ne',hh.ne'] <;> ring
+  have hc : cosine r v o = len r v / len o v := by
+    unfold cosine
+    field_simp [ha.ne',hh.ne'] <;> nlinarith only [sides]
+  refine ⟨hs, hc, ?_⟩
+  rw [tangent,hs,hc]
+  field_simp [ha.ne',hh.ne'] <;> ring
 theorem perpRight {v a b : Pt} (h : perpendicular v a v b) : rightAt a v b := h.2.2
 theorem rightPerp {v a b : Pt} (h : rightAt a v b) (ha : v ≠ a) (hb : v ≠ b) : perpendicular v a v b :=
   ⟨ha,hb,h⟩
@@ -187,6 +220,13 @@ theorem equilateralCos (o a b : Pt) (h : len o a = len o b)
   rw [lenSymmetry a o, lenSymmetry b o, ← h, ← hb]
   apply (div_eq_iff (mul_ne_zero (mul_ne_zero two_ne_zero hp.ne') hp.ne')).2
   ring
+theorem oppositeFromSAS (a v b d w e : Pt) (ha : 0 < len a v) (hb : 0 < len b v)
+    (sa : len a v = len d w) (sb : len b v = len e w) (angle : cosine a v b = cosine d w e) :
+    len a b = len d e := by
+  have first := cosineLaw a v b ha hb
+  have second := cosineLaw d w e (sa ▸ ha) (sb ▸ hb)
+  rw [sa,sb,angle] at first
+  exact (sq_eq_sq₀ (lenNonneg a b) (lenNonneg d e)).mp (first.trans second.symm)
 end ExamPlane
 open ExamPlane
 set_option linter.unusedTactic false
