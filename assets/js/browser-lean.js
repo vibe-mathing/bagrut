@@ -90,6 +90,12 @@ async function boot() {
   await deadline(connected, 180000);
 }
 function receive(data) {
+  if (data?.type === 'bagrut-progress' && pending.has(data.id)) {
+    // Queued checks share this worker. Let an active download or compilation
+    // finish even on a slow first visit.
+    for (const job of pending.values()) job.progress();
+    return;
+  }
   if (data?.type !== 'bagrut-result') return;
   const job = pending.get(data.id);
   if (!job) return;
@@ -108,16 +114,24 @@ export async function runLean(source) {
     });
   await opening;
   const id = ++counter;
+  let timer;
   const work = new Promise((resolve, reject) => {
-    pending.set(id, { resolve, reject });
+    function progress() {
+      clearTimeout(timer);
+      timer = setTimeout(() => reject(new Error('Lean timed out')), timeoutMs);
+    }
+    progress();
+    pending.set(id, { resolve, reject, progress });
     const msg = { type: 'bagrut-check', id, source };
     if (channel) channel.postMessage(msg);
     else frame.contentWindow.postMessage(msg, location.origin);
   });
   try {
-    return await deadline(work, timeoutMs);
+    return await work;
   } catch (error) {
     reset();
     throw error;
+  } finally {
+    clearTimeout(timer);
   }
 }

@@ -1,6 +1,7 @@
 // A single compiler lives here for the life of the exam tab. Requests are
 // serialized because the Lean worker reuses its imported environment.
 let compiler;
+let active;
 let queue = Promise.resolve();
 const token = location.hash.slice(1);
 const channel =
@@ -12,7 +13,8 @@ function send(msg) {
 async function run(source) {
   compiler ??= await leanWasm.createCompiler({
     baseUrl: new URL('runtime', location.href).href,
-    syntaxCheck: 'off'
+    syntaxCheck: 'off',
+    onProgress: () => send({ type: 'bagrut-progress', id: active })
   });
   return compiler.run(source);
 }
@@ -21,6 +23,7 @@ function check(data) {
   const { id, source } = data;
   if (!Number.isSafeInteger(id) || typeof source !== 'string') return;
   queue = queue.then(async () => {
+    active = id;
     try {
       let answer = await run(source);
       // A worker that exhausted its heap can exit before Lean prints a diagnostic.
@@ -35,6 +38,8 @@ function check(data) {
       compiler?.dispose();
       compiler = null;
       send({ type: 'bagrut-result', id, error: true });
+    } finally {
+      active = null;
     }
   });
 }

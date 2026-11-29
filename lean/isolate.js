@@ -1,40 +1,56 @@
 // Only the Lean frame is in this worker's scope. The exam and account pages
 // keep their usual browsing context.
 importScripts('mathlib-integrity.js');
-const release = 'a8aed095534e67061e2626b94e8e69193099091d';
-async function packageFile(request, file) {
-  const bucket = await caches.open('bagrut-mathlib-' + release).catch(() => null);
-  const hit = await bucket?.match(request);
-  if (hit) return hit;
-  for (const base of [
-    'https://cdn.jsdelivr.net/gh/live-codes/browser-lean@' + release,
-    'https://raw.githubusercontent.com/live-codes/browser-lean/' + release
-  ]) {
-    try {
-      const res = await fetch(base + '/public/lean-mathlib/' + file, {
-        credentials: 'omit',
-        referrerPolicy: 'no-referrer',
-        signal: AbortSignal.timeout(90000)
-      });
-      if (!res.ok) continue;
-      const bytes = await res.arrayBuffer(),
-        hash = await crypto.subtle.digest('SHA-256', bytes);
-      const hex = Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('');
-      if (hex !== self.mathlibIntegrity[file]) continue;
-      const response = new Response(bytes, {
-        headers: {
-          'Content-Type': file.endsWith('.json') ? 'application/json' : 'application/octet-stream',
-          'Cross-Origin-Resource-Policy': 'same-origin',
-          'Cache-Control': 'public, max-age=31536000, immutable'
-        }
-      });
-      if (bucket) await bucket.put(request, response.clone()).catch(() => {});
-      return response;
-    } catch {
-      /* Try the other pinned mirror. */
+const release = self.mathlibIntegrity['real-analysis-layer.json'];
+const downloads = new Map();
+let warming;
+function readPackage(request, file) {
+  if (!downloads.has(file)) {
+    downloads.set(
+      file,
+      packageFile(request, file).finally(() => downloads.delete(file))
+    );
+  }
+  return downloads.get(file).then((response) => response.clone());
+}
+async function warmLibrary(folder) {
+  // The compiler reads packs in order. Download a few ahead while it mounts
+  // them so the first check does not pay a network round trip for each pack.
+  if (!(await caches.open('bagrut-geometry-' + release).catch(() => null))) return;
+  const remaining = Object.keys(self.mathlibIntegrity)
+    .filter((file) => file.endsWith('.pack'))
+    .values();
+  async function next() {
+    for (const file of remaining) {
+      const request = new Request(new URL(file, folder));
+      try {
+        await readPackage(request, file);
+      } catch {
+        /* The compiler can retry this file. */
+      }
     }
   }
-  return new Response('Lean mathematics library unavailable', { status: 503 });
+  await Promise.all(Array.from({ length: 5 }, next));
+}
+async function packageFile(request, file) {
+  const bucket = await caches.open('bagrut-geometry-' + release).catch(() => null);
+  const hit = await bucket?.match(request);
+  if (hit) return hit;
+  const res = await fetch(request);
+  if (!res.ok) return res;
+  const bytes = await res.arrayBuffer();
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  const hex = Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('');
+  if (hex !== self.mathlibIntegrity[file])
+    return new Response('Failed library integrity check', { status: 503 });
+  const response = new Response(bytes, {
+    headers: {
+      'Content-Type': file.endsWith('.json') ? 'application/json' : 'application/octet-stream',
+      'Cross-Origin-Resource-Policy': 'same-origin'
+    }
+  });
+  if (bucket) await bucket.put(request, response.clone()).catch(() => {});
+  return response;
 }
 self.addEventListener('install', (event) => event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
@@ -47,15 +63,18 @@ self.addEventListener('fetch', (event) => {
     url.href === layer.href + name &&
     Object.hasOwn(self.mathlibIntegrity, name)
   ) {
-    event.respondWith(
-      (async () => {
-        if (['localhost', '127.0.0.1', '[::1]'].includes(self.location.hostname)) {
-          const local = await fetch(event.request).catch(() => null);
-          if (local?.ok) return local;
-        }
-        return packageFile(event.request, name);
-      })()
-    );
+    const response = readPackage(event.request, name);
+    event.respondWith(response);
+    if (name === 'real-analysis-layer.json') {
+      event.waitUntil(
+        response.then((r) => {
+          if (r.ok)
+            return (warming ??= warmLibrary(layer).finally(() => {
+              warming = null;
+            }));
+        })
+      );
+    }
     return;
   }
   if (event.request.mode !== 'navigate') return;

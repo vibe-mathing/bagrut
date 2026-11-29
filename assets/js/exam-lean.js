@@ -86,18 +86,19 @@ export function examLean(geo, problems, host) {
           'rejected',
           message('האסמכתאות אינן מוכיחות את הטענה המבוקשת.', 'The cited rows do not establish the goal.')
         );
-      else if (res.proved.some(Boolean))
+      else if (res.proved[focus])
         show(
           'browser',
           message('הסעיף נבדק בבודק הבגרות המובנה.', 'This part was checked by the exam checker.')
         );
       return;
     }
+    const megabytes = jobs.some((job) => !job.core) ? 300 : 50;
     show(
       'checking',
       message(
-        'Lean בודק את ההוכחה במכשיר. בטעינה הראשונה יורדים קובצי המנוע והספרייה…',
-        'Lean is checking the proof on this device. The first check downloads the engine and library…'
+        'Lean בודק את ההוכחה במכשיר. גודל ההורדה בטעינה ראשונה הוא עד כ־' + megabytes + ' מ״ב…',
+        'Lean is checking the proof on this device. The first download is up to about ' + megabytes + ' MB…'
       )
     );
     let unavailable = false;
@@ -164,6 +165,7 @@ export function examLean(geo, problems, host) {
       };
       status.append(retry);
     } else if (
+      completed[focus] &&
       jobs.some((job) => job.part === focus && !job.intermediate && cache.get(job.source) === 'verified')
     ) {
       show(
@@ -175,13 +177,27 @@ export function examLean(geo, problems, host) {
         'row-verified',
         message('✓ Lean אימת את שורה ' + (last + 1) + '.', '✓ Lean verified row ' + (last + 1) + '.')
       );
-    else
+    else if (
+      interim?.invalid ||
+      plans[focus].flat().some((p) => p.invalid) ||
+      jobs.some((job) => job.part === focus && cache.get(job.source) === 'unproved')
+    )
       show(
         'rejected',
         message(
           'Lean לא הצליח להוכיח את הטענה מהשורות ומהאסמכתאות שהוזנו.',
           'Lean could not prove the claim from the submitted rows and citations.'
         )
+      );
+    else if (completed[focus])
+      show(
+        'browser',
+        message('הסעיף נבדק בבודק הבגרות המובנה.', 'This part was checked by the exam checker.')
+      );
+    else
+      show(
+        'in-progress',
+        message('טרם הוכחו כל היעדים של הסעיף.', 'Some goals in this part still need a proof.')
       );
   }
   return { check, reset };
