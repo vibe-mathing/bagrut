@@ -377,6 +377,18 @@ pre.lean { background: var(--band); color: var(--band-ink); border-radius: var(-
 .qtop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 440px); gap: 18px; align-items: start; margin-bottom: 18px; }
 .qintro { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--shadow); font-size: 1.06rem; }
 .qintro p { margin: 0; }
+.qintro h2 { font-size: 1.15rem; margin: 1rem 0 .35rem; }
+.exam-goals { padding: 0; margin: .5rem 0; list-style: none; }
+.exam-goals li { border-bottom: 1px solid var(--line); padding-block: .35rem; }
+.exam-goals button { color: inherit; background: none; border: 0; padding: .3rem .4rem; text-align: start; font: inherit; cursor: pointer; }
+.exam-goals button[aria-pressed="true"] { border-inline-start: 3px solid var(--pen); }
+.exam-goals bdi { font-weight: 700; margin-inline-end: .35rem; }
+.exam-goals .is-proved .goal-text { text-decoration: line-through; text-decoration-thickness: 2px; }
+.goal-status, .exam-count { font-size: .88rem; color: var(--ok); }
+.exam-answers { padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.exam-answers section + section { border-top: 1px solid var(--line); padding-top: .65rem; }
+.exam-figures { margin: 1rem 0; }
+.paper-figure iframe { width: 100%; height: min(70vh, 680px); border: 0; }
 .figure { padding: 6px; min-height: 120px; }
 .figure .dg, .g-fig .dg { width: 100%; height: auto; display: block; }
 .part .ans { font-size: 1.08rem; }

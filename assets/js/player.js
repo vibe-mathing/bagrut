@@ -3,6 +3,7 @@
 // vibe-mathing.github.io; locally, serve the LEANgame folder so ../website/ is next to ../bagrut/.
 import { esc, L, rowClaim, playableReason } from './shell.js';
 import { showDiagram } from './figures.js';
+import { checkExamProof, examDrawing, examModel } from './exam-proof.js';
 
 const BASE = location.hostname.endsWith('github.io')
   ? `${location.origin}/LEANgame/assets/js/`
@@ -62,23 +63,30 @@ export function openInEditor(record) {
   location.href = `${LEANGAME}#/author`;
 }
 
-export async function mountFigure(host, figure) {
-  const [{ diagram }, { solveDrawing, drawingConfig, labelOffsets }] = await Promise.all([leangame(), import(BASE + 'qparse.js')]);
-  const { drawing } = figure;
+async function openingDiagram(drawing) {
+  const { solveDrawing, drawingConfig, labelOffsets } = await import(BASE + 'qparse.js');
   const points = solveDrawing(drawing);
-  showDiagram(host, diagram, {
+  return {
     points, segments: drawing.segs.map(pair => pair.join('')), config: drawingConfig(drawing, points),
     labelOffset: labelOffsets(points, drawing.segs, drawing.circs), marks: [],
-  }, figure.decor);
+  };
 }
 
-export async function mountPlayer(host, record, labels = {}, decor = {}) {
+export async function mountPlayer(host, question, labels, onProved) {
   let M;
   try { M = await leangame(); } catch (e) { host.innerHTML = `<p class="note">${esc(L(W.loadErr))}</p>`; return; }
   const { geo, diagram, i18n, data } = M;
-  const p = prepare(geo, data, record);
+  const problems = question.parts.map(part => prepare(geo, data, part.record));
+  const opening = question.figure?.drawing ? await openingDiagram(question.figure.drawing) : problems[0];
+  if (!host.isConnected) return;
+  const { shared, compatible } = examDrawing(opening, problems);
+  const draftKey = 'bagrut.exam.' + question.id;
+  let draft;
+  try { draft = JSON.parse(localStorage.getItem(draftKey)); } catch { /* Storage is optional. */ }
+  let focus = Number.isInteger(draft?.focus) && problems[draft.focus] ? draft.focus : 0;
+  let p = problems[focus];
   const R = data.REASONS;
-  const model = JSON.parse(record.solution || '[]');
+  const model = examModel(question.parts);
   const stages = [...new Set(Object.values(R).map((r) => r.stage))];
   const options = stages.map((s) => {
     const list = Object.entries(R).filter(([id, r]) => r.stage === s && playableReason(id, r));
@@ -93,20 +101,11 @@ export async function mountPlayer(host, record, labels = {}, decor = {}) {
     if (vars.rid && R[vars.rid]) vars.r = labels[vars.rid]?.name || L(R[vars.rid].name);
     return i18n.rich(i18n.t('err.' + m.key, vars));
   };
-  const names = p.names ? Object.entries(p.names).map(([k, v]) => `${k} = ${v}`).join(', ') : '';
-
   host.innerHTML = `<div class="game">
-    <div class="g-top">
-      <div class="g-fig"></div>
-      <div class="g-task">
-        <div><b>${esc(L(W.givens))}</b> ${p.givens.map((g) => i18n.mathSpan(g.claim)).join(', ') || '—'}</div>
-        <div><b>${esc(L(W.goal))}</b> ${i18n.mathSpan(p.goal)}</div>
-        ${names ? `<div><b>${esc(L(W.names))}</b> ${i18n.mathSpan(names)}</div>` : ''}
-        <p class="g-hint">${esc(L(W.hint))}</p>
-      </div>
-    </div>
+    <div class="g-task"></div>
     <div class="g-head"><span>#</span><span>${esc(L(W.claim))}</span><span>${esc(L(W.reason))}</span><span>${esc(L(W.refs))}</span><span></span></div>
     <div class="g-rows"></div>
+    <div class="exam-conclusions"></div>
     <div class="g-actions">
       <button class="btn-ghost" type="button" data-a="add">+ ${esc(L(W.add))}</button>
       <button class="btn-ghost play-btn" type="button" data-a="check">${esc(L(W.check))}</button>
@@ -115,9 +114,18 @@ export async function mountPlayer(host, record, labels = {}, decor = {}) {
     </div>
     <div class="g-result" aria-live="polite"></div>
   </div>`;
-  const dg = showDiagram(host.querySelector('.g-fig'), diagram, p, decor);
-  const variables = M.variables.mountDiagramVariables(host.querySelector('.g-top'), dg, p, {
-    scope: location.hash + '/' + host.id,
+  const page = host.closest('.qpage');
+  const figure = page.querySelector('#fig');
+  const display = view => {
+    if (!compatible[focus]) return { ...p, ...view, consSig: focus + '/' + view.consSig };
+    return { ...p, ...view, ...shared, points: { ...shared.points, ...view.points },
+      segments: [...new Set([...shared.segments, ...view.segments])],
+      consSig: focus + '/' + view.consSig };
+  };
+  const dg = showDiagram(figure, diagram, display(p), question.figure?.decor);
+  dg.el.setAttribute('aria-label', question.title || L({ he: 'שרטוט השאלה', en: 'Question diagram' }));
+  const variables = M.variables.mountDiagramVariables(figure, dg, p, {
+    scope: 'bagrut.exam.' + question.id,
     onChange() {
       for (const el of rowsEl.children) {
         const old = el.proofEntry, input = el.querySelector('[data-f="claim"]');
@@ -149,7 +157,7 @@ export async function mountPlayer(host, record, labels = {}, decor = {}) {
       setConstructionInput(el);
     });
     currentView = p;
-    dg.sync(p);
+    dg.sync(display(p));
     variables.update(p);
     result.innerHTML = '';
   };
@@ -163,6 +171,25 @@ export async function mountPlayer(host, record, labels = {}, decor = {}) {
     const refs = el.querySelector('[data-f="refs"]').value.split(/[^0-9]+/).filter(Boolean).map(Number);
     return variables.proofRow({ text, reason, refs });
   });
+  let showingModel = false;
+  let studentRows = [];
+  let studentAnswers = [];
+  const conclusions = [];
+  if (problems.some(problem => problem.conclusion)) {
+    const { mountConclusion } = await import(BASE + 'proof-conclusion.js');
+    problems.forEach((problem, i) => {
+      if (!problem.conclusion) return;
+      const box = document.createElement('div');
+      host.querySelector('.exam-conclusions').append(box);
+      conclusions[i] = mountConclusion(box, problem.conclusion, () => { save(); check(); });
+      conclusions[i].write(draft?.answers?.[i]);
+    });
+  }
+  function save() {
+    if (showingModel) return;
+    const state = { rows: readRows(), focus, answers: conclusions.map(c => c?.read()) };
+    try { localStorage.setItem(draftKey, JSON.stringify(state)); } catch { /* Keep the current proof in memory. */ }
+  }
   const check = () => {
     let rows = readRows();
     while (rows.length && !rows.at(-1).text.trim() && !rows.at(-1).reason) rows.pop();
@@ -173,10 +200,21 @@ export async function mountPlayer(host, record, labels = {}, decor = {}) {
       setRows(rows);
       view = geo.withConstructions(p, rows);
     }
-    dg.sync(view);
-    const res = geo.checkProof(view, rows);
+    dg.sync(display(view));
+    let res = checkExamProof(geo, problems, rows, focus);
+    rows.forEach((row, i) => {
+      if (showingModel || res.results[i].ok || row.refs.length || (row.reason && row.reason !== 'equi_angles')) return;
+      const claim = res.checks[focus][i].parsed?.claim;
+      if (!claim) return;
+      const a = geo.autoReason(view, res.checks[focus], claim, i);
+      if (a?.reason !== 'equi_angles') return;
+      Object.assign(row, a);
+      rowsEl.children[i].querySelector('[data-f="reason"]').value = a.reason;
+      rowsEl.children[i].querySelector('[data-f="refs"]').value = a.refs.join(', ');
+      res = checkExamProof(geo, problems, rows, focus);
+    });
     currentView = view;
-    variables.update(view, res.results);
+    variables.update(Object.assign(Object.create(view), { consSig: focus + '/' + view.consSig }), res.checks[focus]);
     rowsEl.querySelectorAll('.g-row').forEach((el, i) => {
       const r = res.results[i];
       el.proofEntry = rows[i];
@@ -184,16 +222,33 @@ export async function mountPlayer(host, record, labels = {}, decor = {}) {
       el.querySelector('.g-status').textContent = !r ? '' : r.ok ? '✓' : '✗';
       el.querySelector('.g-msg').innerHTML = r && !r.ok ? msg(r.msg) : '';
     });
-    result.innerHTML = res.solvedAt >= 0 ? `<div class="g-solved"><b>${esc(L(W.solved))}</b></div>` : res.blocked ? `<p class="note">${esc(L(W.blocked))}</p>` : '';
+    const proved = res.proved.map((done,i) => conclusions[i] ? conclusions[i].check(done) && done : done);
+    const solved = res.valid && proved.every(Boolean);
+    result.innerHTML = solved && !showingModel ? `<div class="g-solved"><b>${esc(L({he:'פתרתם את כל השאלה!',en:'You solved the whole question!'}))}</b></div>` : '';
+    if (!showingModel) { onProved(proved); save(); }
   };
-  setRows([{}, {}, {}]);
+  function showFocus() {
+    page.querySelectorAll('[data-focus]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.focus) === focus)));
+    const names = Object.entries(p.names || {}).map(([k,v]) => k + ' = ' + v).join(', ');
+    host.querySelector('.g-task').innerHTML = `<div><b>${esc(L(W.givens))} · ${esc(question.parts[focus].label)}</b> ${p.givens.map(g => i18n.mathSpan(g.claim)).join(', ') || '—'}</div>
+      ${names ? `<div><b>${esc(L(W.names))}</b> ${i18n.mathSpan(names)}</div>` : ''}`;
+  }
+  page.querySelectorAll('[data-focus]').forEach(b => { b.onclick = () => {
+    focus = Number(b.dataset.focus);
+    p = problems[focus];
+    showFocus();
+    check();
+  }; });
+  showFocus();
+  setRows(Array.isArray(draft?.rows) && draft.rows.length ? draft.rows : [{}, {}, {}]);
+  check();
   rowsEl.addEventListener('input', (event) => {
     const row = event.target.closest('.g-row');
     const wasConstruction = row.querySelector('[data-f="refs"]').disabled;
     if (event.target.dataset.f === 'reason') setConstructionInput(row);
     if (wasConstruction || row.querySelector('[data-f="refs"]').disabled) {
       currentView = geo.withConstructions(p, readRows());
-      dg.sync(currentView);
+      dg.sync(display(currentView));
     }
     variables.update(currentView);
     for (const el of rowsEl.querySelectorAll('.g-row[data-state]:not([data-state=""])')) {
@@ -202,10 +257,28 @@ export async function mountPlayer(host, record, labels = {}, decor = {}) {
       el.querySelector('.g-msg').textContent = '';
     }
     result.textContent = '';
+    save();
   });
   host.querySelector('[data-a="add"]').onclick = () => rowsEl.insertAdjacentHTML('beforeend', rowHTML(rowsEl.children.length + 1));
   host.querySelector('[data-a="check"]').onclick = check;
-  host.querySelector('[data-a="model"]').onclick = () => { setRows(model); check(); };
-  host.querySelector('[data-a="clear"]').onclick = () => setRows([{}, {}, {}]);
+  const modelButton = host.querySelector('[data-a="model"]');
+  modelButton.onclick = () => {
+    if (showingModel) {
+      showingModel = false;
+      modelButton.textContent = L(W.model);
+      conclusions.forEach((c,i) => c.write(studentAnswers[i]));
+      setRows(studentRows);
+      check();
+    } else {
+      studentRows = readRows();
+      studentAnswers = conclusions.map(c => c?.read());
+      showingModel = true;
+      conclusions.forEach(c => c.model());
+      modelButton.textContent = L({ he: 'חזרה להוכחה שלי', en: 'Back to my proof' });
+      setRows(model);
+      check();
+    }
+  };
+  host.querySelector('[data-a="clear"]').onclick = () => { showingModel = false; modelButton.textContent = L(W.model); conclusions.forEach(c => c.write()); setRows([{}, {}, {}]); check(); };
   host.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.g-row input')) { e.preventDefault(); check(); } });
 }

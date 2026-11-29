@@ -1,5 +1,6 @@
 import { esc, L, md } from '../assets/js/shell.js';
 import { checkStep } from './answers.js';
+import { markPart, partSolved } from '../assets/js/progress.js';
 
 const w = (he, en) => L({ he, en });
 const banks = new Map();
@@ -38,20 +39,25 @@ export async function renderActivity(app, q, questions, returnHref, route) {
   const title = L({ he: q.title, en: q.titleEn });
   document.title = `${title} · ${q.code} · ${q.year}`;
   const prose = value => md(L(value));
+  const figures = [...new Map(exercise.parts.filter(p => p.figure).map(p => [p.figure.file, p.figure])).values()];
+  const paper = q.sourceUrl + '#page=' + (Number(q.page) || 1);
   app.innerHTML = `<section class="section" data-trig-activity="${esc(q.id)}"><div class="wrap qpage">
     <p class="crumbs"><a href="${esc(returnHref)}">${w('טריגונומטריה בבגרות', 'Bagrut trigonometry')}</a> › <bdi>${esc(q.code)}</bdi></p>
     <h1>${esc(title)}</h1><p class="source">${esc(q.year)} · ${w('שאלה', 'Question')} <bdi>${esc(q.number)}</bdi> ·
       <a href="${esc(q.sourceUrl)}" target="_blank" rel="noopener">${w('השאלון והשרטוט המקורי', 'Original exam and diagram')} · ${w('עמ׳', 'p.')} ${esc(q.page)}</a></p>
     <p class="lede" dir="auto">${prose(exercise.intro)}</p>
+    <h2>${w('צריך למצוא או להוכיח', 'Find or prove')}</h2>
+    <ol class="exam-goals">${exercise.parts.map((part,i) => `<li data-goal="${i}"><button type="button" data-jump="${i}"><bdi>${esc(part.label)}</bdi> <span class="goal-text">${prose(part.prompt)}</span></button><span class="goal-status"></span></li>`).join('')}</ol>
+    ${figures.length ? `<figure class="exam-figures">${figures.map(fig => `<img class="trig-figure" src="${esc(new URL('./figures/' + encodeURIComponent(fig.file), import.meta.url).href)}" width="592" height="330" alt="${esc(L(fig.alt))}">`).join('')}</figure>` :
+      `<details class="outline paper-figure"><summary>${w('הצגת עמוד השאלה מהשאלון','View the original exam page')}</summary>
+      <a href="${esc(paper)}" target="_blank" rel="noopener">${w('פתיחה בשאלון המקורי','Open the original paper')} ↗</a></details>`}
     <details class="outline"><summary>${w('איך מזינים תשובה מספרית?', 'How do I enter a number?')}</summary>
       <p>${w('אפשר להקליד ביטוי מדויק, למשל', 'Enter an exact expression such as')} <bdi dir="ltr">3/4, π/3, sqrt(2)</bdi>.
       ${w('ברדיאנים משתמשים למשל ב־', 'For radians use')}<bdi dir="ltr">sin(pi/6)</bdi>.
       ${w('במעלות משתמשים ב־', 'For degrees use')}<bdi dir="ltr">sind(30), cosd(60), atand(1)</bdi>.</p></details>
     <p role="status" data-progress></p>
-    ${exercise.parts.map((part, p) => `<article class="part"><h2>${w('סעיף', 'Part')} <bdi>${esc(part.label)}</bdi></h2>
-      ${part.steps.length === 1 && L(part.steps[0].ask) === L(part.prompt) ? '' : `<p dir="auto">${prose(part.prompt)}</p>`}
-      ${part.figure ? `<img class="trig-figure" src="${esc(new URL('./figures/' + encodeURIComponent(part.figure.file), import.meta.url).href)}" width="592" height="330" alt="${esc(L(part.figure.alt))}">` : ''}
-      <form data-part="${p}" novalidate>
+    <form class="exam-answers" novalidate>
+    ${exercise.parts.map((part, p) => `<section data-part="${p}" aria-label="${esc(part.label)}"><bdi class="part-id">${esc(part.label)}</bdi>
       ${part.steps.map((step, s) => {
         const answer = draft.answers[p]?.[s] ?? '';
         const id = `trig-${p}-${s}`;
@@ -63,10 +69,21 @@ export async function renderActivity(app, q, questions, returnHref, route) {
           : Number.isInteger(step.min) ? w('בדיקה מספרית ועיגול בדפדפן', 'Browser · numeric and rounding check')
           : w('בדיקה מספרית בדפדפן', 'Browser · numeric check');
         return `<fieldset class="trig-step" data-step="${s}"><legend id="${id}-label" dir="auto">${prose(step.ask)}</legend>${fields}<small class="row-method">${method}</small><div data-feedback></div></fieldset>`;
-      }).join('')}<button type="submit" class="btn-ghost">${w('בדיקת הסעיף', 'Check this part')}</button><p data-result role="status"></p></form>
-      <details class="outline"><summary>${w('פתרון לדוגמה', 'Worked solution')}</summary><div dir="auto">${prose(part.solution)}</div></details></article>`).join('')}
+      }).join('')}<p data-result role="status"></p></section>`).join('')}
+    <button type="submit" class="btn-ghost">${w('בדיקת התשובות', 'Check answers')}</button></form>
+    <details class="outline"><summary>${w('פתרון לדוגמה', 'Worked solution')}</summary>${exercise.parts.map(part => `<p dir="auto"><bdi>${esc(part.label)}</bdi> ${prose(part.solution)}</p>`).join('')}</details>
     <a href="${esc(returnHref)}">${w('חזרה לשאלות הטריגונומטריה', 'Back to trigonometry questions')}</a></div></section>`;
   const forms = [...app.querySelectorAll('[data-part]')];
+  const answers = app.querySelector('.exam-answers');
+  const paperPanel = app.querySelector('.paper-figure');
+  if (paperPanel) paperPanel.ontoggle = () => {
+    if (!paperPanel.open || paperPanel.querySelector('iframe')) return;
+    const frame = document.createElement('iframe');
+    frame.src = paper;
+    frame.title = w('עמוד השאלה מהשאלון המקורי','Original exam page');
+    paperPanel.append(frame);
+  };
+  app.querySelectorAll('[data-jump]').forEach(b => { b.onclick = () => forms[Number(b.dataset.jump)].querySelector('input')?.focus(); });
   function feedback(form, p) {
     const part = exercise.parts[p];
     let good = 0;
@@ -81,19 +98,33 @@ export async function renderActivity(app, q, questions, returnHref, route) {
       field.dataset.verdict = !checked ? '' : ok ? 'correct' : 'retry';
     });
     const complete = !!draft.checked[p] && good === part.steps.length;
+    if (complete && !partSolved(target?.id || q.id, p)) markPart(target?.id || q.id, p, forms.length);
+    const goal = app.querySelector(`[data-goal="${p}"]`);
+    const earned = partSolved(target?.id || q.id,p);
+    goal.classList.toggle('is-proved',earned);
+    goal.querySelector('.goal-status').textContent = earned ? '✓ ' + w('הושלם','Completed') : '';
     form.dataset.complete = String(complete);
     form.querySelector('[data-result]').textContent = !draft.checked[p] ? '' : complete
       ? w('✓ הסעיף הושלם', '✓ Part completed') : w(`${good} מתוך ${part.steps.length} נכונים`, `${good} of ${part.steps.length} correct`);
-    const count = forms.filter(f => f.dataset.complete === 'true').length;
+    const count = app.querySelectorAll('.exam-goals .is-proved').length;
     app.querySelector('[data-progress]').textContent = w(`הושלמו ${count} מתוך ${forms.length} סעיפים`, `${count} of ${forms.length} parts completed`);
   }
-  forms.forEach((form, p) => {
-    const read = () => {
-      const values = new FormData(form);
-      draft.answers[p] = exercise.parts[p].steps.map((_, s) => values.get(`trig-${p}-${s}`) ?? '');
-    };
-    form.oninput = () => { read(); draft.checked[p] = false; save(); feedback(form, p); };
-    form.onsubmit = e => { e.preventDefault(); read(); draft.checked[p] = true; save(); feedback(form, p); };
-    feedback(form, p);
-  });
+  function read(p) {
+    const values = new FormData(answers);
+    draft.answers[p] = exercise.parts[p].steps.map((_, s) => values.get(`trig-${p}-${s}`) ?? '');
+  }
+  answers.oninput = e => {
+    const p = Number(e.target.closest('[data-part]').dataset.part);
+    read(p); draft.checked[p] = false; save(); feedback(forms[p], p);
+  };
+  answers.onsubmit = e => {
+    e.preventDefault();
+    forms.forEach((form,p) => {
+      read(p);
+      draft.checked[p] = draft.answers[p].some(value => value.trim());
+      feedback(form,p);
+    });
+    save();
+  };
+  forms.forEach(feedback);
 }

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Bagrut segment construction regression</title>
+<p id="result" role="status">Running…</p>
+<iframe title="Bagrut student player" width="100%" height="650"></iframe>
+<script type="module">
+  const frame = document.querySelector('iframe');
+  const result = document.querySelector('#result');
+  function assert(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+  async function waitFor(selector) {
+    const deadline = performance.now() + 20000;
+    while (performance.now() < deadline) {
+      const found = frame.contentDocument.querySelector(selector);
+      if (found) return found;
+      await new Promise(resolve => setTimeout(resolve, 25));
+    }
+    throw new Error('Missing ' + selector);
+  }
+  function enter(field, value) {
+    field.value = value;
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    field.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  try {
+    frame.src = '../#/q/035571-2024-1-q5';
+    const part = await waitFor('#part-3');
+    const proof = [...part.querySelectorAll('table.proof tbody tr')];
+    assert(proof[3].cells[1].textContent === 'OE', 'The worked construction must name its endpoints');
+    const game = await waitFor('#exam-player .game');
+    const doc = frame.contentDocument;
+    doc.querySelector('[data-focus="3"]').click();
+    const list = game.querySelector('.g-rows');
+    for (const [i, source] of proof.entries()) {
+      if (!list.children[i]) game.querySelector('[data-a=add]').click();
+      const row = list.children[i];
+      enter(row.querySelector('[data-f=claim]'), source.cells[1].textContent);
+      enter(row.querySelector('[data-f=reason]'), source.cells[2].querySelector('a').hash.split('/').pop());
+      enter(row.querySelector('[data-f=refs]'), source.cells[3].textContent);
+    }
+    const check = () => game.querySelector('[data-a=check]').click();
+    const solved = () => doc.querySelector('[data-goal="3"]').classList.contains('is-proved') && list.querySelectorAll('[data-state=ok]').length === proof.length;
+    const lines = () => doc.querySelectorAll('#fig .dg-cons').length;
+    const endpoints = list.children[3].querySelector('[data-f=claim]');
+    check();
+    assert(solved() && lines() === 1, 'Entering OE must solve the part and draw one auxiliary segment');
+    for (const wrong of ['OO', 'OX', 'OD', 'OE = OD', '']) {
+      enter(endpoints, wrong);
+      check();
+      assert(list.children[3].dataset.state === 'bad' && !game.querySelector('.g-solved') && !lines(),
+        'Invalid or existing segment accepted: ' + wrong);
+    }
+    enter(endpoints, 'EO');
+    check();
+    assert(solved() && lines() === 1, 'Reversed endpoints must also solve the part');
+    enter(list.children[3].querySelector('[data-f=reason]'), 'given');
+    check();
+    assert(!lines() && !game.querySelector('.g-solved'), 'Changing the reason must remove the construction');
+    game.querySelector('[data-a=model]').click();
+    assert(!list.querySelector('[data-state=bad]') && lines() > 0, 'The full model must retain the construction');
+    game.querySelector('[data-a=clear]').click();
+    assert(!lines() && !game.querySelector('.g-solved') && list.children.length === 3, 'Clear must reset the diagram and proof');
+    result.textContent = 'PASS';
+  } catch (error) {
+    result.textContent = 'FAIL: ' + error.message;
+  }
+</script>
+</html>

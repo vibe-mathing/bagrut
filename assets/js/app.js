@@ -2,6 +2,7 @@
 // the list of theorems. Data comes from tools/build.mjs: data/index.json, data/q/<id>.json and
 // data/theorems.json. Questions are in Hebrew (our own wording of the Ministry's papers).
 import { L, esc, topbar, footer, lang, rowClaim, playableReason } from './shell.js';
+import { partSolved, questionSolved, markPart, solvedBadge, proofSignatures, restoreProofHistory } from './progress.js';
 
 const T = {
   eyebrow: { he: 'vibe-mathing · בגרות', en: 'vibe-mathing · bagrut' },
@@ -160,7 +161,9 @@ async function pageLevel(app, n) {
 
 async function pageQuestion(app, id) {
   shell('');
-  const q = await loadQ(id);
+  const entry = await loadQ(id);
+  const q = entry.sameAs ? await loadQ(entry.sameAs) : entry;
+  restoreProofHistory([{ id: q.id, parts: q.parts.length, signatures: q.parts.map(p => proofSignatures(p.record.data)) }]);
   const th = await loadTheorems();
   const labels = Object.fromEntries(th.map((x) => [x.id, {
     name: L({ he: x.name, en: x.nameEn }), short: L({ he: x.short, en: x.shortEn || x.nameEn }),
@@ -176,12 +179,20 @@ async function pageQuestion(app, id) {
   app.innerHTML = `<section class="section"><div class="wrap qpage">
     <p class="crumbs"><a href="#/">${esc(L(T.home))}</a> › <a href="#/level/${q.level}">${esc(fmt(T.units, { n: q.level }))}</a> › ${esc(q.code)}</p>
     <h1>${esc(qLabel(q))}<span class="qsub">${esc(q.title || '')}</span></h1>
+    <span data-question-earned></span>
     <div class="meta"><span class="badge">${esc(q.code)}</span><span class="badge">${esc(L(PAPER[q.code] && PAPER[q.code].cur === 'new' ? T.newCur : T.oldCur))}</span><span class="badge k-thm">${esc(q.type || '')}</span></div>
     <p class="source">${pdf}${key}</p>
     <div class="qtop">
-      <div class="qintro"><p>${esc(q.intro || '')}</p></div>
+      <div class="qintro"><p>${esc(q.intro || '')}</p>
+        <h2>${esc(L({ he: 'צריך להוכיח', en: 'To prove' }))}</h2>
+        <ol class="exam-goals">${q.parts.map((part,i) => `<li data-goal="${i}"><button type="button" data-focus="${i}" aria-pressed="${i === 0}">
+          <bdi>${esc(part.label)}</bdi> <span class="goal-text">${esc(part.ask)}</span></button><span class="goal-status"></span></li>`).join('')}</ol>
+        <p class="exam-count" role="status"></p>
+      </div>
       <div class="figure card" id="fig"></div>
     </div>
+    <div class="player" id="exam-player"></div>
+    <details class="outline exam-solutions"><summary>${esc(L(T.solution))}</summary>
     <div class="parts">${(q.parts || []).map((p, i) => `<article class="part" id="part-${i}">
       <div class="part-head"><span class="part-id">${esc(p.label)}</span><h3>${esc(p.ask || '')}</h3></div>
       ${p.gap ? `<p class="note">${esc(L(T.gap))} ${esc(p.gap)}</p>` : ''}
@@ -190,34 +201,39 @@ async function pageQuestion(app, id) {
         <div class="explain">${esc(p.explain || '')}</div>
         ${p.record ? `<h4>${esc(L(T.proof))}</h4>${proofTable(JSON.parse(p.record.solution), labels)}` : ''}
       </details>
-      ${p.record ? `<div class="g-actions"><button class="btn-ghost play-btn" type="button" data-play="${i}">${esc(L(T.play))}</button>
+      ${p.record ? `<div class="g-actions">
         <button class="btn-ghost" type="button" data-lg="${i}">${esc(L(T.inGame))} ↗</button>
         <button class="btn-ghost" type="button" data-ed="${i}" title="${esc(L(T.editorTip))}">${esc(L(T.inEditor))} ↗</button></div>
-        <div class="player" id="player-${i}"></div>` : ''}
-    </article>`).join('')}</div>
+        ` : ''}
+    </article>`).join('')}</div></details>
   </div></section>`;
   typeset(app);
-  const figureHost = app.querySelector('#fig');
-  if (q.figure?.drawing) {
-    import('./player.js').then(m => m.mountFigure(figureHost, q.figure)).catch(error => {
-      console.error(error);
-      figureHost.textContent = L(T.loadErr);
+  const paintProgress = () => {
+    app.querySelector('[data-question-earned]').innerHTML = questionSolved(q.id, q.parts.length) ? solvedBadge() : '';
+    const goals = app.querySelectorAll('.exam-goals > li');
+    let count = 0;
+    goals.forEach((goal, i) => {
+      const done = partSolved(q.id, i);
+      goal.classList.toggle('is-proved', done);
+      goal.querySelector('.goal-status').textContent = done ? '✓ ' + L({ he: 'הוכח', en: 'Proved' }) : '';
+      if (done) count++;
     });
-  }
+    app.querySelector('.exam-count').textContent = L({ he: `הוכחו ${count} מתוך ${goals.length}`, en: `${count} of ${goals.length} proved` });
+  };
+  paintProgress();
+
   app.querySelectorAll('[data-lg]').forEach((b) => {
     b.onclick = async () => (await import('./player.js')).playInLeangame(q.parts[+b.dataset.lg].record);
   });
   app.querySelectorAll('[data-ed]').forEach((b) => {
     b.onclick = async () => (await import('./player.js')).openInEditor(q.parts[+b.dataset.ed].record);
   });
-  app.querySelectorAll('[data-play]').forEach((b) => {
-    b.onclick = async () => {
-      const i = +b.dataset.play;
-      const host = document.getElementById(`player-${i}`);
-      b.hidden = true;
-      const m = await import('./player.js');
-      m.mountPlayer(host, q.parts[i].record, labels, q.figure?.decor);
-    };
+  const host = app.querySelector('#exam-player');
+  const player = await import('./player.js');
+  if (host.isConnected) await player.mountPlayer(host, q, labels, proved => {
+    if (!host.isConnected) return;
+    proved.forEach((done, i) => { if (done && !partSolved(q.id, i)) markPart(q.id, i, q.parts.length); });
+    paintProgress();
   });
 }
 
