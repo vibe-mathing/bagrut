@@ -3,7 +3,7 @@
 // data/theorems.json. Questions are in Hebrew (our own wording of the Ministry's papers).
 import { L, esc, topbar, footer, lang, rowMethodLabel, rowClaim, playableReason } from './shell.js';
 import { partSolved, questionSolved, markPart, restoreProofHistory, nextLink, solvedBadge } from './progress.js';
-import { proofHints, mountHints } from './hints.js';
+import { proofHints, mountHints, mountExerciseView } from './hints.js';
 
 const T = {
   eyebrow: { he: 'vibe-mathing · בגרות', en: 'vibe-mathing · bagrut' },
@@ -196,6 +196,7 @@ async function pageQuestion(app, id, params) {
   app.innerHTML = `<section class="section"><div class="wrap qpage">
     <p class="crumbs"><a href="#/">${esc(L(T.home))}</a> › <a href="#/level/${q.level}">${esc(fmt(T.units, { n: q.level }))}</a> › ${esc(q.code)}</p>
     <h1>${esc(qLabel(q))}<span class="qsub">${esc(q.title || '')}</span></h1>
+    <label class="exercise-view" data-exercise-view hidden>${esc(L({ he: 'תצוגת תרגילים', en: 'Exercise view' }))} <select></select></label>
     <span data-question-earned></span>
     ${nextLink(nextHref)}
     <div class="meta"><span class="badge">${esc(q.code)}</span><span class="badge">${esc(L(PAPER[q.code] && PAPER[q.code].cur === 'new' ? T.newCur : T.oldCur))}</span><span class="badge k-thm">${esc(q.type || '')}</span></div>
@@ -329,6 +330,7 @@ async function route() {
     console.error(e);
     app.innerHTML = `<section class="section"><div class="wrap"><p class="empty">${esc(L(T.loadErr))}</p></div></section>`;
   }
+  if (app.querySelector('[data-exercise-view]')) void mountExerciseView().catch(console.error);
   if (!(a === 'theorems' && b)) window.scrollTo(0, 0);
 }
 

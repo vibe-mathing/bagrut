@@ -366,7 +366,9 @@ pre.lean { background: var(--band); color: var(--band-ink); border-radius: var(-
 .qrow .qtitle { flex: 1; color: var(--muted); }
 .trig-filters { display: flex; flex-wrap: wrap; gap: 12px 20px; }
 .trig-filters label { display: grid; gap: 4px; }
-.trig-filters select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+.exercise-view { display: block; margin-block: .5rem; font-weight: 600; }
+.exercise-view[hidden] { display: none; }
+.exercise-view select, .trig-filters select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
 #trig-count { margin: 16px 0; }
 #trig-results .grid { margin-top: 12px; }
 #trig-results .card { white-space: normal; }

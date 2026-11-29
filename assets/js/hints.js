@@ -116,6 +116,28 @@ function loadTools() {
     .catch(error => { modules = null; throw error; });
 }
 
+// One listener keeps the current exercise selector in sync across question and language changes.
+let observingView = false;
+export async function mountExerciseView() {
+  const [tools, , i18n] = await loadTools();
+  function sync() {
+    const host = document.querySelector('[data-exercise-view]');
+    if (!host) return;
+    host.hidden = !tools.realAdmin();
+    if (host.hidden) return;
+    if (i18n.getLang() !== lang()) i18n.setLang(lang());
+    const select = host.querySelector('select');
+    if (!select.options.length) select.innerHTML = tools.exerciseViewOptions();
+    select.value = tools.viewAs() || '';
+    select.onchange = () => tools.setViewAs(select.value);
+  }
+  if (!observingView) {
+    tools.onToolsChange(sync);
+    observingView = true;
+  }
+  sync();
+}
+
 export function mountHints(host, hints, id, part) {
   if (!hints.length) return;
   const key = 'lg.bagrut.hints.' + id + '/' + part;

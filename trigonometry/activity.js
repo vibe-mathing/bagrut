@@ -56,6 +56,7 @@ export async function renderActivity(app, q, questions, returnHref, route, nextH
   const paper = q.sourceUrl + '#page=' + (Number(q.page) || 1);
   app.innerHTML = `<section class="section" data-trig-activity="${esc(q.id)}"><div class="wrap qpage">
     <p class="crumbs"><a href="${esc(returnHref)}">${w('טריגונומטריה בבגרות', 'Bagrut trigonometry')}</a> › <bdi>${esc(q.code)}</bdi></p>
+    <label class="exercise-view" data-exercise-view hidden>${w('תצוגת תרגילים', 'Exercise view')} <select></select></label>
     <h1>${esc(title)}</h1><p class="source">${esc(q.year)} · ${w('שאלה', 'Question')} <bdi>${esc(q.number)}</bdi> ·
       <a href="${esc(q.sourceUrl)}" target="_blank" rel="noopener">${w('השאלון והשרטוט המקורי', 'Original exam and diagram')} · ${w('עמ׳', 'p.')} ${esc(q.page)}</a></p>
     <p class="lede" dir="auto">${prose(exercise.intro)}</p>
