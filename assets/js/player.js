@@ -116,7 +116,16 @@ export async function mountPlayer(host, record, labels = {}, decor = {}) {
     <div class="g-result" aria-live="polite"></div>
   </div>`;
   const dg = showDiagram(host.querySelector('.g-fig'), diagram, p, decor);
-  const variables = M.variables.mountDiagramVariables(host.querySelector('.g-top'), dg, p, { scope: location.hash + '/' + host.id });
+  const variables = M.variables.mountDiagramVariables(host.querySelector('.g-top'), dg, p, {
+    scope: location.hash + '/' + host.id,
+    onChange() {
+      for (const el of rowsEl.children) {
+        const old = el.proofEntry, input = el.querySelector('[data-f="claim"]');
+        if (old?.notation && input.value === old.notation) input.value = variables.display(old);
+      }
+      if (rowsEl.querySelector('.g-row[data-state="ok"], .g-row[data-state="bad"]')) check();
+    },
+  });
   let currentView = p;
   const rowsEl = host.querySelector('.g-rows');
   const result = host.querySelector('.g-result');
@@ -134,7 +143,7 @@ export async function mountPlayer(host, record, labels = {}, decor = {}) {
     el.querySelector('[data-f="refs"]').disabled = segment;
   };
   const setRows = (rows) => {
-    rowsEl.innerHTML = rows.map((r, i) => rowHTML(i + 1, r)).join('');
+    rowsEl.innerHTML = rows.map((r, i) => rowHTML(i + 1, r.notation ? { ...r, text: variables.display(r) } : r)).join('');
     rowsEl.querySelectorAll('.g-row').forEach((el, i) => {
       el.querySelector('select').value = rows[i].reason || '';
       setConstructionInput(el);
@@ -152,18 +161,25 @@ export async function mountPlayer(host, record, labels = {}, decor = {}) {
       return { text, reason, refs: [], cons: { kind: reason, args: ends ? ends.slice(1).map(x => x.toUpperCase()) : [], news: [] } };
     }
     const refs = el.querySelector('[data-f="refs"]').value.split(/[^0-9]+/).filter(Boolean).map(Number);
-    return { text, reason, refs };
+    return variables.proofRow({ text, reason, refs });
   });
   const check = () => {
-    const rows = readRows();
+    let rows = readRows();
     while (rows.length && !rows.at(-1).text.trim() && !rows.at(-1).reason) rows.pop();
-    const view = geo.withConstructions(p, rows);
+    let view = geo.withConstructions(p, rows);
+    const cited = M.variables.citeVariableGivens(view, rows);
+    if (cited !== rows) {
+      rows = cited;
+      setRows(rows);
+      view = geo.withConstructions(p, rows);
+    }
     dg.sync(view);
     const res = geo.checkProof(view, rows);
     currentView = view;
     variables.update(view, res.results);
     rowsEl.querySelectorAll('.g-row').forEach((el, i) => {
       const r = res.results[i];
+      el.proofEntry = rows[i];
       el.dataset.state = !r ? '' : r.ok ? 'ok' : 'bad';
       el.querySelector('.g-status').textContent = !r ? '' : r.ok ? '✓' : '✗';
       el.querySelector('.g-msg').innerHTML = r && !r.ok ? msg(r.msg) : '';
