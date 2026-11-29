@@ -218,7 +218,8 @@
     },
     "goal": "AB = 2039.39",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 2039.385168874063
     }
    },
    "solution": [

@@ -216,7 +216,8 @@
     },
     "goal": "BC/a = 1.31",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 1.3063794013979342
     }
    },
    "solution": [
@@ -339,7 +340,8 @@
     },
     "goal": "AC/a = 2.18",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 2.184382953187868
     }
    },
    "solution": [
@@ -456,7 +458,8 @@
     },
     "goal": "S□ABDC = 107.64",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 107.63802858353394
     }
    },
    "solution": [

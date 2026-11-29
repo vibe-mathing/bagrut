@@ -351,7 +351,8 @@
     },
     "goal": "AF = 7.059",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 7.0588235294117645
     }
    },
    "solution": [
@@ -492,7 +493,8 @@
     },
     "goal": "S△AFB = 46.713",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 46.712802768166085
     }
    },
    "solution": [

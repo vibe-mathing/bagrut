@@ -511,7 +511,8 @@
     },
     "goal": "k = 10.328",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 10.327779993497066
     }
    },
    "solution": [

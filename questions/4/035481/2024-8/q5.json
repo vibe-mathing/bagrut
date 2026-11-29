@@ -240,7 +240,8 @@
     },
     "goal": "AD = 2.022",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 2.022100118413747
     }
    },
    "solution": [
@@ -620,7 +621,8 @@
     },
     "goal": "S△DBE = 8.975",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 8.974975566361246
     }
    },
    "solution": [

@@ -342,7 +342,8 @@
     },
     "goal": "S△ABC/S△ADE = 20.99",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 20.993192866572958
     }
    },
    "solution": [
@@ -552,7 +553,8 @@
     },
     "goal": "r/a = 0.17",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 0.16569316261720388
     }
    },
    "solution": [

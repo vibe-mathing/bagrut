@@ -520,7 +520,8 @@
     },
     "goal": "OE/r = 1.65",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 1.648648234160338
     }
    },
    "solution": [

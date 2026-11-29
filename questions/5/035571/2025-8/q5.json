@@ -600,7 +600,8 @@
     },
     "goal": "k = 11.59",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 11.591109915468826
     }
    },
    "solution": [

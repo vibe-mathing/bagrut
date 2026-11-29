@@ -260,7 +260,8 @@
     },
     "goal": "BD = 16.94",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 16.943910256489893
     }
    },
    "solution": [
@@ -614,7 +615,8 @@
     },
     "goal": "BC + CD + DB = 48.1",
     "rounding": {
-     "min": 1
+     "min": 1,
+     "reference": 48.10052500974648
     }
    },
    "solution": [

@@ -302,7 +302,8 @@
     },
     "goal": "AD = 17.48",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 17.483145522430757
     }
    },
    "solution": [

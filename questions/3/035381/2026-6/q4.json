@@ -304,7 +304,8 @@
     },
     "goal": "S△ABC = 23.027",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 23.02679444429614
     }
    },
    "solution": [
@@ -524,7 +525,8 @@
     },
     "goal": "CE + EB + BC = 22.739",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 22.739212339224302
     }
    },
    "solution": [

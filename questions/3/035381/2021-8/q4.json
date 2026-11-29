@@ -383,7 +383,8 @@
     },
     "goal": "AB = 23.542",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 23.541509902841298
     }
    },
    "solution": [
@@ -607,7 +608,8 @@
     },
     "goal": "S□ABCD = 182.8",
     "rounding": {
-     "min": 1
+     "min": 1,
+     "reference": 182.80055409184084
     }
    },
    "solution": [

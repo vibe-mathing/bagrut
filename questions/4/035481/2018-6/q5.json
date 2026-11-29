@@ -641,7 +641,8 @@
     },
     "goal": "OA = 13.77",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 13.768926368215258
     }
    },
    "solution": [

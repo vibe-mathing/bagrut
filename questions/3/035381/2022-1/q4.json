@@ -385,7 +385,8 @@
     },
     "goal": "AB = 14.223",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 14.222739266151244
     }
    },
    "solution": [
@@ -616,7 +617,8 @@
     },
     "goal": "AB + BD + DA = 41.07",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 41.069558192741276
     }
    },
    "solution": [

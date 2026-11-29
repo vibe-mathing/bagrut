@@ -742,7 +742,8 @@
     },
     "goal": "GE = 7.69",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 7.690590272166262
     }
    },
    "solution": [

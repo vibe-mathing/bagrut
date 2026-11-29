@@ -440,7 +440,8 @@
     },
     "goal": "CD = 3.32",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 3.316289257642521
     }
    },
    "solution": [

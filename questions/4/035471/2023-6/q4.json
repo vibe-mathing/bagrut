@@ -887,7 +887,8 @@
     },
     "goal": "DC + DE + CE = 22.14",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 22.13883595687146
     }
    },
    "solution": [

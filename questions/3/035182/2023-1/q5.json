@@ -218,7 +218,8 @@
     },
     "goal": "BC = 21.75",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 21.751386888879598
     }
    },
    "solution": [
@@ -339,7 +340,8 @@
     },
     "goal": "S△ABC = 55.16",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 55.15519990456641
     }
    },
    "solution": [

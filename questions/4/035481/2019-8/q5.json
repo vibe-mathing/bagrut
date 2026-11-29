@@ -242,7 +242,8 @@
     },
     "goal": "AD = 3.65",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 3.652173913043478
     }
    },
    "solution": [
@@ -387,7 +388,8 @@
     },
     "goal": "DF = 4.676",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 4.67580804010245
     }
    },
    "solution": [
@@ -561,7 +563,8 @@
     },
     "goal": "OA = 2.574",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 2.5740164165994437
     }
    },
    "solution": [

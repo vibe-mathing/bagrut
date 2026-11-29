@@ -216,7 +216,8 @@
     },
     "goal": "AE = 7.56",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 7.5592894601845435
     }
    },
    "solution": [
@@ -496,7 +497,8 @@
     },
     "goal": "S□EBCF = 21.75",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 21.74901573277509
     }
    },
    "solution": [

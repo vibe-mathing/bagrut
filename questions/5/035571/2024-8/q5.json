@@ -635,7 +635,8 @@
     },
     "goal": "r/R = 0.519",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 0.5191593404549595
     }
    },
    "solution": [

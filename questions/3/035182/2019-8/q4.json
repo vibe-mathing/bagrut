@@ -247,7 +247,8 @@
     },
     "goal": "AB + BC + CD + DA = 74.72",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 74.72382749323043
     }
    },
    "solution": [
@@ -498,7 +499,8 @@
     },
     "goal": "S△DEA = 86.767",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 86.76660272103067
     }
    },
    "solution": [

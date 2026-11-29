@@ -120,7 +120,8 @@
     },
     "goal": "AD/a = 0.775",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 0.775343292627994
     }
    },
    "solution": [
@@ -221,7 +222,8 @@
     },
     "goal": "a = 6.055",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 6.0550154654028985
     }
    },
    "solution": [
@@ -334,7 +336,8 @@
     },
     "goal": "S△ABC = 25.819",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 25.818503353177856
     }
    },
    "solution": [

@@ -250,7 +250,8 @@
     },
     "goal": "S□ACDE = 35.404",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 35.404458595443856
     }
    },
    "solution": [
@@ -386,7 +387,8 @@
     },
     "goal": "BD = 17.964",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 17.963686831086257
     }
    },
    "solution": [
@@ -571,7 +573,8 @@
     },
     "goal": "R/r = 2.705",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 2.704678611222295
     }
    },
    "solution": [

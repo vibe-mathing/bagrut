@@ -602,7 +602,8 @@
     },
     "goal": "GF = 5.32",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 5.316718427000252
     }
    },
    "solution": [
@@ -791,7 +792,8 @@
     },
     "goal": "AG + GF + FA = 27.84",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 27.838699100999072
     }
    },
    "solution": [

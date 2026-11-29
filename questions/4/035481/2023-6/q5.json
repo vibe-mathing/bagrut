@@ -110,7 +110,8 @@
     },
     "goal": "AB = 17.18",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 17.17620584963673
     }
    },
    "solution": [
@@ -193,7 +194,8 @@
     },
     "goal": "AC = 14.52",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 14.517956518947816
     }
    },
    "solution": [
@@ -581,7 +583,8 @@
     },
     "goal": "BD = 26.42",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 26.421835335949435
     }
    },
    "solution": [

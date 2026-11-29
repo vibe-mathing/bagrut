@@ -25,7 +25,7 @@ export function checkSketch(spec, answer) {
   if (!Array.isArray(layers) || layers.length!==spec.layers.length) return false;
   return spec.layers.every((model,i)=>{
     const l=layers[i];
-    if (!validLayer(l) || !l.paths.length || l.holes.length!==model.holes.length ||
+    if (!validLayer(l) || !l.paths.length || l.paths.some(path=>!path.some(p=>distance(p,path[0])>0.001)) || l.holes.length!==model.holes.length ||
         !covered(model.holes,l.holes,0.034) || !covered(l.holes,model.holes,0.034)) return false;
     const reference=samples(model.paths), drawn=samples(l.paths);
     return covered(reference,drawn,0.044) && covered(drawn,reference,0.044);
@@ -80,6 +80,7 @@ export function mountSketch(host,spec,field,w) {
     if(xmin<=0 && xmax>=0)line(x(-xmin/(xmax-xmin)),top,x(-xmin/(xmax-xmin)),top+H,'#54646e',1.5);
     if(ymin<=0 && ymax>=0)line(left,y(-ymin/(ymax-ymin)),left+W,y(-ymin/(ymax-ymin)),'#54646e',1.5);
     node('text',{x:left+W+5,y:top+H+17,'font-size':13},spec.xLabel || 'x');
+    node('text',{x:left-4,y:top-3,'text-anchor':'end','font-size':13},spec.xLabel==='Re'?'Im':'y');
     function layer(l,color,width) {
       for(const path of l.paths){
         node('polyline',{points:path.map(p=>x(p[0])+','+y(p[1])).join(' '),fill:'none',stroke:color,'stroke-width':width,'stroke-linejoin':'round'});

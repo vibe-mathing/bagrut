@@ -364,7 +364,8 @@
     },
     "goal": "AE = 6.62",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 6.620267513774952
     }
    },
    "solution": [
@@ -487,7 +488,8 @@
     },
     "goal": "AB + BE + EA = 27.42",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 27.41811346270494
     }
    },
    "solution": [

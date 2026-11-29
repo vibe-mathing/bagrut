@@ -426,7 +426,8 @@
     },
     "goal": "R = 5.696",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 5.696355565690131
     }
    },
    "solution": [

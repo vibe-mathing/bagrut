@@ -333,7 +333,8 @@
     },
     "goal": "BD = 16.634",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 16.633714322553555
     }
    },
    "solution": [
@@ -468,7 +469,8 @@
     },
     "goal": "R = 6.014",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 6.014193627949514
     }
    },
    "solution": [

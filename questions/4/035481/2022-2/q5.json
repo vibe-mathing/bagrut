@@ -230,7 +230,8 @@
     },
     "goal": "DB = 6.33",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 6.3296525293609855
     }
    },
    "solution": [
@@ -369,7 +370,8 @@
     },
     "goal": "BE = 7.64",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 7.637403656768482
     }
    },
    "solution": [

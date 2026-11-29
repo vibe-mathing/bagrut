@@ -219,7 +219,8 @@
     },
     "goal": "S△ABD = 26.23",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 26.228991593273292
     }
    },
    "solution": [

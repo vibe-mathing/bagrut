@@ -193,7 +193,8 @@
     },
     "goal": "BC = 4.024",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 4.023584753712503
     }
    },
    "solution": [
@@ -298,7 +299,8 @@
     },
     "goal": "AF = 7.516",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 7.515895612189756
     }
    },
    "solution": [
@@ -582,7 +584,8 @@
     },
     "goal": "CM = 4.088",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 4.0878673361885305
     }
    },
    "solution": [

@@ -467,7 +467,8 @@
     },
     "goal": "GC = 14.1",
     "rounding": {
-     "min": 1
+     "min": 1,
+     "reference": 14.095991575662554
     }
    },
    "solution": [

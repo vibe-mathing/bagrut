@@ -251,7 +251,8 @@
     },
     "goal": "AB + BC + CD + DA = 52.15",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 52.14529811545422
     }
    },
    "solution": [
@@ -395,7 +396,8 @@
     },
     "goal": "S△AHC = 47.66",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 47.65576040608978
     }
    },
    "solution": [

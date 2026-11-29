@@ -345,7 +345,8 @@
     },
     "goal": "AC = 20.87",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 20.865600342647816
     }
    },
    "solution": [

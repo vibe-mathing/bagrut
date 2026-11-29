@@ -339,7 +339,8 @@
     },
     "goal": "BC = 8.063",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 8.063182065021577
     }
    },
    "solution": [

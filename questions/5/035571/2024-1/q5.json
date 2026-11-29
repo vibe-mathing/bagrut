@@ -956,7 +956,8 @@
     },
     "goal": "MO²/R² = 0.55",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 0.5500359367790499
     }
    },
    "solution": [

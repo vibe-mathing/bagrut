@@ -282,7 +282,8 @@
     },
     "goal": "CD = 1.083",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 1.0830356538564467
     }
    },
    "solution": [
@@ -396,7 +397,8 @@
     },
     "goal": "AD = 4.662",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 4.661526992681582
     }
    },
    "solution": [

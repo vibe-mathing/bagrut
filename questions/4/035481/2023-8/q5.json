@@ -342,7 +342,8 @@
     },
     "goal": "S△EDC = 30.13",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 30.12932126683242
     }
    },
    "solution": [
@@ -505,7 +506,8 @@
     },
     "goal": "R = 3.06",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 3.058664333995263
     }
    },
    "solution": [

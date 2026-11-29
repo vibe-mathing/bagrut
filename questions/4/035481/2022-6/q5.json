@@ -455,7 +455,8 @@
     },
     "goal": "DE = 8.1",
     "rounding": {
-     "min": 1
+     "min": 1,
+     "reference": 8.101547494553149
     }
    },
    "solution": [
@@ -610,7 +611,8 @@
     },
     "goal": "S△CDF/S△CDE = 0.078",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 0.07792780465172643
     }
    },
    "solution": [

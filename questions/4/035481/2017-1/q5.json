@@ -307,7 +307,8 @@
     },
     "goal": "BE/a = 1.159",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 1.1592366174741107
     }
    },
    "solution": [
@@ -605,7 +606,8 @@
     },
     "goal": "S△EBG = 12.04",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 12.040476377837058
     }
    },
    "solution": [

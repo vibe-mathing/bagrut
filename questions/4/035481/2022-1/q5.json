@@ -122,7 +122,8 @@
     },
     "goal": "AC = 8.004",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 8.00393436031904
     }
    },
    "solution": [
@@ -211,7 +212,8 @@
     },
     "goal": "BC = 6.994",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 6.993711057141581
     }
    },
    "solution": [

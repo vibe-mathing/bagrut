@@ -117,7 +117,8 @@
     },
     "goal": "AC = 10.495",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 10.49543648567275
     }
    },
    "solution": [
@@ -223,7 +224,8 @@
     },
     "goal": "BC = 16.796",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 16.796209405379354
     }
    },
    "solution": [
@@ -337,7 +339,8 @@
     },
     "goal": "AB + BC + CA = 47.097",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 47.09737328022276
     }
    },
    "solution": [

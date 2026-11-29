@@ -339,7 +339,8 @@
     },
     "goal": "AB = 155.82",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 155.8190655586185
     }
    },
    "solution": [
@@ -466,7 +467,8 @@
     },
     "goal": "2BC = 297.62",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 297.6181090506061
     }
    },
    "solution": [

@@ -306,7 +306,8 @@
     },
     "goal": "S△ACD/S△AFB = 6.045",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 6.044681189730061
     }
    },
    "solution": [

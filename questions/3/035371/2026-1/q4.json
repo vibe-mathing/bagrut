@@ -259,7 +259,8 @@
     },
     "goal": "CE = 33.44",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 33.43816759938574
     }
    },
    "solution": [

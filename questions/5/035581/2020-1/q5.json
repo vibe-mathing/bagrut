@@ -442,7 +442,8 @@
     },
     "goal": "DF = 16.51",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 16.51235984264521
     }
    },
    "solution": [

@@ -200,7 +200,8 @@
     },
     "goal": "BF = 4.19",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 4.19288162832726
     }
    },
    "solution": [
@@ -314,7 +315,8 @@
     },
     "goal": "FC = 7.13",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 7.133356292922003
     }
    },
    "solution": [

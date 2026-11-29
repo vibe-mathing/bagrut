@@ -33,7 +33,7 @@ export async function restoreGuidedHistory(questions) {
     if (!Array.isArray(draft?.answers) || !Array.isArray(draft.checked) || !draft.checked.some(Boolean)) continue;
     const parts = (await loadBank(q.activity))[q.id].parts;
     parts.forEach((part,i) => {
-      if (!partSolved(q.id,i) && draft.checked[i] && part.steps.every((s,j) => checkStep(s,draft.answers?.[i]?.[j]))) markPart(q.id,i,parts.length);
+      if (!partSolved(q.id,i) && draft.checked[i] && part.steps.every((s,j) => checkStep(s,draft.answers?.[i]?.[j],draft.answers[i]))) markPart(q.id,i,parts.length);
     });
   }
 }
@@ -54,12 +54,13 @@ export async function renderActivity(app, q, questions, returnHref, route, nextH
   document.title = `${title} · ${q.code} · ${q.year}`;
   const prose = value => md(L(value));
   const figures = [...new Map(exercise.parts.filter(p => p.figure).map(p => [p.figure.file, p.figure])).values()];
-  const paper = q.sourceUrl + '#page=' + (Number(q.page) || 1);
+  const paper = new URL(q.sourceUrl, location.href);
+  paper.hash = 'page=' + (Number(q.page) || 1);
   app.innerHTML = `<section class="section" data-trig-activity="${esc(q.id)}"><div class="wrap qpage">
     <p class="crumbs"><a href="${esc(returnHref)}">${w('טריגונומטריה בבגרות', 'Bagrut trigonometry')}</a> › <bdi>${esc(q.code)}</bdi></p>
     <label class="exercise-view" data-exercise-view hidden>${w('תצוגת תרגילים', 'Exercise view')} <select></select></label>
     <h1>${esc(title)}</h1><p class="source">${esc(q.year)} · ${w('שאלה', 'Question')} <bdi>${esc(q.number)}</bdi> ·
-      <a href="${esc(q.sourceUrl)}" target="_blank" rel="noopener">${w('השאלון והשרטוט המקורי', 'Original exam and diagram')} · ${w('עמ׳', 'p.')} ${esc(q.page)}</a></p>
+      <a href="${esc(paper.href)}" target="_blank" rel="noopener">${w('השאלון והשרטוט המקורי', 'Original exam and diagram')} · ${w('עמ׳', 'p.')} ${esc(q.page)}</a></p>
     <p class="lede" dir="auto">${prose(exercise.intro)}</p>
     <h2>${w('צריך למצוא או להוכיח', 'Find or prove')}</h2>
     <ol class="exam-goals">${exercise.parts.map((part,i) => `<li data-goal="${i}"><button type="button" data-jump="${i}"><bdi>${esc(part.label)}</bdi> <span class="goal-text">${prose(part.prompt)}</span></button><span class="goal-status"></span></li>`).join('')}</ol>
@@ -79,7 +80,9 @@ export async function renderActivity(app, q, questions, returnHref, route, nextH
         const fields = step.sketch ? `<div data-sketch></div><input type="hidden" name="${id}" value="${esc(answer)}">` : step.options ? orderedOptions(step.options, q.id + ':' + id).map(opt => `<label class="trig-option">
           <input type="radio" name="${id}" value="${esc(opt)}"${answer === opt ? ' checked' : ''}> <span dir="auto">${prose(opt)}</span></label>`).join('')
           : `<input class="trig-number" type="text" name="${id}" aria-labelledby="${id}-label" dir="ltr" autocomplete="off" maxlength="180" value="${esc(answer)}">
-            <small>${Number.isInteger(step.min) ? w(`ערך מדויק או עיגול ל־${step.min} ספרות לפחות אחרי הנקודה`, `Exact value or at least ${step.min} decimal places`) : w('ערך מדויק. אפשר להזין שברים, π ושורשים.', 'Exact value. Fractions, π and square roots are accepted.')}</small>`;
+            <small>${step.spatial === 'volumeBase' ? w('הזינו שתי נקודות לפי הסדר (x,y,z), (x,y,z).','Enter two points in order as (x,y,z), (x,y,z).')
+              : ['apex','reflection'].includes(step.spatial) ? w('הזינו נקודה בצורת (x,y,z).','Enter a point as (x,y,z).')
+              : Number.isInteger(step.min) ? w(`ערך מדויק או עיגול ל־${step.min} ספרות לפחות אחרי הנקודה`, `Exact value or at least ${step.min} decimal places`) : w('ערך מדויק. אפשר להזין שברים, π ושורשים.', 'Exact value. Fractions, π and square roots are accepted.')}</small>`;
         const method = step.sketch ? w('בדיקת השרטוט בדפדפן','Browser · sketch check') : step.options ? w('בדיקת הבחירה בדפדפן', 'Browser · choice check')
           : Number.isInteger(step.min) ? w('בדיקה מספרית ועיגול בדפדפן', 'Browser · numeric and rounding check')
           : w('בדיקה מספרית בדפדפן', 'Browser · numeric check');

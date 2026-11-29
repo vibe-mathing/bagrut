@@ -251,7 +251,8 @@
     },
     "goal": "AD = 8.646",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 8.645697189827459
     }
    },
    "solution": [
@@ -385,7 +386,8 @@
     },
     "goal": "BE = 16.208",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 16.208294039028964
     }
    },
    "solution": [
@@ -566,7 +568,8 @@
     },
     "goal": "R/r = 1.401",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 1.401320022251298
     }
    },
    "solution": [

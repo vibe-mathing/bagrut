@@ -259,7 +259,8 @@
     },
     "goal": "AB + BC + CD + DA = 119.64",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 119.63809016081879
     }
    },
    "solution": [
@@ -403,7 +404,8 @@
     },
     "goal": "CH = 6.02",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 6.022715751037318
     }
    },
    "solution": [

@@ -259,7 +259,8 @@
     },
     "goal": "ED = 6.038",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 6.037805797351882
     }
    },
    "solution": [
@@ -395,7 +396,8 @@
     },
     "goal": "AD = 9.232",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 9.232347837541054
     }
    },
    "solution": [

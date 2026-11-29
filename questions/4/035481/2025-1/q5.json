@@ -386,7 +386,8 @@
     },
     "goal": "AC = 18.126",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 18.125824390252603
     }
    },
    "solution": [
@@ -526,7 +527,8 @@
     },
     "goal": "S△ABC − S△DBC = 69.777",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 69.77745407741003
     }
    },
    "solution": [

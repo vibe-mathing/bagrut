@@ -301,7 +301,8 @@
     },
     "goal": "CH = 7.826",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 7.826237921249264
     }
    },
    "solution": [
@@ -476,7 +477,8 @@
     },
     "goal": "NH = 12.298",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 12.298373876248844
     }
    },
    "solution": [

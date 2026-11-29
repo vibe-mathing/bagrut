@@ -338,7 +338,8 @@
     },
     "goal": "EC = 12.2",
     "rounding": {
-     "min": 1
+     "min": 1,
+     "reference": 12.199998627146934
     }
    },
    "solution": [
@@ -480,7 +481,8 @@
     },
     "goal": "CK = 11.09",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 11.087976931192921
     }
    },
    "solution": [

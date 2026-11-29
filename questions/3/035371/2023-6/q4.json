@@ -382,7 +382,8 @@
     },
     "goal": "EB + BC + CE = 41.2",
     "rounding": {
-     "min": 1
+     "min": 1,
+     "reference": 41.212179083158595
     }
    },
    "solution": [

@@ -426,7 +426,8 @@
     },
     "goal": "AD − AB = 0.874",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 0.8742185092551384
     }
    },
    "solution": [

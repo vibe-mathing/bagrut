@@ -482,7 +482,8 @@
     },
     "goal": "DC = 7.086",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 7.085753831380814
     }
    },
    "solution": [
@@ -715,7 +716,8 @@
     },
     "goal": "S□ABCD = 122.16",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 122.1599834983423
     }
    },
    "solution": [

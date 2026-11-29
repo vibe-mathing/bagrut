@@ -236,7 +236,8 @@
     },
     "goal": "CB = 8.191",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 8.191343600719419
     }
    },
    "solution": [
@@ -496,7 +497,8 @@
     },
     "goal": "R = 6.03",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 6.034737738711011
     }
    },
    "solution": [

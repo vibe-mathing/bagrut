@@ -318,7 +318,8 @@
     },
     "goal": "AC = 9.46",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 9.45876796297105
     }
    },
    "solution": [
@@ -431,7 +432,8 @@
     },
     "goal": "S△ABC = 23.65",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 23.646919907427627
     }
    },
    "solution": [
@@ -552,7 +554,8 @@
     },
     "goal": "38S△ABC + 2600 = 3498.6",
     "rounding": {
-     "min": 1
+     "min": 1,
+     "reference": 3498.5829564822498
     }
    },
    "solution": [

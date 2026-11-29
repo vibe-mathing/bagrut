@@ -125,11 +125,6 @@
     "goal": "BC = x + 7"
    },
    "solution": [
-    {
-     "text": "BC = x + 7",
-     "reason": "given",
-     "refs": []
-    },
     {"text": "BC − AB = 7", "reason": "given", "refs": []},
     {"text": "BC = x + 7", "reason": "algebra", "refs": [1]}
    ],

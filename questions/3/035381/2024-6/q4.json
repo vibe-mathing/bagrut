@@ -523,7 +523,8 @@
     },
     "goal": "AE + EB + BA = 59.51",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 59.510734766935954
     }
    },
    "solution": [

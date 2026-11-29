@@ -126,7 +126,8 @@
     },
     "goal": "BD = 11.94",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 11.940335723179318
     }
    },
    "solution": [
@@ -219,7 +220,8 @@
     },
     "goal": "S△ADC = 27.19",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 27.1892336110995
     }
    },
    "solution": [

@@ -256,7 +256,8 @@
     },
     "goal": "AD = 44.71",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 44.714218948658335
     }
    },
    "solution": [
@@ -512,7 +513,8 @@
     },
     "goal": "BF = 37.47",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 37.468201739411704
     }
    },
    "solution": [
@@ -811,7 +813,8 @@
     },
     "goal": "S△FBD = 332.5",
     "rounding": {
-     "min": 1
+     "min": 1,
+     "reference": 332.494612480718
     }
    },
    "solution": [

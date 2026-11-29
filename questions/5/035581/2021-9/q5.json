@@ -232,7 +232,8 @@
         },
         "goal": "S△ABC/R² = 0.722",
         "rounding": {
-          "min": 2
+          "min": 2,
+          "reference": 0.7224002770162538
         }
       },
       "solution": [
@@ -392,7 +393,8 @@
         },
         "goal": "R/r = 3.96",
         "rounding": {
-          "min": 2
+          "min": 2,
+          "reference": 3.955305859784353
         }
       },
       "solution": [

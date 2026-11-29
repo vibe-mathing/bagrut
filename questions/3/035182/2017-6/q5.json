@@ -319,7 +319,8 @@
     },
     "goal": "DC = 16.44",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 16.440092128778062
     }
    },
    "solution": [

@@ -391,7 +391,8 @@
     },
     "goal": "AB/4 + AC/4 = 3.21",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 3.2093672452661295
     }
    },
    "solution": [

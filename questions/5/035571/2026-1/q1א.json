@@ -322,7 +322,8 @@
     },
     "goal": "BH = 1.97",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 1.9703428620188317
     }
    },
    "solution": [

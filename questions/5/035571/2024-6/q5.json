@@ -528,7 +528,8 @@
     },
     "goal": "OA/QA = 1.843",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 1.843396781435425
     }
    },
    "solution": [
@@ -717,7 +718,8 @@
     },
     "goal": "OA/k = 1.011",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 1.0110782171003687
     }
    },
    "solution": [

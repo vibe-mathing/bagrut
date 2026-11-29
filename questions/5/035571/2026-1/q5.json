@@ -495,7 +495,8 @@
     },
     "goal": "k = 14.446",
     "rounding": {
-     "min": 3
+     "min": 3,
+     "reference": 14.44644170375461
     }
    },
    "solution": [

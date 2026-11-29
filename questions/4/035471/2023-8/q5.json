@@ -983,7 +983,8 @@
     },
     "goal": "S△AEC = 15.15",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 15.145499549909973
     }
    },
    "solution": [

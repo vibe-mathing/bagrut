@@ -477,7 +477,8 @@
     },
     "goal": "S△ABC = 62.74",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 62.742330208560155
     }
    },
    "solution": [

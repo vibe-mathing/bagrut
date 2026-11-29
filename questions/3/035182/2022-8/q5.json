@@ -218,7 +218,8 @@
     },
     "goal": "CH = 14.482",
     "rounding": {
-     "min": 2
+     "min": 2,
+     "reference": 14.481827389275137
     }
    },
    "solution": [
