@@ -302,6 +302,7 @@ details.aside h4 { margin: 10px 0 4px; font-size: .95rem; }
 .g-msg { grid-column: 2 / -1; font-size: .88rem; color: #B23A3A; }
 [data-theme="dark"] .g-msg { color: #FF9C9C; }
 .g-msg:empty { display: none; }
+.row-method { display: inline-block; padding: .08em .45em; border-radius: .3em; background: var(--code-bg); color: var(--muted); font-size: .76rem; line-height: 1.45; }
 .g-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
 .g-solved { margin-top: 14px; background: var(--ok-soft); border-radius: var(--radius-sm); padding: 12px 16px; }
 .g-solved b { color: var(--ok); font-size: 1.1rem; }
@@ -354,6 +355,13 @@ pre.lean { background: var(--band); color: var(--band-ink); border-radius: var(-
 [data-theme="dark"] { --hl-a: rgba(245, 207, 74, .40); --hl-b: rgba(140, 178, 255, .30); --hl-blend: screen; }
 .qrow { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; color: var(--ink); }
 .qrow:hover { text-decoration: none; border-color: var(--pen); }
+.item.is-solved, .card.is-solved, .part.is-solved { border-color: var(--ok); }
+.badge.earned { color: var(--ok); background: var(--ok-soft); }
+.part-hints { margin-block: .75rem; }
+.part-hints [data-hint-text] p { padding-inline-start: .75rem; border-inline-start: 3px solid var(--pen); }
+.hint-wait .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.question-nav { margin-block: 1.25rem; }
+.question-nav a { display: inline-block; }
 .qrow .qlabel { font-weight: 600; min-width: 13em; }
 .qrow .qtitle { flex: 1; color: var(--muted); }
 .trig-filters { display: flex; flex-wrap: wrap; gap: 12px 20px; }
@@ -380,7 +388,7 @@ pre.lean { background: var(--band); color: var(--band-ink); border-radius: var(-
 .qintro h2 { font-size: 1.15rem; margin: 1rem 0 .35rem; }
 .exam-goals { padding: 0; margin: .5rem 0; list-style: none; }
 .exam-goals li { border-bottom: 1px solid var(--line); padding-block: .35rem; }
-.exam-goals button { color: inherit; background: none; border: 0; padding: .3rem .4rem; text-align: start; font: inherit; cursor: pointer; }
+.exam-goals li > button { color: inherit; background: none; border: 0; padding: .3rem .4rem; text-align: start; font: inherit; cursor: pointer; }
 .exam-goals button[aria-pressed="true"] { border-inline-start: 3px solid var(--pen); }
 .exam-goals bdi { font-weight: 700; margin-inline-end: .35rem; }
 .exam-goals .is-proved .goal-text { text-decoration: line-through; text-decoration-thickness: 2px; }

@@ -1,7 +1,7 @@
 // Solve a bagrut part right on the page, with LEANgame's own checker (geo.js), diagram (diagram.js)
 // and messages (i18n.js), loaded from the LEANgame site. On GitHub Pages both sites share the origin
 // vibe-mathing.github.io; locally, serve the LEANgame folder so ../website/ is next to ../bagrut/.
-import { esc, L, rowClaim, playableReason } from './shell.js';
+import { esc, L, rowMethodLabel, rowClaim, playableReason } from './shell.js';
 import { showDiagram } from './figures.js';
 import { checkExamProof, examDrawing, examModel } from './exam-proof.js';
 
@@ -49,9 +49,12 @@ export const LEANGAME = location.hostname.endsWith('github.io')
   : new URL('../website/', location.href).href;
 
 // Play the part in LEANgame's own player: its "try it" draft (sessionStorage, same origin and tab).
-export function playInLeangame(record) {
-  sessionStorage.setItem('lg.tqDraft', JSON.stringify({ stage: record.stage || 'L11', problem: JSON.parse(record.data), back: location.href }));
-  location.href = `${LEANGAME}#/tq/draft`;
+export function playInLeangame(record, bagrut, hints) {
+  sessionStorage.setItem('lg.tqDraft', JSON.stringify({ stage: record.stage || 'L11', problem: JSON.parse(record.data), back: location.href, bagrut, hints }));
+  const url = new URL(LEANGAME);
+  if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) && new URLSearchParams(location.search).has('localaccounts')) url.searchParams.set('localaccounts', '');
+  url.hash = '/tq/draft';
+  location.href = url.href;
 }
 
 // Open the part's words and drawing in LEANgame's teacher editor (staff only there): the editor
@@ -228,7 +231,7 @@ export async function mountPlayer(host, question, labels, onProved) {
       el.proofEntry = rows[i];
       el.dataset.state = !r ? '' : r.ok ? 'ok' : 'bad';
       el.querySelector('.g-status').textContent = !r ? '' : r.ok ? '✓' : '✗';
-      el.querySelector('.g-msg').innerHTML = r && !r.ok ? msg(r.msg) : '';
+      el.querySelector('.g-msg').innerHTML = r && !r.ok ? msg(r.msg) : rowMethodLabel(r?.rounded ? 'rounded' : r?.numeric ? 'numeric' : '');
     });
     const proved = res.proved.map((done,i) => conclusions[i] ? conclusions[i].check(done) && done : done);
     const solved = res.valid && proved.every(Boolean);

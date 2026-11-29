@@ -8,7 +8,7 @@
  "page": 3,
  "title": "משולש ישר זווית שצלעותיו בסדרה הנדסית",
  "type": "גאומטריה",
- "intro": "משולש ישר זווית $ABC$ ($∢CAB = 90°$). אורכי שלוש הצלעות שלו הם שלושת האיברים הראשונים של סדרה הנדסית, והאיבר הראשון הוא $AB$. נתון $AB = 1$. (בסעיף (1) הוספנו את $D$ ואת $E$, השיקופים של $B$ ושל $C$ דרך $A$.)",
+ "intro": "משולש ישר זווית $ABC$ ($∢CAB = 90°$). אורכי שלוש הצלעות שלו הם שלושת האיברים הראשונים של סדרה הנדסית, והאיבר הראשון הוא $AB$. נתון $AB = 1$.",
  "figure": {
   "drawing": {
    "pts": [
@@ -52,11 +52,11 @@
   {
    "label": "(1)",
    "stage": "L05",
-   "ask": "האם ייתכן שהאיבר השני בסדרה הוא $BC$? נמקו.",
+   "ask": "האם ייתכן שהאיבר השני בסדרה הוא $BC$? נמקו (הראו שהיתר $BC$ ארוך משני הניצבים).",
    "answer": "לא",
-   "explain": "היתר $BC$ ארוך משני הניצבים: $BC > AB$ ו-$BC > AC$. בסדרה הנדסית שאיבריה חיוביים האיבר השני נמצא בין הראשון לשלישי, ולכן $BC$, הגדול מכולם, לא יכול להיות האיבר האמצעי. במשחק מוכיחים את שני אי-השוויונות: $D$ השיקוף של $B$ דרך $A$, ולכן $CD = CB$ ומאי-שוויון המשולש $2BC > BD = 2AB$; באותו אופן, עם $E$ השיקוף של $C$, מקבלים $BC > AC$. המטרה היא $BC > AC$, ו-$BC > AB$ הוא שורה בדרך.",
+   "explain": "היתר $BC$ ארוך משני הניצבים. הזווית שמולו היא $∢CAB = 90°$, ושתי הזוויות האחרות קטנות ממנה, כי סכום הזוויות במשולש הוא $180°$. מול הזווית הגדולה מונחת הצלע הגדולה, ולכן $BC > AB$ ו-$BC > AC$. בסדרה הנדסית שאיבריה חיוביים האיבר השני נמצא בין הראשון לשלישי, ולכן $BC$, הגדול מכולם, לא יכול להיות האיבר האמצעי.",
    "editor": {
-    "text": "במשולש ABC, ∢CAB = 90°. הנקודה A על הקטע BD, והנקודה A על הקטע CE. נתון: AB = 1, AD = AB, AE = AC.",
+    "text": "במשולש ABC, ∢CAB = 90°. נתון: AB = 1.",
     "drawing": {
      "pts": [
       {
@@ -76,40 +76,20 @@
        "x": 0,
        "y": 1.27201965,
        "c": null
-      },
-      {
-       "id": "D",
-       "x": -1,
-       "y": 0,
-       "c": null
-      },
-      {
-       "id": "E",
-       "x": 0,
-       "y": -1.27201965,
-       "c": null
       }
      ],
      "segs": [
       [
-       "B",
-       "D"
+       "A",
+       "B"
       ],
       [
-       "C",
-       "E"
+       "A",
+       "C"
       ],
       [
        "B",
        "C"
-      ],
-      [
-       "C",
-       "D"
-      ],
-      [
-       "B",
-       "E"
       ]
      ],
      "circs": []
@@ -124,12 +104,12 @@
      "refs": []
     },
     {
-     "text": "∢CAB + ∢CAD = 180°",
-     "reason": "adj_angles",
+     "text": "∢CAB + ∢ABC + ∢BCA = 180°",
+     "reason": "tri_sum",
      "refs": []
     },
     {
-     "text": "∢CAD = ∢CAB",
+     "text": "∢BCA < ∢CAB",
      "reason": "algebra",
      "refs": [
       1,
@@ -137,108 +117,25 @@
      ]
     },
     {
-     "text": "AD = AB",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "AC = AC",
-     "reason": "common_side",
-     "refs": []
-    },
-    {
-     "text": "△CAD ≅ △CAB",
-     "reason": "SAS",
-     "refs": [
-      4,
-      3,
-      5
-     ]
-    },
-    {
-     "text": "CD = CB",
-     "reason": "cpct_side",
-     "refs": [
-      6
-     ]
-    },
-    {
-     "text": "BC + CD > BD",
-     "reason": "tri_ineq",
-     "refs": []
-    },
-    {
-     "text": "BA + AD = BD",
-     "reason": "segment_add",
-     "refs": []
-    },
-    {
      "text": "BC > AB",
-     "reason": "algebra",
+     "reason": "angle_side",
      "refs": [
-      4,
-      7,
-      8,
-      9
+      3
      ]
     },
     {
-     "text": "∢BAE + ∢BAC = 180°",
-     "reason": "adj_angles",
-     "refs": []
-    },
-    {
-     "text": "∢BAE = ∢BAC",
+     "text": "∢ABC < ∢CAB",
      "reason": "algebra",
      "refs": [
       1,
-      11
+      2
      ]
-    },
-    {
-     "text": "AE = AC",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "AB = AB",
-     "reason": "common_side",
-     "refs": []
-    },
-    {
-     "text": "△BAE ≅ △BAC",
-     "reason": "SAS",
-     "refs": [
-      13,
-      12,
-      14
-     ]
-    },
-    {
-     "text": "BE = BC",
-     "reason": "cpct_side",
-     "refs": [
-      15
-     ]
-    },
-    {
-     "text": "BC + BE > CE",
-     "reason": "tri_ineq",
-     "refs": []
-    },
-    {
-     "text": "CA + AE = CE",
-     "reason": "segment_add",
-     "refs": []
     },
     {
      "text": "BC > AC",
-     "reason": "algebra",
+     "reason": "angle_side",
      "refs": [
-      13,
-      16,
-      17,
-      18
+      5
      ]
     }
    ],
@@ -289,7 +186,8 @@
      ],
      "circs": []
     },
-    "goal": "BC = 1/2 + √5/2"
+    "goal": "BC = 1/2 + √5/2",
+    "mixedUnits": true
    },
    "solution": [
     {
@@ -315,12 +213,27 @@
      "refs": []
     },
     {
-     "text": "BC = 1/2 + √5/2",
+     "text": "AC² = BC",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "BC² = 1 + BC",
      "reason": "algebra",
      "refs": [
       2,
       3,
-      4
+      5
+     ]
+    },
+    {
+     "text": "BC = 1/2 + √5/2",
+     "reason": "algebra",
+     "refs": [
+      6
      ]
     }
    ]

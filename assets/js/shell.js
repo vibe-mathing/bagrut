@@ -29,8 +29,17 @@ export const L = (o) => (o == null ? '' : typeof o === 'string' ? o : o[lang()] 
 export const esc = (s) => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// Segment-construction rows store their endpoints separately from their displayed text.
-export const rowClaim = row => row.cons?.kind === 'cons_segment' ? row.cons.args.join('') : row.text || '';
+const rowMethods = {
+  numeric: { he: 'בדיקה מספרית בדפדפן', en: 'Browser · numeric check' },
+  rounded: { he: 'בדיקת עיגול בדפדפן', en: 'Browser · rounding check' },
+  lean: { he: 'נבדק ב־Lean', en: 'Checked by Lean' },
+  leanRounded: { he: 'עיגול נבדק ב־Lean', en: 'Rounding checked by Lean' },
+};
+export const rowMethodLabel = (method) => Object.hasOwn(rowMethods, method)
+  ? `<small class="row-method">${esc(L(rowMethods[method]))}</small>` : '';
+
+// A segment construction stores its endpoints in cons, including older rows with empty text.
+export const rowClaim = (row) => row.cons?.kind === 'cons_segment' ? row.cons.args.join('') : row.text || '';
 export const playableReason = (id, reason) => reason.kind !== 'construction' || id === 'cons_segment';
 
 // Right-to-left text with math inside: the bidi algorithm reorders a run like "(a + b) + c" in a

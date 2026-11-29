@@ -1,6 +1,7 @@
 import { esc, L, md } from '../assets/js/shell.js';
 import { checkStep } from './answers.js';
-import { markPart, partSolved } from '../assets/js/progress.js';
+import { markPart, partSolved, nextLink } from '../assets/js/progress.js';
+import { guidedHints, mountHints } from '../assets/js/hints.js';
 
 const w = (he, en) => L({ he, en });
 const banks = new Map();
@@ -24,7 +25,19 @@ function orderedOptions(options, key) {
   return list;
 }
 
-export async function renderActivity(app, q, questions, returnHref, route) {
+export async function restoreGuidedHistory(questions) {
+  for (const q of questions.filter(q => q.activity && !q.sameAs)) {
+    let draft;
+    try { draft = JSON.parse(localStorage.getItem('bagrut.trig.' + q.id)); } catch { continue; }
+    if (!Array.isArray(draft?.answers) || !Array.isArray(draft.checked) || !draft.checked.some(Boolean)) continue;
+    const parts = (await loadBank(q.activity))[q.id].parts;
+    parts.forEach((part,i) => {
+      if (!partSolved(q.id,i) && draft.checked[i] && part.steps.every((s,j) => checkStep(s,draft.answers?.[i]?.[j]))) markPart(q.id,i,parts.length);
+    });
+  }
+}
+
+export async function renderActivity(app, q, questions, returnHref, route, nextHref) {
   const data = await loadBank(q.activity);
   const item = data[q.id];
   const target = item?.sameAs && questions.find(x => x.id === item.sameAs);
@@ -69,10 +82,10 @@ export async function renderActivity(app, q, questions, returnHref, route) {
           : Number.isInteger(step.min) ? w('בדיקה מספרית ועיגול בדפדפן', 'Browser · numeric and rounding check')
           : w('בדיקה מספרית בדפדפן', 'Browser · numeric check');
         return `<fieldset class="trig-step" data-step="${s}"><legend id="${id}-label" dir="auto">${prose(step.ask)}</legend>${fields}<small class="row-method">${method}</small><div data-feedback></div></fieldset>`;
-      }).join('')}<p data-result role="status"></p></section>`).join('')}
+      }).join('')}<p data-result role="status"></p><div class="part-hints" data-hints="${p}"></div></section>`).join('')}
     <button type="submit" class="btn-ghost">${w('בדיקת התשובות', 'Check answers')}</button></form>
     <details class="outline"><summary>${w('פתרון לדוגמה', 'Worked solution')}</summary>${exercise.parts.map(part => `<p dir="auto"><bdi>${esc(part.label)}</bdi> ${prose(part.solution)}</p>`).join('')}</details>
-    <a href="${esc(returnHref)}">${w('חזרה לשאלות הטריגונומטריה', 'Back to trigonometry questions')}</a></div></section>`;
+    ${nextLink(nextHref)}<a href="${esc(returnHref)}">${w('חזרה לשאלות הטריגונומטריה', 'Back to trigonometry questions')}</a></div></section>`;
   const forms = [...app.querySelectorAll('[data-part]')];
   const answers = app.querySelector('.exam-answers');
   const paperPanel = app.querySelector('.paper-figure');
@@ -84,6 +97,10 @@ export async function renderActivity(app, q, questions, returnHref, route) {
     paperPanel.append(frame);
   };
   app.querySelectorAll('[data-jump]').forEach(b => { b.onclick = () => forms[Number(b.dataset.jump)].querySelector('input')?.focus(); });
+  app.querySelectorAll('[data-hints]').forEach(host => {
+    const i = Number(host.dataset.hints);
+    mountHints(host, guidedHints(exercise.parts[i], q.topic), target?.id || q.id, i);
+  });
   function feedback(form, p) {
     const part = exercise.parts[p];
     let good = 0;

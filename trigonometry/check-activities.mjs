@@ -34,6 +34,8 @@ export function checkActivities(questions, write = false) {
     if (exercise.sameAs) {
       assert.deepEqual(Object.keys(exercise), ['sameAs'], id);
       const original = entries.get(exercise.sameAs);
+      if (write) indexed.get(id).sameAs = exercise.sameAs;
+      assert.equal(indexed.get(id).sameAs, exercise.sameAs, id);
       assert(original?.parts && !original.sameAs, 'Broken activity alias ' + id);
       assert.equal(indexed.get(exercise.sameAs).topic, indexed.get(id).topic, id);
       aliases++;

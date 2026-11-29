@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ministryNames } from './ministry-names.mjs';
+import { proofSignatures } from '../assets/js/progress.js';
 // The website's modules: ../website next to this repo, or LEANGAME_WEBSITE (to check against another copy).
 const WEB = pathToFileURL(path.resolve(process.env.LEANGAME_WEBSITE || path.join(path.dirname(fileURLToPath(import.meta.url)), '../../website')) + '/assets/js/').href;
 const { buildReview, reviewReport, buildProblem, validateProblem } = await import(WEB + 'qparse.js');
@@ -68,7 +69,10 @@ export function buildPart(part, q) {
     const res = checkProof(prepared, rows);
     const validAnswer = !part.conclusion || validConclusion(part.conclusion);
     if (!validAnswer) errors.push('invalid final response');
-    const rowReport = res.results.map((r, i) => ({ n: i + 1, text: rows[i].text, reason: rows[i].reason, refs: rows[i].refs, ok: r.ok, msg: r.ok ? null : r.msg, numeric: false }));
+    res.results.forEach((r, i) => {
+      if (r.numeric) rows[i].method = r.rounded ? 'rounded' : 'numeric';
+    });
+    const rowReport = res.results.map((r, i) => ({ n: i + 1, text: rows[i].text, reason: rows[i].reason, refs: rows[i].refs, ok: r.ok, msg: r.ok ? null : r.msg, numeric: !!r.numeric, rounded: !!r.rounded }));
     if (res.solvedAt < 0) errors.push(res.blocked ? 'the goal row is reached, but an earlier row is wrong' : 'the solution never reaches the goal');
     rowReport.filter((r) => !r.ok).forEach((r) => errors.push(`row ${r.n} ✗ ${r.text} [${r.reason}] ${JSON.stringify(r.msg)}`));
     return { stored, rows, rowReport, solved: validAnswer && res.solvedAt >= 0 && rowReport.every((r) => r.ok), errors, givens: review.givens.map((g) => g.claim), goal: prepared.goal };
@@ -137,7 +141,8 @@ function main() {
     }) };
     if (!ok) failures.push(q.id);
     fs.writeFileSync(path.join(OUT, 'q', `${q.id}.json`), JSON.stringify(out));
-    index.push({ id: q.id, level: q.level, code: q.code, curriculum: q.curriculum, year: q.year, moed: q.moed, sitting: q.sitting, number: q.number, title: q.title, type: q.type, sameAs: q.sameAs || null, parts: (q.parts || []).length, solved: ok });
+    index.push({ id: q.id, level: q.level, code: q.code, curriculum: q.curriculum, year: q.year, moed: q.moed, sitting: q.sitting, number: q.number, title: q.title, type: q.type, sameAs: q.sameAs || null, parts: (q.parts || []).length, solved: ok,
+      signatures: out.parts.map(p => p.record ? proofSignatures(p.record.data) : null) });
   }
   // every theorem in the catalog, with the bagrut questions that use it
   const stageName = Object.fromEntries(STAGES.map((s) => [s.id, s.name.he]));

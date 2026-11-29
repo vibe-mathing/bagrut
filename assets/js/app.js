@@ -1,8 +1,9 @@
 // The bagrut site: levels → papers → questions, a question page with every part and its proof, and
 // the list of theorems. Data comes from tools/build.mjs: data/index.json, data/q/<id>.json and
 // data/theorems.json. Questions are in Hebrew (our own wording of the Ministry's papers).
-import { L, esc, topbar, footer, lang, rowClaim, playableReason } from './shell.js';
-import { partSolved, questionSolved, markPart, solvedBadge, proofSignatures, restoreProofHistory } from './progress.js';
+import { L, esc, topbar, footer, lang, rowMethodLabel, rowClaim, playableReason } from './shell.js';
+import { partSolved, questionSolved, markPart, restoreProofHistory, nextLink, solvedBadge } from './progress.js';
+import { proofHints, mountHints } from './hints.js';
 
 const T = {
   eyebrow: { he: 'vibe-mathing · בגרות', en: 'vibe-mathing · bagrut' },
@@ -69,7 +70,10 @@ async function get(p) {
   if (!r.ok) throw new Error(`${p}: ${r.status}`);
   return r.json();
 }
-const loadIndex = async () => (INDEX ||= await get('index.json'));
+const loadIndex = async () => {
+  if (!INDEX) { INDEX = await get('index.json'); restoreProofHistory(INDEX.questions); }
+  return INDEX;
+};
 const loadTheorems = async () => (THEOREMS ||= await get('theorems.json'));
 async function loadQ(id) {
   if (!QCACHE.has(id)) QCACHE.set(id, await get(`q/${encodeURIComponent(id)}.json`));
@@ -86,6 +90,9 @@ const claimHTML = (s) => `<span class="mathx" dir="ltr">${esc(s).replace(/\*/g, 
 
 const qLabel = (q) => `${q.sitting} ${q.year} · ${L(T.question)} ${q.number}`;
 const qHref = (id) => `#/q/${encodeURIComponent(id)}`;
+let refreshProgress = null;
+const paperQuestions = (idx, code) => idx.questions.filter(q => q.code === code).sort((a, b) =>
+  b.year - a.year || b.moed - a.moed || String(a.number).localeCompare(String(b.number), 'he', { numeric: true }));
 
 function shell(active) {
   topbar(document.getElementById('topbar'), {
@@ -141,13 +148,14 @@ async function pageLevel(app, n) {
   const idx = await loadIndex();
   const codes = Object.keys(PAPER).filter((c) => PAPER[c].level === n);
   const blocks = codes.map((c) => {
-    const qs = idx.questions.filter((q) => q.code === c).sort((a, b) => b.year - a.year || b.moed - a.moed || String(a.number).localeCompare(String(b.number), 'he'));
+    const qs = paperQuestions(idx, c);
     if (!qs.length) return '';
     const cur = PAPER[c].cur === 'new' ? T.newCur : T.oldCur;
     return `<h2 class="group-title">${esc(c)} · ${esc(PAPER[c].he)} · ${esc(L(cur))}</h2>
-      <div class="items">${qs.map((q) => `<a class="item qrow" href="${qHref(q.sameAs || q.id)}">
+      <div class="items">${qs.map((q) => `<a class="item qrow${questionSolved(q.sameAs || q.id) ? ' is-solved' : ''}" href="${qHref(q.id)}">
         <span class="qlabel">${esc(qLabel(q))}</span>
         <span class="qtitle">${esc(q.title || '')}</span>
+        ${questionSolved(q.sameAs || q.id) ? solvedBadge() : ''}
         <span class="badge">${esc(q.type || '')}</span>
         ${q.sameAs ? `<span class="badge k-note">= ${esc(q.sameAs)}</span>` : q.solved ? '' : `<span class="badge k-note">${esc(L(T.notSolved))}</span>`}
       </a>`).join('')}</div>`;
@@ -157,14 +165,23 @@ async function pageLevel(app, n) {
     <h1>${esc(fmt(T.units, { n }))}</h1>
     ${blocks || `<p class="empty">${esc(L(T.noData))}</p>`}
   </div></section>`;
+  refreshProgress = () => pageLevel(app,n);
 }
 
-async function pageQuestion(app, id) {
+async function pageQuestion(app, id, params) {
   shell('');
-  const entry = await loadQ(id);
-  const q = entry.sameAs ? await loadQ(entry.sameAs) : entry;
-  restoreProofHistory([{ id: q.id, parts: q.parts.length, signatures: q.parts.map(p => proofSignatures(p.record.data)) }]);
+  const idx = await loadIndex();
+  const entry = idx.questions.find(item => item.id === id);
+  const q = await loadQ(entry?.sameAs || id);
+  const order = Object.keys(PAPER).filter(c => PAPER[c].level === q.level).flatMap(c => paperQuestions(idx, c));
+  const seen = new Set(order.slice(0, order.findIndex(v => v.id === id) + 1).map(v => v.sameAs || v.id));
+  const next = order.find(v => !seen.has(v.sameAs || v.id));
+  const nextHref = params.has('trig')
+    ? await (await import('../../trigonometry/page.js')).nextTrigHref(params.get('trig'), params)
+    : next && qHref(next.id);
   const th = await loadTheorems();
+  const theoremMap = new Map(th.map(t => [t.id, t]));
+  const hints = (q.parts || []).map(p => p.record ? proofHints(p.record, theoremMap) : []);
   const labels = Object.fromEntries(th.map((x) => [x.id, {
     name: L({ he: x.name, en: x.nameEn }), short: L({ he: x.short, en: x.shortEn || x.nameEn }),
   }]));
@@ -180,13 +197,14 @@ async function pageQuestion(app, id) {
     <p class="crumbs"><a href="#/">${esc(L(T.home))}</a> › <a href="#/level/${q.level}">${esc(fmt(T.units, { n: q.level }))}</a> › ${esc(q.code)}</p>
     <h1>${esc(qLabel(q))}<span class="qsub">${esc(q.title || '')}</span></h1>
     <span data-question-earned></span>
+    ${nextLink(nextHref)}
     <div class="meta"><span class="badge">${esc(q.code)}</span><span class="badge">${esc(L(PAPER[q.code] && PAPER[q.code].cur === 'new' ? T.newCur : T.oldCur))}</span><span class="badge k-thm">${esc(q.type || '')}</span></div>
     <p class="source">${pdf}${key}</p>
     <div class="qtop">
       <div class="qintro"><p>${esc(q.intro || '')}</p>
         <h2>${esc(L({ he: 'צריך להוכיח', en: 'To prove' }))}</h2>
         <ol class="exam-goals">${q.parts.map((part,i) => `<li data-goal="${i}"><button type="button" data-focus="${i}" aria-pressed="${i === 0}">
-          <bdi>${esc(part.label)}</bdi> <span class="goal-text">${esc(part.ask)}</span></button><span class="goal-status"></span></li>`).join('')}</ol>
+          <bdi>${esc(part.label)}</bdi> <span class="goal-text">${esc(part.ask)}</span></button><span class="goal-status"></span><div class="part-hints" data-hints="${i}"></div></li>`).join('')}</ol>
         <p class="exam-count" role="status"></p>
       </div>
       <div class="figure card" id="fig"></div>
@@ -205,7 +223,7 @@ async function pageQuestion(app, id) {
         <button class="btn-ghost" type="button" data-lg="${i}">${esc(L(T.inGame))} ↗</button>
         <button class="btn-ghost" type="button" data-ed="${i}" title="${esc(L(T.editorTip))}">${esc(L(T.inEditor))} ↗</button></div>
         ` : ''}
-    </article>`).join('')}</div></details>
+    </article>`).join('')}</div></details>${nextLink(nextHref)}
   </div></section>`;
   typeset(app);
   const paintProgress = () => {
@@ -221,9 +239,16 @@ async function pageQuestion(app, id) {
     app.querySelector('.exam-count').textContent = L({ he: `הוכחו ${count} מתוך ${goals.length}`, en: `${count} of ${goals.length} proved` });
   };
   paintProgress();
-
+  app.querySelectorAll('[data-hints]').forEach(host => {
+    const i = Number(host.dataset.hints);
+    mountHints(host, hints[i], q.id, i);
+  });
+  refreshProgress = paintProgress;
   app.querySelectorAll('[data-lg]').forEach((b) => {
-    b.onclick = async () => (await import('./player.js')).playInLeangame(q.parts[+b.dataset.lg].record);
+    b.onclick = async () => {
+      const i = +b.dataset.lg;
+      (await import('./player.js')).playInLeangame(q.parts[i].record, { id: q.id, part: i, total: q.parts.length, next: nextHref || '' }, hints[i]);
+    };
   });
   app.querySelectorAll('[data-ed]').forEach((b) => {
     b.onclick = async () => (await import('./player.js')).openInEditor(q.parts[+b.dataset.ed].record);
@@ -240,7 +265,7 @@ async function pageQuestion(app, id) {
 function proofTable(rows, labels) {
   return `<table class="proof"><thead><tr><th>#</th><th>${esc(L(T.claim))}</th><th>${esc(L(T.reason))}</th><th>${esc(L(T.refs))}</th></tr></thead><tbody>
     ${rows.map((r, i) => `<tr><td class="n">${i + 1}</td><td>${claimHTML(rowClaim(r))}</td>
-      <td>${r.reason ? `<a href="#/theorems/${esc(r.reason)}" title="${esc(labels[r.reason]?.name || r.reason)}">${esc(labels[r.reason]?.short || r.reason)}</a>` : ''}</td>
+      <td>${r.reason ? `<a href="#/theorems/${esc(r.reason)}" title="${esc(labels[r.reason]?.name || r.reason)}">${esc(labels[r.reason]?.short || r.reason)}</a>` : ''} ${rowMethodLabel(r.method)}</td>
       <td class="n" dir="ltr">${(r.refs || []).join(', ')}</td></tr>`).join('')}
   </tbody></table>`;
 }
@@ -282,16 +307,22 @@ async function pageTheorems(app, focus) {
 // ---------------------------------------------------------------- router
 
 async function route() {
+  refreshProgress = null;
   const app = document.getElementById('app');
   const [a, b] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
   document.title = lang() === 'he' ? 'vibe-mathing · בגרות' : 'vibe-mathing · bagrut';
   try {
     if (a === 'level' && b) await pageLevel(app, +b);
-    else if (a === 'q' && b) await pageQuestion(app, b);
+    else if (a === 'q' && b) {
+      const [path, query] = location.hash.slice(4).split('?');
+      await pageQuestion(app, decodeURIComponent(path), new URLSearchParams(query));
+    }
     else if (a === 'theorems') await pageTheorems(app, b);
     else if (a.split('?')[0] === 'trigonometry') {
       shell('trigonometry');
+      await loadIndex();
       await (await import('../../trigonometry/page.js')).renderTrigonometry(app);
+      if (!location.hash.split('?')[0].slice('#/trigonometry'.length)) refreshProgress = route;
     }
     else await pageHome(app);
   } catch (e) {
@@ -302,4 +333,6 @@ async function route() {
 }
 
 window.addEventListener('hashchange', route);
+window.addEventListener('pageshow', e => { if (e.persisted) refreshProgress?.(); });
+window.addEventListener('storage', e => { if (e.key?.startsWith('bagrut.solved.')) refreshProgress?.(); });
 route();

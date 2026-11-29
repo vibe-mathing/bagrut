@@ -1,4 +1,5 @@
 import { esc, L, lang } from '../assets/js/shell.js';
+import { questionSolved, solvedBadge } from '../assets/js/progress.js';
 
 const w = (he, en) => L({ he, en });
 const topics = {
@@ -11,28 +12,53 @@ const sittings = {
 };
 let inventory;
 
-export async function renderTrigonometry(app) {
-  const route = location.hash;
-  inventory ||= fetch(new URL('./inventory.json', import.meta.url)).then(response => {
+function loadInventory() {
+  return inventory ||= fetch(new URL('./inventory.json', import.meta.url)).then(response => {
     if (!response.ok) throw new Error(String(response.status));
     return response.json();
   }).catch(error => { inventory = null; throw error; });
-  const { papers, questions } = await inventory;
+}
+const canPlay = q => q.playId || q.activity;
+const progressId = q => q.playId || q.sameAs || q.id;
+function orderedMatches(questions, fields) {
+  return questions.filter(q => ['year', 'level', 'topic'].every(k => !fields.get(k) || String(q[k]) === fields.get(k))
+    && (fields.get('mode') !== 'play' || canPlay(q)) && (fields.get('mode') !== 'worked' || q.worked)
+    && (fields.get('mode') !== 'proof' || q.playId) && (fields.get('mode') !== 'activity' || q.activity)
+    && (fields.get('mode') !== 'source' || !canPlay(q) && !q.worked))
+    .sort((a,b) => b.year-a.year || b.moed-a.moed || a.code.localeCompare(b.code) || String(a.number).localeCompare(String(b.number),'he',{numeric:true}));
+}
+function exerciseHref(q, fields) {
+  const params = new URLSearchParams(fields);
+  params.delete('trig');
+  if (q.playId) params.set('trig', q.id);
+  return (q.playId ? '#/q/' + encodeURIComponent(q.playId) : '#/trigonometry/' + encodeURIComponent(q.id)) + (params.size ? '?' + params : '');
+}
+export async function nextTrigHref(id, fields) {
+  const list = orderedMatches((await loadInventory()).questions, fields);
+  const index = list.findIndex(q => q.id === id);
+  if (index < 0) return '';
+  const seen = new Set(list.slice(0,index+1).map(progressId));
+  const next = list.slice(index+1).find(q => canPlay(q) && !seen.has(progressId(q)));
+  return next ? exerciseHref(next, fields) : '';
+}
+export async function renderTrigonometry(app) {
+  const route = location.hash;
+  const { papers, questions } = await loadInventory();
   if (location.hash !== route) return;
   const [path, query = ''] = route.split('?');
   const id = path.split('/')[2];
   if (id) {
     const question = questions.find(q => q.id === decodeURIComponent(id));
     if (!question?.activity) throw new Error('Unknown activity');
-    return (await import('./activity.js')).renderActivity(app, question, questions, '#/trigonometry' + (query ? '?' + query : ''), route);
+    return (await import('./activity.js')).renderActivity(app, question, questions, '#/trigonometry' + (query ? '?' + query : ''), route, await nextTrigHref(question.id,new URLSearchParams(query)));
   }
   const levelLabel = n => w(`${n} יח״ל`, `${n} units`);
   const practice = (location.pathname.startsWith('/bagrut/') && !location.hostname.endsWith('github.io') ? '../website/' : 'https://vibe-mathing.github.io/LEANgame/') + '#/hs/trigonometry';
   document.title = w('טריגונומטריה בבגרות', 'Bagrut trigonometry');
   const years = [...new Set(papers.map(p => p.year))].sort((a, b) => b - a);
-  const canPlay = q => q.playId || q.activity;
   const playable = questions.filter(canPlay).length;
-  const ordered = [...questions].sort((a, b) => b.year - a.year || b.moed - a.moed || a.code.localeCompare(b.code) || String(a.number).localeCompare(String(b.number), 'he', { numeric: true }));
+  await (await import('./activity.js')).restoreGuidedHistory(questions);
+  if (location.hash !== route) return;
   const params = new URLSearchParams(location.hash.split('?')[1]);
   const modes = [
     ['play', w('כל השאלות שאפשר לפתור', 'All playable questions')],
@@ -63,19 +89,17 @@ export async function renderTrigonometry(app) {
   function entry(q) {
     const title = typeof q.title === 'string' ? (lang() === 'he' ? q.title : q.titleEn) : L(q.title);
     const sitting = sittings[q.moed] ? w(...sittings[q.moed]) : String(q.moed);
-    return `<article class="card"><div class="meta">${esc(levelLabel(q.level))} · ${esc(q.code)} · ${esc(sitting)} ${esc(q.year)} · ${w('שאלה', 'Q')} <bdi>${esc(q.number)}</bdi></div>
+    const done = questionSolved(progressId(q));
+    return `<article class="card${done ? ' is-solved' : ''}"><div class="meta">${esc(levelLabel(q.level))} · ${esc(q.code)} · ${esc(sitting)} ${esc(q.year)} · ${w('שאלה', 'Q')} <bdi>${esc(q.number)}</bdi> ${done ? solvedBadge() : ''}</div>
       <h3>${esc(title || topicName(q))}</h3>
       <p><a href="${esc(q.sourceUrl)}">${w('השאלון המקורי', 'Original paper')} · ${w('עמ׳', 'p.')} ${esc(q.page)}</a>
-        ${canPlay(q) ? ` · <a href="${q.playId ? '#/q/' + encodeURIComponent(q.playId) : '#/trigonometry/' + encodeURIComponent(q.id) + (location.hash.includes('?') ? '?' + esc(location.hash.split('?')[1]) : '')}">${w('פתרו במשחק', 'Solve in the game')}</a>` : ''}</p>
+        ${canPlay(q) ? ` · <a href="${esc(exerciseHref(q,new URLSearchParams(location.hash.split('?')[1])))}">${w('פתרו במשחק', 'Solve in the game')}</a>` : ''}</p>
       ${q.worked ? `<p>${esc(L(q.worked.prompt))}</p><details class="outline"><summary>${w('הצגת הפתרון', 'Show solution')}</summary>
         <ol>${L(q.worked.steps).map(s => `<li>${esc(s)}</li>`).join('')}</ol><p>${esc(L(q.worked.answer))}</p></details>` : ''}</article>`;
   }
   function filter() {
     const fields = new FormData(form);
-    const matches = ordered.filter(q => ['year', 'level', 'topic'].every(k => !fields.get(k) || String(q[k]) === fields.get(k))
-      && (fields.get('mode') !== 'play' || canPlay(q)) && (fields.get('mode') !== 'worked' || q.worked)
-      && (fields.get('mode') !== 'proof' || q.playId) && (fields.get('mode') !== 'activity' || q.activity)
-      && (fields.get('mode') !== 'source' || !canPlay(q) && !q.worked));
+    const matches = orderedMatches(questions, fields);
     app.querySelector('#trig-count').textContent = w(`${matches.length} שאלות`, `${matches.length} questions`);
     app.querySelector('#trig-results').innerHTML = matches.length ? years.map(year => {
       const list = matches.filter(q => q.year === year);
