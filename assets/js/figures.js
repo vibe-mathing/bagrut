@@ -158,6 +158,7 @@ export function showDiagram(host, diagram, problem, decor = {}) {
   host.replaceChildren(dg.el);
   decorate(dg.el, problem, decor);
   return {
+    el: dg.el, pick: dg.pick, setVariableLabels: dg.setVariableLabels,
     sync(view) {
       if (dg.sync(view)) decorate(dg.el, view, decor);
     },

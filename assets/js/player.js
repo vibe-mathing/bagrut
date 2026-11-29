@@ -11,8 +11,8 @@ const BASE = location.hostname.endsWith('github.io')
 let mods = null;
 export async function leangame() {
   if (!mods) {
-    mods = Promise.all(['geo.js', 'diagram.js', 'i18n.js', 'data.js'].map((f) => import(BASE + f)))
-      .then(([geo, diagram, i18n, data]) => ({ geo, diagram, i18n, data }));
+    mods = Promise.all(['geo.js', 'diagram.js', 'i18n.js', 'data.js', 'diagram-variables.js'].map((f) => import(BASE + f)))
+      .then(([geo, diagram, i18n, data, variables]) => ({ geo, diagram, i18n, data, variables }));
   }
   return mods;
 }
@@ -116,6 +116,8 @@ export async function mountPlayer(host, record, labels = {}, decor = {}) {
     <div class="g-result" aria-live="polite"></div>
   </div>`;
   const dg = showDiagram(host.querySelector('.g-fig'), diagram, p, decor);
+  const variables = M.variables.mountDiagramVariables(host.querySelector('.g-top'), dg, p, { scope: location.hash + '/' + host.id });
+  let currentView = p;
   const rowsEl = host.querySelector('.g-rows');
   const result = host.querySelector('.g-result');
 
@@ -137,7 +139,9 @@ export async function mountPlayer(host, record, labels = {}, decor = {}) {
       el.querySelector('select').value = rows[i].reason || '';
       setConstructionInput(el);
     });
+    currentView = p;
     dg.sync(p);
+    variables.update(p);
     result.innerHTML = '';
   };
   const readRows = () => [...rowsEl.querySelectorAll('.g-row')].map((el) => {
@@ -156,6 +160,8 @@ export async function mountPlayer(host, record, labels = {}, decor = {}) {
     const view = geo.withConstructions(p, rows);
     dg.sync(view);
     const res = geo.checkProof(view, rows);
+    currentView = view;
+    variables.update(view, res.results);
     rowsEl.querySelectorAll('.g-row').forEach((el, i) => {
       const r = res.results[i];
       el.dataset.state = !r ? '' : r.ok ? 'ok' : 'bad';
@@ -169,7 +175,11 @@ export async function mountPlayer(host, record, labels = {}, decor = {}) {
     const row = event.target.closest('.g-row');
     const wasConstruction = row.querySelector('[data-f="refs"]').disabled;
     if (event.target.dataset.f === 'reason') setConstructionInput(row);
-    if (wasConstruction || row.querySelector('[data-f="refs"]').disabled) dg.sync(geo.withConstructions(p, readRows()));
+    if (wasConstruction || row.querySelector('[data-f="refs"]').disabled) {
+      currentView = geo.withConstructions(p, readRows());
+      dg.sync(currentView);
+    }
+    variables.update(currentView);
     for (const el of rowsEl.querySelectorAll('.g-row[data-state]:not([data-state=""])')) {
       el.dataset.state = '';
       el.querySelector('.g-status').textContent = '';
@@ -181,5 +191,5 @@ export async function mountPlayer(host, record, labels = {}, decor = {}) {
   host.querySelector('[data-a="check"]').onclick = check;
   host.querySelector('[data-a="model"]').onclick = () => { setRows(model); check(); };
   host.querySelector('[data-a="clear"]').onclick = () => setRows([{}, {}, {}]);
-  host.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); check(); } });
+  host.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.g-row input')) { e.preventDefault(); check(); } });
 }
