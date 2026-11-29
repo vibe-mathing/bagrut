@@ -175,7 +175,8 @@
     },
     {"text": "∢APD = α + β", "reason": "ext_angle", "refs": []}
    ],
-   "conclusion": {"prompt": "מהו הביטוי עבור AP בפרמטרים שבשאלה?", "options": ["k·sin(β)/sin(α+β)", "k·sin(α)/sin(α+β)", "k·sin(α+β)/sin(β)"], "correct": 0}
+   "conclusion": {"prompt": "מהו הביטוי עבור AP בפרמטרים שבשאלה?", "options": ["k·sin(β)/sin(α+β)", "k·sin(α)/sin(α+β)", "k·sin(α+β)/sin(β)"], "correct": 0,
+   "expressionAnswer": {"quantity": "AP", "parameters": ["k", "α", "β"]}}
   },
   {
    "label": "א(2)",
@@ -277,7 +278,8 @@
     },
     {"text": "∢APD = α + β", "reason": "ext_angle", "refs": []}
    ],
-   "conclusion": {"prompt": "מהו הביטוי עבור BP בפרמטרים שבשאלה?", "options": ["k·sin(β)/sin(α+β)", "k·sin(α)/sin(α+β)", "k·sin(α+β)/sin(α)"], "correct": 1}
+   "conclusion": {"prompt": "מהו הביטוי עבור BP בפרמטרים שבשאלה?", "options": ["k·sin(β)/sin(α+β)", "k·sin(α)/sin(α+β)", "k·sin(α+β)/sin(α)"], "correct": 1,
+   "expressionAnswer": {"quantity": "BP", "parameters": ["k", "α", "β"]}}
   },
   {
    "label": "ב",

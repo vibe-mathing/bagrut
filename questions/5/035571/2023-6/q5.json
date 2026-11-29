@@ -424,7 +424,8 @@
     {"text": "2∢OCA + α = 90°", "reason": "given", "refs": []},
     {"text": "∢OCA = 45° − α/2", "reason": "algebra", "refs": [6]}
    ],
-   "conclusion": {"prompt": "מהו הביטוי עבור AO בפרמטרים שבשאלה?", "options": ["2√2·R·sin(45°+α/2)", "2√2·R·sin(45°−α/2)", "√2·R·sin(45°−α/2)"], "correct": 1}
+   "conclusion": {"prompt": "מהו הביטוי עבור AO בפרמטרים שבשאלה?", "options": ["2√2·R·sin(45°+α/2)", "2√2·R·sin(45°−α/2)", "√2·R·sin(45°−α/2)"], "correct": 1,
+   "expressionAnswer": {"quantity": "AO", "parameters": ["α", "R"]}}
   },
   {
    "label": "ב",

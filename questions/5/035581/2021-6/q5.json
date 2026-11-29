@@ -566,7 +566,8 @@
           ]
         }
       ],
-      "conclusion": {"prompt": "מהו הביטוי עבור d₃ בפרמטרים שבשאלה?", "options": ["R·cos(2α)/cos(α)", "R/(cos(α)·cos(2α))", "R/(cos²(α))"], "correct": 1}
+      "conclusion": {"prompt": "מהו הביטוי עבור d₃ בפרמטרים שבשאלה?", "options": ["R·cos(2α)/cos(α)", "R/(cos(α)·cos(2α))", "R/(cos²(α))"], "correct": 1,
+      "expressionAnswer": {"quantity": "2KA", "parameters": ["R", "α"]}}
     },
     {
       "label": "ג",

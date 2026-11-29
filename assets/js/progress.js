@@ -33,6 +33,14 @@ export function proofSignatures(data) {
   const signature = draftSignature(data);
   const problem = JSON.parse(data);
   const signatures = [signature];
+  if (problem.conclusion?.expressionAnswer) {
+    delete problem.conclusion.expressionAnswer;
+    signatures.push(draftSignature(JSON.stringify(problem)));
+    if (Object.keys(problem.names || {}).length === 1 && /^S[△□]/.test(problem.names.S || '')) {
+      delete problem.names;
+      signatures.push(draftSignature(JSON.stringify(problem)));
+    }
+  }
   if (problem.axisLines || problem.appliedPrice) {
     delete problem.axisLines;
     delete problem.appliedPrice;

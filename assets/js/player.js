@@ -320,7 +320,7 @@ export async function mountPlayer(host, question, labels, onProved) {
       link.onclick = () => rowsEl.children[i].querySelector('[data-f="claim"]').focus();
       available.append(link);
     });
-    const proved = res.proved.map((done,i) => conclusions[i] ? conclusions[i].check(done) && done : done);
+    const proved = res.proved.map((done,i) => conclusions[i] ? conclusions[i].check(done, done && geo.expressionWitness(problems[i],res.checks[i],rows)) && done : done);
     const solved = proved.every(Boolean);
     result.innerHTML = solved && !showingModel ? `<div class="g-solved"><b>${esc(L({he:'פתרתם את כל השאלה!',en:'You solved the whole question!'}))}</b></div>` : '';
     if (!showingModel) { onProved(proved); save(); }

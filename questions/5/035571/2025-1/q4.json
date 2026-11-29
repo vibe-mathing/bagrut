@@ -555,7 +555,8 @@
       }
      ]
     },
-    "goal": "S△KEC = 14.4 − 4S△AEB"
+    "goal": "S△KEC = 14.4 − 4S△AEB",
+    "names": {"S": "S△AEB"}
    },
    "solution": [
     {
@@ -610,7 +611,8 @@
      ]
     }
    ],
-   "conclusion": {"prompt": "מהו הביטוי עבור שטח KEC בפרמטרים שבשאלה?", "options": ["14.4−4S", "14.4−S", "18−4S"], "correct": 0}
+   "conclusion": {"prompt": "מהו הביטוי עבור שטח KEC בפרמטרים שבשאלה?", "options": ["14.4−4S", "14.4−S", "18−4S"], "correct": 0,
+   "expressionAnswer": {"quantity": "S△KEC", "parameters": ["S"]}}
   }
  ]
 }

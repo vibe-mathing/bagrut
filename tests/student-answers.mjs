@@ -50,6 +50,12 @@ const direct=[right.rows[0],right.rows[1],right.rows[3],
   {text:'AP = k*sinβ/sin(α + β)',reason:'algebra',refs:[1,2,3]}];
 assert(right.check(direct).proved[0]);
 assert(!right.check([...direct.slice(0,-1),{...direct.at(-1),refs:[1,2]}]).proved[0]);
+const ap=geo.prepareProblem(JSON.parse(read('../data/q/035571-2024-6-q5.json').parts[0].record.data),'L11');
+const exams=right.check(direct);
+assert.equal(geo.expressionWitness(ap,exams.checks[0],direct),4);
+assert.equal(geo.expressionWitness(ap,right.check(right.rows).checks[0],right.rows),null);
+const noEvidence=[...direct.slice(0,-1),{...direct.at(-1),refs:[1,2]}];
+assert.equal(geo.expressionWitness(ap,right.check(noEvidence).checks[0],noEvidence),null);
 const sub=right.check([...right.rows,{text:'AP = k*sinβ/sin(α + β)',reason:'algebra',refs:right.rows.map((_,i)=>i+1)}]);
 assert(sub.results.at(-1).ok);
 assert(!right.check([...right.rows,{text:'AP = k*sinβ/sin(α - β)',reason:'algebra',refs:right.rows.map((_,i)=>i+1)}]).results.at(-1).ok);

@@ -687,7 +687,8 @@
       }
      ]
     },
-    "goal": "S△AOC = 5S□EMKO/9"
+    "goal": "S△AOC = 5S□EMKO/9",
+    "names": {"S": "S□EMKO"}
    },
    "solution": [
     {
@@ -808,7 +809,8 @@
      ]
     }
    ],
-   "conclusion": {"prompt": "מהו הביטוי עבור שטח AOC בפרמטרים שבשאלה?", "options": ["9S/5", "5S/9", "4S/9"], "correct": 1}
+   "conclusion": {"prompt": "מהו הביטוי עבור שטח AOC בפרמטרים שבשאלה?", "options": ["9S/5", "5S/9", "4S/9"], "correct": 1,
+   "expressionAnswer": {"quantity": "S△AOC", "parameters": ["S"]}}
   }
  ]
 }
