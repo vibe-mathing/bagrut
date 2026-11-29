@@ -4,6 +4,7 @@
 import { esc, L, rowMethodLabel, rowClaim, playableReason } from './shell.js';
 import { showDiagram } from './figures.js';
 import { citationNumbers, checkExamProof, examDrawing, examModel } from './exam-proof.js';
+import { examLean } from './exam-lean.js';
 
 const BASE = location.hostname.endsWith('github.io')
   ? `${location.origin}/LEANgame/assets/js/`
@@ -244,7 +245,8 @@ export async function mountPlayer(host, question, labels, onProved) {
     input.focus();
     check();
   });
-  const check = () => {
+  const lean = examLean(geo, problems, host);
+  const check = (explicit = false) => {
     let rows = readRows();
     while (rows.length && !rows.at(-1).text.trim() && !rows.at(-1).reason) rows.pop();
     let view = geo.withConstructions(p, rows);
@@ -327,10 +329,13 @@ export async function mountPlayer(host, question, labels, onProved) {
       link.onclick = () => rowsEl.children[i].querySelector('[data-f="claim"]').focus();
       available.append(link);
     });
-    const proved = res.proved.map((done,i) => conclusions[i] ? conclusions[i].check(done, done && geo.expressionWitness(problems[i],res.checks[i],rows)) && done : done);
-    const solved = proved.every(Boolean);
-    result.innerHTML = solved && !showingModel ? `<div class="g-solved"><b>${esc(L({he:'פתרתם את כל השאלה!',en:'You solved the whole question!'}))}</b></div>` : '';
-    if (!showingModel) { onProved(proved); save(); }
+    if (showingModel) { lean.reset(); result.replaceChildren(); return; }
+    save();
+    void lean.check(rows, res, explicit === true, focus, checked => {
+      const proved = checked.map((done,i) => conclusions[i] ? conclusions[i].check(done, done && geo.expressionWitness(problems[i],res.checks[i],rows)) && done : done);
+      result.innerHTML = proved.every(Boolean) ? `<div class="g-solved"><b>${esc(L({he:'פתרתם את כל השאלה!',en:'You solved the whole question!'}))}</b></div>` : '';
+      onProved(proved);
+    });
   };
   function showFocus() {
     page.querySelectorAll('[data-focus]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.focus) === focus)));
@@ -362,6 +367,7 @@ export async function mountPlayer(host, question, labels, onProved) {
   setRows(Array.isArray(draft?.rows) && draft.rows.length ? draft.rows : [{}, {}, {}]);
   check();
   rowsEl.addEventListener('input', (event) => {
+    lean.reset();
     const row = event.target.closest('.g-row');
     if (event.target.dataset.f === 'claim') row.lineName = geo.requestedLine(p);
     const wasConstruction = row.querySelector('[data-f="refs"]').disabled;
@@ -386,7 +392,7 @@ export async function mountPlayer(host, question, labels, onProved) {
     save();
   });
   host.querySelector('[data-a="add"]').onclick = () => rowsEl.insertAdjacentHTML('beforeend', rowHTML(rowsEl.children.length + 1));
-  host.querySelector('[data-a="check"]').onclick = check;
+  host.querySelector('[data-a="check"]').onclick = () => check(true);
   const modelButton = host.querySelector('[data-a="model"]');
   modelButton.onclick = () => {
     if (showingModel) {
@@ -406,5 +412,5 @@ export async function mountPlayer(host, question, labels, onProved) {
     }
   };
   host.querySelector('[data-a="clear"]').onclick = () => { showingModel = false; modelButton.textContent = L(W.model); conclusions.forEach(c => c.write()); setRows([{}, {}, {}]); check(); };
-  host.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.g-row input')) { e.preventDefault(); check(); } });
+  host.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.g-row input')) { e.preventDefault(); check(true); } });
 }
