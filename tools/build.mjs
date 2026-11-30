@@ -19,6 +19,8 @@ const { buildReview, reviewReport, buildProblem, validateProblem } = await impor
 const { prepareProblem, checkProof } = await import(WEB + 'geo.js');
 const { REASONS, STAGES } = await import(WEB + 'data.js');
 const { validConclusion } = await import(WEB + 'proof-conclusion.js');
+const trigDir = new URL('../../trigonometry/', WEB);
+const { loadTrigReference } = await import(new URL('reference.js', trigDir));
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const QDIR = path.join(ROOT, 'questions');
@@ -118,7 +120,7 @@ function checkOne(file, verbose) {
   return { q, parts, ok };
 }
 
-function main() {
+async function main() {
   const args = process.argv.slice(2);
   if (args[0] === '--check') {
     const files = listJson(path.resolve(args[1] || QDIR));
@@ -165,6 +167,8 @@ function main() {
   fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ built: new Date().toISOString().slice(0, 10), questions: index }));
   const theorems = reasons.filter(r => r.number).sort((a, b) => a.number - b.number);
   fs.writeFileSync(path.join(OUT, 'proof-reasons.json'), JSON.stringify(reasons.filter(r => !r.number)));
+  const formulas = await loadTrigReference(async file => JSON.parse(await fs.promises.readFile(new URL(file, trigDir), 'utf8')));
+  fs.writeFileSync(path.join(OUT, 'trigonometry-theorems.json'), JSON.stringify(formulas));
   fs.writeFileSync(path.join(OUT, 'theorems.json'), JSON.stringify(theorems));
   console.log(`${index.length} questions, ${index.filter((x) => x.solved).length} fully solved; ${new Set(theorems.map(r => r.number)).size} numbered theorems, ${used.size} used by the questions`);
   if (failures.length) { console.log('not solved:', failures.join(', ')); process.exit(1); }

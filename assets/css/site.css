@@ -242,6 +242,12 @@ details.outline div { margin-top: 6px; white-space: pre-line; }
   padding: 11px 16px; scroll-margin-top: 80px;
 }
 .reason.hit { border-color: var(--pen); box-shadow: 0 0 0 3px var(--pen-soft); }
+.formula-reference { margin-block: 1rem; }
+.formula-reference .reasons { margin-block-start: .7rem; }
+.formula-card { padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .6rem; }
+.formula-card.hit { border-color: var(--pen); box-shadow: 0 0 0 3px var(--pen-soft); }
+.formula-card h3, .formula-card p { margin: 0 0 .35rem; }
+.formula-card bdi { font-family: var(--font-math); }
 .reason .top { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
 .reason .name { font-weight: 600; flex: 1; }
 .reason .st { margin: 4px 0 0; font-family: var(--font-math); }

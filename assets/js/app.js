@@ -4,6 +4,7 @@
 import { L, esc, topbar, footer, lang, rowMethodLabel, rowClaim } from './shell.js';
 import { partSolved, questionSolved, markPart, restoreProofHistory, nextLink, solvedBadge } from './progress.js';
 import { proofHints, mountHints, mountExerciseView } from './hints.js';
+import { formulaReference, bindFormulaReference } from './formula-reference.js';
 
 const T = {
   eyebrow: { he: 'vibe-mathing · בגרות', en: 'vibe-mathing · bagrut' },
@@ -18,7 +19,7 @@ const T = {
   parts: { he: 'סעיפים', en: 'parts' },
   thms: { he: 'משפטים', en: 'theorems' },
   thmsTitle: { he: 'כל המשפטים', en: 'All the theorems' },
-  thmsLede: { he: 'משפטי הגאומטריה לפי מספרם ברשימת המורים, עם קישורים לשאלות הבגרות שבהן משתמשים בהם.', en: 'Geometry theorems by their teacher-list numbers, with links to the exam questions that use them.' },
+  thmsLede: { he: 'חפשו משפט לפי מספרו ברשימת המורים, או לפי שם של משפט, זהות או נוסחה. ליד משפטי הגאומטריה מופיעות שאלות הבגרות שבהן השתמשו בהם.', en: 'Search by teacher-list number or the name of a theorem, identity or formula. Geometry theorems link to the exam questions that use them.' },
   home: { he: 'בית', en: 'Home' },
   trig: { he: 'טריגונומטריה בבגרות', en: 'Bagrut trigonometry' },
   search: { he: 'חיפוש משפט…', en: 'Search theorems…' },
@@ -277,14 +278,14 @@ function proofTable(rows, labels) {
 
 async function pageTheorems(app, focus) {
   shell('theorems');
-  const th = await loadTheorems();
-  const idx = await loadIndex();
+  const [th, idx, formulas] = await Promise.all([loadTheorems(), loadIndex(), get('trigonometry-theorems.json')]);
   const byId = Object.fromEntries(idx.questions.map((q) => [q.id, q]));
   app.innerHTML = `<section class="section"><div class="wrap">
     <p class="crumbs"><a href="#/">${esc(L(T.home))}</a></p>
     <h1>${esc(L(T.thmsTitle))}</h1><p class="lede">${esc(L(T.thmsLede))}</p>
     <p><a href="${location.hostname.endsWith('github.io')?'../LEANgame/':'../website/'}geometry/theorems.html?lang=${lang()}">${esc(L({he:'רשימת המשפטים בגיאומטריה ל־5 יח״ל',en:'Five-unit geometry theorem list'}))}</a></p>
     <div class="toolbar"><input class="search" type="search" placeholder="${esc(L(T.search))}" aria-label="${esc(L(T.search))}"></div>
+    ${formulaReference(formulas)}
     <div class="reasons">${th.map((x) => {
         const name = L({ he: x.name, en: x.nameEn });
         const statement = L({ he: x.statement, en: x.statementEn });
@@ -297,6 +298,7 @@ async function pageTheorems(app, focus) {
       }).join('')}</div>
   </div></section>`;
   typeset(app);
+  bindFormulaReference(app, focus);
   const input = app.querySelector('.search');
   input.oninput = () => {
     const v = input.value.trim().toLowerCase();
