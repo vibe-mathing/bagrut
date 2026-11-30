@@ -31,7 +31,14 @@
     assert(proof[3].cells[1].textContent === 'OE', 'The worked construction must name its endpoints');
     const game = await waitFor('#exam-player .game');
     const doc = frame.contentDocument;
-    doc.querySelector('[data-focus="3"]').click();
+    for (const goal of doc.querySelectorAll('.exam-goals [data-goal]')) {
+      const play = goal.querySelector('[data-lg]');
+      assert(play?.dataset.lg === goal.dataset.goal && play.getClientRects().length > 0,
+        'Every part must open the regular game directly from the question');
+    }
+    assert(!doc.querySelector('.exam-solutions').open, 'Playing must not reveal the worked solution');
+    (await waitFor('[data-focus="3"]:enabled')).click();
+    assert(doc.querySelector('.exam-workspace').open, 'Selecting a part must open the combined table');
     const list = game.querySelector('.g-rows');
     for (const [i, source] of proof.entries()) {
       if (!list.children[i]) game.querySelector('[data-a=add]').click();

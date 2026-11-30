@@ -357,12 +357,16 @@ export async function mountPlayer(host, question, labels, onProved) {
       field.focus();
     };
   }
-  page.querySelectorAll('[data-focus]').forEach(b => { b.onclick = () => {
-    focus = Number(b.dataset.focus);
-    p = problems[focus];
-    showFocus();
-    check();
-  }; });
+  page.querySelectorAll('[data-focus]').forEach(button => {
+    button.onclick = () => {
+      page.querySelector('.exam-workspace').open = true;
+      focus = Number(button.dataset.focus);
+      p = problems[focus];
+      showFocus();
+      check();
+    };
+    button.disabled = false;
+  });
   showFocus();
   setRows(Array.isArray(draft?.rows) && draft.rows.length ? draft.rows : [{}, {}, {}]);
   check();

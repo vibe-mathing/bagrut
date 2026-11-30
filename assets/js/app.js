@@ -39,7 +39,7 @@ const T = {
   reason: { he: 'נימוק', en: 'Reason' },
   refs: { he: 'שורות', en: 'Rows' },
   play: { he: 'פתרו בעצמכם', en: 'Solve it yourself' },
-  inGame: { he: 'במשחק LEANgame', en: 'In LEANgame' },
+  inGame: { he: 'פתרון במשחק הרגיל', en: 'Solve in LEANgame' },
   inEditor: { he: 'בעורך השאלות', en: 'In the question editor' },
   editorTip: { he: 'פותח את המילים והשרטוט בעורך של LEANgame (למורים ולמנהלים)', en: 'Opens the words and the drawing in LEANgame\'s editor (teachers and admins)' },
   same: { he: 'השאלה הזאת זהה לשאלה בשאלון אחר באותו מועד:', en: 'This question is the same as one in another paper of the same sitting:' },
@@ -204,13 +204,19 @@ async function pageQuestion(app, id, params) {
     <div class="qtop">
       <div class="qintro"><p>${esc(q.intro || '')}</p>
         <h2>${esc(L({ he: 'צריך להוכיח', en: 'To prove' }))}</h2>
-        <ol class="exam-goals">${q.parts.map((part,i) => `<li data-goal="${i}"><button type="button" data-focus="${i}" aria-pressed="${i === 0}">
-          <bdi>${esc(part.label)}</bdi> <span class="goal-text">${esc(part.ask)}</span></button><span class="goal-status"></span><div class="part-hints" data-hints="${i}"></div></li>`).join('')}</ol>
+        <ol class="exam-goals">${q.parts.map((part,i) => `<li data-goal="${i}"><button type="button" data-focus="${i}" aria-controls="exam-player" aria-pressed="${i === 0}" disabled>
+          <bdi>${esc(part.label)}</bdi> <span class="goal-text">${esc(part.ask)}</span></button><span class="goal-status"></span>
+          <div class="goal-actions">
+            ${part.record ? `<button class="btn-ghost play-btn" type="button" data-lg="${i}" aria-label="${esc(L(T.inGame))} · ${esc(L(T.part))} ${esc(part.label)}">${esc(L(T.inGame))}</button>` : ''}
+            <div class="part-hints" data-hints="${i}"></div>
+          </div></li>`).join('')}</ol>
         <p class="exam-count" role="status"></p>
       </div>
       <div class="figure card" id="fig"></div>
     </div>
-    <div class="player" id="exam-player"></div>
+    <details class="aside exam-workspace"><summary>${esc(L({ he: 'פתרון כל הסעיפים בטבלה אחת', en: 'Solve all parts in one table' }))}</summary>
+      <div class="player" id="exam-player"></div>
+    </details>
     <details class="outline exam-solutions"><summary>${esc(L(T.solution))}</summary>
     <div class="parts">${(q.parts || []).map((p, i) => `<article class="part" id="part-${i}">
       <div class="part-head"><span class="part-id">${esc(p.label)}</span><h3>${esc(p.ask || '')}</h3></div>
@@ -221,7 +227,6 @@ async function pageQuestion(app, id, params) {
         ${p.record ? `<h4>${esc(L(T.proof))}</h4>${proofTable(JSON.parse(p.record.solution), labels)}` : ''}
       </details>
       ${p.record ? `<div class="g-actions">
-        <button class="btn-ghost" type="button" data-lg="${i}">${esc(L(T.inGame))} ↗</button>
         <button class="btn-ghost" type="button" data-ed="${i}" title="${esc(L(T.editorTip))}">${esc(L(T.inEditor))} ↗</button></div>
         ` : ''}
     </article>`).join('')}</div></details>${nextLink(nextHref)}
