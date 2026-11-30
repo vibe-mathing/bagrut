@@ -165,7 +165,8 @@ async function main() {
     used: used.has(id) ? [...used.get(id)].sort() : [],
   }));
   fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ built: new Date().toISOString().slice(0, 10), questions: index }));
-  const theorems = reasons.filter(r => r.number).sort((a, b) => a.number - b.number);
+  const theorems = reasons.filter(r => r.number)
+    .sort((a, b) => a.number - b.number || a.part.localeCompare(b.part, 'he'));
   fs.writeFileSync(path.join(OUT, 'proof-reasons.json'), JSON.stringify(reasons.filter(r => !r.number)));
   const formulas = await loadTrigReference(async file => JSON.parse(await fs.promises.readFile(new URL(file, trigDir), 'utf8')));
   fs.writeFileSync(path.join(OUT, 'trigonometry-theorems.json'), JSON.stringify(formulas));
