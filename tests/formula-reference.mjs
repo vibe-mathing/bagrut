@@ -9,7 +9,8 @@ const directory = process.env.LEANGAME_WEBSITE
   : new URL('../../website/trigonometry/', import.meta.url);
 const json = async url => JSON.parse(await readFile(url, 'utf8'));
 const { loadTrigReference } = await import(new URL('reference.js', directory));
-const school = await loadTrigReference(file => json(new URL(file, directory)));
+const { geometryFormulas } = await import(new URL('../assets/js/geometry-formulas.js', directory));
+const school = [...await loadTrigReference(file => json(new URL(file, directory))), ...geometryFormulas];
 const published = await json(new URL('../data/trigonometry-theorems.json', import.meta.url));
 assert.deepEqual(published, school, 'Rebuild the Bagrut catalog after the school reference changes.');
 const byId = new Map(school.map(row => [row.id, row]));
