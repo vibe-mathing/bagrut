@@ -280,6 +280,7 @@ async function pageTheorems(app, focus) {
   app.innerHTML = `<section class="section"><div class="wrap">
     <p class="crumbs"><a href="#/">${esc(L(T.home))}</a></p>
     <h1>${esc(L(T.thmsTitle))}</h1><p class="lede">${esc(L(T.thmsLede))}</p>
+    <p><a href="${location.hostname.endsWith('github.io')?'../LEANgame/':'../website/'}geometry/theorems.html?lang=${lang()}">${esc(L({he:'רשימת המשפטים בגיאומטריה ל־5 יח״ל',en:'Five-unit geometry theorem list'}))}</a></p>
     <div class="toolbar"><input class="search" type="search" placeholder="${esc(L(T.search))}" aria-label="${esc(L(T.search))}"></div>
     ${groups.map((g) => `<h2 class="group-title">${esc(g.s ? `${g.s} · ${g.items[0].stageName}` : L(T.basic))}</h2>
       <div class="reasons">${g.items.map((x) => {

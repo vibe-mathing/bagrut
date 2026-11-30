@@ -145,6 +145,55 @@ function rowStep(problem, row, c, refs, givens) {
     return done();
   }
   if (row.reason === 'given') return bad();
+  if(row.reason==='circle_3pts' && c.kind==='circumMember') {
+    const [a,b,d]=c.triangle, x=c.point;
+    const circles=diagram.filter(k=>k.type==='circle' && [...c.triangle+x].every(p=>k.on.includes(p)));
+    const ci=refs.findIndex(r=>r.kind==='cyclic' && r.quad===[...c.triangle+x].sort().join(''));
+    const ui=refs.findIndex(r=>r.kind==='uniqueCircle' && r.triangle===c.triangle);
+    const cyclic=ci>=0 && (refs.length===1 || (refs.length===2 && ui>=0));
+    if(!cyclic && (refs.length || !circles.length)) return null;
+    const turn=triangleDet(a,b,d);
+    if(!turn) return null;
+    code.push('  intro center hb hc');
+    const o=cyclic?'m':'p'+circles[0].o;
+    if(cyclic) code.push('  obtain ⟨m, hm1, hm2, hm3⟩ := h'+ci);
+    else for(const v of [b,d,x]) have('len '+o+' p'+a+' = len '+o+' p'+v,
+      'by simpa only [lenSymmetry] using ('+radii(circles[0].o,a,v)+')');
+    const radiusTo=()=>'(by first | rfl | assumption | (symm <;> assumption) | linarith only ['+
+      (cyclic?'hm1,hm2,hm3':'u1,u2,u3')+'])';
+    const unique=ui>=0?'h'+ui+'.unique ⟨hb,hc⟩ ⟨'+radiusTo()+','+radiusTo()+'⟩':
+      'centerUnique '+names(a,b,d)+' center '+o+' '+turn+' hb hc '+radiusTo()+' '+radiusTo();
+    code.push('  have he : center = '+o+' := '+unique,
+      '  rw [he]','  '+(cyclic?'linarith only [hm1,hm2,hm3]':'exact u3.symm'));
+    return {facts,code:code.join('\n')};
+  }
+  function triangleDet(a,b,c) {
+    const triple=[a,b,c].sort().join('');
+    if(problem.pendingCollinear?.some(row=>[...row].sort().join('')===triple)) return null;
+    const [u,v,w]=[a,b,c].map(k=>problem.points[k]);
+    const det=(v[0]-u[0])*(w[1]-u[1])-(v[1]-u[1])*(w[0]-u[0]);
+    return Math.abs(det)>1e-7?fact(at('turn',a,b,c)+' ≠ 0'):null;
+  }
+  if(row.reason==='circle_3pts' && c.kind==='uniqueCircle' && !refs.length) {
+    const det=triangleDet(...c.triangle);
+    return det?exact('uniqueCircumcircle '+names(...c.triangle)+' '+det):null;
+  }
+  if(row.reason==='right_inscribed_diameter' && c.kind==='eq' && refs.length===1 && refs[0].kind==='right') {
+    const [a,v,b]=refs[0].ang;
+    for(const circle of diagram.filter(q=>q.type==='circle' && [a,v,b].every(x=>q.on.includes(x)))) {
+      const o=circle.o;
+      const x=circle.on.find(k=>c.terms.includes(length(a,b)) && c.terms.some(t=>t==='(2 * '+length(o,k)+')' || t==='('+length(o,k)+' * 2)'));
+      if(!x) continue;
+      const det=triangleDet(a,v,b);
+      if(!det) return null;
+      const eq=k=>'(by simpa only [lenSymmetry] using ('+radii(o,a,k)+'))';
+      code.push('  have hd := rightDiameter '+names(a,v,b,o)+' '+det+' h0 '+eq(v)+' '+eq(b),
+        '  have hx : len p'+o+' p'+a+' = len p'+o+' p'+x+' := '+eq(x),
+        '  simp only [lenSymmetry] at *','  linarith only [hd,hx]');
+      return {facts,code:code.join('\n')};
+    }
+    return null;
+  }
   if (row.reason === 'algebra' && c.kind === 'eq' && refs.every((r) => r.terms)) {
     const sign = (t) =>
       t.startsWith('len ')

@@ -1020,9 +1020,9 @@
      "refs": []
     },
     {
-     "text": "OE/sin∢ODE = 2MO",
-     "reason": "law_sines_2r",
-     "refs": []
+     "text": "OE = 2MO",
+     "reason": "right_inscribed_diameter",
+     "refs": [9]
     },
     {
      "text": "MO²/R² = 0.55",

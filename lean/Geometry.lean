@@ -227,6 +227,65 @@ theorem oppositeFromSAS (a v b d w e : Pt) (ha : 0 < len a v) (hb : 0 < len b v)
   have second := cosineLaw d w e (sa ▸ ha) (sb ▸ hb)
   rw [sa,sb,angle] at first
   exact (sq_eq_sq₀ (lenNonneg a b) (lenNonneg d e)).mp (first.trans second.symm)
+theorem zeroFromIndependent (u v s t x y : ℝ) (det : u*t-v*s ≠ 0)
+    (hu : x*u+y*v=0) (hs : x*s+y*t=0) : x=0 ∧ y=0 := by
+  have hx : x*(u*t-v*s)=0 := calc
+    _ = (x*u+y*v)*t-(x*s+y*t)*v := by ring
+    _ = 0 := by rw [hu,hs]; ring
+  have hy : y*(u*t-v*s)=0 := calc
+    _ = (x*s+y*t)*u-(x*u+y*v)*s := by ring
+    _ = 0 := by rw [hu,hs]; ring
+  exact ⟨(mul_eq_zero.mp hx).resolve_right det, (mul_eq_zero.mp hy).resolve_right det⟩
+
+theorem centerUnique (a b c o m : Pt) (det : turn a b c ≠ 0)
+    (ob : len o a = len o b) (oc : len o a = len o c)
+    (mb : len m a = len m b) (mc : len m a = len m c) : o = m := by
+  have sq {p q z : Pt} (h : len z p = len z q) : sqd z p = sqd z q := by
+    rw [← lenSq, ← lenSq, h]
+  have e := sq ob
+  have f := sq oc
+  have g := sq mb
+  have k := sq mc
+  unfold sqd at e f g k
+  have h := zeroFromIndependent (b.1-a.1) (b.2-a.2) (c.1-a.1) (c.2-a.2)
+    (o.1-m.1) (o.2-m.2) (by simpa only [turn,mul_comm] using det)
+    (by nlinarith only [e,g]) (by nlinarith only [f,k])
+  exact Prod.ext (sub_eq_zero.mp h.1) (sub_eq_zero.mp h.2)
+
+theorem rightDiameter (a v b o : Pt) (det : turn a v b ≠ 0) (hr : rightAt a v b)
+    (hv : len o a = len o v) (hb : len o a = len o b) : len a b = 2*len o a := by
+  let m : Pt := ((a.1+b.1)/2, (a.2+b.2)/2)
+  unfold rightAt dot at hr
+  have hm : o = m := centerUnique a v b o m det hv hb
+    (by apply equalFromSquares; simp only [lenSq,sqd,m]; nlinarith only [hr])
+    (by apply equalFromSquares; simp only [lenSq,sqd,m]; ring)
+  rw [hm]
+  apply (sq_eq_sq₀ (lenNonneg _ _) (mul_nonneg (by norm_num) (lenNonneg _ _))).mp
+  simp only [mul_pow,lenSq,sqd,m]
+  ring
+
+theorem uniqueCircumcircle (a b c : Pt) (det : turn a b c ≠ 0) :
+    ∃! o : Pt, len o a = len o b ∧ len o a = len o c := by
+  let u := b.1-a.1
+  let v := b.2-a.2
+  let s := c.1-a.1
+  let t := c.2-a.2
+  let B := b.1^2+b.2^2-a.1^2-a.2^2
+  let C := c.1^2+c.2^2-a.1^2-a.2^2
+  have hd : u*t-v*s ≠ 0 := by simpa only [u,v,s,t,turn,mul_comm] using det
+  let o : Pt := ((B*t-C*v)/(2*(u*t-v*s)),(u*C-s*B)/(2*(u*t-v*s)))
+  have denom : 2*(u*t-v*s) ≠ 0 := mul_ne_zero (by norm_num) hd
+  have q₁ : 2*o.1*u + 2*o.2*v = B := calc
+    _ = (2*(B*t-C*v)*u+2*(u*C-s*B)*v)/(2*(u*t-v*s)) := by dsimp only [o]; ring
+    _ = B := (div_eq_iff denom).2 (by ring)
+  have q₂ : 2*o.1*s + 2*o.2*t = C := calc
+    _ = (2*(B*t-C*v)*s+2*(u*C-s*B)*t)/(2*(u*t-v*s)) := by dsimp only [o]; ring
+    _ = C := (div_eq_iff denom).2 (by ring)
+  dsimp only [u,v,s,t,B,C] at q₁ q₂
+  have h : len o a = len o b ∧ len o a = len o c := by
+    constructor <;> apply equalFromSquares <;> simp only [lenSq,sqd] <;> nlinarith only [q₁,q₂]
+  exact ⟨o,h, fun y hy => centerUnique a b c y o det hy.1 hy.2 h.1 h.2⟩
+
 end ExamPlane
 open ExamPlane
 set_option linter.unusedTactic false

@@ -161,6 +161,24 @@ export function planeClaim(geo, problem, text) {
     return equation(raw, pts, problem.schoolGeometry);
   }
   const c = geo.parseClaim(text, problem)?.claim;
+  if (c?.diameter) {
+    const {a,b,o}=c.diameter;
+    return equation(a+b+'=2*'+o+a,pts,problem.schoolGeometry);
+  }
+  if(c?.type==='listed' && c.kind==='member') {
+    const [a,b,d]=[...c.vertices].sort(), x=c.point;
+    const radial=p=>'len center p'+p;
+    return {kind:'circumMember',triangle:a+b+d,point:x,key:'circumMember'+a+b+d+x,
+      prop:'(∀ center : Pt, '+radial(a)+' = '+radial(b)+' → '+radial(a)+' = '+radial(d)+' → '+radial(x)+' = '+radial(a)+')'};
+  }
+  if(c?.type==='listed' && c.kind==='unique') {
+    const triangle=[...c.vertices].sort().join(''),[a,b,d]=triangle;
+    return {kind:'uniqueCircle',triangle,key:'uniqueCircle'+triangle,prop:'(∃! center : Pt, len center p'+a+' = len center p'+b+' ∧ len center p'+a+' = len center p'+d+')'};
+  }
+  if(c?.type==='quad' && c.kind==='cyclic') {
+    const quad=[...c.P].sort().join(''),[a,b,d,e]=quad;
+    return {kind:'cyclic',quad,key:'cyclic'+quad,prop:'(∃ center : Pt, '+[b,d,e].map(x=>'len center p'+a+' = len center p'+x).join(' ∧ ')+')'};
+  }
   if (c?.type === 'equi' && c.P.every((x) => pts.has(x))) {
     const [a, b, d] = [...c.P].sort();
     return {

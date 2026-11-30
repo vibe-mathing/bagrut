@@ -107,7 +107,7 @@ export async function mountPlayer(host, question, labels, onProved) {
     const list = Object.entries(R).filter(([id, r]) => r.stage === s && playableReason(id, r));
     if (!list.length) return '';
     return `<optgroup label="${esc(s || 'בסיס')}">${list.map(([id, r]) =>
-      `<option value="${esc(id)}" title="${esc(labels[id]?.name || L(r.name))}">${esc(labels[id]?.short || L(r.short))}</option>`
+      `<option value="${esc(id)}" title="${esc(labels[id]?.name || L(r.name))}">${r.listNumbers?.length ? esc(r.listNumbers.join(', ')+' · ') : ''}${esc(labels[id]?.short || L(r.short))}</option>`
     ).join('')}</optgroup>`;
   }).join('');
   const msg = (m) => {
