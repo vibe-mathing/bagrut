@@ -241,7 +241,7 @@
     },
     {
      "text": "EK ∥ BC",
-     "reason": "par_converse",
+     "reason": "corr_par",
      "refs": [
       7
      ]
@@ -391,7 +391,7 @@
     },
     {
      "text": "OM ∥ AC",
-     "reason": "par_converse",
+     "reason": "corr_par",
      "refs": [
       7
      ]

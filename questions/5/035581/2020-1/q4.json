@@ -243,7 +243,7 @@
     },
     {
      "text": "BDFE בר חסימה",
-     "reason": "cyclic_test",
+     "reason": "cyclic_quad",
      "refs": [
       9
      ]
@@ -407,8 +407,24 @@
      ]
     },
     {
+     "text": "∢CBA=∢CAB",
+     "reason": "algebra",
+     "refs": [
+      3,
+      7,
+      11
+     ]
+    },
+    {
      "text": "BC = CA",
-     "reason": "equi_sides",
+     "reason": "iso_converse",
+     "refs": [
+      12
+     ]
+    },
+    {
+     "text": "∢BAC=∢BCA",
+     "reason": "algebra",
      "refs": [
       3,
       7,
@@ -417,14 +433,19 @@
     },
     {
      "text": "AB = BC",
-     "reason": "equi_sides",
+     "reason": "iso_converse",
      "refs": [
-      3,
-      7,
-      11
+      14
      ]
     },
-    {"text": "△ABC שווה צלעות", "reason": "algebra", "refs": [12, 13]}
+    {
+     "text": "△ABC שווה צלעות",
+     "reason": "algebra",
+     "refs": [
+      13,
+      15
+     ]
+    }
    ]
   },
   {
@@ -911,7 +932,7 @@
     },
     {
      "text": "KL ∥ AC",
-     "reason": "par_converse",
+     "reason": "corr_par",
      "refs": [
       16
      ]

@@ -321,7 +321,7 @@
     },
     {
      "text": "AC ∥ PO",
-     "reason": "par_converse",
+     "reason": "alt_par",
      "refs": [
       2
      ]

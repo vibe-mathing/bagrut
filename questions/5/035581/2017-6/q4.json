@@ -212,7 +212,7 @@
     },
     {
      "text": "OE ∥ DC",
-     "reason": "par_converse",
+     "reason": "coint_par",
      "refs": [
       4
      ]
@@ -377,7 +377,7 @@
     },
     {
      "text": "OE ∥ DC",
-     "reason": "par_converse",
+     "reason": "coint_par",
      "refs": [
       5
      ]

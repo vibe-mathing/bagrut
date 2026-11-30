@@ -156,15 +156,17 @@ function main() {
   }
   // every theorem in the catalog, with the bagrut questions that use it
   const stageName = Object.fromEntries(STAGES.map((s) => [s.id, s.name.he]));
-  const theorems = Object.entries(REASONS).map(([id, r]) => ({
-    id, stage: r.stage, stageName: r.stage ? stageName[r.stage] || r.stage : 'בסיס',
+  const reasons = Object.entries(REASONS).map(([id, r]) => ({
+    id, ...(r.listNumber && { number: r.listNumber, part: r.listPart }), stage: r.stage, stageName: r.stage ? stageName[r.stage] || r.stage : 'בסיס',
     kind: r.kind, lean: r.lean, name: ministryNames[id] ?? r.name.he, short: r.short.he,
     statement: r.statement.he, nameEn: r.name.en, shortEn: r.short.en, statementEn: r.statement.en,
     used: used.has(id) ? [...used.get(id)].sort() : [],
   }));
   fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ built: new Date().toISOString().slice(0, 10), questions: index }));
+  const theorems = reasons.filter(r => r.number).sort((a, b) => a.number - b.number);
+  fs.writeFileSync(path.join(OUT, 'proof-reasons.json'), JSON.stringify(reasons.filter(r => !r.number)));
   fs.writeFileSync(path.join(OUT, 'theorems.json'), JSON.stringify(theorems));
-  console.log(`${index.length} questions, ${index.filter((x) => x.solved).length} fully solved; ${theorems.length} theorems, ${used.size} used by the questions`);
+  console.log(`${index.length} questions, ${index.filter((x) => x.solved).length} fully solved; ${new Set(theorems.map(r => r.number)).size} numbered theorems, ${used.size} used by the questions`);
   if (failures.length) { console.log('not solved:', failures.join(', ')); process.exit(1); }
 }
 

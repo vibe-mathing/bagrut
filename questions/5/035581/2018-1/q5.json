@@ -214,83 +214,161 @@
         "additionalGoals": ["∢ABC = 125.67°", "∢BCD = 54.33°", "∢ADC = 125.67°"]
       },
       "solution": [
-        {
-          "text": "∢OGA = 90°",
-          "reason": "tangent_radius",
-          "refs": []
-        },
-        {
-          "text": "sin∢OAG = OG/OA",
-          "reason": "sin_def",
-          "refs": [
-            1
-          ]
-        },
-        {
-          "text": "OH ⊥ AD",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "∢OHA = 90°",
-          "reason": "perp_def",
-          "refs": [
-            3
-          ]
-        },
-        {
-          "text": "sin∢OAH = OH/OA",
-          "reason": "sin_def",
-          "refs": [
-            4
-          ]
-        },
-        {
-          "text": "∢OAE = ∢OAG",
-          "reason": "tangents_center",
-          "refs": []
-        },
-        {
-          "text": "∢EAO + ∢OAH = ∢EAH",
-          "reason": "angle_add",
-          "refs": []
-        },
-        {
-          "text": "OG = 3",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "OH = 6",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "OA = 10",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "∢BAD = 54.33°",
-          "reason": "algebra",
-          "refs": [
-            2,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10
-          ]
-        },
-        {"text": "ABCD מקבילית", "reason": "given", "refs": []},
-        {"text": "AD ∥ BC", "reason": "para_def", "refs": [12]},
-        {"text": "∢DAB + ∢ABC = 180°", "reason": "cointerior", "refs": [13]},
-        {"text": "∢DAB = ∢BCD", "reason": "para_angles", "refs": [12]},
-        {"text": "∢ABC = ∢ADC", "reason": "para_angles", "refs": [12]},
-        {"text": "∢ABC = 125.67°", "reason": "algebra", "refs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14]},
-        {"text": "∢BCD = 54.33°", "reason": "algebra", "refs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 15]},
-        {"text": "∢ADC = 125.67°", "reason": "algebra", "refs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 16]}
+       {
+        "text": "∢OGA = 90°",
+        "reason": "tangent_radius",
+        "refs": []
+       },
+       {
+        "text": "sin∢OAG = OG/OA",
+        "reason": "sin_def",
+        "refs": [
+         1
+        ]
+       },
+       {
+        "text": "OH ⊥ AD",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "∢OHA = 90°",
+        "reason": "perp_def",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "sin∢OAH = OH/OA",
+        "reason": "sin_def",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "∢OAE = ∢OAG",
+        "reason": "tangents_bisect",
+        "refs": []
+       },
+       {
+        "text": "∢EAO + ∢OAH = ∢EAH",
+        "reason": "angle_add",
+        "refs": []
+       },
+       {
+        "text": "OG = 3",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "OH = 6",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "OA = 10",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "∢BAD = 54.33°",
+        "reason": "algebra",
+        "refs": [
+         2,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10
+        ]
+       },
+       {
+        "text": "ABCD מקבילית",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "AD ∥ BC",
+        "reason": "para_def",
+        "refs": [
+         12
+        ]
+       },
+       {
+        "text": "∢DAB + ∢ABC = 180°",
+        "reason": "cointerior",
+        "refs": [
+         13
+        ]
+       },
+       {
+        "text": "∢DAB = ∢BCD",
+        "reason": "para_angles",
+        "refs": [
+         12
+        ]
+       },
+       {
+        "text": "∢ABC = ∢ADC",
+        "reason": "para_angles",
+        "refs": [
+         12
+        ]
+       },
+       {
+        "text": "∢ABC = 125.67°",
+        "reason": "algebra",
+        "refs": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         14
+        ]
+       },
+       {
+        "text": "∢BCD = 54.33°",
+        "reason": "algebra",
+        "refs": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         14,
+         15
+        ]
+       },
+       {
+        "text": "∢ADC = 125.67°",
+        "reason": "algebra",
+        "refs": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         14,
+         16
+        ]
+       }
       ]
     },
     {
@@ -410,128 +488,128 @@
         "goal": "AC = 8 + 2√91"
       },
       "solution": [
-        {
-          "text": "∢OGA = 90°",
-          "reason": "tangent_radius",
-          "refs": []
-        },
-        {
-          "text": "sin∢OAG = OG/OA",
-          "reason": "sin_def",
-          "refs": [
-            1
-          ]
-        },
-        {
-          "text": "OH ⊥ AD",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "∢OHA = 90°",
-          "reason": "perp_def",
-          "refs": [
-            3
-          ]
-        },
-        {
-          "text": "sin∢OAH = OH/OA",
-          "reason": "sin_def",
-          "refs": [
-            4
-          ]
-        },
-        {
-          "text": "∢OAG + ∢GAH = ∢OAH",
-          "reason": "angle_add",
-          "refs": []
-        },
-        {
-          "text": "ABCD מקבילית",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "AD ∥ BC",
-          "reason": "para_def",
-          "refs": [
-            7
-          ]
-        },
-        {
-          "text": "∢CAD = ∢ACB",
-          "reason": "alt_angles",
-          "refs": [
-            8
-          ]
-        },
-        {
-          "text": "∢OCG = ∢OCF",
-          "reason": "tangents_center",
-          "refs": []
-        },
-        {
-          "text": "∢GCO + ∢OCF = ∢GCF",
-          "reason": "angle_add",
-          "refs": []
-        },
-        {
-          "text": "∢OGC = 90°",
-          "reason": "tangent_radius",
-          "refs": []
-        },
-        {
-          "text": "tan∢OCG = OG/GC",
-          "reason": "tan_def",
-          "refs": [
-            12
-          ]
-        },
-        {
-          "text": "AG² + OG² = OA²",
-          "reason": "pythagoras",
-          "refs": [
-            1
-          ]
-        },
-        {
-          "text": "AG + GC = AC",
-          "reason": "segment_add",
-          "refs": []
-        },
-        {
-          "text": "OG = 3",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "OH = 6",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "OA = 10",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "AC = 8 + 2√91",
-          "reason": "algebra",
-          "refs": [
-            2,
-            5,
-            6,
-            9,
-            10,
-            11,
-            13,
-            14,
-            15,
-            16,
-            17,
-            18
-          ]
-        }
+       {
+        "text": "∢OGA = 90°",
+        "reason": "tangent_radius",
+        "refs": []
+       },
+       {
+        "text": "sin∢OAG = OG/OA",
+        "reason": "sin_def",
+        "refs": [
+         1
+        ]
+       },
+       {
+        "text": "OH ⊥ AD",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "∢OHA = 90°",
+        "reason": "perp_def",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "sin∢OAH = OH/OA",
+        "reason": "sin_def",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "∢OAG + ∢GAH = ∢OAH",
+        "reason": "angle_add",
+        "refs": []
+       },
+       {
+        "text": "ABCD מקבילית",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "AD ∥ BC",
+        "reason": "para_def",
+        "refs": [
+         7
+        ]
+       },
+       {
+        "text": "∢CAD = ∢ACB",
+        "reason": "alt_angles",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "text": "∢OCG = ∢OCF",
+        "reason": "tangents_bisect",
+        "refs": []
+       },
+       {
+        "text": "∢GCO + ∢OCF = ∢GCF",
+        "reason": "angle_add",
+        "refs": []
+       },
+       {
+        "text": "∢OGC = 90°",
+        "reason": "tangent_radius",
+        "refs": []
+       },
+       {
+        "text": "tan∢OCG = OG/GC",
+        "reason": "tan_def",
+        "refs": [
+         12
+        ]
+       },
+       {
+        "text": "AG² + OG² = OA²",
+        "reason": "pythagoras",
+        "refs": [
+         1
+        ]
+       },
+       {
+        "text": "AG + GC = AC",
+        "reason": "segment_add",
+        "refs": []
+       },
+       {
+        "text": "OG = 3",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "OH = 6",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "OA = 10",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "AC = 8 + 2√91",
+        "reason": "algebra",
+        "refs": [
+         2,
+         5,
+         6,
+         9,
+         10,
+         11,
+         13,
+         14,
+         15,
+         16,
+         17,
+         18
+        ]
+       }
       ]
     },
     {
@@ -651,154 +729,154 @@
         "goal": "S□ABCD = 18√91"
       },
       "solution": [
-        {
-          "text": "ABCD מקבילית",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "S□ABCD = AD*AB*sin∢DAB",
-          "reason": "quad_area",
-          "refs": [
-            1
-          ]
-        },
-        {
-          "text": "∢OGA = 90°",
-          "reason": "tangent_radius",
-          "refs": []
-        },
-        {
-          "text": "sin∢OAG = OG/OA",
-          "reason": "sin_def",
-          "refs": [
-            3
-          ]
-        },
-        {
-          "text": "OH ⊥ AD",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "∢OHA = 90°",
-          "reason": "perp_def",
-          "refs": [
-            5
-          ]
-        },
-        {
-          "text": "sin∢OAH = OH/OA",
-          "reason": "sin_def",
-          "refs": [
-            6
-          ]
-        },
-        {
-          "text": "∢OAE = ∢OAG",
-          "reason": "tangents_center",
-          "refs": []
-        },
-        {
-          "text": "∢EAO + ∢OAH = ∢EAH",
-          "reason": "angle_add",
-          "refs": []
-        },
-        {
-          "text": "∢OAG + ∢GAH = ∢OAH",
-          "reason": "angle_add",
-          "refs": []
-        },
-        {
-          "text": "∢BAO + ∢OAC = ∢BAC",
-          "reason": "angle_add",
-          "refs": []
-        },
-        {
-          "text": "AD ∥ BC",
-          "reason": "para_def",
-          "refs": [
-            1
-          ]
-        },
-        {
-          "text": "∢CAD = ∢ACB",
-          "reason": "alt_angles",
-          "refs": [
-            12
-          ]
-        },
-        {
-          "text": "∢BAC + ∢ABC + ∢ACB = 180°",
-          "reason": "tri_sum",
-          "refs": []
-        },
-        {
-          "text": "AB/sin∢ACB = AC/sin∢ABC",
-          "reason": "law_sines",
-          "refs": []
-        },
-        {
-          "text": "BC/sin∢BAC = AC/sin∢ABC",
-          "reason": "law_sines",
-          "refs": []
-        },
-        {
-          "text": "AD = BC",
-          "reason": "para_sides",
-          "refs": [
-            1
-          ]
-        },
-        {
-          "text": "AC = 8 + 2√91",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "OG = 3",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "OH = 6",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "OA = 10",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "AD*AB*sin∢DAB = 18√91",
-          "reason": "algebra",
-          "refs": [
-            4,
-            7,
-            8,
-            9,
-            10,
-            11,
-            13,
-            14,
-            15,
-            16,
-            17,
-            18,
-            19,
-            20,
-            21
-          ]
-        },
-        {
-          "text": "S□ABCD = 18√91",
-          "reason": "algebra",
-          "refs": [
-            2,
-            22
-          ]
-        }
+       {
+        "text": "ABCD מקבילית",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "S□ABCD = AD*AB*sin∢DAB",
+        "reason": "quad_area",
+        "refs": [
+         1
+        ]
+       },
+       {
+        "text": "∢OGA = 90°",
+        "reason": "tangent_radius",
+        "refs": []
+       },
+       {
+        "text": "sin∢OAG = OG/OA",
+        "reason": "sin_def",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "OH ⊥ AD",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "∢OHA = 90°",
+        "reason": "perp_def",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "sin∢OAH = OH/OA",
+        "reason": "sin_def",
+        "refs": [
+         6
+        ]
+       },
+       {
+        "text": "∢OAE = ∢OAG",
+        "reason": "tangents_bisect",
+        "refs": []
+       },
+       {
+        "text": "∢EAO + ∢OAH = ∢EAH",
+        "reason": "angle_add",
+        "refs": []
+       },
+       {
+        "text": "∢OAG + ∢GAH = ∢OAH",
+        "reason": "angle_add",
+        "refs": []
+       },
+       {
+        "text": "∢BAO + ∢OAC = ∢BAC",
+        "reason": "angle_add",
+        "refs": []
+       },
+       {
+        "text": "AD ∥ BC",
+        "reason": "para_def",
+        "refs": [
+         1
+        ]
+       },
+       {
+        "text": "∢CAD = ∢ACB",
+        "reason": "alt_angles",
+        "refs": [
+         12
+        ]
+       },
+       {
+        "text": "∢BAC + ∢ABC + ∢ACB = 180°",
+        "reason": "tri_sum",
+        "refs": []
+       },
+       {
+        "text": "AB/sin∢ACB = AC/sin∢ABC",
+        "reason": "law_sines",
+        "refs": []
+       },
+       {
+        "text": "BC/sin∢BAC = AC/sin∢ABC",
+        "reason": "law_sines",
+        "refs": []
+       },
+       {
+        "text": "AD = BC",
+        "reason": "para_sides",
+        "refs": [
+         1
+        ]
+       },
+       {
+        "text": "AC = 8 + 2√91",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "OG = 3",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "OH = 6",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "OA = 10",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "AD*AB*sin∢DAB = 18√91",
+        "reason": "algebra",
+        "refs": [
+         4,
+         7,
+         8,
+         9,
+         10,
+         11,
+         13,
+         14,
+         15,
+         16,
+         17,
+         18,
+         19,
+         20,
+         21
+        ]
+       },
+       {
+        "text": "S□ABCD = 18√91",
+        "reason": "algebra",
+        "refs": [
+         2,
+         22
+        ]
+       }
       ]
     }
   ]

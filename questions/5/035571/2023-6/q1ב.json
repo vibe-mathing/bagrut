@@ -214,97 +214,98 @@
         }
       },
       "solution": [
-        {
-          "text": "ABCD טרפז",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "AE = ED",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "BF = FC",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "EF ∥ DC",
-          "reason": "midseg_trap",
-          "refs": [
-            1,
-            2,
-            3
-          ]
-        },
-        {
-          "text": "AB ∥ DC",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "EG ∥ AB",
-          "reason": "par_trans",
-          "refs": [
-            4,
-            5
-          ]
-        },
-        {
-          "text": "∢DEG = ∢DAB",
-          "reason": "corr_angles",
-          "refs": [
-            6
-          ]
-        },
-        {
-          "text": "∢EDG = ∢ADB",
-          "reason": "common_angle",
-          "refs": []
-        },
-        {
-          "text": "△DEG ∼ △DAB",
-          "reason": "sim_aa",
-          "refs": [
-            7,
-            8
-          ]
-        },
-        {
-          "text": "EG/AB = DE/DA",
-          "reason": "sim_parts",
-          "refs": [
-            9
-          ]
-        },
-        {
-          "text": "AE + ED = AD",
-          "reason": "segment_add",
-          "refs": []
-        },
-        {
-          "text": "ABHG מקבילית",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "AB = GH",
-          "reason": "para_sides",
-          "refs": [
-            12
-          ]
-        },
-        {
-          "text": "GH = 2EG",
-          "reason": "algebra",
-          "refs": [
-            2,
-            10,
-            11,
-            13
-          ]
-        }
+       {
+        "text": "ABCD טרפז",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "AE = ED",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "BF = FC",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "EF ∥ DC",
+        "reason": "midseg_trap",
+        "refs": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "text": "AB ∥ DC",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "EG ∥ AB",
+        "reason": "midseg_trap",
+        "refs": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "text": "∢DEG = ∢DAB",
+        "reason": "corr_angles",
+        "refs": [
+         6
+        ]
+       },
+       {
+        "text": "∢EDG = ∢ADB",
+        "reason": "common_angle",
+        "refs": []
+       },
+       {
+        "text": "△DEG ∼ △DAB",
+        "reason": "sim_aa",
+        "refs": [
+         7,
+         8
+        ]
+       },
+       {
+        "text": "EG/AB = DE/DA",
+        "reason": "sim_parts",
+        "refs": [
+         9
+        ]
+       },
+       {
+        "text": "AE + ED = AD",
+        "reason": "segment_add",
+        "refs": []
+       },
+       {
+        "text": "ABHG מקבילית",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "AB = GH",
+        "reason": "para_sides",
+        "refs": [
+         12
+        ]
+       },
+       {
+        "text": "GH = 2EG",
+        "reason": "algebra",
+        "refs": [
+         2,
+         10,
+         11,
+         13
+        ]
+       }
       ]
     },
     {
@@ -418,130 +419,131 @@
         }
       },
       "solution": [
-        {
-          "text": "ABCD טרפז",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "AE = ED",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "BF = FC",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "EF ∥ DC",
-          "reason": "midseg_trap",
-          "refs": [
-            1,
-            2,
-            3
-          ]
-        },
-        {
-          "text": "AB ∥ DC",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "EG ∥ AB",
-          "reason": "par_trans",
-          "refs": [
-            4,
-            5
-          ]
-        },
-        {
-          "text": "∢DEG = ∢DAB",
-          "reason": "corr_angles",
-          "refs": [
-            6
-          ]
-        },
-        {
-          "text": "∢EDG = ∢ADB",
-          "reason": "common_angle",
-          "refs": []
-        },
-        {
-          "text": "△DEG ∼ △DAB",
-          "reason": "sim_aa",
-          "refs": [
-            7,
-            8
-          ]
-        },
-        {
-          "text": "DG/DB = DE/DA",
-          "reason": "sim_parts",
-          "refs": [
-            9
-          ]
-        },
-        {
-          "text": "AE + ED = AD",
-          "reason": "segment_add",
-          "refs": []
-        },
-        {
-          "text": "ABHG מקבילית",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "GM ∥ BH",
-          "reason": "para_def",
-          "refs": [
-            12
-          ]
-        },
-        {
-          "text": "∢DGM = ∢DBH",
-          "reason": "corr_angles",
-          "refs": [
-            13
-          ]
-        },
-        {
-          "text": "∢GDM = ∢BDH",
-          "reason": "common_angle",
-          "refs": []
-        },
-        {
-          "text": "△DGM ∼ △DBH",
-          "reason": "sim_aa",
-          "refs": [
-            14,
-            15
-          ]
-        },
-        {
-          "text": "DM/DH = DG/DB",
-          "reason": "sim_parts",
-          "refs": [
-            16
-          ]
-        },
-        {
-          "text": "DM + MH = DH",
-          "reason": "segment_add",
-          "refs": []
-        },
-        {
-          "text": "DM = MH",
-          "reason": "algebra",
-          "refs": [
-            2,
-            10,
-            11,
-            17,
-            18
-          ]
-        }
+       {
+        "text": "ABCD טרפז",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "AE = ED",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "BF = FC",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "EF ∥ DC",
+        "reason": "midseg_trap",
+        "refs": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "text": "AB ∥ DC",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "EG ∥ AB",
+        "reason": "midseg_trap",
+        "refs": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "text": "∢DEG = ∢DAB",
+        "reason": "corr_angles",
+        "refs": [
+         6
+        ]
+       },
+       {
+        "text": "∢EDG = ∢ADB",
+        "reason": "common_angle",
+        "refs": []
+       },
+       {
+        "text": "△DEG ∼ △DAB",
+        "reason": "sim_aa",
+        "refs": [
+         7,
+         8
+        ]
+       },
+       {
+        "text": "DG/DB = DE/DA",
+        "reason": "sim_parts",
+        "refs": [
+         9
+        ]
+       },
+       {
+        "text": "AE + ED = AD",
+        "reason": "segment_add",
+        "refs": []
+       },
+       {
+        "text": "ABHG מקבילית",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "GM ∥ BH",
+        "reason": "para_def",
+        "refs": [
+         12
+        ]
+       },
+       {
+        "text": "∢DGM = ∢DBH",
+        "reason": "corr_angles",
+        "refs": [
+         13
+        ]
+       },
+       {
+        "text": "∢GDM = ∢BDH",
+        "reason": "common_angle",
+        "refs": []
+       },
+       {
+        "text": "△DGM ∼ △DBH",
+        "reason": "sim_aa",
+        "refs": [
+         14,
+         15
+        ]
+       },
+       {
+        "text": "DM/DH = DG/DB",
+        "reason": "sim_parts",
+        "refs": [
+         16
+        ]
+       },
+       {
+        "text": "DM + MH = DH",
+        "reason": "segment_add",
+        "refs": []
+       },
+       {
+        "text": "DM = MH",
+        "reason": "algebra",
+        "refs": [
+         2,
+         10,
+         11,
+         17,
+         18
+        ]
+       }
       ]
     }
   ]

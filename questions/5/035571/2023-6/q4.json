@@ -466,38 +466,38 @@
         }
       },
       "solution": [
-        {
-          "text": "BE = EC",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "∢EBC = ∢ECB",
-          "reason": "iso_base",
-          "refs": [
-            1
-          ]
-        },
-        {
-          "text": "∢GEB = ∢ECB",
-          "reason": "tangent_chord",
-          "refs": []
-        },
-        {
-          "text": "∢GEB = ∢EBC",
-          "reason": "algebra",
-          "refs": [
-            2,
-            3
-          ]
-        },
-        {
-          "text": "BC ∥ GE",
-          "reason": "par_converse",
-          "refs": [
-            4
-          ]
-        }
+       {
+        "text": "BE = EC",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "∢EBC = ∢ECB",
+        "reason": "iso_base",
+        "refs": [
+         1
+        ]
+       },
+       {
+        "text": "∢GEB = ∢ECB",
+        "reason": "tangent_chord",
+        "refs": []
+       },
+       {
+        "text": "∢GEB = ∢EBC",
+        "reason": "algebra",
+        "refs": [
+         2,
+         3
+        ]
+       },
+       {
+        "text": "BC ∥ GE",
+        "reason": "alt_par",
+        "refs": [
+         4
+        ]
+       }
       ]
     },
     {

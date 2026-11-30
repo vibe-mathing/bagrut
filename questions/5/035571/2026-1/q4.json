@@ -478,7 +478,7 @@
     },
     {
      "text": "BDCK בר חסימה",
-     "reason": "cyclic_test",
+     "reason": "cyclic_quad",
      "refs": [
       5
      ]
@@ -610,14 +610,14 @@
     },
     {
      "text": "BDCK בר חסימה",
-     "reason": "cyclic_test",
+     "reason": "cyclic_quad",
      "refs": [
       5
      ]
     },
     {
      "text": "∢DKC = ∢DBC",
-     "reason": "cyclic_props",
+     "reason": "inscribed_same",
      "refs": [
       6
      ]

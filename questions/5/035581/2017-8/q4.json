@@ -394,18 +394,39 @@
      "refs": []
     },
     {
-     "text": "LN ∥ DC",
-     "reason": "par_trans",
+     "text": "∢LND=∢BAD",
+     "reason": "corr_angles",
      "refs": [
-      2,
       3
+     ]
+    },
+    {
+     "text": "∢BAD+∢ADC=180",
+     "reason": "cointerior",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "∢LND+∢ADC=180",
+     "reason": "algebra",
+     "refs": [
+      4,
+      5
+     ]
+    },
+    {
+     "text": "LN ∥ DC",
+     "reason": "coint_par",
+     "refs": [
+      6
      ]
     },
     {
      "text": "∢BLM = ∢BCF",
      "reason": "corr_angles",
      "refs": [
-      4
+      7
      ]
     },
     {
@@ -417,15 +438,15 @@
      "text": "△BLM ∼ △BCF",
      "reason": "sim_aa",
      "refs": [
-      5,
-      6
+      8,
+      9
      ]
     },
     {
      "text": "BL/BC = LM/CF",
      "reason": "sim_parts",
      "refs": [
-      7
+      10
      ]
     },
     {
@@ -477,14 +498,14 @@
      "reason": "para_def",
      "refs": [
       3,
-      16
+      19
      ]
     },
     {
      "text": "AB = NL",
      "reason": "para_sides",
      "refs": [
-      17
+      20
      ]
     },
     {
@@ -496,16 +517,16 @@
      "text": "LM/MN = 1/7",
      "reason": "algebra",
      "refs": [
-      8,
-      9,
-      10,
       11,
       12,
       13,
       14,
       15,
+      16,
+      17,
       18,
-      19
+      21,
+      22
      ]
     }
    ]

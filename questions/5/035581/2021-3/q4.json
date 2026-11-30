@@ -276,7 +276,7 @@
     },
     {
      "text": "AB ∥ DC",
-     "reason": "par_converse",
+     "reason": "corr_par",
      "refs": [
       7
      ]
@@ -302,10 +302,17 @@
      ]
     },
     {
+     "text": "ABCD טרפז",
+     "reason": "quad_test",
+     "refs": [
+      8
+     ]
+    },
+    {
      "text": "ABCD טרפז שווה שוקיים",
      "reason": "quad_test",
      "refs": [
-      8,
+      12,
       11
      ]
     }
@@ -695,7 +702,7 @@
    "solution": [
     {
      "text": "∢OQB = ∢OQT",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {

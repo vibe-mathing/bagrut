@@ -259,7 +259,7 @@
     },
     {
      "text": "BD ∥ CE",
-     "reason": "par_converse",
+     "reason": "corr_par",
      "refs": [
       8
      ]
@@ -285,10 +285,17 @@
      ]
     },
     {
+     "text": "BDEC טרפז",
+     "reason": "quad_test",
+     "refs": [
+      9
+     ]
+    },
+    {
      "text": "BDEC טרפז שווה שוקיים",
      "reason": "quad_test",
      "refs": [
-      9,
+      13,
       12
      ]
     }

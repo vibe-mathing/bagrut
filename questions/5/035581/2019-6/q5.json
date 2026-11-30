@@ -294,7 +294,7 @@
     },
     {
      "text": "∢MAX = ∢MAZ",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {
@@ -428,7 +428,7 @@
    "solution": [
     {
      "text": "∢MAZ = ∢MAX",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {
@@ -438,7 +438,7 @@
     },
     {
      "text": "∢BAC = ∢CAD",
-     "reason": "rhombus_diag",
+     "reason": "rh_diag_bisect",
      "refs": [
       2
      ]
@@ -603,7 +603,7 @@
     },
     {
      "text": "∢MAX = ∢MAZ",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {
@@ -838,7 +838,7 @@
     },
     {
      "text": "∢MAX = ∢MAZ",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {

@@ -791,7 +791,7 @@
     },
     {
      "text": "ECOK בר חסימה",
-     "reason": "cyclic_test",
+     "reason": "right_inscribed_diameter",
      "refs": [
       4,
       5

@@ -314,14 +314,14 @@
     },
     {
      "text": "AB ∥ DE",
-     "reason": "par_converse",
+     "reason": "corr_par",
      "refs": [
       8
      ]
     },
     {
      "text": "ABED מקבילית",
-     "reason": "quad_test",
+     "reason": "para_def",
      "refs": [
       6,
       9
@@ -491,14 +491,14 @@
     },
     {
      "text": "AB ∥ DE",
-     "reason": "par_converse",
+     "reason": "corr_par",
      "refs": [
       8
      ]
     },
     {
      "text": "ABED מקבילית",
-     "reason": "quad_test",
+     "reason": "para_def",
      "refs": [
       6,
       9
@@ -669,14 +669,14 @@
     },
     {
      "text": "AB ∥ DE",
-     "reason": "par_converse",
+     "reason": "corr_par",
      "refs": [
       8
      ]
     },
     {
      "text": "ABED מקבילית",
-     "reason": "quad_test",
+     "reason": "para_def",
      "refs": [
       6,
       9

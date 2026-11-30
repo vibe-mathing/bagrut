@@ -164,7 +164,7 @@
     },
     {
      "text": "∢FBC + ∢FEC = 180°",
-     "reason": "cyclic_props",
+     "reason": "cyclic_quad",
      "refs": [
       1
      ]

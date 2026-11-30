@@ -306,62 +306,62 @@
         }
       },
       "solution": [
-        {
-          "text": "MA = MB",
-          "reason": "tangents_eq",
-          "refs": []
-        },
-        {
-          "text": "∢MAB = ∢MBA",
-          "reason": "iso_base",
-          "refs": [
-            1
-          ]
-        },
-        {
-          "text": "∢AMB + ∢MAB + ∢MBA = 180°",
-          "reason": "tri_sum",
-          "refs": []
-        },
-        {
-          "text": "∢AMN = ∢NMB",
-          "reason": "tangents_center",
-          "refs": []
-        },
-        {
-          "text": "∢AMN + ∢NMB = ∢AMB",
-          "reason": "angle_add",
-          "refs": []
-        },
-        {
-          "text": "∢MPD = 90°",
-          "reason": "tangent_radius",
-          "refs": []
-        },
-        {
-          "text": "∢DMP + ∢MPD + ∢PDM = 180°",
-          "reason": "tri_sum",
-          "refs": []
-        },
-        {
-          "text": "∢MAB = ∢MDC",
-          "reason": "algebra",
-          "refs": [
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ]
-        },
-        {
-          "text": "AB ∥ DC",
-          "reason": "par_converse",
-          "refs": [
-            8
-          ]
-        }
+       {
+        "text": "MA = MB",
+        "reason": "tangents_eq",
+        "refs": []
+       },
+       {
+        "text": "∢MAB = ∢MBA",
+        "reason": "iso_base",
+        "refs": [
+         1
+        ]
+       },
+       {
+        "text": "∢AMB + ∢MAB + ∢MBA = 180°",
+        "reason": "tri_sum",
+        "refs": []
+       },
+       {
+        "text": "∢AMN = ∢NMB",
+        "reason": "tangents_bisect",
+        "refs": []
+       },
+       {
+        "text": "∢AMN + ∢NMB = ∢AMB",
+        "reason": "angle_add",
+        "refs": []
+       },
+       {
+        "text": "∢MPD = 90°",
+        "reason": "tangent_radius",
+        "refs": []
+       },
+       {
+        "text": "∢DMP + ∢MPD + ∢PDM = 180°",
+        "reason": "tri_sum",
+        "refs": []
+       },
+       {
+        "text": "∢MAB = ∢MDC",
+        "reason": "algebra",
+        "refs": [
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ]
+       },
+       {
+        "text": "AB ∥ DC",
+        "reason": "corr_par",
+        "refs": [
+         8
+        ]
+       }
       ]
     },
     {
@@ -460,90 +460,116 @@
         }
       },
       "solution": [
-        {
-          "text": "∢MBN = 90°",
-          "reason": "tangent_radius",
-          "refs": []
-        },
-        {
-          "text": "∢MPC = 90°",
-          "reason": "tangent_radius",
-          "refs": []
-        },
-        {
-          "text": "∢BMN = ∢PMC",
-          "reason": "common_angle",
-          "refs": []
-        },
-        {
-          "text": "△MBN ∼ △MPC",
-          "reason": "sim_aa",
-          "refs": [
-            1,
-            2,
-            3
-          ]
-        },
-        {
-          "text": "NB/PC = MN/MC",
-          "reason": "sim_parts",
-          "refs": [
-            4
-          ]
-        },
-        {
-          "text": "∢DMP = ∢PMC",
-          "reason": "tangents_center",
-          "refs": []
-        },
-        {
-          "text": "MP = MP",
-          "reason": "common_side",
-          "refs": []
-        },
-        {
-          "text": "∢MPD = 90°",
-          "reason": "tangent_radius",
-          "refs": []
-        },
-        {
-          "text": "∢MPD = ∢MPC",
-          "reason": "algebra",
-          "refs": [
-            2,
-            8
-          ]
-        },
-        {
-          "text": "△MPD ≅ △MPC",
-          "reason": "ASA",
-          "refs": [
-            6,
-            7,
-            9
-          ]
-        },
-        {
-          "text": "DP = PC",
-          "reason": "cpct_side",
-          "refs": [
-            10
-          ]
-        },
-        {
-          "text": "DP + PC = DC",
-          "reason": "segment_add",
-          "refs": []
-        },
-        {
-          "text": "NB*MC = MN*DC/2",
-          "reason": "algebra",
-          "refs": [
-            5,
-            11,
-            12
-          ]
-        }
+       {
+        "text": "∢MBN = 90°",
+        "reason": "tangent_radius",
+        "refs": []
+       },
+       {
+        "text": "∢MPC = 90°",
+        "reason": "tangent_radius",
+        "refs": []
+       },
+       {
+        "text": "∢BMN = ∢PMC",
+        "reason": "common_angle",
+        "refs": []
+       },
+       {
+        "text": "△MBN ∼ △MPC",
+        "reason": "sim_aa",
+        "refs": [
+         1,
+         2,
+         3
+        ]
+       },
+       {
+        "text": "NB/PC = MN/MC",
+        "reason": "sim_parts",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "MA=MB",
+        "reason": "tangents_eq",
+        "refs": []
+       },
+       {
+        "text": "NA=NB",
+        "reason": "radii",
+        "refs": []
+       },
+       {
+        "text": "NM=NM",
+        "reason": "common_side",
+        "refs": []
+       },
+       {
+        "text": "△MNA≅△MNB",
+        "reason": "SSS",
+        "refs": [
+         6,
+         7,
+         8
+        ]
+       },
+       {
+        "text": "∢DMP = ∢PMC",
+        "reason": "cpct_angle",
+        "refs": [
+         9
+        ]
+       },
+       {
+        "text": "MP = MP",
+        "reason": "common_side",
+        "refs": []
+       },
+       {
+        "text": "∢MPD = 90°",
+        "reason": "tangent_radius",
+        "refs": []
+       },
+       {
+        "text": "∢MPD = ∢MPC",
+        "reason": "algebra",
+        "refs": [
+         2,
+         12
+        ]
+       },
+       {
+        "text": "△MPD ≅ △MPC",
+        "reason": "ASA",
+        "refs": [
+         10,
+         11,
+         13
+        ]
+       },
+       {
+        "text": "DP = PC",
+        "reason": "cpct_side",
+        "refs": [
+         14
+        ]
+       },
+       {
+        "text": "DP + PC = DC",
+        "reason": "segment_add",
+        "refs": []
+       },
+       {
+        "text": "NB*MC = MN*DC/2",
+        "reason": "algebra",
+        "refs": [
+         5,
+         15,
+         16
+        ]
+       }
       ]
     },
     {
@@ -780,101 +806,127 @@
         "goal": "DC = 12√7"
       },
       "solution": [
-        {
-          "text": "NB*MC = MN*DC/2",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "NB = NP",
-          "reason": "radii",
-          "refs": []
-        },
-        {
-          "text": "NP = 6",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "MN = 8",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "MP = 14",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "∢MPC = 90°",
-          "reason": "tangent_radius",
-          "refs": []
-        },
-        {
-          "text": "MP² + PC² = MC²",
-          "reason": "pythagoras",
-          "refs": [
-            6
-          ]
-        },
-        {
-          "text": "∢DMP = ∢PMC",
-          "reason": "tangents_center",
-          "refs": []
-        },
-        {
-          "text": "MP = MP",
-          "reason": "common_side",
-          "refs": []
-        },
-        {
-          "text": "∢MPD = 90°",
-          "reason": "tangent_radius",
-          "refs": []
-        },
-        {
-          "text": "∢MPD = ∢MPC",
-          "reason": "algebra",
-          "refs": [
-            6,
-            10
-          ]
-        },
-        {
-          "text": "△MPD ≅ △MPC",
-          "reason": "ASA",
-          "refs": [
-            8,
-            9,
-            11
-          ]
-        },
-        {
-          "text": "DP = PC",
-          "reason": "cpct_side",
-          "refs": [
-            12
-          ]
-        },
-        {
-          "text": "DP + PC = DC",
-          "reason": "segment_add",
-          "refs": []
-        },
-        {
-          "text": "DC = 12√7",
-          "reason": "algebra",
-          "refs": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            7,
-            13,
-            14
-          ]
-        }
+       {
+        "text": "NB*MC = MN*DC/2",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "NB = NP",
+        "reason": "radii",
+        "refs": []
+       },
+       {
+        "text": "NP = 6",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "MN = 8",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "MP = 14",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "∢MPC = 90°",
+        "reason": "tangent_radius",
+        "refs": []
+       },
+       {
+        "text": "MP² + PC² = MC²",
+        "reason": "pythagoras",
+        "refs": [
+         6
+        ]
+       },
+       {
+        "text": "MA=MB",
+        "reason": "tangents_eq",
+        "refs": []
+       },
+       {
+        "text": "NA=NB",
+        "reason": "radii",
+        "refs": []
+       },
+       {
+        "text": "NM=NM",
+        "reason": "common_side",
+        "refs": []
+       },
+       {
+        "text": "△MNA≅△MNB",
+        "reason": "SSS",
+        "refs": [
+         8,
+         9,
+         10
+        ]
+       },
+       {
+        "text": "∢DMP = ∢PMC",
+        "reason": "cpct_angle",
+        "refs": [
+         11
+        ]
+       },
+       {
+        "text": "MP = MP",
+        "reason": "common_side",
+        "refs": []
+       },
+       {
+        "text": "∢MPD = 90°",
+        "reason": "tangent_radius",
+        "refs": []
+       },
+       {
+        "text": "∢MPD = ∢MPC",
+        "reason": "algebra",
+        "refs": [
+         6,
+         14
+        ]
+       },
+       {
+        "text": "△MPD ≅ △MPC",
+        "reason": "ASA",
+        "refs": [
+         12,
+         13,
+         15
+        ]
+       },
+       {
+        "text": "DP = PC",
+        "reason": "cpct_side",
+        "refs": [
+         16
+        ]
+       },
+       {
+        "text": "DP + PC = DC",
+        "reason": "segment_add",
+        "refs": []
+       },
+       {
+        "text": "DC = 12√7",
+        "reason": "algebra",
+        "refs": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         7,
+         17,
+         18
+        ]
+       }
       ]
     }
   ]

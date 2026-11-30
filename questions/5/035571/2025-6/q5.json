@@ -362,9 +362,50 @@
       4
      ]
     },
-    {"text": "∢BCO = ∢OCA", "reason": "tangents_center", "refs": []},
-    {"text": "∢BCO + ∢OCA = ∢ACB", "reason": "angle_add", "refs": []},
-    {"text": "∢ACB = 2α", "reason": "algebra", "refs": [6, 7]}
+    {
+     "text": "CX=CY",
+     "reason": "tangents_eq",
+     "refs": []
+    },
+    {
+     "text": "OX=OY",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "OC=OC",
+     "reason": "common_side",
+     "refs": []
+    },
+    {
+     "text": "△COX≅△COY",
+     "reason": "SSS",
+     "refs": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "text": "∢BCO = ∢OCA",
+     "reason": "cpct_angle",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "∢BCO + ∢OCA = ∢ACB",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢ACB = 2α",
+     "reason": "algebra",
+     "refs": [
+      10,
+      11
+     ]
+    }
    ],
    "conclusion": {"prompt": "מהו הביטוי עבור AC בפרמטרים שבשאלה?", "options": ["r·cos(α)/(sin(α)·cos(2α))", "r·cos(α)·cos(2α)/sin(α)", "r·sin(α)/(cos(α)·cos(2α))"], "correct": 0,
    "expressionAnswer": {"quantity": "AC", "parameters": ["r", "α"]}}
@@ -504,7 +545,7 @@
     },
     {
      "text": "∢OCX = ∢OCY",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {
@@ -677,7 +718,7 @@
     },
     {
      "text": "∢OCX = ∢OCY",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {
@@ -687,7 +728,7 @@
     },
     {
      "text": "∢OBX = ∢OBZ",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {

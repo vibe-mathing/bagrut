@@ -186,7 +186,7 @@
     },
     {
      "text": "AODE בר חסימה",
-     "reason": "cyclic_test",
+     "reason": "cyclic_quad",
      "refs": [
       3
      ]
@@ -198,7 +198,7 @@
    "stage": "L10",
    "ask": "הביעו באמצעות $R$ את רדיוס המעגל החוסם את המרובע $AODE$.",
    "answer": "$\\frac{\\sqrt{3}}{2}R$",
-   "explain": "$∢OAE = 90°$, ולכן $OE$ קוטר של המעגל החוסם את $AODE$. $CB = AB = 2R$, ולכן $CA = 4R$, ולפי משפט החותך והמשיק $CD^2 = CB·CA = 8R^2$, כלומר $CD = 2\\sqrt{2}R$. המשיקים מ-$E$ שווים: $EA = ED = x$, ובמשולש $CAE$: $(2\\sqrt{2}R + x)^2 = 16R^2 + x^2$, ומכאן $x = \\sqrt{2}R$. לכן $OE^2 = R^2 + 2R^2 = 3R^2$, והרדיוס הוא $\\frac{OE}{2} = \\frac{\\sqrt{3}}{2}R$.",
+   "explain": "$∢OAE = 90°$, ולכן $OE$ קוטר של המעגל החוסם את $AODE$. $CB = AB = 2R$, ולכן $CA = 4R$, ומשפט המשיק והמיתר נותן $∢CDB=∢DAB$. הזווית ב-$C$ משותפת, ולכן $△CDB∼△CAD$ לפי ז.ז. מיחס הצלעות המתאימות מתקבל $CD^2 = CB·CA = 8R^2$, כלומר $CD = 2\\sqrt{2}R$. המשיקים מ-$E$ שווים: $EA = ED = x$, ובמשולש $CAE$: $(2\\sqrt{2}R + x)^2 = 16R^2 + x^2$, ומכאן $x = \\sqrt{2}R$. לכן $OE^2 = R^2 + 2R^2 = 3R^2$, והרדיוס הוא $\\frac{OE}{2} = \\frac{\\sqrt{3}}{2}R$.",
    "editor": {
     "text": "AB קוטר במעגל שמרכזו O, והנקודה D על המעגל. הנקודה B על הקטע AC, והנקודה D על הקטע CE. CD משיק למעגל בנקודה D, ED משיק למעגל בנקודה D, EA משיק למעגל בנקודה A. נתון: B אמצע AC. הנקודות A, O, D ו-E על המעגל שמרכזו K.",
     "drawing": {
@@ -320,9 +320,36 @@
      "refs": []
     },
     {
-     "text": "CD² = CB*CA",
-     "reason": "secant_tangent",
+     "text": "∢CDB=∢DAB",
+     "reason": "tangent_chord",
      "refs": []
+    },
+    {
+     "text": "∢BCD=∢DCA",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "△CDB∼△CAD",
+     "reason": "sim_aa",
+     "refs": [
+      7,
+      8
+     ]
+    },
+    {
+     "text": "CD/CA=CB/CD",
+     "reason": "sim_parts",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "CD² = CB*CA",
+     "reason": "algebra",
+     "refs": [
+      10
+     ]
     },
     {
      "text": "CB = BA",
@@ -358,15 +385,21 @@
       3,
       5,
       6,
-      7,
-      8,
-      9,
-      10,
       11,
-      12
+      12,
+      13,
+      14,
+      15,
+      16
      ]
     },
-    {"text": "KA = √3*R/2", "reason": "algebra", "refs": [13]}
+    {
+     "text": "KA = √3*R/2",
+     "reason": "algebra",
+     "refs": [
+      17
+     ]
+    }
    ]
   }
  ]

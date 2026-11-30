@@ -213,14 +213,14 @@
     },
     {
      "text": "AE ∥ BF",
-     "reason": "par_converse",
+     "reason": "corr_par",
      "refs": [
       8
      ]
     },
     {
      "text": "ABFE מקבילית",
-     "reason": "quad_test",
+     "reason": "para_def",
      "refs": [
       2,
       9
@@ -235,7 +235,7 @@
     },
     {
      "text": "∢ADC = ∢BCD",
-     "reason": "trap_iso",
+     "reason": "iso_trap_angles",
      "refs": [
       1
      ]

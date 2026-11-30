@@ -192,10 +192,17 @@
      ]
     },
     {
-     "text": "ABCD טרפז שווה שוקיים",
+     "text": "ABCD טרפז",
      "reason": "quad_test",
      "refs": [
-      1,
+      1
+     ]
+    },
+    {
+     "text": "ABCD טרפז שווה שוקיים",
+     "reason": "trap_angles_iso",
+     "refs": [
+      5,
       4
      ]
     }
@@ -657,14 +664,14 @@
     },
     {
      "text": "∢BAD = ∢ABC",
-     "reason": "trap_iso",
+     "reason": "iso_trap_angles",
      "refs": [
       5
      ]
     },
     {
      "text": "AC = BD",
-     "reason": "trap_iso",
+     "reason": "iso_trap_diag",
      "refs": [
       5
      ]

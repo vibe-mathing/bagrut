@@ -270,9 +270,35 @@
      "refs": []
     },
     {
-     "text": "∢FOB = ∢FOC",
-     "reason": "tangents_center",
+     "text": "FB=FC",
+     "reason": "tangents_eq",
      "refs": []
+    },
+    {
+     "text": "OB=OC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "OF=OF",
+     "reason": "common_side",
+     "refs": []
+    },
+    {
+     "text": "△FOB≅△FOC",
+     "reason": "SSS",
+     "refs": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "text": "∢FOB = ∢FOC",
+     "reason": "cpct_angle",
+     "refs": [
+      5
+     ]
     },
     {
      "text": "∢COF + ∢FOB = ∢COB",
@@ -284,8 +310,8 @@
      "reason": "algebra",
      "refs": [
       1,
-      2,
-      3
+      6,
+      7
      ]
     }
    ]
@@ -527,16 +553,42 @@
      "refs": []
     },
     {
-     "text": "∢FOB = ∢FOC",
-     "reason": "tangents_center",
+     "text": "FB=FC",
+     "reason": "tangents_eq",
      "refs": []
+    },
+    {
+     "text": "OB=OC",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "OF=OF",
+     "reason": "common_side",
+     "refs": []
+    },
+    {
+     "text": "△FOB≅△FOC",
+     "reason": "SSS",
+     "refs": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "text": "∢FOB = ∢FOC",
+     "reason": "cpct_angle",
+     "refs": [
+      8
+     ]
     },
     {
      "text": "BE = EC",
      "reason": "iso_median",
      "refs": [
       4,
-      5
+      9
      ]
     },
     {
@@ -548,8 +600,8 @@
      "text": "AB = 2OE",
      "reason": "midseg_tri",
      "refs": [
-      6,
-      7
+      10,
+      11
      ]
     },
     {
@@ -558,7 +610,7 @@
      "refs": [
       2,
       3,
-      8
+      12
      ]
     }
    ]

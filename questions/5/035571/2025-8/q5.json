@@ -399,7 +399,7 @@
     },
     {
      "text": "∢MBF = ∢MBG",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {
@@ -612,7 +612,7 @@
     },
     {
      "text": "∢MBF = ∢MBG",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {

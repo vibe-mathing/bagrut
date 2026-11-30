@@ -170,7 +170,7 @@
     },
     {
      "text": "ABCD בר חסימה",
-     "reason": "cyclic_test",
+     "reason": "cyclic_quad",
      "refs": [
       7
      ]

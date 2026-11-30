@@ -193,7 +193,7 @@
     },
     {
      "text": "MA ∥ BC",
-     "reason": "par_converse",
+     "reason": "coint_par",
      "refs": [
       3
      ]
@@ -524,14 +524,14 @@
     },
     {
      "text": "CM ∥ AB",
-     "reason": "par_converse",
+     "reason": "alt_par",
      "refs": [
       2
      ]
     },
     {
      "text": "ABCM מקבילית",
-     "reason": "quad_test",
+     "reason": "para_def",
      "refs": [
       1,
       3

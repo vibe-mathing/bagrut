@@ -153,7 +153,7 @@
     },
     {
      "text": "∢AMB = 90°",
-     "reason": "rhombus_diag",
+     "reason": "rh_diag_perp",
      "refs": [
       1
      ]
@@ -412,7 +412,7 @@
     },
     {
      "text": "∢AMB = 90°",
-     "reason": "rhombus_diag",
+     "reason": "rh_diag_perp",
      "refs": [
       1
      ]
@@ -460,7 +460,7 @@
     },
     {
      "text": "∢BAC = ∢CAD",
-     "reason": "rhombus_diag",
+     "reason": "rh_diag_bisect",
      "refs": [
       1
      ]
@@ -485,13 +485,87 @@
       11
      ]
     },
-    {"text": "AD ∥ BC", "reason": "para_def", "refs": [1]},
-    {"text": "∢DAB + ∢ABC = 180°", "reason": "cointerior", "refs": [13]},
-    {"text": "∢DAB = ∢BCD", "reason": "para_angles", "refs": [1]},
-    {"text": "∢ABC = ∢ADC", "reason": "para_angles", "refs": [1]},
-    {"text": "∢ABC = 59.49°", "reason": "algebra", "refs": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14]},
-    {"text": "∢BCD = 120.51°", "reason": "algebra", "refs": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15]},
-    {"text": "∢ADC = 59.49°", "reason": "algebra", "refs": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 16]}
+    {
+     "text": "AD ∥ BC",
+     "reason": "para_def",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢DAB + ∢ABC = 180°",
+     "reason": "cointerior",
+     "refs": [
+      13
+     ]
+    },
+    {
+     "text": "∢DAB = ∢BCD",
+     "reason": "para_angles",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢ABC = ∢ADC",
+     "reason": "para_angles",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢ABC = 59.49°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      14
+     ]
+    },
+    {
+     "text": "∢BCD = 120.51°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      14,
+      15
+     ]
+    },
+    {
+     "text": "∢ADC = 59.49°",
+     "reason": "algebra",
+     "refs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      14,
+      16
+     ]
+    }
    ]
   }
  ]

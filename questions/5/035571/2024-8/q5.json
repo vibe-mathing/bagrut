@@ -708,7 +708,7 @@
     },
     {
      "text": "∢IAT = ∢IAU",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {
@@ -718,7 +718,7 @@
     },
     {
      "text": "∢ICT = ∢ICV",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {

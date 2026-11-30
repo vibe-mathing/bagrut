@@ -169,7 +169,7 @@
     },
     {
      "text": "∢DAB = ∢ABC",
-     "reason": "trap_iso",
+     "reason": "iso_trap_angles",
      "refs": [
       1
      ]
@@ -208,7 +208,7 @@
     },
     {
      "text": "CG ∥ DF",
-     "reason": "par_converse",
+     "reason": "corr_par",
      "refs": [
       7
      ]
@@ -220,7 +220,7 @@
     },
     {
      "text": "CDFG מקבילית",
-     "reason": "quad_test",
+     "reason": "para_def",
      "refs": [
       8,
       9

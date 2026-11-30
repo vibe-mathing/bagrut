@@ -476,7 +476,7 @@
     },
     {
      "text": "∢ADC = ∢BCD",
-     "reason": "trap_iso",
+     "reason": "iso_trap_angles",
      "refs": [
       1
      ]
@@ -498,14 +498,14 @@
     },
     {
      "text": "AF ∥ BE",
-     "reason": "par_converse",
+     "reason": "corr_par",
      "refs": [
       17
      ]
     },
     {
      "text": "ABEF מקבילית",
-     "reason": "quad_test",
+     "reason": "para_def",
      "refs": [
       2,
       18

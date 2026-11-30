@@ -498,7 +498,7 @@
     },
     {
      "text": "RFGT מקבילית",
-     "reason": "quad_test",
+     "reason": "para_def",
      "refs": [
       2,
       3
@@ -562,7 +562,7 @@
     },
     {
      "text": "EFQP מקבילית",
-     "reason": "quad_test",
+     "reason": "para_def",
      "refs": [
       12,
       13

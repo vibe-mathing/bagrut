@@ -312,7 +312,7 @@
     },
     {
      "text": "AE ∥ BG",
-     "reason": "par_converse",
+     "reason": "corr_par",
      "refs": [
       5
      ]
@@ -324,7 +324,7 @@
     },
     {
      "text": "ABGE מקבילית",
-     "reason": "quad_test",
+     "reason": "para_def",
      "refs": [
       6,
       7
@@ -485,7 +485,7 @@
     },
     {
      "text": "AE ∥ BG",
-     "reason": "par_converse",
+     "reason": "corr_par",
      "refs": [
       5
      ]
@@ -497,7 +497,7 @@
     },
     {
      "text": "ABGE מקבילית",
-     "reason": "quad_test",
+     "reason": "para_def",
      "refs": [
       6,
       7
@@ -658,7 +658,7 @@
     },
     {
      "text": "AE ∥ BG",
-     "reason": "par_converse",
+     "reason": "corr_par",
      "refs": [
       5
      ]
@@ -670,7 +670,7 @@
     },
     {
      "text": "ABGE מקבילית",
-     "reason": "quad_test",
+     "reason": "para_def",
      "refs": [
       6,
       7

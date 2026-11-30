@@ -1,7 +1,7 @@
 // The bagrut site: levels → papers → questions, a question page with every part and its proof, and
 // the list of theorems. Data comes from tools/build.mjs: data/index.json, data/q/<id>.json and
 // data/theorems.json. Questions are in Hebrew (our own wording of the Ministry's papers).
-import { L, esc, topbar, footer, lang, rowMethodLabel, rowClaim, playableReason } from './shell.js';
+import { L, esc, topbar, footer, lang, rowMethodLabel, rowClaim } from './shell.js';
 import { partSolved, questionSolved, markPart, restoreProofHistory, nextLink, solvedBadge } from './progress.js';
 import { proofHints, mountHints, mountExerciseView } from './hints.js';
 
@@ -18,7 +18,7 @@ const T = {
   parts: { he: 'סעיפים', en: 'parts' },
   thms: { he: 'משפטים', en: 'theorems' },
   thmsTitle: { he: 'כל המשפטים', en: 'All the theorems' },
-  thmsLede: { he: 'כל משפט, הגדרה ונימוק שאפשר לכתוב בטבלת ההוכחה, לפי שלבי המשחק, ובאילו שאלות בגרות הוא מופיע.', en: 'Every theorem, definition and reason you can cite in a proof, by the game\'s stages, and the Bagrut questions that use it.' },
+  thmsLede: { he: 'משפטי הגאומטריה לפי מספרם ברשימת המורים, עם קישורים לשאלות הבגרות שבהן משתמשים בהם.', en: 'Geometry theorems by their teacher-list numbers, with links to the exam questions that use them.' },
   home: { he: 'בית', en: 'Home' },
   trig: { he: 'טריגונומטריה בבגרות', en: 'Bagrut trigonometry' },
   search: { he: 'חיפוש משפט…', en: 'Search theorems…' },
@@ -60,10 +60,9 @@ const PAPER = {
   '035172': { level: 3, cur: 'new', he: 'שאלון ראשון' }, '035371': { level: 3, cur: 'new', he: 'שאלון שני' },
   '035182': { level: 3, cur: 'old', he: 'שאלון ראשון' }, '035381': { level: 3, cur: 'old', he: 'שאלון שני' },
 };
-const STAGE_ORDER = [null, 'L01', 'L02', 'L03', 'L04', 'L05', 'L06', 'L07', 'L08', 'L09', 'L10', 'L11'];
 
 let INDEX = null;
-let THEOREMS = null;
+let THEOREMS = null, OTHER_REASONS = null;
 const QCACHE = new Map();
 async function get(p) {
   const r = await fetch('data/' + p, { cache: 'no-cache' });
@@ -125,7 +124,7 @@ async function pageHome(app) {
       <div class="stats">
         <div class="stat"><b>${full.length}</b><span>${esc(L(T.qs))}</span></div>
         <div class="stat"><b>${parts}</b><span>${esc(L(T.parts))}</span></div>
-        <div class="stat"><b>${th.length}</b><span>${esc(L(T.thms))}</span></div>
+        <div class="stat"><b>${new Set(th.map(r => r.number)).size}</b><span>${esc(L(T.thms))}</span></div>
       </div>
     </div></section>
     <section class="section"><div class="wrap">
@@ -179,11 +178,11 @@ async function pageQuestion(app, id, params) {
   const nextHref = params.has('trig')
     ? await (await import('../../trigonometry/page.js')).nextTrigHref(params.get('trig'), params)
     : next && qHref(next.id);
-  const th = await loadTheorems();
+  const th = [...await loadTheorems(), ...(OTHER_REASONS ||= await get('proof-reasons.json'))];
   const theoremMap = new Map(th.map(t => [t.id, t]));
   const hints = (q.parts || []).map(p => p.record ? proofHints(p.record, theoremMap) : []);
   const labels = Object.fromEntries(th.map((x) => [x.id, {
-    name: L({ he: x.name, en: x.nameEn }), short: L({ he: x.short, en: x.shortEn || x.nameEn }),
+    number: x.number, name: L({ he: x.name, en: x.nameEn }), short: L({ he: x.short, en: x.shortEn || x.nameEn }),
   }]));
   document.title = `${qLabel(q)} · ${q.code} · בגרות`;
   if (q.sameAs) {
@@ -271,7 +270,7 @@ async function pageQuestion(app, id, params) {
 function proofTable(rows, labels) {
   return `<table class="proof"><thead><tr><th>#</th><th>${esc(L(T.claim))}</th><th>${esc(L(T.reason))}</th><th>${esc(L(T.refs))}</th></tr></thead><tbody>
     ${rows.map((r, i) => `<tr><td class="n">${i + 1}</td><td>${claimHTML(rowClaim(r))}</td>
-      <td>${r.reason ? `<a href="#/theorems/${esc(r.reason)}" title="${esc(labels[r.reason]?.name || r.reason)}">${esc(labels[r.reason]?.short || r.reason)}</a>` : ''} ${rowMethodLabel(r.method)}</td>
+      <td>${labels[r.reason]?.number ? `<a href="#/theorems/${esc(r.reason)}" title="${esc(labels[r.reason]?.name || r.reason)}">${esc(labels[r.reason]?.short || r.reason)}</a>` : esc(labels[r.reason]?.short || r.reason || '')} ${rowMethodLabel(r.method)}</td>
       <td class="n" dir="ltr">${(r.refs || []).join(', ')}</td></tr>`).join('')}
   </tbody></table>`;
 }
@@ -281,29 +280,33 @@ async function pageTheorems(app, focus) {
   const th = await loadTheorems();
   const idx = await loadIndex();
   const byId = Object.fromEntries(idx.questions.map((q) => [q.id, q]));
-  const groups = STAGE_ORDER.map((s) => ({ s, items: th.filter((x) => (x.stage || null) === s && playableReason(x.id, x)) })).filter((g) => g.items.length);
   app.innerHTML = `<section class="section"><div class="wrap">
     <p class="crumbs"><a href="#/">${esc(L(T.home))}</a></p>
     <h1>${esc(L(T.thmsTitle))}</h1><p class="lede">${esc(L(T.thmsLede))}</p>
     <p><a href="${location.hostname.endsWith('github.io')?'../LEANgame/':'../website/'}geometry/theorems.html?lang=${lang()}">${esc(L({he:'רשימת המשפטים בגיאומטריה ל־5 יח״ל',en:'Five-unit geometry theorem list'}))}</a></p>
     <div class="toolbar"><input class="search" type="search" placeholder="${esc(L(T.search))}" aria-label="${esc(L(T.search))}"></div>
-    ${groups.map((g) => `<h2 class="group-title">${esc(g.s ? `${g.s} · ${g.items[0].stageName}` : L(T.basic))}</h2>
-      <div class="reasons">${g.items.map((x) => {
+    <div class="reasons">${th.map((x) => {
         const name = L({ he: x.name, en: x.nameEn });
         const statement = L({ he: x.statement, en: x.statementEn });
-        return `<div class="reason" id="th-${esc(x.id)}" data-text="${esc(`${x.name} ${x.short} ${x.statement} ${x.nameEn} ${x.shortEn || ''}`.toLowerCase())}">
-        <div class="top"><span class="name">${esc(name)}</span>
+        return `<div class="reason" id="th-${esc(x.id)}" data-number="${x.number}" data-part="${esc(x.part)}" data-text="${esc(`${x.number}${x.part} ${x.name} ${x.short} ${x.statement} ${x.nameEn} ${x.shortEn || ''}`.toLowerCase())}">
+        <div class="top"><span class="name"><bdi>${x.number}${lang() === 'en' && x.part ? String.fromCharCode(97 + 'אבגדהוז'.indexOf(x.part)) : esc(x.part)}</bdi> · ${esc(name)}</span>
           <span class="count">${x.used.length ? esc(fmt(T.usedIn, { n: x.used.length })) : esc(L(T.notUsed))}</span></div>
         ${statement.replace(/\.$/, '') === name ? '' : `<p class="st">${esc(statement)}</p>`}
         ${x.used.length ? `<details class="outline"><summary>${esc(fmt(T.usedIn, { n: x.used.length }))}</summary><div class="used">${x.used.map((id) => `<a href="${qHref(id)}">${esc(byId[id] ? `${byId[id].code} · ${qLabel(byId[id])}` : id)}</a>`).join('')}</div></details>` : ''}
       </div>`;
-      }).join('')}</div>`).join('')}
+      }).join('')}</div>
   </div></section>`;
   typeset(app);
   const input = app.querySelector('.search');
   input.oninput = () => {
     const v = input.value.trim().toLowerCase();
-    app.querySelectorAll('.reason').forEach((el) => { el.hidden = !!v && !el.dataset.text.includes(v); });
+    const number = /^(?:משפט\s*|theorem\s*)?(\d+)([א-זa-g]?)$/i.exec(v);
+    const part = number?.[2]?.replace(/[a-g]/, ch => 'אבגדהוז'[ch.charCodeAt(0) - 97]);
+    app.querySelectorAll('.reason').forEach(el => {
+      el.hidden = number
+        ? el.dataset.number !== number[1] || (!!part && el.dataset.part !== part)
+        : !el.dataset.text.includes(v);
+    });
   };
   if (focus) {
     const el = document.getElementById(`th-${focus}`);

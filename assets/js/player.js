@@ -166,6 +166,7 @@ export async function mountPlayer(host, question, labels, onProved) {
     el.querySelector('[data-f="refs"]').disabled = segment;
   };
   const setRows = (rows) => {
+    rows = geo.restoreReasonRows(rows, [p, ...problems.filter(other => other && other !== p)]);
     rowsEl.innerHTML = rows.map((r, i) => rowHTML(i + 1, r.notation ? { ...r, text: variables.display(r) } : r)).join('');
     rowsEl.querySelectorAll('.g-row').forEach((el, i) => {
       el.lineName = rows[i].lineName;

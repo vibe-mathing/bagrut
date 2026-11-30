@@ -178,7 +178,7 @@
     },
     {
      "text": "∢AMB = 90°",
-     "reason": "rhombus_diag",
+     "reason": "rh_diag_perp",
      "refs": [
       1
      ]
@@ -192,7 +192,7 @@
     },
     {
      "text": "∢ABD = ∢DBC",
-     "reason": "rhombus_diag",
+     "reason": "rh_diag_bisect",
      "refs": [
       1
      ]
@@ -318,7 +318,7 @@
     },
     {
      "text": "∢AMB = 90°",
-     "reason": "rhombus_diag",
+     "reason": "rh_diag_perp",
      "refs": [
       1
      ]

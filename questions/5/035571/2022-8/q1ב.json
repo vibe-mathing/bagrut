@@ -229,7 +229,7 @@
     },
     {
      "text": "AEOF בר חסימה",
-     "reason": "cyclic_test",
+     "reason": "cyclic_quad",
      "refs": [
       5,
       8
@@ -237,7 +237,7 @@
     },
     {
      "text": "BDOF בר חסימה",
-     "reason": "cyclic_test",
+     "reason": "cyclic_quad",
      "refs": [
       3,
       9
@@ -245,7 +245,7 @@
     },
     {
      "text": "CDOE בר חסימה",
-     "reason": "cyclic_test",
+     "reason": "cyclic_quad",
      "refs": [
       2,
       6

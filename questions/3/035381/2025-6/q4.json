@@ -175,19 +175,35 @@
      ]
     },
     {
+     "text": "∢DAB+∢ABE+∢BED+∢EDA=360",
+     "reason": "quad_angle_sum",
+     "refs": []
+    },
+    {
+     "text": "∢EDA=90",
+     "reason": "algebra",
+     "refs": [
+      4,
+      2,
+      6,
+      7
+     ]
+    },
+    {
      "text": "ABED מלבן",
      "reason": "quad_test",
      "refs": [
       4,
       2,
-      6
+      6,
+      8
      ]
     },
     {
      "text": "BE = DA",
      "reason": "para_sides",
      "refs": [
-      7
+      9
      ]
     },
     {
@@ -209,10 +225,10 @@
      "text": "EC = 16",
      "reason": "algebra",
      "refs": [
-      8,
-      9,
       10,
-      11
+      11,
+      12,
+      13
      ]
     }
    ]
@@ -326,19 +342,35 @@
      ]
     },
     {
+     "text": "∢DAB+∢ABE+∢BED+∢EDA=360",
+     "reason": "quad_angle_sum",
+     "refs": []
+    },
+    {
+     "text": "∢EDA=90",
+     "reason": "algebra",
+     "refs": [
+      4,
+      2,
+      6,
+      7
+     ]
+    },
+    {
      "text": "ABED מלבן",
      "reason": "quad_test",
      "refs": [
       4,
       2,
-      6
+      6,
+      8
      ]
     },
     {
      "text": "BE = DA",
      "reason": "para_sides",
      "refs": [
-      7
+      9
      ]
     },
     {
@@ -372,19 +404,19 @@
      "text": "cos∢DCE = EC/DC",
      "reason": "cos_def",
      "refs": [
-      12
+      14
      ]
     },
     {
      "text": "∢DCE = 50.2°",
      "reason": "algebra",
      "refs": [
-      8,
-      9,
       10,
       11,
+      12,
       13,
-      14
+      15,
+      16
      ]
     }
    ]
@@ -498,19 +530,35 @@
      ]
     },
     {
+     "text": "∢DAB+∢ABE+∢BED+∢EDA=360",
+     "reason": "quad_angle_sum",
+     "refs": []
+    },
+    {
+     "text": "∢EDA=90",
+     "reason": "algebra",
+     "refs": [
+      4,
+      2,
+      6,
+      7
+     ]
+    },
+    {
      "text": "ABED מלבן",
      "reason": "quad_test",
      "refs": [
       4,
       2,
-      6
+      6,
+      8
      ]
     },
     {
      "text": "BE = DA",
      "reason": "para_sides",
      "refs": [
-      7
+      9
      ]
     },
     {
@@ -544,27 +592,27 @@
      "text": "DC² = DE² + EC²",
      "reason": "pythagoras",
      "refs": [
-      12
+      14
      ]
     },
     {
      "text": "AB = ED",
      "reason": "para_sides",
      "refs": [
-      7
+      9
      ]
     },
     {
      "text": "AB = 3√41",
      "reason": "algebra",
      "refs": [
-      8,
-      9,
       10,
       11,
+      12,
       13,
-      14,
-      15
+      15,
+      16,
+      17
      ]
     }
    ]
@@ -678,19 +726,35 @@
      ]
     },
     {
+     "text": "∢DAB+∢ABE+∢BED+∢EDA=360",
+     "reason": "quad_angle_sum",
+     "refs": []
+    },
+    {
+     "text": "∢EDA=90",
+     "reason": "algebra",
+     "refs": [
+      4,
+      2,
+      6,
+      7
+     ]
+    },
+    {
      "text": "ABED מלבן",
      "reason": "quad_test",
      "refs": [
       4,
       2,
-      6
+      6,
+      8
      ]
     },
     {
      "text": "BE = DA",
      "reason": "para_sides",
      "refs": [
-      7
+      9
      ]
     },
     {
@@ -724,7 +788,7 @@
      "text": "DC² = DE² + EC²",
      "reason": "pythagoras",
      "refs": [
-      12
+      14
      ]
     },
     {
@@ -736,7 +800,7 @@
      "text": "S□ABCD = BC*DE/2 + DA*DE/2",
      "reason": "quad_area",
      "refs": [
-      15,
+      17,
       5
      ]
     },
@@ -744,13 +808,13 @@
      "text": "S□ABCD = 60√41",
      "reason": "algebra",
      "refs": [
-      8,
-      9,
       10,
       11,
+      12,
       13,
-      14,
-      16
+      15,
+      16,
+      18
      ]
     }
    ]

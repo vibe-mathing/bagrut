@@ -562,7 +562,7 @@
     },
     {
      "text": "AC ⊥ BD",
-     "reason": "rhombus_diag",
+     "reason": "rh_diag_perp",
      "refs": [
       1
      ]
@@ -915,7 +915,7 @@
     },
     {
      "text": "AC ⊥ BD",
-     "reason": "rhombus_diag",
+     "reason": "rh_diag_perp",
      "refs": [
       1
      ]

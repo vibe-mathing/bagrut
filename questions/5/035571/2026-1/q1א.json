@@ -184,7 +184,7 @@
     },
     {
      "text": "∢OKA = ∢OKE",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {
@@ -368,7 +368,7 @@
     },
     {
      "text": "∢OKA = ∢OKE",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {

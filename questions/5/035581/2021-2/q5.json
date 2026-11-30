@@ -651,7 +651,7 @@
     },
     {
      "text": "ABCD חוסם מעגל",
-     "reason": "tangential_test",
+     "reason": "tangential_quad",
      "refs": [
       5
      ]
@@ -775,7 +775,7 @@
     },
     {
      "text": "∢ICG = ∢ICF",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {
@@ -809,7 +809,7 @@
     },
     {
      "text": "∢IBG = ∢IBE",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {

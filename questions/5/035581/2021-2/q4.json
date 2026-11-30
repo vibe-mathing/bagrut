@@ -160,9 +160,35 @@
    },
    "solution": [
     {
-     "text": "∢POA = ∢POB",
-     "reason": "tangents_center",
+     "text": "PA=PB",
+     "reason": "tangents_eq",
      "refs": []
+    },
+    {
+     "text": "OA=OB",
+     "reason": "radii",
+     "refs": []
+    },
+    {
+     "text": "OP=OP",
+     "reason": "common_side",
+     "refs": []
+    },
+    {
+     "text": "△POA≅△POB",
+     "reason": "SSS",
+     "refs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "∢POA = ∢POB",
+     "reason": "cpct_angle",
+     "refs": [
+      4
+     ]
     },
     {
      "text": "∢POA + ∢POB = ∢AOB",
@@ -178,16 +204,16 @@
      "text": "∢POA = ∢BCA",
      "reason": "algebra",
      "refs": [
-      1,
-      2,
-      3
+      5,
+      6,
+      7
      ]
     },
     {
      "text": "PO ∥ BC",
-     "reason": "par_converse",
+     "reason": "corr_par",
      "refs": [
-      4
+      8
      ]
     }
    ]

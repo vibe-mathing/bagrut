@@ -534,7 +534,7 @@
    "solution": [
     {
      "text": "∢IDA = ∢IDT",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {

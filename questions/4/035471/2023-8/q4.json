@@ -220,7 +220,7 @@
     },
     {
      "text": "CF ∥ OB",
-     "reason": "par_converse",
+     "reason": "coint_par",
      "refs": [
       5
      ]
@@ -1084,7 +1084,7 @@
     },
     {
      "text": "OABC מלבן",
-     "reason": "quad_test",
+     "reason": "pg_right_rect",
      "refs": [
       8,
       7

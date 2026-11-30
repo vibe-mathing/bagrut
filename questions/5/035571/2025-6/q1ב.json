@@ -229,10 +229,17 @@
      ]
     },
     {
-     "text": "ABCD טרפז שווה שוקיים",
+     "text": "ABCD טרפז",
      "reason": "quad_test",
      "refs": [
-      1,
+      1
+     ]
+    },
+    {
+     "text": "ABCD טרפז שווה שוקיים",
+     "reason": "trap_diag_iso",
+     "refs": [
+      12,
       11
      ]
     }

@@ -455,7 +455,7 @@
     },
     {
      "text": "AC ∥ MB",
-     "reason": "par_converse",
+     "reason": "coint_par",
      "refs": [
       3
      ]

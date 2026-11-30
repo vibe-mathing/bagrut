@@ -299,7 +299,7 @@
     },
     {
      "text": "BC ∥ AD",
-     "reason": "par_converse",
+     "reason": "alt_par",
      "refs": [
       2
      ]
@@ -558,7 +558,7 @@
     },
     {
      "text": "AC ∥ OB",
-     "reason": "par_converse",
+     "reason": "coint_par",
      "refs": [
       6
      ]

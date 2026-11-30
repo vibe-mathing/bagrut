@@ -424,7 +424,7 @@
     },
     {
      "text": "ACBP מקבילית",
-     "reason": "quad_test",
+     "reason": "diag_pg",
      "refs": [
       1,
       2
@@ -437,7 +437,7 @@
     },
     {
      "text": "ACBP מלבן",
-     "reason": "quad_test",
+     "reason": "pg_right_rect",
      "refs": [
       3,
       4

@@ -385,7 +385,7 @@
     },
     {
      "text": "EB ∥ DO",
-     "reason": "par_converse",
+     "reason": "coint_par",
      "refs": [
       6
      ]
@@ -549,7 +549,7 @@
    "stage": "L10",
    "ask": "הישר $ℓ$ משיק בנקודה $C$ למעגל החוסם את המשולש $ABC$. הוכיחו שהישר $ℓ$ משיק גם למעגל החוסם את המרובע $CEFO$.",
    "answer": "הוכחה",
-   "explain": "המשיק $ℓ$ מאונך לרדיוס $OC$. $∢OCB = ∢OBC$ ($OB = OC$), ולכן הזווית בין $ℓ$ למיתר $CB$ היא $90° - ∢ABC = ∢CAB$ (כי $∢ACB = 90°$, זווית היקפית על הקוטר); זה משפט המשיק והמיתר במעגל הגדול. מ-$ED ∥ AB$: $∢CDE = ∢CAB$ (זוויות מתאימות). לכן הזווית בין $ℓ$ למיתר $CE$ של המעגל הקטן שווה לזווית ההיקפית $∢CDE$ הנשענת על המיתר הזה מהצד השני, ולפי המשפט ההפוך למשפט המשיק והמיתר, $ℓ$ משיק למעגל הקטן. (דרך אחרת: $∢ODC = 90°$, ולכן $OC$ קוטר של המעגל הקטן, ו-$ℓ ⊥ OC$ בקצהו.) בבודק ההשקה של $ℓ$ למעגל הגדול נכתבת $CL ⊥ OC$.",
+   "explain": "נתון $OD⊥AC$, ולכן $∢ODC=90°$. במעגל שמרכזו $K$ הזווית הישרה נשענת על $OC$, ולכן $OC$ קוטר לפי משפט 104. הישר $CL$ מאונך לקוטר ב-$C$, ולכן מאונך שם גם לרדיוס $KC$. לפי משפט 106 הוא משיק למעגל ב-$C$.",
    "editor": {
     "pendingCollinear": ["CKO","DKE"],
     "text": "הנקודות A, B ו-C על המעגל שמרכזו O, ו-AB קוטר. הנקודה E על הקטע BC, והנקודה F על הקטע BO. הנקודות C, E, F, O ו-D על המעגל שמרכזו K. הנקודה D על הצלע AC. נתון: CL ⊥ OC, ED ∥ AB, EDOB מקבילית, OD ⊥ AC.",
@@ -659,73 +659,35 @@
    },
    "solution": [
     {
-     "text": "ED ∥ AB",
+     "text": "CL⊥OC",
      "reason": "given",
      "refs": []
     },
     {
-     "text": "∢CDE = ∢CAB",
-     "reason": "corr_angles",
+     "text": "OD⊥AC",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢ODC=90",
+     "reason": "perp_def",
      "refs": [
-      1
+      2
      ]
     },
     {
-     "text": "CL ⊥ OC",
-     "reason": "given",
-     "refs": []
-    },
-    {
-     "text": "∢OCL = 90°",
-     "reason": "perp_def",
+     "text": "OC קוטר במעגל שמרכזו K",
+     "reason": "right_inscribed_diameter",
      "refs": [
       3
      ]
     },
     {
-     "text": "∢ACB = 90°",
-     "reason": "semicircle",
-     "refs": []
-    },
-    {
-     "text": "OB = OC",
-     "reason": "radii",
-     "refs": []
-    },
-    {
-     "text": "∢OBC = ∢OCB",
-     "reason": "iso_base",
-     "refs": [
-      6
-     ]
-    },
-    {
-     "text": "∢OCB + ∢BCL = ∢OCL",
-     "reason": "angle_add",
-     "refs": []
-    },
-    {
-     "text": "∢CAB + ∢ABC + ∢ACB = 180°",
-     "reason": "tri_sum",
-     "refs": []
-    },
-    {
-     "text": "∢LCE = ∢CDE",
-     "reason": "algebra",
-     "refs": [
-      2,
-      4,
-      5,
-      7,
-      8,
-      9
-     ]
-    },
-    {
      "text": "CL משיק למעגל שמרכזו K",
-     "reason": "tangent_test",
+     "reason": "perp_tangent",
      "refs": [
-      10
+      4,
+      1
      ]
     }
    ]

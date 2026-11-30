@@ -472,67 +472,67 @@
         "goal": "R = 20/3"
       },
       "solution": [
-        {
-          "text": "4AM² = AC² + AB²",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "AB = 8",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "AC = 6",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "MA = MB",
-          "reason": "tangents_eq",
-          "refs": []
-        },
-        {
-          "text": "AB² = MA² + MB² − 2MA*MB*cos∢AMB",
-          "reason": "law_cosines",
-          "refs": []
-        },
-        {
-          "text": "∢AMO = ∢OMB",
-          "reason": "tangents_center",
-          "refs": []
-        },
-        {
-          "text": "∢AMO + ∢OMB = ∢AMB",
-          "reason": "angle_add",
-          "refs": []
-        },
-        {
-          "text": "∢OBM = 90°",
-          "reason": "tangent_radius",
-          "refs": []
-        },
-        {
-          "text": "tan∢OMB = OB/MB",
-          "reason": "tan_def",
-          "refs": [
-            8
-          ]
-        },
-        {
-          "text": "R = 20/3",
-          "reason": "algebra",
-          "refs": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            9
-          ]
-        }
+       {
+        "text": "4AM² = AC² + AB²",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "AB = 8",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "AC = 6",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "MA = MB",
+        "reason": "tangents_eq",
+        "refs": []
+       },
+       {
+        "text": "AB² = MA² + MB² − 2MA*MB*cos∢AMB",
+        "reason": "law_cosines",
+        "refs": []
+       },
+       {
+        "text": "∢AMO = ∢OMB",
+        "reason": "tangents_bisect",
+        "refs": []
+       },
+       {
+        "text": "∢AMO + ∢OMB = ∢AMB",
+        "reason": "angle_add",
+        "refs": []
+       },
+       {
+        "text": "∢OBM = 90°",
+        "reason": "tangent_radius",
+        "refs": []
+       },
+       {
+        "text": "tan∢OMB = OB/MB",
+        "reason": "tan_def",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "text": "R = 20/3",
+        "reason": "algebra",
+        "refs": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         9
+        ]
+       }
       ]
     },
     {

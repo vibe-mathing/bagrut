@@ -200,7 +200,7 @@
     },
     {
      "text": "∢DAF = ∢FAE",
-     "reason": "rhombus_diag",
+     "reason": "rh_diag_bisect",
      "refs": [
       1
      ]
@@ -461,7 +461,7 @@
     },
     {
      "text": "∢DAF = ∢FAE",
-     "reason": "rhombus_diag",
+     "reason": "rh_diag_bisect",
      "refs": [
       1
      ]
@@ -501,9 +501,24 @@
       7
      ]
     },
-    {"text": "∢ABF = α/2 + β", "reason": "given", "refs": []},
-    {"text": "∢BAF + ∢FAE = ∢BAC", "reason": "angle_add", "refs": []},
-    {"text": "∢BAF = α/2", "reason": "algebra", "refs": [3, 10]}
+    {
+     "text": "∢ABF = α/2 + β",
+     "reason": "given",
+     "refs": []
+    },
+    {
+     "text": "∢BAF + ∢FAE = ∢BAC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢BAF = α/2",
+     "reason": "algebra",
+     "refs": [
+      3,
+      10
+     ]
+    }
    ],
    "conclusion": {"prompt": "מהו הביטוי עבור צלע המעוין בפרמטרים שבשאלה?", "options": ["R·sin(α/2+β)·cos(α/2)", "R·cos(α/2)/sin(α/2+β)", "R·sin(α/2+β)/cos(α/2)"], "correct": 2,
    "expressionAnswer": {"quantity": "AD", "parameters": ["R", "α", "β"]}}
@@ -623,7 +638,7 @@
     },
     {
      "text": "AF ⊥ DE",
-     "reason": "rhombus_diag",
+     "reason": "rh_diag_perp",
      "refs": [
       1
      ]
@@ -703,9 +718,26 @@
       12
      ]
     },
-    {"text": "∢BAF = ∢FAE", "reason": "rhombus_diag", "refs": [1]},
-    {"text": "∢BAF + ∢FAE = ∢BAC", "reason": "angle_add", "refs": []},
-    {"text": "∢BAF = α/2", "reason": "algebra", "refs": [14, 15]}
+    {
+     "text": "∢BAF = ∢FAE",
+     "reason": "rh_diag_bisect",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "text": "∢BAF + ∢FAE = ∢BAC",
+     "reason": "angle_add",
+     "refs": []
+    },
+    {
+     "text": "∢BAF = α/2",
+     "reason": "algebra",
+     "refs": [
+      14,
+      15
+     ]
+    }
    ]
   },
   {
@@ -830,7 +862,7 @@
     },
     {
      "text": "∢DAF = ∢FAE",
-     "reason": "rhombus_diag",
+     "reason": "rh_diag_bisect",
      "refs": [
       1
      ]

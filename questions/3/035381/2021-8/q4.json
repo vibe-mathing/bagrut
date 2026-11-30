@@ -470,14 +470,14 @@
     },
     {
      "text": "DE ∥ CF",
-     "reason": "par_converse",
+     "reason": "corr_par",
      "refs": [
       13
      ]
     },
     {
      "text": "DCFE מקבילית",
-     "reason": "quad_test",
+     "reason": "para_def",
      "refs": [
       11,
       14

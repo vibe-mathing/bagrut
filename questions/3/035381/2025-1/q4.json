@@ -609,7 +609,7 @@
     },
     {
      "text": "∢DAB = ∢CBA",
-     "reason": "trap_iso",
+     "reason": "iso_trap_angles",
      "refs": [
       10
      ]
@@ -654,19 +654,35 @@
      ]
     },
     {
+     "text": "∢CDE+∢DEF+∢EFC+∢FCD=360",
+     "reason": "quad_angle_sum",
+     "refs": []
+    },
+    {
+     "text": "∢FCD=90",
+     "reason": "algebra",
+     "refs": [
+      18,
+      15,
+      16,
+      19
+     ]
+    },
+    {
      "text": "DEFC מלבן",
      "reason": "quad_test",
      "refs": [
       18,
       15,
-      16
+      16,
+      20
      ]
     },
     {
      "text": "EF = DC",
      "reason": "para_sides",
      "refs": [
-      19
+      21
      ]
     },
     {
@@ -680,7 +696,7 @@
      "text": "cos∢CBF = BF/BC",
      "reason": "cos_def",
      "refs": [
-      21
+      23
      ]
     },
     {
@@ -704,10 +720,10 @@
       9,
       11,
       12,
-      20,
       22,
-      23,
-      24
+      24,
+      25,
+      26
      ]
     }
    ]
@@ -867,7 +883,7 @@
     },
     {
      "text": "∢DAB = ∢CBA",
-     "reason": "trap_iso",
+     "reason": "iso_trap_angles",
      "refs": [
       10
      ]
@@ -912,19 +928,35 @@
      ]
     },
     {
+     "text": "∢CDE+∢DEF+∢EFC+∢FCD=360",
+     "reason": "quad_angle_sum",
+     "refs": []
+    },
+    {
+     "text": "∢FCD=90",
+     "reason": "algebra",
+     "refs": [
+      18,
+      15,
+      16,
+      19
+     ]
+    },
+    {
      "text": "DEFC מלבן",
      "reason": "quad_test",
      "refs": [
       18,
       15,
-      16
+      16,
+      20
      ]
     },
     {
      "text": "EF = DC",
      "reason": "para_sides",
      "refs": [
-      19
+      21
      ]
     },
     {
@@ -938,7 +970,7 @@
      "text": "cos∢CBF = BF/BC",
      "reason": "cos_def",
      "refs": [
-      21
+      23
      ]
     },
     {
@@ -970,11 +1002,11 @@
       9,
       11,
       12,
-      20,
       22,
-      23,
       24,
-      25
+      25,
+      26,
+      27
      ]
     }
    ]

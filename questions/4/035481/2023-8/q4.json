@@ -548,16 +548,34 @@
      ]
     },
     {
-     "text": "BC = BD",
-     "reason": "equi_sides",
+     "text": "∢BCD=∢BDC",
+     "reason": "algebra",
      "refs": [
       7,
       8,
       9
      ]
     },
-    {"text": "DB = DC", "reason": "tangents_eq", "refs": []},
-    {"text": "△BDC שווה צלעות", "reason": "algebra", "refs": [10, 11]}
+    {
+     "text": "BC = BD",
+     "reason": "iso_converse",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "DB = DC",
+     "reason": "tangents_eq",
+     "refs": []
+    },
+    {
+     "text": "△BDC שווה צלעות",
+     "reason": "algebra",
+     "refs": [
+      11,
+      12
+     ]
+    }
    ]
   },
   {

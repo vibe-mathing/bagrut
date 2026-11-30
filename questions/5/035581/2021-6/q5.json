@@ -188,31 +188,31 @@
         "goal": "OBDC בר חסימה"
       },
       "solution": [
-        {
-          "text": "∢OBD = 90°",
-          "reason": "tangent_radius",
-          "refs": []
-        },
-        {
-          "text": "∢OCD = 90°",
-          "reason": "tangent_radius",
-          "refs": []
-        },
-        {
-          "text": "∢OBD + ∢OCD = 180°",
-          "reason": "algebra",
-          "refs": [
-            1,
-            2
-          ]
-        },
-        {
-          "text": "OBDC בר חסימה",
-          "reason": "cyclic_test",
-          "refs": [
-            3
-          ]
-        }
+       {
+        "text": "∢OBD = 90°",
+        "reason": "tangent_radius",
+        "refs": []
+       },
+       {
+        "text": "∢OCD = 90°",
+        "reason": "tangent_radius",
+        "refs": []
+       },
+       {
+        "text": "∢OBD + ∢OCD = 180°",
+        "reason": "algebra",
+        "refs": [
+         1,
+         2
+        ]
+       },
+       {
+        "text": "OBDC בר חסימה",
+        "reason": "cyclic_quad",
+        "refs": [
+         3
+        ]
+       }
       ]
     },
     {
@@ -308,58 +308,58 @@
         "goal": "MDEC בר חסימה"
       },
       "solution": [
-        {
-          "text": "DB = DC",
-          "reason": "tangents_eq",
-          "refs": []
-        },
-        {
-          "text": "∢BDO = ∢ODC",
-          "reason": "tangents_center",
-          "refs": []
-        },
-        {
-          "text": "DM ⊥ BC",
-          "reason": "iso_median",
-          "refs": [
-            1,
-            2
-          ]
-        },
-        {
-          "text": "∢DMC = 90°",
-          "reason": "perp_def",
-          "refs": [
-            3
-          ]
-        },
-        {
-          "text": "CE ⊥ AB",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "∢DEC = 90°",
-          "reason": "perp_def",
-          "refs": [
-            5
-          ]
-        },
-        {
-          "text": "∢DMC + ∢DEC = 180°",
-          "reason": "algebra",
-          "refs": [
-            4,
-            6
-          ]
-        },
-        {
-          "text": "MDEC בר חסימה",
-          "reason": "cyclic_test",
-          "refs": [
-            7
-          ]
-        }
+       {
+        "text": "DB = DC",
+        "reason": "tangents_eq",
+        "refs": []
+       },
+       {
+        "text": "∢BDO = ∢ODC",
+        "reason": "tangents_bisect",
+        "refs": []
+       },
+       {
+        "text": "DM ⊥ BC",
+        "reason": "iso_median",
+        "refs": [
+         1,
+         2
+        ]
+       },
+       {
+        "text": "∢DMC = 90°",
+        "reason": "perp_def",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "CE ⊥ AB",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "∢DEC = 90°",
+        "reason": "perp_def",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "∢DMC + ∢DEC = 180°",
+        "reason": "algebra",
+        "refs": [
+         4,
+         6
+        ]
+       },
+       {
+        "text": "MDEC בר חסימה",
+        "reason": "cyclic_quad",
+        "refs": [
+         7
+        ]
+       }
       ]
     },
     {
@@ -480,91 +480,117 @@
         "additionalGoals": ["d₁ = R/cosα", "d₂ = R*tanα", "∢BOC = 2α"]
       },
       "solution": [
-        {
-          "text": "∢OBD = 90°",
-          "reason": "tangent_radius",
-          "refs": []
-        },
-        {
-          "text": "∢BOD = ∢DOC",
-          "reason": "tangents_center",
-          "refs": []
-        },
-        {
-          "text": "2∢DBC = ∢BOC",
-          "reason": "tangent_chord",
-          "refs": []
-        },
-        {
-          "text": "∢BOD + ∢DOC = ∢BOC",
-          "reason": "angle_add",
-          "refs": []
-        },
-        {
-          "text": "cos∢BOD = OB/OD",
-          "reason": "cos_def",
-          "refs": [
-            1
-          ]
-        },
-        {
-          "text": "d₁ = R/cosα",
-          "reason": "algebra",
-          "refs": [
-            2,
-            3,
-            4,
-            5
-          ]
-        },
-        {
-          "text": "∢OCD = 90°",
-          "reason": "tangent_radius",
-          "refs": []
-        },
-        {
-          "text": "tan∢DOC = DC/OC",
-          "reason": "tan_def",
-          "refs": [
-            7
-          ]
-        },
-        {
-          "text": "OB = OC",
-          "reason": "radii",
-          "refs": []
-        },
-        {
-          "text": "d₂ = R*tanα",
-          "reason": "algebra",
-          "refs": [
-            2,
-            3,
-            4,
-            8,
-            9
-          ]
-        },
-        {
-          "text": "OD/sin∢OAD = 2KA",
-          "reason": "law_sines_2r",
-          "refs": []
-        },
-        {
-          "text": "∢BOA + ∢OAB + ∢ABO = 180°",
-          "reason": "tri_sum",
-          "refs": []
-        },
-        {
-          "text": "2KA = R/cosα/cos∢BOC",
-          "reason": "algebra",
-          "refs": [
-            1,
-            6,
-            11,
-            12
-          ]
-        }
+       {
+        "text": "∢OBD = 90°",
+        "reason": "tangent_radius",
+        "refs": []
+       },
+       {
+        "text": "DB=DC",
+        "reason": "tangents_eq",
+        "refs": []
+       },
+       {
+        "text": "OB=OC",
+        "reason": "radii",
+        "refs": []
+       },
+       {
+        "text": "OD=OD",
+        "reason": "common_side",
+        "refs": []
+       },
+       {
+        "text": "△DOB≅△DOC",
+        "reason": "SSS",
+        "refs": [
+         2,
+         3,
+         4
+        ]
+       },
+       {
+        "text": "∢BOD = ∢DOC",
+        "reason": "cpct_angle",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "2∢DBC = ∢BOC",
+        "reason": "tangent_chord",
+        "refs": []
+       },
+       {
+        "text": "∢BOD + ∢DOC = ∢BOC",
+        "reason": "angle_add",
+        "refs": []
+       },
+       {
+        "text": "cos∢BOD = OB/OD",
+        "reason": "cos_def",
+        "refs": [
+         1
+        ]
+       },
+       {
+        "text": "d₁ = R/cosα",
+        "reason": "algebra",
+        "refs": [
+         6,
+         7,
+         8,
+         9
+        ]
+       },
+       {
+        "text": "∢OCD = 90°",
+        "reason": "tangent_radius",
+        "refs": []
+       },
+       {
+        "text": "tan∢DOC = DC/OC",
+        "reason": "tan_def",
+        "refs": [
+         11
+        ]
+       },
+       {
+        "text": "OB = OC",
+        "reason": "radii",
+        "refs": []
+       },
+       {
+        "text": "d₂ = R*tanα",
+        "reason": "algebra",
+        "refs": [
+         6,
+         7,
+         8,
+         12,
+         13
+        ]
+       },
+       {
+        "text": "OD/sin∢OAD = 2KA",
+        "reason": "law_sines_2r",
+        "refs": []
+       },
+       {
+        "text": "∢BOA + ∢OAB + ∢ABO = 180°",
+        "reason": "tri_sum",
+        "refs": []
+       },
+       {
+        "text": "2KA = R/cosα/cos∢BOC",
+        "reason": "algebra",
+        "refs": [
+         1,
+         10,
+         15,
+         16
+        ]
+       }
       ],
       "conclusion": {"prompt": "מהו הביטוי עבור d₃ בפרמטרים שבשאלה?", "options": ["R·cos(2α)/cos(α)", "R/(cos(α)·cos(2α))", "R/(cos²(α))"], "correct": 1,
       "expressionAnswer": {"quantity": "2KA", "parameters": ["R", "α"]}}

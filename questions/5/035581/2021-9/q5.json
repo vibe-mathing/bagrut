@@ -398,99 +398,99 @@
         }
       },
       "solution": [
-        {
-          "text": "4k = 3R",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "cosα = 1 − k²/R²/2",
-          "reason": "given",
-          "refs": []
-        },
-        {
-          "text": "OA = OB",
-          "reason": "radii",
-          "refs": []
-        },
-        {
-          "text": "∢OAB = ∢OBA",
-          "reason": "iso_base",
-          "refs": [
-            3
-          ]
-        },
-        {
-          "text": "∢AOB + ∢OAB + ∢OBA = 180°",
-          "reason": "tri_sum",
-          "refs": []
-        },
-        {
-          "text": "∢IAT = ∢IAU",
-          "reason": "tangents_center",
-          "refs": []
-        },
-        {
-          "text": "∢UAI + ∢IAT = ∢UAT",
-          "reason": "angle_add",
-          "refs": []
-        },
-        {
-          "text": "∢ITA = 90°",
-          "reason": "tangent_radius",
-          "refs": []
-        },
-        {
-          "text": "tan∢IAT = r/AT",
-          "reason": "tan_def",
-          "refs": [
-            8
-          ]
-        },
-        {
-          "text": "∢IBT = ∢IBV",
-          "reason": "tangents_center",
-          "refs": []
-        },
-        {
-          "text": "∢VBI + ∢IBT = ∢VBT",
-          "reason": "angle_add",
-          "refs": []
-        },
-        {
-          "text": "∢ITB = 90°",
-          "reason": "tangent_radius",
-          "refs": []
-        },
-        {
-          "text": "tan∢IBT = r/BT",
-          "reason": "tan_def",
-          "refs": [
-            12
-          ]
-        },
-        {
-          "text": "AT + TB = AB",
-          "reason": "segment_add",
-          "refs": []
-        },
-        {
-          "text": "R/r = 3.96",
-          "reason": "algebra",
-          "refs": [
-            1,
-            2,
-            4,
-            5,
-            6,
-            7,
-            9,
-            10,
-            11,
-            13,
-            14
-          ]
-        }
+       {
+        "text": "4k = 3R",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "cosα = 1 − k²/R²/2",
+        "reason": "given",
+        "refs": []
+       },
+       {
+        "text": "OA = OB",
+        "reason": "radii",
+        "refs": []
+       },
+       {
+        "text": "∢OAB = ∢OBA",
+        "reason": "iso_base",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "∢AOB + ∢OAB + ∢OBA = 180°",
+        "reason": "tri_sum",
+        "refs": []
+       },
+       {
+        "text": "∢IAT = ∢IAU",
+        "reason": "tangents_bisect",
+        "refs": []
+       },
+       {
+        "text": "∢UAI + ∢IAT = ∢UAT",
+        "reason": "angle_add",
+        "refs": []
+       },
+       {
+        "text": "∢ITA = 90°",
+        "reason": "tangent_radius",
+        "refs": []
+       },
+       {
+        "text": "tan∢IAT = r/AT",
+        "reason": "tan_def",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "text": "∢IBT = ∢IBV",
+        "reason": "tangents_bisect",
+        "refs": []
+       },
+       {
+        "text": "∢VBI + ∢IBT = ∢VBT",
+        "reason": "angle_add",
+        "refs": []
+       },
+       {
+        "text": "∢ITB = 90°",
+        "reason": "tangent_radius",
+        "refs": []
+       },
+       {
+        "text": "tan∢IBT = r/BT",
+        "reason": "tan_def",
+        "refs": [
+         12
+        ]
+       },
+       {
+        "text": "AT + TB = AB",
+        "reason": "segment_add",
+        "refs": []
+       },
+       {
+        "text": "R/r = 3.96",
+        "reason": "algebra",
+        "refs": [
+         1,
+         2,
+         4,
+         5,
+         6,
+         7,
+         9,
+         10,
+         11,
+         13,
+         14
+        ]
+       }
       ]
     }
   ]

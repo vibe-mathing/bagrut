@@ -233,7 +233,7 @@
     },
     {
      "text": "DK ∥ BM",
-     "reason": "par_converse",
+     "reason": "corr_par",
      "refs": [
       7
      ]
@@ -773,14 +773,14 @@
     },
     {
      "text": "EL ∥ DK",
-     "reason": "par_converse",
+     "reason": "corr_par",
      "refs": [
       14
      ]
     },
     {
      "text": "ELKD מקבילית",
-     "reason": "quad_test",
+     "reason": "par_eq_pg",
      "refs": [
       12,
       15
@@ -1139,7 +1139,7 @@
     },
     {
      "text": "BDFE בר חסימה",
-     "reason": "cyclic_test",
+     "reason": "cyclic_quad",
      "refs": [
       9
      ]

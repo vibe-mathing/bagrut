@@ -407,7 +407,7 @@
     },
     {
      "text": "∢CDB = ∢BDA",
-     "reason": "rhombus_diag",
+     "reason": "rh_diag_bisect",
      "refs": [
       1
      ]
@@ -441,8 +441,25 @@
       10
      ]
     },
-    {"text": "∢BDF = 45°", "reason": "algebra", "refs": [6, 7, 8]},
-    {"text": "∢BFD = 112.62°", "reason": "algebra", "refs": [3, 4, 5, 9]}
+    {
+     "text": "∢BDF = 45°",
+     "reason": "algebra",
+     "refs": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "text": "∢BFD = 112.62°",
+     "reason": "algebra",
+     "refs": [
+      3,
+      4,
+      5,
+      9
+     ]
+    }
    ]
   },
   {

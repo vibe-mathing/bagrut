@@ -35,8 +35,8 @@ for (const full of [false, true]) {
   assert.equal(local.results[0].ok,false,'a verdict using full drawing hypotheses cannot override this part');
   const bisectors = contexts(question('035581-2019-6-q5'),full);
   for (const focus of [0,1]) {
-    const rows = [row('ABCD מעוין','given'),row('∢BAC = ∢CAD','tangents_center'),
-      row('∢BAM = ∢MAD','rhombus_diag',[1]),row('∢BAM = ∢MAD','tangents_center'),row('∢BAC = ∢CAD','rhombus_diag',[1])];
+    const rows = [row('ABCD מעוין','given'),row('∢BAC = ∢CAD','tangents_bisect'),
+      row('∢BAM = ∢MAD','rh_diag_bisect',[1]),row('∢BAM = ∢MAD','tangents_bisect'),row('∢BAC = ∢CAD','rh_diag_bisect',[1])];
     assert.deepEqual(check(bisectors,rows,focus).map(localTick),[true,false,false,true,true]);
     if (!full) {
       assert.equal(checkExamProof(geo,bisectors,rows.slice(3,4),1).proved[1],false);

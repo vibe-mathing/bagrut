@@ -463,19 +463,35 @@
      ]
     },
     {
+     "text": "∢ABC+∢BCE+∢CEA+∢EAB=360",
+     "reason": "quad_angle_sum",
+     "refs": []
+    },
+    {
+     "text": "∢EAB=90",
+     "reason": "algebra",
+     "refs": [
+      11,
+      9,
+      12,
+      13
+     ]
+    },
+    {
      "text": "BCEA מלבן",
      "reason": "quad_test",
      "refs": [
       11,
       9,
-      12
+      12,
+      14
      ]
     },
     {
      "text": "AB = CE",
      "reason": "para_sides",
      "refs": [
-      13
+      15
      ]
     },
     {
@@ -494,7 +510,7 @@
      "text": "S□ABCD = AB*AE/2 + CD*AE/2",
      "reason": "quad_area",
      "refs": [
-      16,
+      18,
       1
      ]
     },
@@ -507,9 +523,9 @@
       5,
       6,
       7,
-      14,
-      15,
-      17
+      16,
+      17,
+      19
      ]
     }
    ]

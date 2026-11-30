@@ -637,7 +637,7 @@
    "solution": [
     {
      "text": "∢MBH = ∢MBG",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {
@@ -667,7 +667,7 @@
     },
     {
      "text": "HB ∥ ML",
-     "reason": "par_converse",
+     "reason": "coint_par",
      "refs": [
       5
      ]
@@ -696,7 +696,7 @@
     },
     {
      "text": "∢MCG = ∢MCI",
-     "reason": "tangents_center",
+     "reason": "tangents_bisect",
      "refs": []
     },
     {
@@ -721,7 +721,7 @@
     },
     {
      "text": "IC ∥ ML",
-     "reason": "par_converse",
+     "reason": "coint_par",
      "refs": [
       13
      ]

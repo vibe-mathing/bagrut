@@ -517,7 +517,7 @@
     },
     {
      "text": "AFKC מקבילית",
-     "reason": "quad_test",
+     "reason": "par_eq_pg",
      "refs": [
       1,
       7
@@ -525,7 +525,7 @@
     },
     {
      "text": "AFKC מעוין",
-     "reason": "quad_test",
+     "reason": "pg_adj_eq_rh",
      "refs": [
       8,
       6

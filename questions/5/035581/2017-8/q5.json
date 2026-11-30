@@ -609,7 +609,7 @@
     },
     {
      "text": "ABCD חוסם מעגל",
-     "reason": "tangential_test",
+     "reason": "tangential_quad",
      "refs": [
       5
      ]
@@ -760,7 +760,7 @@
     },
     {
      "text": "JK ∥ BH",
-     "reason": "par_converse",
+     "reason": "coint_par",
      "refs": [
       5
      ]

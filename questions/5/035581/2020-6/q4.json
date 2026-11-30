@@ -102,7 +102,7 @@
    "stage": "L10",
    "ask": "הוכיחו: $MA·MB = MC·MD$.",
    "answer": "הוכחה",
-   "explain": "$MT$ משיק לשני המעגלים. לפי משפט החותך והמשיק במעגל הראשון $MT^2 = MA·MB$, ובמעגל השני $MT^2 = MC·MD$. לכן $MA·MB = MC·MD$.",
+   "explain": "לפי משפט המשיק והמיתר $∢MTA=∢TBA$. הזווית ב-$M$ משותפת, ולכן $△MTA∼△MBT$ לפי ז.ז. מהיחס $MT/MB=MA/MT$ מתקבל $MT²=MA·MB$. באותו אופן, במעגל השני $△MTC∼△MDT$, ולכן $MT²=MC·MD$. השוואת המכפלות נותנת את המבוקש.",
    "editor": {
     "text": "הנקודות A, B ו-T על המעגל שמרכזו P. הנקודות C, D ו-T על המעגל שמרכזו Q. MT משיק למעגל בנקודה T. הנקודה A על הקטע MB, והנקודה C על הקטע MD. הוכיחו: MA*MB = MC*MD.",
     "drawing": {
@@ -184,21 +184,75 @@
    },
    "solution": [
     {
-     "text": "MT² = MA*MB",
-     "reason": "secant_tangent",
+     "text": "∢MTA=∢TBA",
+     "reason": "tangent_chord",
      "refs": []
     },
     {
-     "text": "MT² = MC*MD",
-     "reason": "secant_tangent",
+     "text": "∢AMT=∢TMB",
+     "reason": "common_angle",
      "refs": []
+    },
+    {
+     "text": "△MTA∼△MBT",
+     "reason": "sim_aa",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "MT/MB=MA/MT",
+     "reason": "sim_parts",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "MT² = MA*MB",
+     "reason": "algebra",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "∢MTC=∢TDC",
+     "reason": "tangent_chord",
+     "refs": []
+    },
+    {
+     "text": "∢CMT=∢TMD",
+     "reason": "common_angle",
+     "refs": []
+    },
+    {
+     "text": "△MTC∼△MDT",
+     "reason": "sim_aa",
+     "refs": [
+      6,
+      7
+     ]
+    },
+    {
+     "text": "MT/MD=MC/MT",
+     "reason": "sim_parts",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "MT² = MC*MD",
+     "reason": "algebra",
+     "refs": [
+      9
+     ]
     },
     {
      "text": "MA*MB = MC*MD",
      "reason": "algebra",
      "refs": [
-      1,
-      2
+      5,
+      10
      ]
     }
    ]
@@ -337,7 +391,7 @@
     },
     {
      "text": "ABDC בר חסימה",
-     "reason": "cyclic_test",
+     "reason": "cyclic_quad",
      "refs": [
       7
      ]
