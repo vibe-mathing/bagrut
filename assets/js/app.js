@@ -19,7 +19,7 @@ const T = {
   parts: { he: 'סעיפים', en: 'parts' },
   thms: { he: 'משפטים', en: 'theorems' },
   thmsTitle: { he: 'כל המשפטים', en: 'All the theorems' },
-  thmsLede: { he: 'חפשו משפט לפי מספרו ברשימת המורים, או לפי שם של משפט, זהות או נוסחה. ליד משפטי הגאומטריה מופיעות שאלות הבגרות שבהן השתמשו בהם.', en: 'Search by teacher-list number or the name of a theorem, identity or formula. Geometry theorems link to the exam questions that use them.' },
+  thmsLede: { he: 'חפשו לפי מספר ברשימת המורים, סעיף בנספח משרד החינוך או שם של משפט, זהות או נוסחה. ליד משפטי הגאומטריה מופיעות שאלות הבגרות שבהן השתמשו בהם.', en: 'Search by teacher-list number, Ministry appendix item or the name of a theorem, identity or formula. Geometry theorems link to the exam questions that use them.' },
   home: { he: 'בית', en: 'Home' },
   trig: { he: 'טריגונומטריה בבגרות', en: 'Bagrut trigonometry' },
   search: { he: 'חיפוש משפט…', en: 'Search theorems…' },
@@ -125,7 +125,7 @@ async function pageHome(app) {
       <div class="stats">
         <div class="stat"><b>${full.length}</b><span>${esc(L(T.qs))}</span></div>
         <div class="stat"><b>${parts}</b><span>${esc(L(T.parts))}</span></div>
-        <div class="stat"><b>${new Set(th.map(r => r.number)).size}</b><span>${esc(L(T.thms))}</span></div>
+        <div class="stat"><b>${new Set(th.map(r => r.number ?? r.id)).size}</b><span>${esc(L(T.thms))}</span></div>
       </div>
     </div></section>
     <section class="section"><div class="wrap">
@@ -183,7 +183,7 @@ async function pageQuestion(app, id, params) {
   const theoremMap = new Map(th.map(t => [t.id, t]));
   const hints = (q.parts || []).map(p => p.record ? proofHints(p.record, theoremMap) : []);
   const labels = Object.fromEntries(th.map((x) => [x.id, {
-    number: x.number, name: L({ he: x.name, en: x.nameEn }), short: L({ he: x.short, en: x.shortEn || x.nameEn }),
+    citable: !!(x.number || x.ministry), name: L({ he: x.name, en: x.nameEn }), short: L({ he: x.short, en: x.shortEn || x.nameEn }),
   }]));
   document.title = `${qLabel(q)} · ${q.code} · בגרות`;
   if (q.sameAs) {
@@ -271,7 +271,7 @@ async function pageQuestion(app, id, params) {
 function proofTable(rows, labels) {
   return `<table class="proof"><thead><tr><th>#</th><th>${esc(L(T.claim))}</th><th>${esc(L(T.reason))}</th><th>${esc(L(T.refs))}</th></tr></thead><tbody>
     ${rows.map((r, i) => `<tr><td class="n">${i + 1}</td><td>${claimHTML(rowClaim(r))}</td>
-      <td>${labels[r.reason]?.number ? `<a href="#/theorems/${esc(r.reason)}" title="${esc(labels[r.reason]?.name || r.reason)}">${esc(labels[r.reason]?.short || r.reason)}</a>` : esc(labels[r.reason]?.short || r.reason || '')} ${rowMethodLabel(r.method)}</td>
+      <td>${labels[r.reason]?.citable ? `<a href="#/theorems/${esc(r.reason)}" title="${esc(labels[r.reason]?.name || r.reason)}">${esc(labels[r.reason]?.short || r.reason)}</a>` : esc(labels[r.reason]?.short || r.reason || '')} ${rowMethodLabel(r.method)}</td>
       <td class="n" dir="ltr">${(r.refs || []).join(', ')}</td></tr>`).join('')}
   </tbody></table>`;
 }
@@ -289,10 +289,14 @@ async function pageTheorems(app, focus) {
     <div class="reasons">${th.map((x) => {
         const name = L({ he: x.name, en: x.nameEn });
         const statement = L({ he: x.statement, en: x.statementEn });
-        return `<div class="reason" id="th-${esc(x.id)}" data-number="${x.number}" data-part="${esc(x.part)}" data-text="${esc(`${x.number}${x.part} ${x.name} ${x.short} ${x.statement} ${x.nameEn} ${x.shortEn || ''}`.toLowerCase())}">
-        <div class="top"><span class="name"><bdi>${x.number}${lang() === 'en' && x.part ? String.fromCharCode(97 + 'אבגדהוז'.indexOf(x.part)) : esc(x.part)}</bdi> · ${esc(name)}</span>
+        const source = x.ministry && {he: 'נספח 3, סעיף ' + x.ministry.section, en: 'Appendix 3, item ' + x.ministry.section};
+        const search = [x.name, x.short, x.statement, x.nameEn, x.shortEn, x.statementEn, source?.he, source?.en, ...(x.aliases || [])].join(' ').toLowerCase().replaceAll(',', '');
+        const label = x.number ? String(x.number) + (lang() === 'en' && x.part ? String.fromCharCode(97 + 'אבגדהוז'.indexOf(x.part)) : x.part) : L(source);
+        return `<div class="reason" id="th-${esc(x.id)}" ${x.number ? `data-number="${x.number}" data-part="${esc(x.part)}"` : ''} data-text="${esc(search)}">
+        <div class="top"><span class="name"><bdi>${esc(label)}</bdi> · ${esc(name)}</span>
           <span class="count">${x.used.length ? esc(fmt(T.usedIn, { n: x.used.length })) : esc(L(T.notUsed))}</span></div>
         ${statement.replace(/\.$/, '') === name ? '' : `<p class="st">${esc(statement)}</p>`}
+        ${source ? `<a href="${esc(x.ministry.url)}">${esc(L({he:'משרד החינוך',en:'Ministry curriculum'}))} · ${esc(L(source))}</a>` : ''}
         ${x.used.length ? `<details class="outline"><summary>${esc(fmt(T.usedIn, { n: x.used.length }))}</summary><div class="used">${x.used.map((id) => `<a href="${qHref(id)}">${esc(byId[id] ? `${byId[id].code} · ${qLabel(byId[id])}` : id)}</a>`).join('')}</div></details>` : ''}
       </div>`;
       }).join('')}</div>
@@ -301,7 +305,7 @@ async function pageTheorems(app, focus) {
   bindFormulaReference(app, focus);
   const input = app.querySelector('.search');
   input.oninput = () => {
-    const v = input.value.trim().toLowerCase();
+    const v = input.value.trim().toLowerCase().replaceAll(',', '');
     const number = /^(?:משפט\s*|theorem\s*)?(\d+)([א-זa-g]?)$/i.exec(v);
     const part = number?.[2]?.replace(/[a-g]/, ch => 'אבגדהוז'[ch.charCodeAt(0) - 97]);
     app.querySelectorAll('.reason').forEach(el => {

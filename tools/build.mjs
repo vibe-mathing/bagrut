@@ -160,18 +160,20 @@ async function main() {
   const stageName = Object.fromEntries(STAGES.map((s) => [s.id, s.name.he]));
   const reasons = Object.entries(REASONS).map(([id, r]) => ({
     id, ...(r.listNumber && { number: r.listNumber, part: r.listPart }), stage: r.stage, stageName: r.stage ? stageName[r.stage] || r.stage : 'בסיס',
+    ...(r.ministry && { ministry: r.ministry }), ...(r.searchAliases && { aliases: r.searchAliases }),
     kind: r.kind, lean: r.lean, name: ministryNames[id] ?? r.name.he, short: r.short.he,
     statement: r.statement.he, nameEn: r.name.en, shortEn: r.short.en, statementEn: r.statement.en,
     used: used.has(id) ? [...used.get(id)].sort() : [],
   }));
   fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ built: new Date().toISOString().slice(0, 10), questions: index }));
-  const theorems = reasons.filter(r => r.number)
-    .sort((a, b) => a.number - b.number || a.part.localeCompare(b.part, 'he'));
-  fs.writeFileSync(path.join(OUT, 'proof-reasons.json'), JSON.stringify(reasons.filter(r => !r.number)));
+  const theorems = reasons.filter(r => r.number || r.ministry)
+    .sort((a, b) => a.number && b.number ? a.number - b.number || a.part.localeCompare(b.part, 'he')
+      : a.number ? -1 : b.number ? 1 : a.ministry.section - b.ministry.section);
+  fs.writeFileSync(path.join(OUT, 'proof-reasons.json'), JSON.stringify(reasons.filter(r => !r.number && !r.ministry)));
   const formulas = await loadTrigReference(async file => JSON.parse(await fs.promises.readFile(new URL(file, trigDir), 'utf8')));
   fs.writeFileSync(path.join(OUT, 'trigonometry-theorems.json'), JSON.stringify(formulas));
   fs.writeFileSync(path.join(OUT, 'theorems.json'), JSON.stringify(theorems));
-  console.log(`${index.length} questions, ${index.filter((x) => x.solved).length} fully solved; ${new Set(theorems.map(r => r.number)).size} numbered theorems, ${used.size} used by the questions`);
+  console.log(`${index.length} questions, ${index.filter((x) => x.solved).length} fully solved; ${theorems.length} theorem entries, ${used.size} reasons used by the questions`);
   if (failures.length) { console.log('not solved:', failures.join(', ')); process.exit(1); }
 }
 
