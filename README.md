@@ -4,6 +4,8 @@
 
 האתר: <https://vibe-mathing.github.io/bagrut/>
 
+[שאלות הבגרות לפי נושא](https://vibe-mathing.github.io/bagrut/#/topics) מרכז את שאלוני הארכיון ובחינות הניסוי. בוחרים נושא, פרק או אשכול, ופותחים את העמוד המקורי עם כל הנתונים והשרטוטים. המפתח נמצא ב־`topics/catalog.json`. הבדיקה `node tests/topic-catalog.mjs` מצליבה אותו עם מאגרי התרגול.
+
 שאלות הגאומטריה והטריגונומטריה מבחינות הבגרות במתמטיקה (3, 4 ו-5 יח"ל, 2017–2026), מנוסחות מחדש ונפתרות בטבלת טענה ונימוק. כל סעיף נבנה בעורך השאלות של [LEANgame](https://vibe-mathing.github.io/LEANgame/) ונפתר בו. הבודק של המשחק מאשר כל שורה, ואפשר לפתור כל סעיף גם באתר עצמו.
 
 ## ניסוח
@@ -51,6 +53,8 @@ python -m http.server 5195 --directory ..
 ## English
 
 Site: <https://vibe-mathing.github.io/bagrut/>
+
+The [catalogue by topic](https://vibe-mathing.github.io/bagrut/#/topics) covers the archived and pilot papers. Filter by topic, exam chapter or curriculum cluster to read the original question and its diagrams. The index lives in `topics/catalog.json`. Run `node tests/topic-catalog.mjs` to check its coverage and exercise links.
 
 The geometry and trigonometry questions of the Israeli math Bagrut (3, 4 and 5 units, 2017–2026), reworded and solved as claim/reason proofs. Every part is built in the [LEANgame](https://vibe-mathing.github.io/LEANgame/) question editor and solved there. The game's checker approves every row, and each part can also be solved on the site.
 

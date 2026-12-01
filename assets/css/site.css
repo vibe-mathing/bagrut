@@ -377,6 +377,33 @@ pre.lean { background: var(--band); color: var(--band-ink); border-radius: var(-
 .qrow .qtitle { flex: 1; color: var(--muted); }
 .trig-filters { display: flex; flex-wrap: wrap; gap: 12px 20px; }
 .trig-filters label { display: grid; gap: 4px; }
+.catalog { max-width: 960px; }
+.catalog-primary {
+  display: inline-block; padding: .55rem 1.15rem; background: var(--pen); color: var(--pen-ink);
+  border-radius: var(--radius-sm); font-weight: 600; text-decoration: none;
+}
+.catalog-primary:hover { color: var(--pen-ink); text-decoration: underline; }
+.catalog-filters {
+  margin: 1.5rem 0; padding: clamp(1rem, 3vw, 1.5rem); background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.catalog-filters details { margin-top: 1rem; }
+.catalog-filters summary { color: var(--pen); cursor: pointer; }
+.catalog-filters details .trig-filters { margin-top: .8rem; }
+.catalog-filters label { min-width: 0; max-width: 100%; }
+.catalog-filters select { min-width: 0; max-width: 100%; }
+.catalog-results-head, .catalog-pager, .catalog-actions { display: flex; gap: .65rem 1.25rem; flex-wrap: wrap; align-items: center; }
+.catalog-results-head { justify-content: space-between; }
+.catalog-row { padding: 1rem .15rem; border-bottom: 1px solid var(--line); }
+.catalog-row h3 { font-size: 1.17rem; margin: .15rem 0 .3rem; }
+.catalog-row .meta, .catalog .meta { margin-block: .2rem; }
+.catalog-actions, .catalog-pager { margin-block: 1rem; }
+.catalog-paper { display: block; width: 100%; height: min(78vh, 920px); min-height: 320px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+@media (max-width: 600px) {
+  .catalog-filters .trig-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalog-filters .trig-filters > label:first-child, .catalog-filters label:has([name="cluster"]) { grid-column: 1 / -1; }
+  .catalog-filters select { width: 100%; }
+}
 .exercise-view { display: block; margin-block: .5rem; font-weight: 600; }
 .exercise-view[hidden] { display: none; }
 .exercise-view select, .trig-filters select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }

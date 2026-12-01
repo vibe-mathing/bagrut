@@ -8,12 +8,13 @@ import { formulaReference, bindFormulaReference } from './formula-reference.js';
 
 const T = {
   eyebrow: { he: 'vibe-mathing · בגרות', en: 'vibe-mathing · bagrut' },
-  title: { he: 'שאלות הבגרות בגאומטריה, טענה אחרי טענה', en: 'Bagrut geometry questions, one claim at a time' },
+  title: { he: 'שאלות הבגרות במתמטיקה', en: 'Mathematics Bagrut questions' },
+  topics: { he: 'שאלות לפי נושא', en: 'Questions by topic' },
   lede: {
-    he: 'שאלות גאומטריה וטריגונומטריה מבחינות הבגרות במתמטיקה, 2017–2026, בניסוח מחודש. אפשר לבנות הוכחה בטבלת טענה ונימוק, לפתור סעיפים בחישוב ובבחירת נימוק, ולעיין בפתרונות ובשאלונים המקוריים.',
-    en: 'Practise geometry and trigonometry from Israeli mathematics Bagrut exams, 2017–2026. Build a claim-and-reason proof, work through calculations and reasoning questions, or read a solution alongside the original paper. The exercises are in Hebrew.',
+    he: 'מצאו שאלות מבחינות 2017–2026 לפי נושא, רמת לימוד ומועד. אפשר לקרוא את השאלה בשאלון המקורי ולתרגל באתר שאלות גאומטריה וטריגונומטריה.',
+    en: 'Find questions from the 2017–2026 exams by topic, study level and sitting. Read the original exam page or practise selected geometry and trigonometry questions online.',
   },
-  levels: { he: 'לפי רמה', en: 'By level' },
+  levels: { he: 'תרגול גאומטריה לפי רמה', en: 'Geometry practice by level' },
   units: { he: '{n} יח"ל', en: '{n} units' },
   qs: { he: 'שאלות', en: 'questions' },
   parts: { he: 'סעיפים', en: 'parts' },
@@ -99,6 +100,7 @@ function shell(active) {
     root: './',
     nav: [
       { href: '#/', label: T.home, active: active === 'home' },
+      { href: '#/topics', label: T.topics, active: active === 'topics' },
       ...[5, 4, 3].map((n) => ({ href: `#/level/${n}`, label: { he: `${n} יח"ל`, en: `${n} units` }, active: active === `level${n}` })),
       { href: '#/theorems', label: T.thmsTitle, active: active === 'theorems' },
       { href: '#/trigonometry', label: T.trig, active: active === 'trigonometry' },
@@ -122,8 +124,9 @@ async function pageHome(app) {
       <p class="eyebrow">${esc(L(T.eyebrow))}</p>
       <h1>${esc(L(T.title))}</h1>
       <p class="lede">${esc(L(T.lede))}</p>
+      <a class="catalog-primary" href="#/topics">${esc(L(T.topics))}</a>
       <div class="stats">
-        <div class="stat"><b>${full.length}</b><span>${esc(L(T.qs))}</span></div>
+        <div class="stat"><b>${full.length}</b><span>${esc(L({ he: 'שאלות בטבלת הוכחה', en: 'proof-table questions' }))}</span></div>
         <div class="stat"><b>${parts}</b><span>${esc(L(T.parts))}</span></div>
         <div class="stat"><b>${new Set(th.map(r => r.number ?? r.id)).size}</b><span>${esc(L(T.thms))}</span></div>
       </div>
@@ -163,6 +166,7 @@ async function pageLevel(app, n) {
   app.innerHTML = `<section class="section"><div class="wrap">
     <p class="crumbs"><a href="#/">${esc(L(T.home))}</a></p>
     <h1>${esc(fmt(T.units, { n }))}</h1>
+    <p><a class="catalog-primary" href="#/topics?level=${n}">${esc(L({he:'לשאלות בכל הנושאים',en:'Browse questions across all topics'}))}</a></p>
     ${blocks || `<p class="empty">${esc(L(T.noData))}</p>`}
   </div></section>`;
   refreshProgress = () => pageLevel(app,n);
@@ -334,6 +338,12 @@ async function route() {
       await pageQuestion(app, decodeURIComponent(path), new URLSearchParams(query));
     }
     else if (a === 'theorems') await pageTheorems(app, b);
+    else if (a.split('?')[0] === 'topics') {
+      shell('topics');
+      const hash = location.hash;
+      const { renderTopics } = await import('../../topics/page.js');
+      if (hash === location.hash) await renderTopics(app);
+    }
     else if (a.split('?')[0] === 'trigonometry') {
       shell('trigonometry');
       await loadIndex();
