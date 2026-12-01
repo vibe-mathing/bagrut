@@ -1,4 +1,5 @@
 import { planPart, planRow, accepted } from './plane-proof.js';
+import { citationAudit } from './citation-audit.js';
 import { L } from './shell.js';
 const libraries = new Map();
 async function proofLibrary(core) {
@@ -62,12 +63,13 @@ export function examLean(geo, problems, host) {
     const plans = problems.map((problem, i) => planPart(geo, problem, rows, res.checks[i]));
     const required = problems.map(problem => new Map(rows.flatMap((row,i) =>
       row.reason === 'triangle_area_two_angles' ? [[i,planRow(geo,problem,rows,i)]] : [])));
-    const jobs = plans.flatMap((goals, part) =>
+    const audit = citationAudit(geo,problems,rows,res.checks);
+    const jobs = [...audit.jobs,...plans.flatMap((goals, part) =>
       goals
         .flat()
-        .filter((p) => p.source)
+        .filter((p) => p.source && !audit.parts[part][p.witness]?.listed)
         .map((job) => ({ ...job, part }))
-    );
+    )];
     const current = () => host.isConnected && version === token;
     const permissions = new Map();
     function certified(part, i) {
@@ -103,24 +105,50 @@ export function examLean(geo, problems, host) {
       });
     }
     function outcomes() {
+      const states = audit.states(cache);
       return plans.map((goals, part) =>
         goals.every((attempts, j) => {
-          const eligible = i => !required[part].size || certified(part,i);
-          attempts = attempts.filter(a=>eligible(a.witness));
-          const local = res.checks[part].some((r,i) => r.ok && eligible(i) && (j ? r.goalMatches?.includes(j) : r.goal));
-          if (!attempts.length) return local;
-          if (school && attempts.some(a => a.source))
-            return attempts.some(a => a.source && cache.get(a.source) === 'verified');
-          return attempts.some((a) => a.legacy || cache.get(a.source) === 'verified');
+          const problem = problems[part];
+          return res.checks[part].some((r,i) => {
+            if ((required[part].size && !certified(part,i)) || !r.ok || !(j ? r.goalMatches?.includes(j) : r.goal)) return false;
+            if (!['local','verified'].includes(states[part][i])) return false;
+            if (audit.parts[part][i].listed) {
+              const target = j ? problem.additionalGoals[j-1] : problem.goal;
+              const targetKey = geo.exactFact(geo,geo.parseClaim(target,problem).claim);
+              return targetKey !== null && targetKey === geo.exactFact(geo,r.parsed?.claim);
+            }
+            if (!attempts.length) return true;
+            const matching = attempts.filter(a => a.witness === i);
+            if (school && matching.some(a => a.source))
+              return matching.some(a => cache.get(a.source) === 'verified');
+            return matching.some(a => a.legacy || cache.get(a.source) === 'verified');
+          });
         })
       );
     }
-    paintRequired();
-    apply(outcomes());
+    function update() {
+      const states = audit.states(cache)[focus];
+      const elements = host.querySelectorAll('.g-row');
+      for (const [i,state] of states.entries()) {
+        if (!elements[i] || !res.checks[focus][i]?.ok || state === 'local') continue;
+        const el = elements[i], verified = state === 'verified';
+        el.dataset.state = verified ? 'ok' : state === 'unproved' || state === 'invalid' ? 'bad' : 'pending';
+        el.dataset.scoped = String(verified);
+        el.querySelector('.g-status').textContent = verified ? '✓' : el.dataset.state === 'bad' ? '✗' : '…';
+        el.querySelector('.g-msg').textContent = verified ? message('אומת ב־Lean','Verified by Lean')
+          : state === 'unsupported' ? message('אין עדיין תעודת Lean לשורה או לאחת האסמכתאות שלה.','A Lean certificate is unavailable for this row or one of its citations.')
+          : state === 'pending' ? message('ממתין לאימות האסמכתאות ב־Lean.','Waiting for Lean to verify the citations.')
+          : message('האסמכתאות אינן מוכיחות את הטענה.','The cited rows do not establish the claim.');
+      }
+      paintRequired();
+      apply(outcomes(),states.map((s,i)=>required[focus].size && !certified(focus,i) ? 'pending' : s));
+    }
+    update();
     if (!explicit) return;
     const last = rows.length - 1;
     const interim =
       last >= 0 &&
+      !audit.parts[focus][last]?.listed &&
       !jobs.some((j) => j.part === focus && j.witness === last) &&
       planRow(geo, problems[focus], rows, last);
     if (interim?.source) jobs.push({ ...interim, part: focus, intermediate: true });
@@ -133,12 +161,12 @@ export function examLean(geo, problems, host) {
           'rejected',
           message('האסמכתאות אינן מוכיחות את הטענה המבוקשת.', 'The cited rows do not establish the goal.')
         );
-      else if (res.proved[focus])
+      else if (outcomes()[focus])
         show(
           'browser',
           fallbackMessage()
         );
-      else if (school && rows.length)
+      else if (rows.length && (school || audit.parts[focus].some(e=>e.listed)))
         show('browser', message('אין עדיין תעודת Lean לשורה הזאת.', 'No Lean certificate is available for this row yet.'));
       return;
     }
@@ -180,7 +208,8 @@ export function examLean(geo, problems, host) {
     if (!current()) return;
     const completed = outcomes();
     const elements = host.querySelectorAll('.g-row');
-    for (const job of jobs.filter((j) => j.part === focus && cache.get(j.source) === 'unproved')) {
+    const auditedStates = audit.states(cache)[focus];
+    for (const job of jobs.filter((j) => j.part === focus && cache.get(j.source) === 'unproved' && auditedStates[j.witness] !== 'verified')) {
       const el = elements[job.witness];
       if (!el) continue;
       el.dataset.state = 'bad';
@@ -193,6 +222,7 @@ export function examLean(geo, problems, host) {
     }
     for (const job of jobs.filter((j) => j.part === focus && cache.get(j.source) === 'verified')) {
       for (const n of job.rows) {
+        if (!['local','verified'].includes(auditedStates[n])) continue;
         const el = elements[n];
         if (!el) continue;
         if(required[focus].size && !certified(focus,n))continue;
@@ -202,8 +232,7 @@ export function examLean(geo, problems, host) {
         el.querySelector('.g-msg').textContent = message('אומת ב־Lean', 'Verified by Lean');
       }
     }
-    paintRequired();
-    apply(completed);
+    update();
     if (unavailable) {
       show(
         'unavailable',
@@ -216,6 +245,8 @@ export function examLean(geo, problems, host) {
         if (current()) void check(rows, res, true, focus, apply);
       };
       status.append(retry);
+    } else if (completed[focus] && audit.parts[focus].some((entry,i) => entry.listed && auditedStates[i] === 'verified' && res.checks[focus][i]?.goal) && plans[focus].length === 1) {
+      show('verified',message('✓ Lean אימת את השימוש במשפט ואת האסמכתאות ליעד.', '✓ Lean verified the theorem application and its citations for the goal.'));
     } else if (school && completed[focus] &&
       plans[focus].some(goal => !goal.some(a => a.source && cache.get(a.source) === 'verified'))) {
       const verifiedGoals = plans[focus].filter(goal => goal.some(a => a.source && cache.get(a.source) === 'verified')).length;
@@ -231,7 +262,9 @@ export function examLean(geo, problems, host) {
         'verified',
         message('✓ Lean אימת את ההוכחה ליעד במכשיר.', '✓ Lean verified the proof of the goal on this device.')
       );
-    } else if (interim?.source && cache.get(interim.source) === 'verified')
+    } else if (audit.parts[focus][last]?.listed && auditedStates[last] === 'verified')
+      show('row-verified',message('✓ Lean אימת את האסמכתאות לשורה '+(last+1)+'.','✓ Lean verified the citations for row '+(last+1)+'.'));
+    else if (interim?.source && cache.get(interim.source) === 'verified' && !audit.parts[focus][last]?.listed)
       show(
         'row-verified',
         message('✓ Lean אימת את שורה ' + (last + 1) + '.', '✓ Lean verified row ' + (last + 1) + '.')

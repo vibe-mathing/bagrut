@@ -336,6 +336,7 @@ export async function mountPlayer(host, question, labels, onProved) {
     res.results.forEach((r,i) => {
       if (!r.ok || r.rounded || !r.parsed?.claim) return;
       const link = document.createElement('button');
+      link.dataset.row = String(i);
       link.type = 'button';
       link.textContent = (i+1) + ' · ' + rows[i].text;
       link.onclick = () => rowsEl.children[i].querySelector('[data-f="claim"]').focus();
@@ -343,8 +344,9 @@ export async function mountPlayer(host, question, labels, onProved) {
     });
     if (showingModel) { lean.reset(); result.replaceChildren(); return; }
     save();
-    void lean.check(rows, res, explicit === true, focus, checked => {
+    void lean.check(rows, res, explicit === true, focus, (checked, states) => {
       updateCitationButtons();
+      for (const link of available.children) link.hidden = !['local','verified'].includes(states[Number(link.dataset.row)]);
       const proved = checked.map((done,i) => conclusions[i] ? conclusions[i].check(done, done && geo.expressionWitness(problems[i],res.checks[i],rows)) && done : done);
       result.innerHTML = proved.every(Boolean) ? `<div class="g-solved"><b>${esc(L({he:'פתרתם את כל השאלה!',en:'You solved the whole question!'}))}</b></div>` : '';
       onProved(proved);
@@ -382,7 +384,7 @@ export async function mountPlayer(host, question, labels, onProved) {
   });
   showFocus();
   setRows(Array.isArray(draft?.rows) && draft.rows.length ? draft.rows : [{}, {}, {}]);
-  check();
+  check(!!draft?.rows?.some(row => geo.isCurriculumReason(row.reason)));
   rowsEl.addEventListener('input', (event) => {
     lean.reset();
     const row = event.target.closest('.g-row');
