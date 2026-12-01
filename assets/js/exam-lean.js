@@ -56,6 +56,25 @@ export function examLean(geo, problems, host) {
   async function check(rows, res, explicit, focus, apply) {
     reset();
     const token = version;
+    // Older regular-player tabs pass a limited geometry API. Load the full
+    // published module before making a decision about the submitted rows.
+    if (!geo.citationWitness) {
+      try {
+        const site = location.hostname.endsWith('github.io') ? 'LEANgame' : 'website';
+        geo = await import(new URL('../../../'+site+'/assets/js/geo.js',import.meta.url));
+      } catch { /* A stale or offline tab can retain its draft for a retry. */ }
+      if (version !== token || !host.isConnected) return;
+      if (!geo.citationWitness) {
+        apply(problems.map(()=>false),rows.map(()=>'pending'));
+        for(const row of host.querySelectorAll('.g-row[data-state="ok"]')) {
+          row.dataset.state='pending';
+          row.dataset.scoped='false';
+          row.querySelector('.g-status').textContent='…';
+        }
+        show('unavailable',message('יש לרענן את העמוד כדי לטעון את בודק האסמכתאות. הטיוטה נשמרה.', 'Reload the page to load the citation checker. Your draft is saved.'));
+        return;
+      }
+    }
     const school = !!problems[focus]?.schoolGeometry;
     const fallbackMessage = () => school
       ? message('הפתרון התקבל בבודק המשחק. אין עדיין תעודת Lean ליעד הזה.', 'The game checker accepted the proof. No Lean certificate is available for this goal yet.')
