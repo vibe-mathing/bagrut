@@ -4,6 +4,7 @@
 import { L, esc, topbar, footer, lang, rowMethodLabel, rowClaim } from './shell.js';
 import { partSolved, questionSolved, markPart, restoreProofHistory, nextLink, solvedBadge } from './progress.js';
 import { proofHints, mountHints, mountExerciseView } from './hints.js';
+import { examGuide, reviewNote, writingNote } from '../../topics/exam-2027.js';
 import { formulaReference, bindFormulaReference } from './formula-reference.js';
 
 const T = {
@@ -14,7 +15,7 @@ const T = {
     he: 'מצאו שאלות מבחינות 2017–2026 לפי נושא, רמת לימוד ומועד. אפשר לקרוא את השאלה בשאלון המקורי ולתרגל באתר שאלות גאומטריה וטריגונומטריה.',
     en: 'Find questions from the 2017–2026 exams by topic, study level and sitting. Read the original exam page or practise selected geometry and trigonometry questions online.',
   },
-  levels: { he: 'תרגול גאומטריה לפי רמה', en: 'Geometry practice by level' },
+  levels: { he: 'מסלולי הבגרות לפי יחידות לימוד', en: 'Bagrut pathways by study level' },
   units: { he: '{n} יח"ל', en: '{n} units' },
   qs: { he: 'שאלות', en: 'questions' },
   parts: { he: 'סעיפים', en: 'parts' },
@@ -137,7 +138,7 @@ async function pageHome(app) {
         ${[5, 4, 3].map((n) => `<a class="card big" href="#/level/${n}">
           <span class="badge stage">${esc(fmt(T.units, { n }))}</span>
           <h3 style="font-size:1.5rem;margin-top:10px">${esc(fmt(T.units, { n }))}</h3>
-          <p>${byLevel(n).length} ${esc(L(T.qs))}</p></a>`).join('')}
+          <p>${byLevel(n).length} ${esc(L({he:'שאלות בארכיון הגאומטריה',en:'questions in the geometry archive'}))}</p></a>`).join('')}
         <a class="card big" href="#/trigonometry"><h3>${esc(L(T.trig))}</h3><p>${esc(L({he:'אתרו שאלות לפי רמה, שנה ונושא.',en:'Find questions by level, year and topic.'}))}</p></a>
         <a class="card big" href="#/theorems"><span class="badge k-thm">${esc(L(T.thms))}</span>
           <h3 style="font-size:1.5rem;margin-top:10px">${esc(L(T.thmsTitle))}</h3><p>${esc(L(T.thmsLede))}</p></a>
@@ -154,7 +155,7 @@ async function pageLevel(app, n) {
     const qs = paperQuestions(idx, c);
     if (!qs.length) return '';
     const cur = PAPER[c].cur === 'new' ? T.newCur : T.oldCur;
-    return `<h2 class="group-title">${esc(c)} · ${esc(PAPER[c].he)} · ${esc(L(cur))}</h2>
+    return `<h2 class="group-title">${esc(c)} · ${esc(L({he:PAPER[c].he,en:PAPER[c].he === 'שאלון שני' ? 'Second paper' : 'First paper'}))} · ${esc(L(cur))}</h2>
       <div class="items">${qs.map((q) => `<a class="item qrow${questionSolved(q.sameAs || q.id) ? ' is-solved' : ''}" href="${qHref(q.id)}">
         <span class="qlabel">${esc(qLabel(q))}</span>
         <span class="qtitle">${esc(q.title || '')}</span>
@@ -167,6 +168,8 @@ async function pageLevel(app, n) {
     <p class="crumbs"><a href="#/">${esc(L(T.home))}</a></p>
     <h1>${esc(fmt(T.units, { n }))}</h1>
     <p><a class="catalog-primary" href="#/topics?level=${n}">${esc(L({he:'לשאלות בכל הנושאים',en:'Browse questions across all topics'}))}</a></p>
+    ${examGuide(n)}
+    <h2>${esc(L({he:'תרגול גאומטריה מבחינות עבר',en:'Geometry practice from past exams'}))}</h2>
     ${blocks || `<p class="empty">${esc(L(T.noData))}</p>`}
   </div></section>`;
   refreshProgress = () => pageLevel(app,n);
@@ -189,7 +192,8 @@ async function pageQuestion(app, id, params) {
   const labels = Object.fromEntries(th.map((x) => [x.id, {
     citable: !!(x.number || x.ministry), name: L({ he: x.name, en: x.nameEn }), short: L({ he: x.short, en: x.shortEn || x.nameEn }),
   }]));
-  document.title = `${qLabel(q)} · ${q.code} · בגרות`;
+  const selected = entry || q;
+  document.title = `${qLabel(selected)} · ${selected.code} · בגרות`;
   if (q.sameAs) {
     app.innerHTML = `<section class="section"><div class="wrap"><h1>${esc(qLabel(q))}</h1>
       <p>${esc(L(T.same))} <a href="${qHref(q.sameAs)}">${esc(q.sameAs)}</a></p></div></section>`;
@@ -198,16 +202,17 @@ async function pageQuestion(app, id, params) {
   const pdf = q.pdf ? `<a href="${esc(q.pdf.url)}#page=${q.pdf.page || 1}" target="_blank" rel="noopener">${esc(fmt(T.original, { p: q.pdf.page || 1 }))} ↗</a>` : '';
   const key = q.answersPdf && q.hasKey !== false ? ` · <a href="${esc(q.answersPdf.url)}" target="_blank" rel="noopener">${esc(L(T.key))} ↗</a>` : '';
   app.innerHTML = `<section class="section"><div class="wrap qpage">
-    <p class="crumbs"><a href="#/">${esc(L(T.home))}</a> › <a href="#/level/${q.level}">${esc(fmt(T.units, { n: q.level }))}</a> › ${esc(q.code)}</p>
-    <h1>${esc(qLabel(q))}<span class="qsub">${esc(q.title || '')}</span></h1>
+    <p class="crumbs"><a href="#/">${esc(L(T.home))}</a> › <a href="#/level/${q.level}">${esc(fmt(T.units, { n: q.level }))}</a> › ${esc(selected.code)}</p>
+    <h1>${esc(qLabel(selected))}<span class="qsub">${esc(q.title || '')}</span></h1>
     <label class="exercise-view" data-exercise-view hidden>${esc(L({ he: 'תצוגת תרגילים', en: 'Exercise view' }))} <select></select></label>
     <span data-question-earned></span>
     ${nextLink(nextHref)}
-    <div class="meta"><span class="badge">${esc(q.code)}</span><span class="badge">${esc(L(PAPER[q.code] && PAPER[q.code].cur === 'new' ? T.newCur : T.oldCur))}</span><span class="badge k-thm">${esc(q.type || '')}</span></div>
-    <p class="source">${pdf}${key}</p>
+    <div class="meta"><span class="badge">${esc(selected.code)}</span><span class="badge">${esc(L(PAPER[selected.code] && PAPER[selected.code].cur === 'new' ? T.newCur : T.oldCur))}</span><span class="badge k-thm">${esc(q.type || '')}</span></div>
+    <p class="source">${entry?.sameAs ? `<a href="#/topics/${encodeURIComponent(entry.id)}">${esc(L({he:'השאלה בשאלון שנבחר',en:'Question in the selected paper'}))}</a> · ` : ''}${pdf}${key}</p>
+    ${reviewNote(id) || reviewNote(q.id)}${writingNote(q.level,['geo'])}
     <div class="qtop">
       <div class="qintro"><p>${esc(q.intro || '')}</p>
-        <h2>${esc(L({ he: 'צריך להוכיח', en: 'To prove' }))}</h2>
+        <h2>${esc(L({ he: 'מה מבקשים בכל סעיף', en: 'What to find or prove' }))}</h2>
         <ol class="exam-goals">${q.parts.map((part,i) => `<li data-goal="${i}"><button type="button" data-focus="${i}" aria-controls="exam-player" aria-pressed="${i === 0}" disabled>
           <bdi>${esc(part.label)}</bdi> <span class="goal-text">${esc(part.ask)}</span></button><span class="goal-status"></span>
           <div class="goal-actions">

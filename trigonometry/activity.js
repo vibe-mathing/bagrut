@@ -1,4 +1,5 @@
 import { esc, L, md } from '../assets/js/shell.js';
+import { reviewNote, writingNote } from '../topics/exam-2027.js';
 import { answerIssue, numericUnit, partVerdicts } from './answers.js';
 import { markPart, partSolved, nextLink } from '../assets/js/progress.js';
 import { guidedHints, mountHints } from '../assets/js/hints.js';
@@ -62,6 +63,7 @@ export async function renderActivity(app, q, questions, returnHref, route, nextH
     <label class="exercise-view" data-exercise-view hidden>${w('תצוגת תרגילים', 'Exercise view')} <select></select></label>
     <h1>${esc(title)}</h1><p class="source">${esc(q.year)} · ${w('שאלה', 'Question')} <bdi>${esc(q.number)}</bdi> ·
       <a href="${esc(paper.href)}" target="_blank" rel="noopener">${w('השאלון והשרטוט המקורי', 'Original exam and diagram')} · ${w('עמ׳', 'p.')} ${esc(q.page)}</a></p>
+    ${reviewNote(q.id)}${writingNote(q.level,['plane','spatial'].includes(q.topic) ? ['trig'] : [])}
     <p class="lede" dir="auto">${prose(exercise.intro)}</p>
     <h2>${w('צריך למצוא או להוכיח', 'Find or prove')}</h2>
     <ol class="exam-goals">${exercise.parts.map((part,i) => `<li data-goal="${i}"><button type="button" data-jump="${i}"><bdi>${esc(part.label)}</bdi> <span class="goal-text">${prose(part.prompt)}</span></button><span class="goal-status"></span></li>`).join('')}</ol>

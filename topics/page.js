@@ -1,5 +1,7 @@
 import { esc, L } from '../assets/js/shell.js';
 
+import { examGuide, reviewType, reviewNote, writingNote } from './exam-2027.js';
+
 const w = (he, en) => L({ he, en });
 const sits = { 1: ['חורף', 'Winter'], 2: ['חורף נבצרים', 'Winter make-up'], 3: ['חורף מאוחר', 'Late winter'],
   6: ['קיץ א׳', 'Summer A'], 8: ['קיץ ב׳', 'Summer B'], 9: ['קיץ מיוחד', 'Special summer sitting'] };
@@ -46,6 +48,7 @@ function matches(q, params) {
   return (!params.get('topic') || q.topics.includes(params.get('topic')))
     && (!params.get('cluster') || q.cluster===params.get('cluster'))
     && (!params.get('chapter') || q.chapter===params.get('chapter'))
+    && (!params.get('focus') || reviewType(q.id) === params.get('focus'))
     && (!params.get('mode') || !!q.practice);
 }
 function tags(q, topics) {
@@ -73,7 +76,7 @@ function listing(app, {papers,topics,chapters,entries}, params) {
   const distinct = k => [...new Set(papers.map(p => p[k]))];
   const options = dict => Object.entries(dict).map(([id,v])=>[id,w(...v)]);
   const topicsByFamily = families.map(([he,en,keys])=>[w(he,en),keys.map(k=>[k,L(topics[k])])]);
-  const extra = ['code','curriculum','moed','mode','cluster','chapter'].some(k=>params.has(k));
+  const extra = ['code','curriculum','moed','mode','cluster','chapter','focus'].some(k=>params.has(k));
   app.innerHTML = `<section class="section"><div class="wrap catalog">
     <p class="crumbs"><a href="#/">${w('בגרות','Bagrut')}</a></p><h1>${title}</h1>
     <p class="lede">${w(`${num(numbers)} שאלות מתוך ${papers.length} שאלונים, 2017–2026. בחרו נושא כדי לפתוח את השאלה בעמוד המקורי שלה.`,`Browse ${num(numbers)} questions from ${papers.length} exam papers, 2017–2026. Choose a topic to read a question on its original page.`)}</p>
@@ -89,6 +92,7 @@ function listing(app, {papers,topics,chapters,entries}, params) {
         ${select('moed',w('מועד','Sitting'),options(sits),params)}
         ${select('cluster',w('אשכול בתוכנית החדשה ובניסוי של 3 יח״ל','Cluster in the 3-unit new and pilot curricula'),options(clusters),params)}
         ${select('chapter',w('פרק בשאלון','Exam chapter'),Object.entries(chapters).map(([id,v])=>[id,L(v)]),params)}
+        ${select('focus',w('הכנה לתשפ״ז','2026–27 preparation'),[['sample',w('שאלות לדוגמה שנבחרו לפי המיקוד','Selected examples for this year')],['note',w('שאלות עם הערת מיקוד','Questions with a scope note')]],params)}
         ${select('mode',w('תרגול','Practice'),[['play',w('עם תרגול באתר','With interactive practice')]],params)}
       </div></details>
     </form><div id="catalog-results"></div>
@@ -103,9 +107,9 @@ function listing(app, {papers,topics,chapters,entries}, params) {
     const cards=found.slice((page-1)*perPage,page*perPage).map(q=>`<article class="catalog-row">
       <div class="meta">${esc(units(q.paper.level))} · <bdi>${esc(paperLabel(q.paper))}</bdi> · <bdi>${esc(qLabel(q))}</bdi></div>
       <h3><a href="${esc(href(fields,q.id))}"><bdi lang="he">${esc(q.title)}</bdi></a></h3>
-      <div class="meta">${tags(q,topics)} ${q.practice ? `<a href="#/${esc(q.practice)}">${w('תרגול באתר','Practise online')}</a>` : ''}</div></article>`).join('');
+      <div class="meta">${tags(q,topics)} ${q.practice ? `<a href="#/${esc(q.practice)}">${w('תרגול באתר','Practise online')}</a>` : ''}</div>${reviewNote(q.id)}</article>`).join('');
     const filters=[...fields.keys()].some(k=>k!=='page');
-    app.querySelector('#catalog-results').innerHTML=`<div class="catalog-results-head"><h2 role="status">${w('שאלות וסעיפי בחירה','Questions and independent parts')} (${num(found.length)})</h2>
+    app.querySelector('#catalog-results').innerHTML=`${fields.get('code') || fields.get('level') ? examGuide(fields.get('level'),fields.get('code'),false) : `<p>${w('להנחיות תשפ״ז בחרו מסלול','Choose a level for 2026–27 exam guidance')} · ${[3,4,5].map(n=>`<a href="#/level/${n}">${units(n)}</a>`).join(' · ')}</p>`}<div class="catalog-results-head"><h2 role="status">${w('שאלות וסעיפי בחירה','Questions and independent parts')} (${num(found.length)})</h2>
       ${filters ? `<a href="${base}">${w('ניקוי הסינון','Clear filters')}</a>` : ''}</div>
       ${cards || `<p class="empty">${w('לא נמצאו שאלות. אפשר להסיר מסנן כדי להרחיב את החיפוש.','No matching questions. Clear a filter to broaden the search.')}</p>`}
       ${pager(fields,page,pages)}`;
@@ -137,6 +141,8 @@ function reader(app, data, q, params) {
     <div class="meta">${esc(units(p.level))} · <bdi>${esc(paperLabel(p))}</bdi> · <bdi>${esc(qLabel(q))}</bdi></div>
     <h1 lang="he" dir="auto">${esc(q.title)}</h1><div class="meta">${tags(q,data.topics)}</div>
     <p>${q.cluster ? esc(w('אשכול ','Cluster · ')+w(...clusters[q.cluster])) : esc(w('פרק הבחינה · ','Exam chapter · ')+L(data.chapters[q.chapter]))}</p>
+    ${reviewNote(q.id)}${writingNote(p.level,q.topics)}
+    <p><a href="#/level/${p.level}">${w('מבנה הבחינה והמיקוד לתשפ״ז','2026–27 exam structure and scope')} · ${units(p.level)}</a></p>
     <div class="catalog-actions">${q.practice ? `<a class="catalog-primary" href="#/${esc(q.practice)}">${w('פתרו באתר','Practise online')}</a>` : ''}
       <a href="${esc(sourcePage)}" target="_blank" rel="noopener">${w('פתיחת השאלון בחלון חדש','Open paper in a new tab')} ↗</a>
       ${p.answerUrl ? `<a href="${esc(p.answerUrl)}" target="_blank" rel="noopener">${w('הצעת הפתרון של משרד החינוך','Ministry answer key')} ↗</a>` : ''}
