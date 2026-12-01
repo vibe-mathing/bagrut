@@ -153,7 +153,7 @@ export function bearingPlan(geo, p, rows, checks, index, target) {
     if (!ss) return false;
     const refs = r.refs || [];
     if (!refs.every((n) => Number.isInteger(n) && n >= 1 && n <= i && visit(n - 1))) return false;
-    const facts = refs.map((n) => 's' + n);
+    const facts = refs.map((n) => used.get(n - 1).name);
     if (r.reason === 'given' || r.reason === 'bisector_def') {
       const k = givens.findIndex(
         (g) => g && (g.join('=') === ss.join('=') || [g[1], g[0]].join('=') === ss.join('='))
@@ -162,7 +162,9 @@ export function bearingPlan(geo, p, rows, checks, index, target) {
       premises.add(k);
       facts.push('g' + k);
     }
-    used.set(i, { prop: ss.join(' = '), facts });
+    // Internal Lean names follow the cited subproof. A repeated conclusion with
+    // identical premises therefore reuses its certificate at either row number.
+    used.set(i, { name: 's' + (used.size + 1), prop: ss.join(' = '), facts });
     return true;
   }
   if (!visit(index)) return null;
@@ -172,10 +174,10 @@ export function bearingPlan(geo, p, rows, checks, index, target) {
   ];
   const lemmas = [...angles.values()];
   const names = lemmas.map((_, i) => 'ang' + i);
-  const steps = [...used].map(
-    ([i, r]) =>
-      '  have s' +
-      (i + 1) +
+  const steps = [...used.values()].map(
+    (r) =>
+      '  have ' +
+      r.name +
       ' : ' +
       r.prop +
       ' := by linarith only [' +
@@ -187,7 +189,7 @@ export function bearingPlan(geo, p, rows, checks, index, target) {
     'theorem examGoal ' + binders.join(' ') + ' : ' + statement.join(' = ') + ' := by',
     ...lemmas,
     ...steps,
-    '  linarith only [s' + (index + 1) + ', ' + names.join(', ') + ']',
+    '  linarith only [' + used.get(index).name + ', ' + names.join(', ') + ']',
     '#print axioms examGoal'
   ].join('\n');
   return { source, core: false, rows: [...used.keys()], witness: index };

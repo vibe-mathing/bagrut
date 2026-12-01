@@ -60,6 +60,24 @@ assert.doesNotMatch(verticals.source, /\b(?:axiom|sorry|admit)\b/);
 assert.equal(bearingPlan(geo,{...crossing,config:[]},rows,checks,2,crossing.goal),null);
 const wrong = [...rows.slice(0,2), {...rows[2], text:'∢BOD=41'}];
 assert.equal(bearingPlan(geo,crossing,wrong,geo.checkProof(crossing,wrong).results,2,crossing.goal),null);
+const halfAngle = school('L01', 8);
+const goalRow = {text:'∢BOD = 66°',reason:'algebra',refs:[1,2,4,5]};
+const studentRows = [
+  ...halfAngle.solution.slice(0,2),
+  {text:'∢COE = 33°',reason:'algebra',refs:[1,2]},
+  {text:'∢DOB = ∢COA',reason:'vert_angles',refs:[]},
+  {text:'∢COA = ∢AOE + ∢COE',reason:'angle_add',refs:[]},
+  goalRow, {...goalRow}
+];
+const submitted = geo.checkProof(halfAngle,studentRows);
+assert.equal(submitted.solvedAt,5);
+const [first,repeat] = planPart(geo,halfAngle,studentRows,submitted.results)[0];
+assert(first.source);
+assert.equal(first.source,repeat.source);
+assert.deepEqual(first.rows,[0,1,3,4,5]);
+assert.deepEqual(repeat.rows,[0,1,3,4,6]);
+const missingVerticals = [...studentRows.slice(0,5),{...goalRow,refs:[1,2,5]}];
+assert.equal(geo.checkProof(halfAngle,missingVerticals).solvedAt,-1);
 const congruence = school('L02', 2);
 const kiteRows = [
   {text:'AB=AD',reason:'given',refs:[]}, {text:'CB=CD',reason:'given',refs:[]},

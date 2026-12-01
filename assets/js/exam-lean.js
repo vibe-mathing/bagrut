@@ -39,6 +39,23 @@ function moduleFor(source, body) {
 const message = (he, en) => L({ he, en });
 export function examLean(geo, problems, host) {
   const cache = new Map();
+  const inFlight = new Map();
+  async function verify(job, runLean) {
+    if (cache.has(job.source)) return cache.get(job.source);
+    if (!inFlight.has(job.source)) {
+      const checking = proofLibrary(job.core).then(async lib => {
+        const result = await runLean(job.core ? lib + '\n' + job.source : moduleFor(lib, job.source));
+        const proved = accepted(result);
+        if (!proved && (!result.errors?.length || result.errors.some(e =>
+          /unknown module prefix|failed to load|out of memory|heartbeat|timeout|maximum recursion depth/i.test(e)))) return null;
+        const verdict = proved ? 'verified' : 'unproved';
+        cache.set(job.source, verdict);
+        return verdict;
+      }).finally(() => inFlight.delete(job.source));
+      inFlight.set(job.source, checking);
+    }
+    return inFlight.get(job.source);
+  }
   let version = 0;
   const status = document.createElement('p');
   status.setAttribute('role', 'status');
@@ -151,6 +168,15 @@ export function examLean(geo, problems, host) {
       paintRequired();
       const states = audit.states(cache)[focus].map((s,i) =>
         required[focus].size && ['local','verified'].includes(s) && !certified(focus,i) ? 'pending' : s);
+      // The dependencies can finish before the goal's own proof. Keep that
+      // row pending until its submitted calculation has a kernel verdict too.
+      if (school) for (const attempts of plans[focus]) {
+        for (const attempt of attempts) {
+          const i = attempt.witness;
+          if (attempt.source && !audit.parts[focus][i].listed && states[i] === 'local')
+            states[i] = cache.get(attempt.source) || 'pending';
+        }
+      }
       const elements = host.querySelectorAll('.g-row');
       for (const [i,state] of states.entries()) {
         if (!elements[i] || !res.checks[focus][i]?.ok || state === 'local') continue;
@@ -194,11 +220,14 @@ export function examLean(geo, problems, host) {
       return;
     }
     const megabytes = jobs.some((job) => !job.core) ? 300 : 50;
+    const checkingGoal = school && res.proved?.[focus];
     show(
       'checking',
       message(
-        'Lean בודק את ההוכחה במכשיר. גודל ההורדה בטעינה ראשונה הוא עד כ־' + megabytes + ' מ״ב…',
-        'Lean is checking the proof on this device. The first download is up to about ' + megabytes + ' MB…'
+        (checkingGoal ? 'הגעת ליעד. מש״ל יופיע כש־Lean יאמת את ההוכחה.' : 'Lean בודק את ההוכחה במכשיר.') +
+          ' גודל ההורדה בטעינה ראשונה הוא עד כ־' + megabytes + ' מ״ב…',
+        (checkingGoal ? 'You reached the goal. QED will appear once Lean verifies your proof.' : 'Lean is checking the proof on this device.') +
+          ' The first download is up to about ' + megabytes + ' MB…'
       )
     );
     let unavailable = false;
@@ -207,28 +236,20 @@ export function examLean(geo, problems, host) {
       for (const job of jobs) {
         if (!current()) return;
         if (cache.has(job.source)) continue;
-        const lib = await proofLibrary(job.core);
-        const result = await runLean(job.core ? lib + '\n' + job.source : moduleFor(lib, job.source));
+        const verdict = await verify(job, runLean);
         if (!current()) return;
-        if (
-          !accepted(result) &&
-          (!result.errors?.length ||
-            result.errors.some((e) =>
-              /unknown module prefix|failed to load|out of memory|heartbeat|timeout|maximum recursion depth/i.test(
-                e
-              )
-            ))
-        ) {
+        if (!verdict) {
           unavailable = true;
           continue;
         }
-        cache.set(job.source, accepted(result) ? 'verified' : 'unproved');
         permissions.clear();
+        if (school) update();
       }
     } catch {
       unavailable = true;
     }
     if (!current()) return;
+    permissions.clear();
     const completed = outcomes();
     const elements = host.querySelectorAll('.g-row');
     const auditedStates = audit.states(cache)[focus];
