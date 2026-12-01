@@ -2,6 +2,7 @@ import {planRow} from './plane-proof.js';
 import {citedAlgebra} from './cited-algebra.js';
 import {similarityCalculation} from './similarity-calculation.js';
 import {citedCoordinates} from './cited-coordinates.js';
+import {constructionProof} from './construction-proof.js';
 
 // A certificate for a school-rule application is an implication. Its inputs
 // are usable only if the actual earlier rows were established in this part.
@@ -10,6 +11,7 @@ export function citationAudit(geo, problems, rows, checks) {
   for (const [part,p] of problems.entries()) {
     const context = geo.withConstructions ? geo.withConstructions(p,rows) : p;
     const local = checks[part], entries = [];
+    const claimText = i => context.schoolGeometry && rows[i].cons ? context.consInfo?.get(i)?.claim || '' : rows[i].text;
     const key = text => geo.exactFact(geo,geo.parseClaim(text,context).claim,context);
     const given = new Set((context.givens || []).map(g => key(g.claim)).filter(Boolean));
     const listed = rows.map(row => geo.isCurriculumReason(row.reason));
@@ -33,23 +35,25 @@ export function citationAudit(geo, problems, rows, checks) {
         entry.origin = local[i].carriedFrom;
         return;
       }
-      if (row.reason === 'given') {
+      const schoolConstruction = context.schoolGeometry && row.cons;
+      if (!schoolConstruction && row.reason === 'given') {
         entry.given = !deps.length && given.has(key(row.text));
         return;
       }
-      if(!entry.listed && !deps.length && context.givens?.some(g=>g.also?.includes(row.reason) && key(row.text) && key(g.claim)===key(row.text))){
+      if(!schoolConstruction && !entry.listed && !deps.length && context.givens?.some(g=>g.also?.includes(row.reason) && key(row.text) && key(g.claim)===key(row.text))){
         entry.given=true;
         return;
       }
-      const referenced = refs.map(n => ({n,text:rows[n-1].text,claim:geo.parseClaim(rows[n-1].text,context).claim}));
-      let job = geo.curriculumApplication(geo,context,row,referenced) || citedAlgebra(geo,context,row,referenced) ||
+      const referenced = refs.map(n => ({n,text:claimText(n-1),claim:geo.parseClaim(claimText(n-1),context).claim}));
+      let job = schoolConstruction ? constructionProof(geo,context,row,i,local[i]) :
+        geo.curriculumApplication(geo,context,row,referenced) || citedAlgebra(geo,context,row,referenced) ||
         similarityCalculation(geo,context,row,referenced) || citedCoordinates(geo,context,row,referenced);
       // The coordinate proof elaborator can cover additional notations and
       // algebraic rearrangements. It recursively proves its cited rows.
-      if (!job) {
+      if (!job && !schoolConstruction) {
         // These are local hypotheses of this implication. states() also
         // requires the independent proof of every original row number.
-        const hypotheses = refs.map(n => ({text:rows[n-1].text,reason:'given',refs:[]}));
+        const hypotheses = referenced.map(r => ({text:r.text,reason:'given',refs:[]}));
         const scope = {...context,givens:hypotheses.map(h=>({claim:h.text})),
           givensParsed:referenced.map(r=>r.claim)};
         const scopedRows = [...hypotheses,{...row,refs:hypotheses.map((_,j)=>j+1)}];
