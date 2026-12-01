@@ -133,6 +133,7 @@ export function examLean(geo, problems, host) {
       const elements = host.querySelectorAll('.g-row');
       for (const [i,state] of states.entries()) {
         if (!elements[i] || !res.checks[focus][i]?.ok || state === 'local') continue;
+        if (state === 'verified' && audit.parts[focus][i].given) continue;
         const el = elements[i], verified = state === 'verified';
         el.dataset.state = verified ? 'ok' : state === 'unproved' || state === 'invalid' ? 'bad' : 'pending';
         el.dataset.scoped = String(verified);
