@@ -135,8 +135,8 @@ export function examLean(geo, problems, host) {
             if (!['local','verified'].includes(states[part][i])) return false;
             if (audit.parts[part][i].listed) {
               const target = j ? problem.additionalGoals[j-1] : problem.goal;
-              const targetKey = geo.exactFact(geo,geo.parseClaim(target,problem).claim);
-              return targetKey !== null && targetKey === geo.exactFact(geo,r.parsed?.claim);
+              const targetKey = geo.exactFact(geo,geo.parseClaim(target,problem).claim,problem);
+              return targetKey !== null && targetKey === geo.exactFact(geo,r.parsed?.claim,problem);
             }
             if (!attempts.length) return true;
             const matching = attempts.filter(a => a.witness === i);

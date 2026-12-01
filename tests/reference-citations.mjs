@@ -35,7 +35,9 @@ for(const card of reference){
   const reason=sheetReasonId(card.id);
   const [goal,...facts]=sample[card.id] || [sheetExample(reason,{points,config,goal:'S△ABC=1'})];
   try {
-    const example={points,config,givens:facts.map(claim=>({claim})),goal,segments:[]};
+    const right=['sin_def','cos_def','tan_def'].includes(card.id);
+    const example={points:right?{A:[0,4],B:[3,0],C:[0,0]}:points,config:right?[]:config,
+      givens:facts.map(claim=>({claim})),goal,segments:[]};
     const p=geo.prepareProblem(structuredClone(example),'L11');p.allowed=Object.keys(REASONS);
     const given=facts.map(text=>({text,reason:'given',refs:[]}));
     const row={text:goal,reason,refs:given.map((_,i)=>i+1)};
@@ -58,6 +60,7 @@ assert.deepEqual(errors,[]);
 const context={points,config};
 const check=(id,claim,refs=[])=>checkSheetFormula(sheetReasonId(id),claim,context,refs);
 assert(check('arcsin','sin(arcsin(0.5))=0.5'));
+assert(check('arcsin','sin(arcsin(q))=q',['1>q≥-1']));
 assert(!check('arcsin','sin(arcsin(2))=2'));
 assert(!check('values_30','sin(30)°=1/2'));
 assert(!check('derivative_sin','(sin(1))′=cos(1)'));
