@@ -265,7 +265,7 @@
      ]
     }
    ],
-   "conclusion": {"prompt": "איזה ביטוי נותן את אורך AB?", "options": ["R·(1/cos² α + 1 − 2cos β/cos α)", "R·(1/cos α + 1 − √(2cos β/cos α))", "R·√(1/cos² α + 1 − 2cos β/cos α)"], "correct": 2}
+   "conclusion": {"prompt": "איזה ביטוי נותן את אורך AB?", "options": ["R·(1/cos² α + 1 − 2cos β/cos α)", "R·(1/cos α + 1 − √(2cos β/cos α))", "R·√(1/cos² α + 1 − 2cos β/cos α)"], "correct": 2, "expressionAnswer": {"quantity": "AB", "parameters": ["R", "α", "β"], "formula": "R·√(1/cos² α + 1 − 2cos β/cos α)", "unit": "deg", "positive": ["R"]}}
   },
   {
    "label": "ב",

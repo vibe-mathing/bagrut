@@ -52,9 +52,12 @@ export function checkActivities(questions, write = false) {
       parts++;
       for (const step of part.steps) {
         assert(hasText(step.ask), where);
-        assert.equal(['options', 'value', 'range', 'sketch','multiple','spatial'].filter(k => Object.hasOwn(step, k)).length, 1, where);
+        assert.equal(['options', 'value', 'range', 'sketch','multiple','spatial','expression'].filter(k => Object.hasOwn(step, k)).length, 1, where);
         assert(!checkStep(step, '') && !checkStep(step, undefined), where);
-        if (step.sketch) {
+        if (step.expression) {
+          assert(checkStep(step,step.expression.formula),where+' reference expression '+step.expression.formula);
+          assert(!checkStep(step,'('+step.expression.formula+')+1'),where+' shifted expression');
+        } else if (step.sketch) {
           const {bounds, layers} = step.sketch;
           assert(bounds.length === 4 && bounds.every(Number.isFinite) && bounds[0]<bounds[1] && bounds[2]<bounds[3], where);
           assert(layers.length > 0 && layers.every(l => l.paths.length && l.paths.every(p=>p.length >= 2)), where);

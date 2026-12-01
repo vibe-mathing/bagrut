@@ -617,7 +617,7 @@
      ]
     },
     {
-     "text": "OE/r = 1.65",
+     "text": "OE = 1.65r",
      "reason": "algebra",
      "refs": [
       2,
@@ -629,7 +629,7 @@
       14
      ]
     }
-   ]
+   ], "conclusion": {"prompt": "הביעו את OE באמצעות r.", "expressionAnswer": {"quantity": "OE", "parameters": ["r"], "formula": "r*sqrt(1+π^2)/2", "unit": "deg", "positive": ["r"], "rounding": {"min": 2}}}
   }
  ]
 }

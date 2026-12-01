@@ -810,7 +810,7 @@
     }
    ],
    "conclusion": {"prompt": "מהו הביטוי עבור שטח AOC בפרמטרים שבשאלה?", "options": ["9S/5", "5S/9", "4S/9"], "correct": 1,
-   "expressionAnswer": {"quantity": "S△AOC", "parameters": ["S"]}}
+   "expressionAnswer": {"quantity": "S△AOC", "parameters": ["S"], "formula": "5S/9", "unit": "deg", "positive": ["S"]}}
   }
  ]
 }

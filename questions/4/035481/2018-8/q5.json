@@ -259,7 +259,7 @@
      "refs": []
     },
     {
-     "text": "BC/a = 1.31",
+     "text": "BC = 1.31a",
      "reason": "algebra",
      "refs": [
       2,
@@ -270,7 +270,7 @@
       7
      ]
     }
-   ]
+   ], "conclusion": {"prompt": "הביעו את BC באמצעות a.", "expressionAnswer": {"quantity": "BC", "parameters": ["a"], "formula": "a*sqrt(2-2*(cos(10)-3*sin(10))/sqrt(10))", "unit": "deg", "positive": ["a"], "rounding": {"min": 2}}}
   },
   {
    "label": "ג",
@@ -378,7 +378,7 @@
      "refs": []
     },
     {
-     "text": "AC/a = 2.18",
+     "text": "AC = 2.18a",
      "reason": "algebra",
      "refs": [
       2,
@@ -388,7 +388,7 @@
       6
      ]
     }
-   ]
+   ], "conclusion": {"prompt": "הביעו את AC באמצעות a.", "expressionAnswer": {"quantity": "AC", "parameters": ["a"], "formula": "a*sqrt(11-2*sqrt(10)*cos(10))", "unit": "deg", "positive": ["a"], "rounding": {"min": 2}}}
   },
   {
    "label": "ד",

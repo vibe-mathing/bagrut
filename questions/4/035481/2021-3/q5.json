@@ -141,7 +141,7 @@
      "refs": []
     },
     {
-     "text": "AD/a = 0.775",
+     "text": "AD = 0.775a",
      "reason": "algebra",
      "refs": [
       1,
@@ -149,7 +149,7 @@
       3
      ]
     }
-   ]
+   ], "conclusion": {"prompt": "הביעו את AD באמצעות a.", "expressionAnswer": {"quantity": "AD", "parameters": ["a"], "formula": "a*sqrt(3.25-3*cos(28))", "unit": "deg", "positive": ["a"], "rounding": {"min": 2}}}
   },
   {
    "label": "ב",

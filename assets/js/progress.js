@@ -33,6 +33,12 @@ export function proofSignatures(data) {
   const signature = draftSignature(data);
   const problem = JSON.parse(data);
   const signatures = [signature];
+  const expression = problem.conclusion?.expressionAnswer;
+  if (expression?.formula) {
+    if (expression.rounding) delete problem.conclusion;
+    else problem.conclusion.expressionAnswer = {quantity:expression.quantity,parameters:expression.parameters};
+    signatures.push(draftSignature(JSON.stringify(problem)));
+  }
   if (problem.conclusion?.expressionAnswer) {
     delete problem.conclusion.expressionAnswer;
     signatures.push(draftSignature(JSON.stringify(problem)));

@@ -1,6 +1,8 @@
 import { numberValue } from './numbers.js';
 export { numberValue } from './numbers.js';
 import { checkSketch } from './sketch.js';
+const school = globalThis.location?.hostname.endsWith('github.io') ? '/LEANgame/' : '../../website/';
+const { equivalentExpression } = await import(new URL(school+'assets/js/parameter-formula.js',import.meta.url));
 
 function coordinates(answer, count) {
   if (typeof answer !== 'string') return null;
@@ -74,6 +76,7 @@ function inputNumber(step, answer) {
 }
 
 export function answerIssue(step, answer) {
+  if (step.expression) return 'expression';
   if (step.sketch || step.options || step.spatial) return '';
   return inputNumber(step, answer).error || 'value';
 }
@@ -134,6 +137,7 @@ function onParametricLine(kind, answer) {
 }
 
 export function checkStep(step, answer, answers=[], parameter) {
+  if (step.expression) return equivalentExpression(step.expression,answer);
   if (step.sketch) return checkSketch(step.sketch, answer, parameter);
   if(step.multiple) {
     const n=numberValue(answer);

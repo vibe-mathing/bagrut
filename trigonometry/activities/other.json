@@ -130,13 +130,28 @@
         "prompt": "בטאו את z₂ של B ואת z₃ של C.",
         "steps": [
           {
-            "ask": "איזה זוג מתאים ל־(z₂,z₃)?",
-            "options": [
-              "(a+√3·ai, −2a)",
-              "(−2a, a+√3·ai)",
-              "(2a, −a+√3·ai)"
-            ],
-            "correct": 0
+            "ask": "z₂",
+            "expression": {
+              "formula": "a+sqrt(3)*a*i",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": []
+            }
+          },
+          {
+            "ask": "z₃",
+            "expression": {
+              "formula": "-2a",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": []
+            }
           }
         ],
         "solution": "ל־A רדיוס 2a וזווית ‎−60°. הזוויות האחרות הן 60° ו־180°."
@@ -183,14 +198,24 @@
         "steps": [
           {
             "ask": "z₁z₂ שווה ל־",
-            "options": [
-              "ir²",
-              "−ir²",
-              "r²"
-            ],
-            "correct": 0
+            "expression": {
+              "formula": "ir²",
+              "parameters": [
+                "r"
+              ],
+              "unit": "rad",
+              "complex": true
+            }
           },
-          {"ask": "מדוע המכפלה מדומה טהורה?", "options": ["לשני הגורמים אותו ערך מוחלט", "סכום הארגומנטים 90°, ולכן החלק הממשי של המכפלה אפס", "שני המספרים ממשיים"], "correct": 1}
+          {
+            "ask": "מדוע המכפלה מדומה טהורה?",
+            "options": [
+              "לשני הגורמים אותו ערך מוחלט",
+              "סכום הארגומנטים 90°, ולכן החלק הממשי של המכפלה אפס",
+              "שני המספרים ממשיים"
+            ],
+            "correct": 1
+          }
         ],
         "solution": "כופלים רדיוסים ומחברים זוויות. מתקבל r²cis90°=ir²."
       },
@@ -349,22 +374,40 @@
         "steps": [
           {
             "ask": "מהי המנה?",
+            "expression": {
+              "formula": "cis(2α)",
+              "parameters": [
+                "α"
+              ],
+              "unit": "rad",
+              "complex": true
+            }
+          },
+          {
+            "ask": {
+              "he": "אפשרות ראשונה (רדיאנים)",
+              "en": "First possibility (radians)"
+            },
+            "value": "pi/5",
+            "unit": "rad"
+          },
+          {
+            "ask": {
+              "he": "אפשרות שנייה (רדיאנים)",
+              "en": "Second possibility (radians)"
+            },
+            "value": "2*pi/5",
+            "unit": "rad"
+          },
+          {
+            "ask": "מדוע כל איבר נמצא על מעגל היחידה?",
             "options": [
-              "cis α",
-              "cis(2α)",
-              "2cis α"
+              "הסכום של חמשת האיברים אפס",
+              "הארגומנטים של כל האיברים זהים",
+              "לאיבר הראשון ולמנה ערך מוחלט 1, וכפל במנה שומר עליו"
             ],
-            "correct": 1
-          },
-          {
-            "ask": {"he": "אפשרות ראשונה (רדיאנים)", "en": "First possibility (radians)"},
-            "value": "pi/5", "unit": "rad"
-          },
-          {
-            "ask": {"he": "אפשרות שנייה (רדיאנים)", "en": "Second possibility (radians)"},
-            "value": "2*pi/5", "unit": "rad"
-          },
-          {"ask": "מדוע כל איבר נמצא על מעגל היחידה?", "options": ["הסכום של חמשת האיברים אפס", "הארגומנטים של כל האיברים זהים", "לאיבר הראשון ולמנה ערך מוחלט 1, וכפל במנה שומר עליו"], "correct": 2}
+            "correct": 2
+          }
         ],
         "solution": "המנה w²=cis(2α) היא מספר יחידה. גם לאיבר הראשון 1/w ערך מוחלט 1, ולכן כך לכל האיברים. הסכום מתאפס כאשר q⁵=1 ו־q≠1. בתחום הנתון מתקבלות α=π/5 או 2π/5.", "unordered": [[1], [2]]
       }
@@ -378,13 +421,64 @@
         "prompt": "מצאו את חמשת האיברים הראשונים ואת סכומם.",
         "steps": [
           {
-            "ask": "מהי חמישיית האיברים?",
-            "options": [
-              "1, iz, z², iz³, z⁴",
-              "1, iz, −z², −iz³, z⁴",
-              "1, z, iz², −z³, −iz⁴"
-            ],
-            "correct": 1
+            "ask": "a₁",
+            "expression": {
+              "formula": "1",
+              "parameters": [
+                "z"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": []
+            }
+          },
+          {
+            "ask": "a₂",
+            "expression": {
+              "formula": "iz",
+              "parameters": [
+                "z"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": []
+            }
+          },
+          {
+            "ask": "a₃",
+            "expression": {
+              "formula": "-z²",
+              "parameters": [
+                "z"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": []
+            }
+          },
+          {
+            "ask": "a₄",
+            "expression": {
+              "formula": "-iz³",
+              "parameters": [
+                "z"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": []
+            }
+          },
+          {
+            "ask": "a₅",
+            "expression": {
+              "formula": "z⁴",
+              "parameters": [
+                "z"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": []
+            }
           },
           {
             "ask": "איזו מנה שווה לסכום?",
@@ -395,7 +489,15 @@
             ],
             "correct": 2
           },
-          {"ask": "איזה נימוק מבסס את התשובה?", "options": ["סכום חמש חזקות עוקבות הוא תמיד החזקה החמישית.", "מחברים את החזקות (iz)⁰,…,(iz)⁴ בעזרת נוסחת סכום הנדסי עם מנה iz≠1.", "זו סדרה חשבונית שהפרשה iz."], "correct": 1}
+          {
+            "ask": "איזה נימוק מבסס את התשובה?",
+            "options": [
+              "סכום חמש חזקות עוקבות הוא תמיד החזקה החמישית.",
+              "מחברים את החזקות (iz)⁰,…,(iz)⁴ בעזרת נוסחת סכום הנדסי עם מנה iz≠1.",
+              "זו סדרה חשבונית שהפרשה iz."
+            ],
+            "correct": 1
+          }
         ],
         "solution": "מעלים את iz בחזקות 0 עד 4. הצבה בנוסחת הסכום, עם iz≠1, נותנת (z⁵+i)/(z+i)."
       },
@@ -700,21 +802,35 @@
         "steps": [
           {
             "ask": "מהו t?",
-            "options": [
-              "1−|v|/|u|",
-              "1+|v|/|u|",
-              "|v|/(2|u|)"
-            ],
-            "correct": 0
+            "expression": {
+              "formula": "1-abs(v)/abs(u)",
+              "parameters": [
+                "u",
+                "v"
+              ],
+              "unit": "deg",
+              "quantity": "t",
+              "vectors": [
+                "u",
+                "v"
+              ]
+            }
           },
           {
             "ask": "מהו BC?",
-            "options": [
-              "v−(|v|/|u|)u",
-              "v+(|v|/|u|)u",
-              "u+(|u|/|v|)v"
-            ],
-            "correct": 1
+            "expression": {
+              "formula": "v+(abs(v)/abs(u))*u",
+              "parameters": [
+                "u",
+                "v"
+              ],
+              "unit": "deg",
+              "quantity": "BC",
+              "vectors": [
+                "u",
+                "v"
+              ]
+            }
           }
         ],
         "solution": "היטלי שתי השוקיים על הבסיס יחד אורכם |v|. לכן |AB|=|u|−|v|. לפי המסלול מ־B ל־C מתקבל BC=v+(1−t)u."
@@ -767,14 +883,25 @@
         "steps": [
           {
             "ask": "מהי המנה במונחי רדיוסים?",
-            "options": [
-              "(r₂−r₃)/(r₁+r₃)",
-              "(r₂+r₃)/(r₁−r₃)",
-              "i(r₂−r₃)/(r₁+r₃)"
-            ],
-            "correct": 0
+            "expression": {
+              "formula": "(r₂-r₃)/(r₁+r₃)",
+              "parameters": [
+                "r₁",
+                "r₂",
+                "r₃"
+              ],
+              "unit": "rad"
+            }
           },
-          {"ask": "איזה נימוק מבסס את התוצאה?", "options": ["מנת כל שני מספרים מרוכבים שאינם אפס ממשית.", "צמצום הגורם cis α משנה את הארגומנט של המנה.", "מצמצמים את הגורם המשותף cis α. המונה והמכנה שנשארים ממשיים והמכנה חיובי."], "correct": 2}
+          {
+            "ask": "איזה נימוק מבסס את התוצאה?",
+            "options": [
+              "מנת כל שני מספרים מרוכבים שאינם אפס ממשית.",
+              "צמצום הגורם cis α משנה את הארגומנט של המנה.",
+              "מצמצמים את הגורם המשותף cis α. המונה והמכנה שנשארים ממשיים והמכנה חיובי."
+            ],
+            "correct": 2
+          }
         ],
         "solution": "כותבים z₂=r₂cis α ו־z₃=−r₃cis α ומצמצמים."
       },
@@ -795,12 +922,16 @@
         "steps": [
           {
             "ask": "שטח המשולש",
-            "options": [
-              "9sin α·cos α",
-              "(7/2)sin²α",
-              "(9/2)sin α·cos α"
-            ],
-            "correct": 2
+            "expression": {
+              "formula": "(9/2)*sin(α)*cos(α)",
+              "parameters": [
+                "α"
+              ],
+              "unit": "rad",
+              "equivalents": [
+                "9sin(2α)/4"
+              ]
+            }
           }
         ],
         "solution": "אורך הבסיס האנכי 2sin α, ומרחק z₂ מהישר שלו הוא (9/2)cos α."
@@ -986,13 +1117,43 @@
         "prompt": "מצאו את פתרונות משוואה II.",
         "steps": [
           {
-            "ask": "קבוצת הפתרונות",
-            "options": [
-              "1, ±i√(a/b)",
-              "−1, ±√(b/a)",
-              "−1, ±i√(b/a)"
-            ],
-            "correct": 2
+            "ask": "הפתרון הממשי",
+            "expression": {
+              "formula": "-1",
+              "parameters": [
+                "a",
+                "b"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": []
+            }
+          },
+          {
+            "ask": "הפתרון עם חלק מדומה חיובי",
+            "expression": {
+              "formula": "i*sqrt(b/a)",
+              "parameters": [
+                "a",
+                "b"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": []
+            }
+          },
+          {
+            "ask": "הפתרון עם חלק מדומה שלילי",
+            "expression": {
+              "formula": "-i*sqrt(b/a)",
+              "parameters": [
+                "a",
+                "b"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": []
+            }
           }
         ],
         "solution": "הגורם הליניארי נותן ‎−1, והגורם הריבועי נותן זוג מספרים מדומים טהורים."
@@ -1614,13 +1775,52 @@
         "prompt": "בטאו את המספרים של קודקודי המעוין לפי z.",
         "steps": [
           {
-            "ask": "לפי הסדר A,B,C,D",
-            "options": [
-              "z,iz,−z,−iz",
-              "z,−2iz,−z,2iz",
-              "z,2iz,−z,−2iz"
-            ],
-            "correct": 2
+            "ask": "A",
+            "expression": {
+              "formula": "z",
+              "parameters": [
+                "z"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": []
+            }
+          },
+          {
+            "ask": "B",
+            "expression": {
+              "formula": "2iz",
+              "parameters": [
+                "z"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": []
+            }
+          },
+          {
+            "ask": "C",
+            "expression": {
+              "formula": "-z",
+              "parameters": [
+                "z"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": []
+            }
+          },
+          {
+            "ask": "D",
+            "expression": {
+              "formula": "-2iz",
+              "parameters": [
+                "z"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": []
+            }
           }
         ],
         "solution": "כדי להגיע ל־B מסובבים ב־90° ומכפילים ב־2. קודקודים נגדיים הם מספרים נגדיים."
@@ -1630,22 +1830,74 @@
         "prompt": "מצאו את הקוטביות של ארבעת המספרים ההופכיים ואת שטח המרובע שהם יוצרים.",
         "steps": [
           {
-            "ask": "הרדיוסים והזוויות לפי A,B,C,D",
-            "options": [
-              "רדיוסים 1/r,1/(2r),1/r,1/(2r) וזוויות ‎−θ,−θ−90°,−θ−180°,−θ−270°",
-              "רדיוסים 1/r,2/r,1/r,2/r וזוויות ‎−θ,−θ−90°,−θ−180°,−θ−270°",
-              "רדיוסים 1/r,1/(2r),1/r,1/(2r) וזוויות θ,θ+90°,θ+180°,θ+270°"
-            ],
-            "correct": 0
+            "ask": "1/z₁",
+            "expression": {
+              "formula": "cis(-θ)/r",
+              "parameters": [
+                "r",
+                "θ"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": [
+                "r"
+              ]
+            }
+          },
+          {
+            "ask": "1/z₂",
+            "expression": {
+              "formula": "cis(-θ-90)/(2r)",
+              "parameters": [
+                "r",
+                "θ"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": [
+                "r"
+              ]
+            }
+          },
+          {
+            "ask": "1/z₃",
+            "expression": {
+              "formula": "cis(-θ-180)/r",
+              "parameters": [
+                "r",
+                "θ"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": [
+                "r"
+              ]
+            }
+          },
+          {
+            "ask": "1/z₄",
+            "expression": {
+              "formula": "cis(-θ-270)/(2r)",
+              "parameters": [
+                "r",
+                "θ"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": [
+                "r"
+              ]
+            }
           },
           {
             "ask": "שטח המרובע",
-            "options": [
-              "2/r²",
-              "1/(2r²)",
-              "1/r²"
-            ],
-            "correct": 2
+            "expression": {
+              "formula": "1/r²",
+              "parameters": [
+                "r"
+              ],
+              "unit": "rad"
+            }
           }
         ],
         "solution": "היפוך מחליף רדיוס בהופכי שלו והופך את סימן הזווית. האלכסונים המאונכים הם 2/r ו־1/r."
@@ -1768,13 +2020,16 @@
         "prompt": "בטאו את 1/w בהצגה קוטבית.",
         "steps": [
           {
-            "ask": "ההצגה הנכונה",
-            "options": [
-              "(1/r)cis(−θ)",
-              "rcis(−θ)",
-              "(1/r)cis θ"
-            ],
-            "correct": 0
+            "ask": "הביעו את 1/w בהצגה קוטבית..",
+            "expression": {
+              "formula": "(1/r)*cis(-θ)",
+              "parameters": [
+                "r",
+                "θ"
+              ],
+              "unit": "deg",
+              "complex": true
+            }
           }
         ],
         "solution": "לוקחים רדיוס הופכי וזווית נגדית."
@@ -1835,13 +2090,16 @@
         "prompt": "מצאו את משוואת המקום |z|=|z−(2+2i)|, כאשר z=x+iy.",
         "steps": [
           {
-            "ask": "משוואת המקום",
-            "options": [
-              "x−y=2",
-              "x²+y²=4",
-              "x+y=2"
-            ],
-            "correct": 2
+            "ask": "משוואת המקום באמצעות x ו־y",
+            "expression": {
+              "formula": "x+y=2",
+              "parameters": [
+                "x",
+                "y"
+              ],
+              "unit": "rad",
+              "equation": true
+            }
           }
         ],
         "solution": "משווים מרחקים בריבוע אל O ואל P ומצמצמים. מתקבל האנך האמצעי ל־OP."
@@ -1989,13 +2247,17 @@
         "prompt": "בטאו את קודקודי I בהצגה קוטבית.",
         "steps": [
           {
-            "ask": "הנוסחה עבור k=0,…,3",
-            "options": [
-              "rcis(θ+90°k)",
-              "(1/r)cis(4θ+90°k)",
-              "(1/r)cis(θ+90°k)"
-            ],
-            "correct": 2
+            "ask": "הצגה קוטבית לפי k = 0,1,2,3",
+            "expression": {
+              "formula": "(1/r)*cis(θ+90k)",
+              "parameters": [
+                "r",
+                "θ",
+                "k"
+              ],
+              "unit": "deg",
+              "complex": true
+            }
           }
         ],
         "solution": "לכל שורש רדיוס 1/r. חילוק הזווית ב־4 מוסיף מרווחים של 90°."
@@ -2005,13 +2267,64 @@
         "prompt": "מצולע II נבנה מהמספרים w,−w,1/w,−1/w. כתבו את הייצוג הקוטבי שלהם.",
         "steps": [
           {
-            "ask": "מהם ארבעת הייצוגים, לפי הסדר?",
-            "options": [
-              "rcis θ, rcis(180°+θ), (1/r)cis(−θ), (1/r)cis(180°−θ)",
-              "rcis θ, rcis(−θ), (1/r)cis θ, (1/r)cis(−θ)",
-              "rcis θ, rcis(180°+θ), rcis(−θ), rcis(180°−θ)"
-            ],
-            "correct": 0
+            "ask": "w",
+            "expression": {
+              "formula": "r*cis(θ)",
+              "parameters": [
+                "r",
+                "θ"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": [
+                "r"
+              ]
+            }
+          },
+          {
+            "ask": "−w",
+            "expression": {
+              "formula": "r*cis(180+θ)",
+              "parameters": [
+                "r",
+                "θ"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": [
+                "r"
+              ]
+            }
+          },
+          {
+            "ask": "1/w",
+            "expression": {
+              "formula": "cis(-θ)/r",
+              "parameters": [
+                "r",
+                "θ"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": [
+                "r"
+              ]
+            }
+          },
+          {
+            "ask": "−1/w",
+            "expression": {
+              "formula": "cis(180-θ)/r",
+              "parameters": [
+                "r",
+                "θ"
+              ],
+              "unit": "deg",
+              "complex": true,
+              "positive": [
+                "r"
+              ]
+            }
           }
         ],
         "solution": "סימן מינוס מוסיף 180°. הפיכה שולחת את הרדיוס להופכי ואת הזווית לנגדית."

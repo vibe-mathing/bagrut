@@ -560,37 +560,43 @@
       },
       {
         "label": "ב(1)",
-        "prompt": "הביעו את AB ו־AC באמצעות u, v, w.",
+        "prompt": "הביעו את הווקטורים AB, AC באמצעות u, v, w.",
         "steps": [
           {
-            "ask": "AB — המקדם של u",
-            "value": -1,
-            "reason": "מנקודת המבט של S מתקבל AB = v − u ו־AC = w − u."
+            "ask": "AB",
+            "expression": {
+              "formula": "-u+v",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "AB",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "AB — המקדם של v",
-            "value": 1,
-            "reason": "מנקודת המבט של S מתקבל AB = v − u ו־AC = w − u."
-          },
-          {
-            "ask": "AB — המקדם של w",
-            "value": 0,
-            "reason": "מנקודת המבט של S מתקבל AB = v − u ו־AC = w − u."
-          },
-          {
-            "ask": "AC — המקדם של u",
-            "value": -1,
-            "reason": "מנקודת המבט של S מתקבל AB = v − u ו־AC = w − u."
-          },
-          {
-            "ask": "AC — המקדם של v",
-            "value": 0,
-            "reason": "מנקודת המבט של S מתקבל AB = v − u ו־AC = w − u."
-          },
-          {
-            "ask": "AC — המקדם של w",
-            "value": 1,
-            "reason": "מנקודת המבט של S מתקבל AB = v − u ו־AC = w − u."
+            "ask": "AC",
+            "expression": {
+              "formula": "-u+w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "AC",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           }
         ],
         "solution": "מנקודת המבט של S מתקבל AB = v − u ו־AC = w − u. מקדמי AB = (−1, 1, 0), ‏מקדמי AC = (−1, 0, 1)."
@@ -645,16 +651,20 @@
       },
       {
         "label": "ד",
-        "prompt": "נסמן |SM| = m. איזה ביטוי נותן את נפח הפירמידה?",
+        "prompt": "נסמן |SM| = m. הביעו את נפח הפירמידה?",
         "steps": [
           {
-            "ask": "נסמן |SM| = m. איזה ביטוי נותן את נפח הפירמידה?",
-            "options": [
-              "m√3(18 − 9√3)/4",
-              "m(18 − 9√3)/3",
-              "m√3(18 − 9√3)/12"
-            ],
-            "correct": 2,
+            "ask": "נסמן |SM| = m. הביעו את נפח הפירמידה?",
+            "expression": {
+              "formula": "m√3(18 − 9√3)/12",
+              "parameters": [
+                "m"
+              ],
+              "unit": "deg",
+              "positive": [
+                "m"
+              ]
+            },
             "reason": "בסיס שווה צלעות ששטחו √3·AB²/4. כופלים בגובה m ומחלקים בשלוש."
           }
         ],
@@ -667,37 +677,43 @@
     "parts": [
       {
         "label": "א",
-        "prompt": "כתבו את וקטורי B′E ו־B′A.",
+        "prompt": "הביעו את הווקטורים B′E, B′A באמצעות u, v, w.",
         "steps": [
           {
-            "ask": "B′E — המקדם של u",
-            "value": 1,
-            "reason": "מ־B′ עוברים עד C′ בכיוון u וחוזרים חצי v. לצורך B′A יורדים w וחוזרים v."
+            "ask": "B′E",
+            "expression": {
+              "formula": "u-1/2*v",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "B′E",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "B′E — המקדם של v",
-            "value": -0.5,
-            "reason": "מ־B′ עוברים עד C′ בכיוון u וחוזרים חצי v. לצורך B′A יורדים w וחוזרים v."
-          },
-          {
-            "ask": "B′E — המקדם של w",
-            "value": 0,
-            "reason": "מ־B′ עוברים עד C′ בכיוון u וחוזרים חצי v. לצורך B′A יורדים w וחוזרים v."
-          },
-          {
-            "ask": "B′A — המקדם של u",
-            "value": 0,
-            "reason": "מ־B′ עוברים עד C′ בכיוון u וחוזרים חצי v. לצורך B′A יורדים w וחוזרים v."
-          },
-          {
-            "ask": "B′A — המקדם של v",
-            "value": -1,
-            "reason": "מ־B′ עוברים עד C′ בכיוון u וחוזרים חצי v. לצורך B′A יורדים w וחוזרים v."
-          },
-          {
-            "ask": "B′A — המקדם של w",
-            "value": -1,
-            "reason": "מ־B′ עוברים עד C′ בכיוון u וחוזרים חצי v. לצורך B′A יורדים w וחוזרים v."
+            "ask": "B′A",
+            "expression": {
+              "formula": "-v-w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "B′A",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           }
         ],
         "solution": "מ־B′ עוברים עד C′ בכיוון u וחוזרים חצי v. לצורך B′A יורדים w וחוזרים v. מקדמי B′E = (1, −1/2, 0), ‏מקדמי B′A = (0, −1, −1)."
@@ -798,67 +814,79 @@
     "parts": [
       {
         "label": "א(1)",
-        "prompt": "הביעו את וקטורי צלעות EFGH.",
+        "prompt": "הביעו את הווקטורים EF, FG, HG, EH באמצעות u, v, w.",
         "steps": [
           {
-            "ask": "EF — המקדם של u",
-            "value": 0.25,
-            "reason": "יחסית ל־A המקומות הם E = w/2, ‏F = u/4, ‏G = u + v + w/2, ‏H = 3u/4 + v + w. מחסרים את ערכי נקודת המוצא."
+            "ask": "EF",
+            "expression": {
+              "formula": "1/4*u-1/2*w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "EF",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "EF — המקדם של v",
-            "value": 0,
-            "reason": "יחסית ל־A המקומות הם E = w/2, ‏F = u/4, ‏G = u + v + w/2, ‏H = 3u/4 + v + w. מחסרים את ערכי נקודת המוצא."
+            "ask": "FG",
+            "expression": {
+              "formula": "3/4*u+v+1/2*w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "FG",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "EF — המקדם של w",
-            "value": -0.5,
-            "reason": "יחסית ל־A המקומות הם E = w/2, ‏F = u/4, ‏G = u + v + w/2, ‏H = 3u/4 + v + w. מחסרים את ערכי נקודת המוצא."
+            "ask": "HG",
+            "expression": {
+              "formula": "1/4*u-1/2*w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "HG",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "FG — המקדם של u",
-            "value": 0.75,
-            "reason": "יחסית ל־A המקומות הם E = w/2, ‏F = u/4, ‏G = u + v + w/2, ‏H = 3u/4 + v + w. מחסרים את ערכי נקודת המוצא."
-          },
-          {
-            "ask": "FG — המקדם של v",
-            "value": 1,
-            "reason": "יחסית ל־A המקומות הם E = w/2, ‏F = u/4, ‏G = u + v + w/2, ‏H = 3u/4 + v + w. מחסרים את ערכי נקודת המוצא."
-          },
-          {
-            "ask": "FG — המקדם של w",
-            "value": 0.5,
-            "reason": "יחסית ל־A המקומות הם E = w/2, ‏F = u/4, ‏G = u + v + w/2, ‏H = 3u/4 + v + w. מחסרים את ערכי נקודת המוצא."
-          },
-          {
-            "ask": "HG — המקדם של u",
-            "value": 0.25,
-            "reason": "יחסית ל־A המקומות הם E = w/2, ‏F = u/4, ‏G = u + v + w/2, ‏H = 3u/4 + v + w. מחסרים את ערכי נקודת המוצא."
-          },
-          {
-            "ask": "HG — המקדם של v",
-            "value": 0,
-            "reason": "יחסית ל־A המקומות הם E = w/2, ‏F = u/4, ‏G = u + v + w/2, ‏H = 3u/4 + v + w. מחסרים את ערכי נקודת המוצא."
-          },
-          {
-            "ask": "HG — המקדם של w",
-            "value": -0.5,
-            "reason": "יחסית ל־A המקומות הם E = w/2, ‏F = u/4, ‏G = u + v + w/2, ‏H = 3u/4 + v + w. מחסרים את ערכי נקודת המוצא."
-          },
-          {
-            "ask": "EH — המקדם של u",
-            "value": 0.75,
-            "reason": "יחסית ל־A המקומות הם E = w/2, ‏F = u/4, ‏G = u + v + w/2, ‏H = 3u/4 + v + w. מחסרים את ערכי נקודת המוצא."
-          },
-          {
-            "ask": "EH — המקדם של v",
-            "value": 1,
-            "reason": "יחסית ל־A המקומות הם E = w/2, ‏F = u/4, ‏G = u + v + w/2, ‏H = 3u/4 + v + w. מחסרים את ערכי נקודת המוצא."
-          },
-          {
-            "ask": "EH — המקדם של w",
-            "value": 0.5,
-            "reason": "יחסית ל־A המקומות הם E = w/2, ‏F = u/4, ‏G = u + v + w/2, ‏H = 3u/4 + v + w. מחסרים את ערכי נקודת המוצא."
+            "ask": "EH",
+            "expression": {
+              "formula": "3/4*u+v+1/2*w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "EH",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           }
         ],
         "solution": "יחסית ל־A המקומות הם E = w/2, ‏F = u/4, ‏G = u + v + w/2, ‏H = 3u/4 + v + w. מחסרים את ערכי נקודת המוצא. מקדמי EF = (1/4, 0, −1/2), ‏מקדמי FG = (3/4, 1, 1/2), ‏מקדמי HG = (1/4, 0, −1/2), ‏מקדמי EH = (3/4, 1, 1/2)."
@@ -966,74 +994,86 @@
       },
       {
         "label": "ב(1)",
-        "prompt": "כתבו את מקדמי BD ו־CD.",
+        "prompt": "הביעו את הווקטורים BD, CD באמצעות u, v, w.",
         "steps": [
           {
-            "ask": "BD — המקדם של u",
-            "value": -1,
-            "reason": "מחסרים מ־AD את הווקטור אל נקודת ההתחלה."
+            "ask": "BD",
+            "expression": {
+              "formula": "-u+w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "BD",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "BD — המקדם של v",
-            "value": 0,
-            "reason": "מחסרים מ־AD את הווקטור אל נקודת ההתחלה."
-          },
-          {
-            "ask": "BD — המקדם של w",
-            "value": 1,
-            "reason": "מחסרים מ־AD את הווקטור אל נקודת ההתחלה."
-          },
-          {
-            "ask": "CD — המקדם של u",
-            "value": 0,
-            "reason": "מחסרים מ־AD את הווקטור אל נקודת ההתחלה."
-          },
-          {
-            "ask": "CD — המקדם של v",
-            "value": -1,
-            "reason": "מחסרים מ־AD את הווקטור אל נקודת ההתחלה."
-          },
-          {
-            "ask": "CD — המקדם של w",
-            "value": 1,
-            "reason": "מחסרים מ־AD את הווקטור אל נקודת ההתחלה."
+            "ask": "CD",
+            "expression": {
+              "formula": "-v+w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "CD",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           }
         ],
         "solution": "מחסרים מ־AD את הווקטור אל נקודת ההתחלה. מקדמי BD = (−1, 0, 1), ‏מקדמי CD = (0, −1, 1)."
       },
       {
         "label": "ב(2)",
-        "prompt": "כתבו את מקדמי AF ו־AE.",
+        "prompt": "הביעו את הווקטורים AF, AE באמצעות u, v, w.",
         "steps": [
           {
-            "ask": "AF — המקדם של u",
-            "value": 0.6666666666666666,
-            "reason": "AF = AB + BD/3. ‏AE הוא ממוצע הווקטורים AC ו־AD."
+            "ask": "AF",
+            "expression": {
+              "formula": "2/3*u+1/3*w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "AF",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "AF — המקדם של v",
-            "value": 0,
-            "reason": "AF = AB + BD/3. ‏AE הוא ממוצע הווקטורים AC ו־AD."
-          },
-          {
-            "ask": "AF — המקדם של w",
-            "value": 0.3333333333333333,
-            "reason": "AF = AB + BD/3. ‏AE הוא ממוצע הווקטורים AC ו־AD."
-          },
-          {
-            "ask": "AE — המקדם של u",
-            "value": 0,
-            "reason": "AF = AB + BD/3. ‏AE הוא ממוצע הווקטורים AC ו־AD."
-          },
-          {
-            "ask": "AE — המקדם של v",
-            "value": 0.5,
-            "reason": "AF = AB + BD/3. ‏AE הוא ממוצע הווקטורים AC ו־AD."
-          },
-          {
-            "ask": "AE — המקדם של w",
-            "value": 0.5,
-            "reason": "AF = AB + BD/3. ‏AE הוא ממוצע הווקטורים AC ו־AD."
+            "ask": "AE",
+            "expression": {
+              "formula": "1/2*v+1/2*w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "AE",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           }
         ],
         "solution": "AF = AB + BD/3. ‏AE הוא ממוצע הווקטורים AC ו־AD. מקדמי AF = (2/3, 0, 1/3), ‏מקדמי AE = (0, 1/2, 1/2)."
@@ -1096,37 +1136,43 @@
     "parts": [
       {
         "label": "א(1)",
-        "prompt": "הביעו את BD′ ואת AE.",
+        "prompt": "הביעו את הווקטורים BD′, AE באמצעות u, v, w.",
         "steps": [
           {
-            "ask": "BD′ — המקדם של u",
-            "value": -1,
-            "reason": "BD′ = −u + v + w. ‏E אמצע AD′ ולכן AE = (v + w)/2."
+            "ask": "BD′",
+            "expression": {
+              "formula": "-u+v+w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "BD′",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "BD′ — המקדם של v",
-            "value": 1,
-            "reason": "BD′ = −u + v + w. ‏E אמצע AD′ ולכן AE = (v + w)/2."
-          },
-          {
-            "ask": "BD′ — המקדם של w",
-            "value": 1,
-            "reason": "BD′ = −u + v + w. ‏E אמצע AD′ ולכן AE = (v + w)/2."
-          },
-          {
-            "ask": "AE — המקדם של u",
-            "value": 0,
-            "reason": "BD′ = −u + v + w. ‏E אמצע AD′ ולכן AE = (v + w)/2."
-          },
-          {
-            "ask": "AE — המקדם של v",
-            "value": 0.5,
-            "reason": "BD′ = −u + v + w. ‏E אמצע AD′ ולכן AE = (v + w)/2."
-          },
-          {
-            "ask": "AE — המקדם של w",
-            "value": 0.5,
-            "reason": "BD′ = −u + v + w. ‏E אמצע AD′ ולכן AE = (v + w)/2."
+            "ask": "AE",
+            "expression": {
+              "formula": "1/2*v+1/2*w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "AE",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           }
         ],
         "solution": "BD′ = −u + v + w. ‏E אמצע AD′ ולכן AE = (v + w)/2. מקדמי BD′ = (−1, 1, 1), ‏מקדמי AE = (0, 1/2, 1/2)."
@@ -1250,52 +1296,61 @@
     "parts": [
       {
         "label": "א",
-        "prompt": "מצאו את הצגות BA, BC ו־DE.",
+        "prompt": "הביעו את הווקטורים BA, BC, DE באמצעות u, v, w.",
         "steps": [
           {
-            "ask": "BA — המקדם של u",
-            "value": 1,
-            "reason": "BA = u − v ו־BC = w − v. מציבים אותם ב־DE = DB + BE."
+            "ask": "BA",
+            "expression": {
+              "formula": "u-v",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "BA",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "BA — המקדם של v",
-            "value": -1,
-            "reason": "BA = u − v ו־BC = w − v. מציבים אותם ב־DE = DB + BE."
+            "ask": "BC",
+            "expression": {
+              "formula": "-v+w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "BC",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "BA — המקדם של w",
-            "value": 0,
-            "reason": "BA = u − v ו־BC = w − v. מציבים אותם ב־DE = DB + BE."
-          },
-          {
-            "ask": "BC — המקדם של u",
-            "value": 0,
-            "reason": "BA = u − v ו־BC = w − v. מציבים אותם ב־DE = DB + BE."
-          },
-          {
-            "ask": "BC — המקדם של v",
-            "value": -1,
-            "reason": "BA = u − v ו־BC = w − v. מציבים אותם ב־DE = DB + BE."
-          },
-          {
-            "ask": "BC — המקדם של w",
-            "value": 1,
-            "reason": "BA = u − v ו־BC = w − v. מציבים אותם ב־DE = DB + BE."
-          },
-          {
-            "ask": "DE — המקדם של u",
-            "value": 0.1111111111111111,
-            "reason": "BA = u − v ו־BC = w − v. מציבים אותם ב־DE = DB + BE."
-          },
-          {
-            "ask": "DE — המקדם של v",
-            "value": 0.4444444444444444,
-            "reason": "BA = u − v ו־BC = w − v. מציבים אותם ב־DE = DB + BE."
-          },
-          {
-            "ask": "DE — המקדם של w",
-            "value": 0.4444444444444444,
-            "reason": "BA = u − v ו־BC = w − v. מציבים אותם ב־DE = DB + BE."
+            "ask": "DE",
+            "expression": {
+              "formula": "1/9*u+4/9*v+4/9*w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "DE",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           }
         ],
         "solution": "BA = u − v ו־BC = w − v. מציבים אותם ב־DE = DB + BE. מקדמי BA = (1, −1, 0), ‏מקדמי BC = (0, −1, 1), ‏מקדמי DE = (1/9, 4/9, 4/9)."
@@ -1604,37 +1659,43 @@
     "parts": [
       {
         "label": "א",
-        "prompt": "הביעו את הווקטורים EB ו־ED.",
+        "prompt": "הביעו את הווקטורים EB, ED באמצעות u, v, w.",
         "steps": [
           {
-            "ask": "EB — המקדם של u",
-            "value": 0.5,
-            "reason": "AE = (u + v + w)/2. מחסרים אותו מ־AB או מ־AD."
+            "ask": "EB",
+            "expression": {
+              "formula": "1/2*u-1/2*v-1/2*w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "EB",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "EB — המקדם של v",
-            "value": -0.5,
-            "reason": "AE = (u + v + w)/2. מחסרים אותו מ־AB או מ־AD."
-          },
-          {
-            "ask": "EB — המקדם של w",
-            "value": -0.5,
-            "reason": "AE = (u + v + w)/2. מחסרים אותו מ־AB או מ־AD."
-          },
-          {
-            "ask": "ED — המקדם של u",
-            "value": -0.5,
-            "reason": "AE = (u + v + w)/2. מחסרים אותו מ־AB או מ־AD."
-          },
-          {
-            "ask": "ED — המקדם של v",
-            "value": 0.5,
-            "reason": "AE = (u + v + w)/2. מחסרים אותו מ־AB או מ־AD."
-          },
-          {
-            "ask": "ED — המקדם של w",
-            "value": -0.5,
-            "reason": "AE = (u + v + w)/2. מחסרים אותו מ־AB או מ־AD."
+            "ask": "ED",
+            "expression": {
+              "formula": "-1/2*u+1/2*v-1/2*w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "ED",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           }
         ],
         "solution": "AE = (u + v + w)/2. מחסרים אותו מ־AB או מ־AD. מקדמי EB = (1/2, −1/2, −1/2), ‏מקדמי ED = (−1/2, 1/2, −1/2)."
@@ -1703,37 +1764,43 @@
     "parts": [
       {
         "label": "א",
-        "prompt": "מצאו את מקדמי AP ו־MP.",
+        "prompt": "הביעו את הווקטורים AP, MP באמצעות u, v, w.",
         "steps": [
           {
-            "ask": "AP — המקדם של u",
-            "value": 0,
-            "reason": "AP = v + w/3, ו־AM = u + v/2 + w/2. מחסרים AM מ־AP."
+            "ask": "AP",
+            "expression": {
+              "formula": "v+1/3*w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "AP",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "AP — המקדם של v",
-            "value": 1,
-            "reason": "AP = v + w/3, ו־AM = u + v/2 + w/2. מחסרים AM מ־AP."
-          },
-          {
-            "ask": "AP — המקדם של w",
-            "value": 0.3333333333333333,
-            "reason": "AP = v + w/3, ו־AM = u + v/2 + w/2. מחסרים AM מ־AP."
-          },
-          {
-            "ask": "MP — המקדם של u",
-            "value": -1,
-            "reason": "AP = v + w/3, ו־AM = u + v/2 + w/2. מחסרים AM מ־AP."
-          },
-          {
-            "ask": "MP — המקדם של v",
-            "value": 0.5,
-            "reason": "AP = v + w/3, ו־AM = u + v/2 + w/2. מחסרים AM מ־AP."
-          },
-          {
-            "ask": "MP — המקדם של w",
-            "value": -0.16666666666666666,
-            "reason": "AP = v + w/3, ו־AM = u + v/2 + w/2. מחסרים AM מ־AP."
+            "ask": "MP",
+            "expression": {
+              "formula": "-u+1/2*v-1/6*w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "MP",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           }
         ],
         "solution": "AP = v + w/3, ו־AM = u + v/2 + w/2. מחסרים AM מ־AP. מקדמי AP = (0, 1, 1/3), ‏מקדמי MP = (−1, 1/2, −1/6)."
@@ -1862,74 +1929,86 @@
     "parts": [
       {
         "label": "א",
-        "prompt": "הביעו את הווקטורים הבאים לפי u, v, w.",
+        "prompt": "הביעו את הווקטורים BC, SF, SE באמצעות u, v, w.",
         "steps": [
           {
-            "ask": "BC — המקדם של u",
-            "value": -1,
-            "reason": "BC = v − u, ‏SF = 3(v − w)/4, ‏SE = 3(u − w)/4."
+            "ask": "BC",
+            "expression": {
+              "formula": "-u+v",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "BC",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "BC — המקדם של v",
-            "value": 1,
-            "reason": "BC = v − u, ‏SF = 3(v − w)/4, ‏SE = 3(u − w)/4."
+            "ask": "SF",
+            "expression": {
+              "formula": "3/4*v-3/4*w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "SF",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "BC — המקדם של w",
-            "value": 0,
-            "reason": "BC = v − u, ‏SF = 3(v − w)/4, ‏SE = 3(u − w)/4."
-          },
-          {
-            "ask": "SF — המקדם של u",
-            "value": 0,
-            "reason": "BC = v − u, ‏SF = 3(v − w)/4, ‏SE = 3(u − w)/4."
-          },
-          {
-            "ask": "SF — המקדם של v",
-            "value": 0.75,
-            "reason": "BC = v − u, ‏SF = 3(v − w)/4, ‏SE = 3(u − w)/4."
-          },
-          {
-            "ask": "SF — המקדם של w",
-            "value": -0.75,
-            "reason": "BC = v − u, ‏SF = 3(v − w)/4, ‏SE = 3(u − w)/4."
-          },
-          {
-            "ask": "SE — המקדם של u",
-            "value": 0.75,
-            "reason": "BC = v − u, ‏SF = 3(v − w)/4, ‏SE = 3(u − w)/4."
-          },
-          {
-            "ask": "SE — המקדם של v",
-            "value": 0,
-            "reason": "BC = v − u, ‏SF = 3(v − w)/4, ‏SE = 3(u − w)/4."
-          },
-          {
-            "ask": "SE — המקדם של w",
-            "value": -0.75,
-            "reason": "BC = v − u, ‏SF = 3(v − w)/4, ‏SE = 3(u − w)/4."
+            "ask": "SE",
+            "expression": {
+              "formula": "3/4*u-3/4*w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "SE",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           }
         ],
         "solution": "BC = v − u, ‏SF = 3(v − w)/4, ‏SE = 3(u − w)/4. מקדמי BC = (−1, 1, 0), ‏מקדמי SF = (0, 3/4, −3/4), ‏מקדמי SE = (3/4, 0, −3/4)."
       },
       {
         "label": "ב(1)",
-        "prompt": "מהם המקדמים של EF?",
+        "prompt": "הביעו את הווקטורים EF באמצעות u, v, w.",
         "steps": [
           {
-            "ask": "EF — המקדם של u",
-            "value": -0.75,
-            "reason": "מחסרים SE מן SF ומקבלים EF = 3(v − u)/4."
-          },
-          {
-            "ask": "EF — המקדם של v",
-            "value": 0.75,
-            "reason": "מחסרים SE מן SF ומקבלים EF = 3(v − u)/4."
-          },
-          {
-            "ask": "EF — המקדם של w",
-            "value": 0,
-            "reason": "מחסרים SE מן SF ומקבלים EF = 3(v − u)/4."
+            "ask": "EF",
+            "expression": {
+              "formula": "-3/4*u+3/4*v",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "EF",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           }
         ],
         "solution": "מחסרים SE מן SF ומקבלים EF = 3(v − u)/4. מקדמי EF = (−3/4, 3/4, 0)."
@@ -2043,37 +2122,43 @@
     "parts": [
       {
         "label": "א",
-        "prompt": "מצאו את מקדמי CM ו־PM.",
+        "prompt": "הביעו את הווקטורים CM, PM באמצעות u, v, w.",
         "steps": [
           {
-            "ask": "CM — המקדם של u",
-            "value": -0.5,
-            "reason": "יחסית ל־A מתקיים AM = u/2 + v + w. מחסרים AC או AP בהתאם לנקודת ההתחלה."
+            "ask": "CM",
+            "expression": {
+              "formula": "-1/2*u+w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "CM",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "CM — המקדם של v",
-            "value": 0,
-            "reason": "יחסית ל־A מתקיים AM = u/2 + v + w. מחסרים AC או AP בהתאם לנקודת ההתחלה."
-          },
-          {
-            "ask": "CM — המקדם של w",
-            "value": 1,
-            "reason": "יחסית ל־A מתקיים AM = u/2 + v + w. מחסרים AC או AP בהתאם לנקודת ההתחלה."
-          },
-          {
-            "ask": "PM — המקדם של u",
-            "value": 0.5,
-            "reason": "יחסית ל־A מתקיים AM = u/2 + v + w. מחסרים AC או AP בהתאם לנקודת ההתחלה."
-          },
-          {
-            "ask": "PM — המקדם של v",
-            "value": 1,
-            "reason": "יחסית ל־A מתקיים AM = u/2 + v + w. מחסרים AC או AP בהתאם לנקודת ההתחלה."
-          },
-          {
-            "ask": "PM — המקדם של w",
-            "value": 0.25,
-            "reason": "יחסית ל־A מתקיים AM = u/2 + v + w. מחסרים AC או AP בהתאם לנקודת ההתחלה."
+            "ask": "PM",
+            "expression": {
+              "formula": "1/2*u+v+1/4*w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "PM",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           }
         ],
         "solution": "יחסית ל־A מתקיים AM = u/2 + v + w. מחסרים AC או AP בהתאם לנקודת ההתחלה. מקדמי CM = (−1/2, 0, 1), ‏מקדמי PM = (1/2, 1, 1/4)."
@@ -2166,67 +2251,79 @@
     "parts": [
       {
         "label": "א",
-        "prompt": "כתבו את מקדמי הווקטורים לפי u, v, w.",
+        "prompt": "הביעו את הווקטורים BC, BS, AE, AF באמצעות u, v, w.",
         "steps": [
           {
-            "ask": "BC — המקדם של u",
-            "value": -1,
-            "reason": "BC = v − u, ‏BS = w − u. אמצע הקטע נותן AE = (u + w)/2 וחלוקת BC נותנת AF = (u + 2v)/3."
+            "ask": "BC",
+            "expression": {
+              "formula": "-u+v",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "BC",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "BC — המקדם של v",
-            "value": 1,
-            "reason": "BC = v − u, ‏BS = w − u. אמצע הקטע נותן AE = (u + w)/2 וחלוקת BC נותנת AF = (u + 2v)/3."
+            "ask": "BS",
+            "expression": {
+              "formula": "-u+w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "BS",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "BC — המקדם של w",
-            "value": 0,
-            "reason": "BC = v − u, ‏BS = w − u. אמצע הקטע נותן AE = (u + w)/2 וחלוקת BC נותנת AF = (u + 2v)/3."
+            "ask": "AE",
+            "expression": {
+              "formula": "1/2*u+1/2*w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "AE",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "BS — המקדם של u",
-            "value": -1,
-            "reason": "BC = v − u, ‏BS = w − u. אמצע הקטע נותן AE = (u + w)/2 וחלוקת BC נותנת AF = (u + 2v)/3."
-          },
-          {
-            "ask": "BS — המקדם של v",
-            "value": 0,
-            "reason": "BC = v − u, ‏BS = w − u. אמצע הקטע נותן AE = (u + w)/2 וחלוקת BC נותנת AF = (u + 2v)/3."
-          },
-          {
-            "ask": "BS — המקדם של w",
-            "value": 1,
-            "reason": "BC = v − u, ‏BS = w − u. אמצע הקטע נותן AE = (u + w)/2 וחלוקת BC נותנת AF = (u + 2v)/3."
-          },
-          {
-            "ask": "AE — המקדם של u",
-            "value": 0.5,
-            "reason": "BC = v − u, ‏BS = w − u. אמצע הקטע נותן AE = (u + w)/2 וחלוקת BC נותנת AF = (u + 2v)/3."
-          },
-          {
-            "ask": "AE — המקדם של v",
-            "value": 0,
-            "reason": "BC = v − u, ‏BS = w − u. אמצע הקטע נותן AE = (u + w)/2 וחלוקת BC נותנת AF = (u + 2v)/3."
-          },
-          {
-            "ask": "AE — המקדם של w",
-            "value": 0.5,
-            "reason": "BC = v − u, ‏BS = w − u. אמצע הקטע נותן AE = (u + w)/2 וחלוקת BC נותנת AF = (u + 2v)/3."
-          },
-          {
-            "ask": "AF — המקדם של u",
-            "value": 0.3333333333333333,
-            "reason": "BC = v − u, ‏BS = w − u. אמצע הקטע נותן AE = (u + w)/2 וחלוקת BC נותנת AF = (u + 2v)/3."
-          },
-          {
-            "ask": "AF — המקדם של v",
-            "value": 0.6666666666666666,
-            "reason": "BC = v − u, ‏BS = w − u. אמצע הקטע נותן AE = (u + w)/2 וחלוקת BC נותנת AF = (u + 2v)/3."
-          },
-          {
-            "ask": "AF — המקדם של w",
-            "value": 0,
-            "reason": "BC = v − u, ‏BS = w − u. אמצע הקטע נותן AE = (u + w)/2 וחלוקת BC נותנת AF = (u + 2v)/3."
+            "ask": "AF",
+            "expression": {
+              "formula": "1/3*u+2/3*v",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "AF",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           }
         ],
         "solution": "BC = v − u, ‏BS = w − u. אמצע הקטע נותן AE = (u + w)/2 וחלוקת BC נותנת AF = (u + 2v)/3. מקדמי BC = (−1, 1, 0), ‏מקדמי BS = (−1, 0, 1), ‏מקדמי AE = (1/2, 0, 1/2), ‏מקדמי AF = (1/3, 2/3, 0)."
@@ -2353,12 +2450,16 @@
         "steps": [
           {
             "ask": "מה אורך AD?",
-            "options": [
-              "2√3·a",
-              "√3·a",
-              "√2·a"
-            ],
-            "correct": 1,
+            "expression": {
+              "formula": "√3·a",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "פיתגורס במשולש ABD נותן AD² = (2a)² − a²."
           }
         ],
@@ -2370,12 +2471,16 @@
         "steps": [
           {
             "ask": "הנפח הוא √3·a³. מה אורך SO?",
-            "options": [
-              "a",
-              "a√3",
-              "3a"
-            ],
-            "correct": 2,
+            "expression": {
+              "formula": "3a",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "שטח הבסיס הוא √3·a². כופלים את הנפח בשלוש ומחלקים בשטח הבסיס."
           }
         ],
@@ -2471,26 +2576,34 @@
     "parts": [
       {
         "label": "א(1)",
-        "prompt": "בחרו את אורכי שני האלכסונים.",
+        "prompt": "הביעו את שני אורכי האלכסונים באמצעות a..",
         "steps": [
           {
             "ask": "אלכסון הבסיס AC",
-            "options": [
-              "a√2",
-              "a√10",
-              "2a"
-            ],
-            "correct": 0,
+            "expression": {
+              "formula": "a√2",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "אלכסון ריבוע הוא a√2."
           },
           {
             "ask": "אלכסון הפאה AD′",
-            "options": [
-              "3a√2",
-              "a√10",
-              "a√3"
-            ],
-            "correct": 1,
+            "expression": {
+              "formula": "a√10",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "מידות הפאה הן a ו־3a."
           }
         ],
@@ -2532,12 +2645,16 @@
         "steps": [
           {
             "ask": "מה שטח AD′C?",
-            "options": [
-              "3a²/2",
-              "a²√19/2",
-              "a²√10/2"
-            ],
-            "correct": 1,
+            "expression": {
+              "formula": "a²√19/2",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "הגובה D′E על AC שווה a√(10 − 1/2). כופלים בחצי הבסיס a√2/2."
           }
         ],
@@ -2670,12 +2787,16 @@
         "steps": [
           {
             "ask": "מה אורך AC?",
-            "options": [
-              "a√3",
-              "2a",
-              "a√2"
-            ],
-            "correct": 2,
+            "expression": {
+              "formula": "a√2",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "AC הוא אלכסון פאה ריבועית."
           }
         ],
@@ -2700,12 +2821,16 @@
         "steps": [
           {
             "ask": "מה אורך AC′?",
-            "options": [
-              "3a",
-              "a√3",
-              "a√2"
-            ],
-            "correct": 1,
+            "expression": {
+              "formula": "a√3",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "פיתגורס נותן AC′² = AC² + CC′² = 3a²."
           }
         ],
@@ -2730,12 +2855,16 @@
         "steps": [
           {
             "ask": "מה שטח AOB?",
-            "options": [
-              "a²/2",
-              "a²√2/4",
-              "a²√3/4"
-            ],
-            "correct": 1,
+            "expression": {
+              "formula": "a²√2/4",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "הגובה מ־O ל־AB הוא a/√2, כמחצית אלכסון של חתך ריבועי הניצב ל־AB."
           }
         ],
@@ -2825,12 +2954,16 @@
         "steps": [
           {
             "ask": "מה אורך אלכסון הבסיס?",
-            "options": [
-              "2√2·a",
-              "4a",
-              "√2·a"
-            ],
-            "correct": 0,
+            "expression": {
+              "formula": "2√2·a",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "צלע הריבוע 2a, והאלכסון שווה לצלע כפול √2."
           }
         ],
@@ -2838,16 +2971,20 @@
       },
       {
         "label": "ב",
-        "prompt": "מקצוע צדדי נוטה לבסיס בזווית 67°. איזה ביטוי שווה ל־SO?",
+        "prompt": "מקצוע צדדי נוטה לבסיס בזווית 67°. הביעו את SO?",
         "steps": [
           {
-            "ask": "מקצוע צדדי נוטה לבסיס בזווית 67°. איזה ביטוי שווה ל־SO?",
-            "options": [
-              "√2·a·tan(67°)",
-              "2√2·a·tan(67°)",
-              "√2·a/tan(67°)"
-            ],
-            "correct": 0,
+            "ask": "מקצוע צדדי נוטה לבסיס בזווית 67°. הביעו את SO?",
+            "expression": {
+              "formula": "√2·a·tan(67°)",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "מחצית האלכסון היא √2·a. מכפילים ב־tan(67°)."
           }
         ],
@@ -2955,16 +3092,20 @@
     "parts": [
       {
         "label": "א",
-        "prompt": "איזה ביטוי שווה ל־SO?",
+        "prompt": "הביעו את SO.",
         "steps": [
           {
-            "ask": "איזה ביטוי שווה ל־SO?",
-            "options": [
-              "a√5",
-              "a√7",
-              "2a"
-            ],
-            "correct": 0,
+            "ask": "הביעו את SO.",
+            "expression": {
+              "formula": "a√5",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "SO² = (3a)² − (2a)² = 5a²."
           }
         ],
@@ -2976,12 +3117,16 @@
         "steps": [
           {
             "ask": "נתון ∠CAB = 60°. מהו AB?",
-            "options": [
-              "a√3",
-              "2a",
-              "2a√3"
-            ],
-            "correct": 1,
+            "expression": {
+              "formula": "2a",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "AB = AC·cos(60°) = 2a."
           }
         ],
@@ -2993,12 +3138,16 @@
         "steps": [
           {
             "ask": "SE הוא הגובה לצלע BC בפאה SBC. מהו SE?",
-            "options": [
-              "a√6",
-              "a√8",
-              "3a"
-            ],
-            "correct": 0,
+            "expression": {
+              "formula": "a√6",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "E אמצע BC, ו־OE = AB/2 = a. לפי פיתגורס SE² = 5a² + a²."
           }
         ],
@@ -3221,12 +3370,16 @@
         "steps": [
           {
             "ask": "מהו אורך צלע הבסיס?",
-            "options": [
-              "2a/√3",
-              "a√3",
-              "a/2"
-            ],
-            "correct": 0,
+            "expression": {
+              "formula": "2a/√3",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "גובה המשולש שווה ל־√3/2 מצלעו."
           }
         ],
@@ -3238,12 +3391,16 @@
         "steps": [
           {
             "ask": "הזווית בין A′D למישור ABC היא 68°. מה גובה המנסרה?",
-            "options": [
-              "a · tan(68°)",
-              "a / (√3 · tan(68°))",
-              "a · tan(68°) / √3"
-            ],
-            "correct": 2,
+            "expression": {
+              "formula": "a · tan(68°) / √3",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "ההיטל DA הוא חצי צלע הבסיס, כלומר a/√3. גובה המנסרה הוא DA·tan(68°)."
           }
         ],
@@ -3282,16 +3439,20 @@
     "parts": [
       {
         "label": "א",
-        "prompt": "איזה ביטוי מתאר את גובה התיבה?",
+        "prompt": "הביעו את גובה התיבה.",
         "steps": [
           {
-            "ask": "איזה ביטוי מתאר את גובה התיבה?",
-            "options": [
-              "a√15",
-              "a√5",
-              "3a"
-            ],
-            "correct": 0,
+            "ask": "הביעו את גובה התיבה.",
+            "expression": {
+              "formula": "a√15",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "אלכסון הבסיס הוא a√5. כופלים אותו ב־tan(60°) = √3."
           }
         ],
@@ -3399,16 +3560,20 @@
     "parts": [
       {
         "label": "א",
-        "prompt": "איזה ביטוי שווה ל־AC?",
+        "prompt": "הביעו את AC.",
         "steps": [
           {
-            "ask": "איזה ביטוי שווה ל־AC?",
-            "options": [
-              "15a",
-              "21a",
-              "3√5·a"
-            ],
-            "correct": 0,
+            "ask": "הביעו את AC.",
+            "expression": {
+              "formula": "15a",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "מפיתגורס AC² = (12a)² + (9a)²."
           }
         ],
@@ -3416,16 +3581,20 @@
       },
       {
         "label": "ב",
-        "prompt": "הקטע SE נוטה לבסיס בזווית 80°. איזה ביטוי מתאר את SO?",
+        "prompt": "הקטע SE נוטה לבסיס בזווית 80°. הביעו את SO?",
         "steps": [
           {
-            "ask": "הקטע SE נוטה לבסיס בזווית 80°. איזה ביטוי מתאר את SO?",
-            "options": [
-              "4.5a / tan(80°)",
-              "4.5a · tan(80°)",
-              "7.5a · tan(80°)"
-            ],
-            "correct": 1,
+            "ask": "הקטע SE נוטה לבסיס בזווית 80°. הביעו את SO?",
+            "expression": {
+              "formula": "4.5a · tan(80°)",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "AO = 7.5a ו־AE = 3a, ולכן OE = 4.5a. טנגנס הזווית הוא SO/OE."
           }
         ],
@@ -3513,16 +3682,20 @@
     "parts": [
       {
         "label": "א",
-        "prompt": "איזה ביטוי מתאר את CD?",
+        "prompt": "הביעו את CD.",
         "steps": [
           {
-            "ask": "איזה ביטוי מתאר את CD?",
-            "options": [
-              "3a/2",
-              "√3·a",
-              "2√3·a"
-            ],
-            "correct": 1,
+            "ask": "הביעו את CD.",
+            "expression": {
+              "formula": "√3·a",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "צלע הבסיס היא 2a. גובה במשולש שווה צלעות שווה ל־√3/2 מן הצלע."
           }
         ],
@@ -3573,16 +3746,20 @@
     "parts": [
       {
         "label": "א",
-        "prompt": "איזה ביטוי שווה ל־AB?",
+        "prompt": "הביעו את AB.",
         "steps": [
           {
-            "ask": "איזה ביטוי שווה ל־AB?",
-            "options": [
-              "a / sin(40°)",
-              "a / tan(20°)",
-              "a · tan(20°)"
-            ],
-            "correct": 1,
+            "ask": "הביעו את AB.",
+            "expression": {
+              "formula": "a / tan(20°)",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "הצלע הארוכה יוצרת זווית 20° עם האלכסון. לכן tan(20°) = BC/AB."
           }
         ],
@@ -3715,16 +3892,20 @@
     "parts": [
       {
         "label": "א",
-        "prompt": "איזה ביטוי שווה לאורך AC?",
+        "prompt": "הביעו את אורך AC.",
         "steps": [
           {
-            "ask": "איזה ביטוי שווה לאורך AC?",
-            "options": [
-              "√5·a",
-              "2a",
-              "√3·a"
-            ],
-            "correct": 1,
+            "ask": "הביעו את אורך AC.",
+            "expression": {
+              "formula": "2a",
+              "parameters": [
+                "a"
+              ],
+              "unit": "deg",
+              "positive": [
+                "a"
+              ]
+            },
             "reason": "AC² = 3a² + a² = 4a²."
           }
         ],
@@ -4489,16 +4670,26 @@
     "parts": [
       {
         "label": "א",
-        "prompt": "איזה ביטוי וקטורי שווה ל־DF?",
+        "prompt": "הביעו את הווקטור DF.",
         "steps": [
           {
-            "ask": "איזה ביטוי וקטורי שווה ל־DF?",
-            "options": [
-              "tu + v/4 + (1 − t)w",
-              "tu + v/4 + (t − 3/4)w",
-              "tu + v/4 + (3/4 − t)w"
-            ],
-            "correct": 2,
+            "ask": "הביעו את הווקטור DF.",
+            "expression": {
+              "formula": "tu+v/4+(3/4-t)w",
+              "parameters": [
+                "t",
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "deg",
+              "quantity": "DF",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            },
             "reason": "DF = DD′ + D′F. מחליפים D′A ב־u − w ואת D′C ב־v − w ומכנסים איברים."
           }
         ],
@@ -4903,37 +5094,43 @@
     "parts": [
       {
         "label": "א",
-        "prompt": "הביעו את הווקטורים BC ו־DC בעזרת מקדמי u, v, w.",
+        "prompt": "הביעו את הווקטורים BC, DC באמצעות u, v, w.",
         "steps": [
           {
-            "ask": "BC — המקדם של u",
-            "value": 0,
-            "reason": "F אמצע BC ולכן BC = 2BF = 2(v − w). הקטע EF הוא מחצית DC באותו הכיוון ולכן DC = 2(v − u)."
+            "ask": "BC",
+            "expression": {
+              "formula": "2*v-2*w",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "BC",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
-            "ask": "BC — המקדם של v",
-            "value": 2,
-            "reason": "F אמצע BC ולכן BC = 2BF = 2(v − w). הקטע EF הוא מחצית DC באותו הכיוון ולכן DC = 2(v − u)."
-          },
-          {
-            "ask": "BC — המקדם של w",
-            "value": -2,
-            "reason": "F אמצע BC ולכן BC = 2BF = 2(v − w). הקטע EF הוא מחצית DC באותו הכיוון ולכן DC = 2(v − u)."
-          },
-          {
-            "ask": "DC — המקדם של u",
-            "value": -2,
-            "reason": "F אמצע BC ולכן BC = 2BF = 2(v − w). הקטע EF הוא מחצית DC באותו הכיוון ולכן DC = 2(v − u)."
-          },
-          {
-            "ask": "DC — המקדם של v",
-            "value": 2,
-            "reason": "F אמצע BC ולכן BC = 2BF = 2(v − w). הקטע EF הוא מחצית DC באותו הכיוון ולכן DC = 2(v − u)."
-          },
-          {
-            "ask": "DC — המקדם של w",
-            "value": 0,
-            "reason": "F אמצע BC ולכן BC = 2BF = 2(v − w). הקטע EF הוא מחצית DC באותו הכיוון ולכן DC = 2(v − u)."
+            "ask": "DC",
+            "expression": {
+              "formula": "-2*u+2*v",
+              "parameters": [
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "rad",
+              "quantity": "DC",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           }
         ],
         "solution": "F אמצע BC ולכן BC = 2BF = 2(v − w). הקטע EF הוא מחצית DC באותו הכיוון ולכן DC = 2(v − u). מקדמי BC = (0, 2, −2), ‏מקדמי DC = (−2, 2, 0)."

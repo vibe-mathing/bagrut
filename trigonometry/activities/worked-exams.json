@@ -369,13 +369,13 @@
               "he": "למה שווה cos(x−π) + cos(π−x)?",
               "en": "Simplify cos(x−π) + cos(π−x)."
             },
-            "options": [
-              "−2cos x",
-              "2cos x",
-              "0",
-              "−2sin x"
-            ],
-            "correct": 0
+            "expression": {
+              "formula": "-2cos(x)",
+              "parameters": [
+                "x"
+              ],
+              "unit": "rad"
+            }
           },
           {
             "ask": {

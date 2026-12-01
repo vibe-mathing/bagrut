@@ -352,7 +352,7 @@
      "refs": []
     },
     {
-     "text": "BE/a = 1.159",
+     "text": "BE = 1.159a",
      "reason": "algebra",
      "refs": [
       3,
@@ -362,7 +362,7 @@
       7
      ]
     }
-   ]
+   ], "conclusion": {"prompt": "הביעו את BE באמצעות a.", "expressionAnswer": {"quantity": "BE", "parameters": ["a"], "formula": "a*sqrt(1+1.56*cos(62)^2)", "unit": "deg", "positive": ["a"], "rounding": {"min": 2}}}
   },
   {
    "label": "ב(1)",

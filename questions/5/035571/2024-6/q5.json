@@ -176,7 +176,7 @@
     {"text": "∢APD = α + β", "reason": "ext_angle", "refs": []}
    ],
    "conclusion": {"prompt": "מהו הביטוי עבור AP בפרמטרים שבשאלה?", "options": ["k·sin(β)/sin(α+β)", "k·sin(α)/sin(α+β)", "k·sin(α+β)/sin(β)"], "correct": 0,
-   "expressionAnswer": {"quantity": "AP", "parameters": ["k", "α", "β"]}}
+   "expressionAnswer": {"quantity": "AP", "parameters": ["k", "α", "β"], "formula": "k·sin(β)/sin(α+β)", "unit": "deg", "positive": ["k"]}}
   },
   {
    "label": "א(2)",
@@ -279,7 +279,7 @@
     {"text": "∢APD = α + β", "reason": "ext_angle", "refs": []}
    ],
    "conclusion": {"prompt": "מהו הביטוי עבור BP בפרמטרים שבשאלה?", "options": ["k·sin(β)/sin(α+β)", "k·sin(α)/sin(α+β)", "k·sin(α+β)/sin(α)"], "correct": 1,
-   "expressionAnswer": {"quantity": "BP", "parameters": ["k", "α", "β"]}}
+   "expressionAnswer": {"quantity": "BP", "parameters": ["k", "α", "β"], "formula": "k·sin(α)/sin(α+β)", "unit": "deg", "positive": ["k"]}}
   },
   {
    "label": "ב",
@@ -756,7 +756,7 @@
      "refs": []
     },
     {
-     "text": "OA/k = 1.011",
+     "text": "OA = 1.011k",
      "reason": "algebra",
      "refs": [
       1,
@@ -767,7 +767,7 @@
       6
      ]
     }
-   ]
+   ], "conclusion": {"prompt": "הביעו את OA באמצעות k.", "expressionAnswer": {"quantity": "OA", "parameters": ["k"], "formula": "1.843*k/(2*cos(24.3))", "unit": "deg", "positive": ["k"], "rounding": {"min": 3}}}
   }
  ]
 }

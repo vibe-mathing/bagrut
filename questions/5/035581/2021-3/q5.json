@@ -208,7 +208,7 @@
      ]
     }
    ],
-   "conclusion": {"prompt": "איזה ביטוי נותן את אורך BD?", "options": ["2R·sin α·√(5 − 4cos α)", "2R·sin² α·(5 − 4cos α)", "2R·sin α·(√5 − 2cos α)"], "correct": 0}
+   "conclusion": {"prompt": "איזה ביטוי נותן את אורך BD?", "options": ["2R·sin α·√(5 − 4cos α)", "2R·sin² α·(5 − 4cos α)", "2R·sin α·(√5 − 2cos α)"], "correct": 0, "expressionAnswer": {"quantity": "BD", "parameters": ["R", "α"], "formula": "2R·sin α·√(5 − 4cos α)", "unit": "deg", "positive": ["R"]}}
   },
   {
    "label": "ב",

@@ -347,7 +347,7 @@
     {"text": "∢ABF = α/2 + β", "reason": "given", "refs": []}
    ],
    "conclusion": {"prompt": "מהו הביטוי עבור AF בפרמטרים שבשאלה?", "options": ["2R·sin(α+β/2)", "2R·sin(α/2+β)", "R·sin(α/2+β)"], "correct": 1,
-   "expressionAnswer": {"quantity": "AF", "parameters": ["R", "α", "β"]}}
+   "expressionAnswer": {"quantity": "AF", "parameters": ["R", "α", "β"], "formula": "2R·sin(α/2+β)", "unit": "deg", "positive": ["R"]}}
   },
   {
    "label": "ב",
@@ -521,7 +521,7 @@
     }
    ],
    "conclusion": {"prompt": "מהו הביטוי עבור צלע המעוין בפרמטרים שבשאלה?", "options": ["R·sin(α/2+β)·cos(α/2)", "R·cos(α/2)/sin(α/2+β)", "R·sin(α/2+β)/cos(α/2)"], "correct": 2,
-   "expressionAnswer": {"quantity": "AD", "parameters": ["R", "α", "β"]}}
+   "expressionAnswer": {"quantity": "AD", "parameters": ["R", "α", "β"], "formula": "R·sin(α/2+β)/cos(α/2)", "unit": "deg", "positive": ["R"]}}
   },
   {
    "label": "ג",

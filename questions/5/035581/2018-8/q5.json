@@ -255,7 +255,7 @@
     {"text": "∢BAC = 180° − 4β", "reason": "algebra", "refs": [2, 3, 4, 11]}
    ],
    "conclusion": {"prompt": "מהו הביטוי עבור יחס השטחים בפרמטרים שבשאלה?", "options": ["sin(2β)·sin(3β)·sin(4β)/sin(β)", "sin³(β)/(sin(2β)·sin(3β)·sin(4β))", "sin(2β)·sin(3β)·sin(4β)/sin³(β)"], "correct": 2,
-   "expressionAnswer": {"quantity": "S△ABC/S△ADE", "parameters": ["β"]}}
+   "expressionAnswer": {"quantity": "S△ABC/S△ADE", "parameters": ["β"], "formula": "sin(2β)·sin(3β)·sin(4β)/sin³(β)", "unit": "deg", "positive": []}}
   },
   {
    "label": "ב",
@@ -639,7 +639,7 @@
      "refs": []
     },
     {
-     "text": "r/a = 0.17",
+     "text": "r = 0.17a",
      "reason": "algebra",
      "refs": [
       2,
@@ -658,7 +658,7 @@
       15
      ]
     }
-   ]
+   ], "conclusion": {"prompt": "הביעו את r באמצעות a.", "expressionAnswer": {"quantity": "r", "parameters": ["a"], "formula": "a*cos(20)*tan(10)", "unit": "deg", "positive": ["a"], "rounding": {"min": 2}}}
   }
  ]
 }

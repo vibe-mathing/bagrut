@@ -166,7 +166,7 @@
       "stage": "L11",
       "ask": "נתון: $k = \\frac{3}{4}R$. הביעו באמצעות $R$ בלבד את שטח המשולש $ABC$.",
       "answer": "$S_{ABC} ≈ 0.722R^2$ (תשובה שלנו; אין הצעת פתרון של המשרד)",
-      "explain": "לפי משפט הסינוסים $\\frac{k}{sin∢ACB} = 2R$, ולכן $sin∢ACB = \\frac{3}{8}$ ו-$∢ACB ≈ 22.02°$ (הזווית חדה, כי $∢BAC = 80°$). לכן $∢ABC ≈ 77.98°$ ו-$BC = 2Rsin 80°$. השטח: $S_{ABC} = \\frac{1}{2}·AB·BC·sin∢ABC = \\frac{1}{2}·\\frac{3}{4}R·2Rsin 80°·sin∢ABC ≈ 0.722R^2$. במשחק המטרה היא $\\frac{S_{ABC}}{R^2} = 0.722$.",
+      "explain": "לפי משפט הסינוסים $\\frac{k}{sin∢ACB} = 2R$, ולכן $sin∢ACB = \\frac{3}{8}$ ו-$∢ACB ≈ 22.02°$ (הזווית חדה, כי $∢BAC = 80°$). לכן $∢ABC ≈ 77.98°$ ו-$BC = 2Rsin 80°$. השטח: $S_{ABC} = \\frac{1}{2}·AB·BC·sin∢ABC = \\frac{1}{2}·\\frac{3}{4}R·2Rsin 80°·sin∢ABC ≈ 0.722R^2$.",
       "editor": {
         "text": "הנקודות A, B ו-C על המעגל שמרכזו O. נתון: ∢BAC = 80°, 4AB = 3OA, cos∢AOB = 1 − AB²/OA²/2.",
         "drawing": {
@@ -268,7 +268,7 @@
           "refs": []
         },
         {
-          "text": "S△ABC/R² = 0.722",
+          "text": "S△ABC = 0.722R²",
           "reason": "algebra",
           "refs": [
             1,
@@ -279,7 +279,7 @@
             6
           ]
         }
-      ]
+      ], "conclusion": {"prompt": "הביעו את S△ABC באמצעות R.", "expressionAnswer": {"quantity": "S△ABC", "parameters": ["R"], "formula": "3*R^2*sin(80)*(sin(80)*sqrt(55)/8+cos(80)*3/8)/4", "unit": "deg", "positive": ["R"], "rounding": {"min": 2}, "power": 2}}
     },
     {
       "label": "ג",

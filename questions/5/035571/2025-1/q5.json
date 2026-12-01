@@ -219,7 +219,7 @@
     }
    ],
    "conclusion": {"prompt": "מהו הביטוי עבור AB בפרמטרים שבשאלה?", "options": ["2R·sin(2β)", "2R/sin(2β)", "R/sin(2β)"], "correct": 1,
-   "expressionAnswer": {"quantity": "AB", "parameters": ["R", "β"]}}
+   "expressionAnswer": {"quantity": "AB", "parameters": ["R", "β"], "formula": "2R/sin(2β)", "unit": "deg", "positive": ["R"]}}
   },
   {
    "label": "ב",

@@ -408,7 +408,7 @@
     }
    ],
    "conclusion": {"prompt": "מהו הביטוי עבור AC בפרמטרים שבשאלה?", "options": ["r·cos(α)/(sin(α)·cos(2α))", "r·cos(α)·cos(2α)/sin(α)", "r·sin(α)/(cos(α)·cos(2α))"], "correct": 0,
-   "expressionAnswer": {"quantity": "AC", "parameters": ["r", "α"]}}
+   "expressionAnswer": {"quantity": "AC", "parameters": ["r", "α"], "formula": "r·cos(α)/(sin(α)·cos(2α))", "unit": "deg", "positive": ["r"]}}
   },
   {
    "label": "ב",

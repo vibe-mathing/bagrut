@@ -84,10 +84,10 @@ export async function renderActivity(app, q, questions, returnHref, route, nextH
           <input type="radio" name="${id}" value="${esc(opt)}"${answer === opt ? ' checked' : ''}> <span dir="auto">${prose(opt)}</span></label>`).join('')
           : `<input class="trig-number" type="text" name="${id}" aria-labelledby="${id}-label" dir="ltr" autocomplete="off" maxlength="180" value="${esc(answer)}">
             ${step.line ? '<details><summary>'+w('בחירה מתוך דוגמאות','Choose from examples')+'</summary>'+orderedOptions(step.options,q.id+id).map(opt=>'<button type="button" data-line-option="'+esc(opt)+'"><bdi>'+esc(opt)+'</bdi></button>').join(' ')+'</details>' : ''}
-            <small>${step.line ? w('כתבו נקודה ווקטור כיוון, למשל (x,y,z)+t(u,v,w).','Enter a point and direction as (x,y,z)+t(u,v,w).') : step.spatial === 'volumeBase' ? w('הזינו שתי נקודות לפי הסדר (x,y,z), (x,y,z).','Enter two points in order as (x,y,z), (x,y,z).')
+            <small>${step.expression ? w('כתבו ביטוי באמצעות','Enter an expression using')+' <bdi>'+esc(step.expression.parameters.join(', '))+'</bdi>' : step.line ? w('כתבו נקודה ווקטור כיוון, למשל (x,y,z)+t(u,v,w).','Enter a point and direction as (x,y,z)+t(u,v,w).') : step.spatial === 'volumeBase' ? w('הזינו שתי נקודות לפי הסדר (x,y,z), (x,y,z).','Enter two points in order as (x,y,z), (x,y,z).')
               : ['apex','reflection'].includes(step.spatial) ? w('הזינו נקודה בצורת (x,y,z).','Enter a point as (x,y,z).')
               : Number.isInteger(step.min) ? w(`ערך מדויק או עיגול ל־${step.min} ספרות לפחות אחרי הנקודה`, `Exact value or at least ${step.min} decimal places`) : w('ערך מדויק. אפשר להזין שברים, π ושורשים.', 'Exact value. Fractions, π and square roots are accepted.')}</small>`;
-        const method = step.sketch ? w('בדיקת השרטוט בדפדפן','Browser · sketch check') : step.line ? w('בדיקת ישר בדפדפן','Browser · line check') : step.options ? w('בדיקת הבחירה בדפדפן', 'Browser · choice check')
+        const method = step.expression ? w('בדיקת ביטויים אלגברית בדפדפן','Browser · algebraic expression check') : step.sketch ? w('בדיקת השרטוט בדפדפן','Browser · sketch check') : step.line ? w('בדיקת ישר בדפדפן','Browser · line check') : step.options ? w('בדיקת הבחירה בדפדפן', 'Browser · choice check')
           : Number.isInteger(step.min) ? w('בדיקה מספרית ועיגול בדפדפן', 'Browser · numeric and rounding check')
           : w('בדיקה מספרית בדפדפן', 'Browser · numeric check');
         return `<fieldset class="trig-step" data-step="${s}"><legend id="${id}-label" dir="auto">${prose(step.ask)}${part.parameter === 'counterexample' && step.options ? w(' (הרחבה לבחירה)', ' (optional extension)') : ''}</legend>${fields}${numericUnit(step) ? '<small class="answer-unit">' + esc(({deg:w('מעלות','Degrees'),rad:w('רדיאנים','Radians'),cm:w('ס״מ','cm')})[numericUnit(step)] || numericUnit(step)) + '</small> ' : ''}<small class="row-method">${method}</small><div data-feedback></div></fieldset>`;
@@ -138,6 +138,7 @@ export async function renderActivity(app, q, questions, returnHref, route, nextH
         : ({ name:w('בדקו את שם הגודל לפני סימן השוויון.', 'Check the quantity named before the equals sign.'),
              unit:w('היחידה שכתבתם אינה מתאימה לגודל המבוקש.', 'The unit does not match the requested quantity.'),
              syntax:w('לא ניתן לקרוא את הביטוי. בדקו את הסימנים והסוגריים.', 'Check the notation and parentheses.'),
+             expression:w('בדקו את הביטוי, את שמות המשתנים ואת תחום ההגדרה.', 'Check the expression, the parameter names and the domain.'),
              value:w('בדקו את הערך ואת דיוק העיגול המבוקש.', 'Check the value and the requested rounding precision.')
            }[answerIssue(part.steps[s],answer)] || w('בדקו שוב את התשובה לשלב הזה.', 'Check your answer to this step.'));
       field.dataset.verdict = !checked || optionalBlank ? '' : ok ? 'correct' : 'retry';

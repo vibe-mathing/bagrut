@@ -352,12 +352,22 @@
         "steps": [
           {
             "ask": "מהו OP?",
-            "options": [
-              "−u/2+(t−1/2)v+(1−t)w",
-              "u/2+(t−1/2)v+(1−t)w",
-              "−u/2+(t+1/2)v+tw"
-            ],
-            "correct": 0
+            "expression": {
+              "formula": "-u/2+(t-1/2)v+(1-t)w",
+              "parameters": [
+                "t",
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "deg",
+              "quantity": "OP",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           }
         ],
         "solution": "יחסית ל־A נציג את P בעזרת (1−t)w+tv ואת O בעזרת (u+v)/2. מחסרים."
@@ -613,21 +623,41 @@
         "steps": [
           {
             "ask": "מהו EB?",
-            "options": [
-              "tu−(1−t)v+(t−1)w",
-              "(1−t)u+tv+(1−t)w",
-              "(1−t)u−tv+(t−1)w"
-            ],
-            "correct": 2
+            "expression": {
+              "formula": "(1-t)u-tv+(t-1)w",
+              "parameters": [
+                "t",
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "deg",
+              "quantity": "EB",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           },
           {
             "ask": "מהו ED?",
-            "options": [
-              "−tu+(1−t)v+(t−1)w",
-              "tu+(1−t)v+(t−1)w",
-              "−tu−(1−t)v+(1−t)w"
-            ],
-            "correct": 0
+            "expression": {
+              "formula": "-tu+(1-t)v+(t-1)w",
+              "parameters": [
+                "t",
+                "u",
+                "v",
+                "w"
+              ],
+              "unit": "deg",
+              "quantity": "ED",
+              "vectors": [
+                "u",
+                "v",
+                "w"
+              ]
+            }
           }
         ],
         "solution": "וקטור המקום של E ביחס ל־A הוא t(u+v)+(1−t)w. מחסרים אותו מווקטורי B,D."

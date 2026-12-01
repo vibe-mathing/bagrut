@@ -328,7 +328,7 @@
     },
     {"text": "S△PBC/S△OPC = BC/PO", "reason": "algebra", "refs": [5]}
    ],
-   "conclusion": {"prompt": "מהו יחס השטחים במונחי k?", "options": ["k", "k²", "1/k"], "correct": 2}
+   "conclusion": {"prompt": "מהו יחס השטחים במונחי k?", "options": ["k", "k²", "1/k"], "correct": 2, "expressionAnswer": {"quantity": "S△PBC/S△OPC", "parameters": ["k"], "formula": "1/k", "unit": "deg", "positive": ["k"]}}
   },
   {
    "label": "ג",
@@ -444,7 +444,7 @@
     {"text": "S□PACB = S△PAC + S△PCB", "reason": "quad_area", "refs": []},
     {"text": "S□PACB = 2S + BC*S/PO", "reason": "algebra", "refs": [5, 6]}
    ],
-   "conclusion": {"prompt": "מהו שטח המרובע PACB במונחי S ו־k?", "options": ["2S + S/k", "2S + kS", "S/k"], "correct": 0}
+   "conclusion": {"prompt": "מהו שטח המרובע PACB במונחי S ו־k?", "options": ["2S + S/k", "2S + kS", "S/k"], "correct": 0, "expressionAnswer": {"quantity": "S□PACB", "parameters": ["S", "k"], "formula": "2S + S/k", "unit": "deg", "positive": ["S", "k"]}}
   }
  ]
 }

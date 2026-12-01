@@ -248,7 +248,7 @@
     {"text": "∢ACB = 120° − α", "reason": "algebra", "refs": [4, 6]}
    ],
    "conclusion": {"prompt": "מהו הביטוי עבור שטח ABC בפרמטרים שבשאלה?", "options": ["√3·R²·sin(α)·cos(120°−α)", "√3·R²·sin(α)·sin(120°−α)", "√3·R·sin(α)·sin(120°−α)"], "correct": 1,
-   "expressionAnswer": {"quantity": "S△ABC", "parameters": ["R", "α"]}}
+   "expressionAnswer": {"quantity": "S△ABC", "parameters": ["R", "α"], "formula": "√3·R²·sin(α)·sin(120°−α)", "unit": "deg", "positive": ["R"]}}
   },
   {
    "label": "א(2)",
@@ -746,7 +746,7 @@
      "refs": []
     },
     {
-     "text": "r/R = 0.519",
+     "text": "r = 0.519R",
      "reason": "algebra",
      "refs": [
       1,
@@ -769,7 +769,7 @@
       20
      ]
     }
-   ]
+   ], "conclusion": {"prompt": "הביעו את r באמצעות R.", "expressionAnswer": {"quantity": "r", "parameters": ["R"], "formula": "sqrt(3)*R/(1/tan(25)+1/tan(40))", "unit": "deg", "positive": ["R"], "rounding": {"min": 3}}}
   }
  ]
 }
