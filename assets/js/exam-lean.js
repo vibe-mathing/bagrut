@@ -127,7 +127,9 @@ export function examLean(geo, problems, host) {
       );
     }
     function update() {
-      const states = audit.states(cache)[focus];
+      paintRequired();
+      const states = audit.states(cache)[focus].map((s,i) =>
+        required[focus].size && ['local','verified'].includes(s) && !certified(focus,i) ? 'pending' : s);
       const elements = host.querySelectorAll('.g-row');
       for (const [i,state] of states.entries()) {
         if (!elements[i] || !res.checks[focus][i]?.ok || state === 'local') continue;
@@ -140,8 +142,7 @@ export function examLean(geo, problems, host) {
           : state === 'pending' ? message('ממתין לאימות האסמכתאות ב־Lean.','Waiting for Lean to verify the citations.')
           : message('האסמכתאות אינן מוכיחות את הטענה.','The cited rows do not establish the claim.');
       }
-      paintRequired();
-      apply(outcomes(),states.map((s,i)=>required[focus].size && !certified(focus,i) ? 'pending' : s));
+      apply(outcomes(),states);
     }
     update();
     if (!explicit) return;
