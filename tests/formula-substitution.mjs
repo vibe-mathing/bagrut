@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import * as geo from '../../website/assets/js/geo.js';
 import {REASONS} from '../../website/assets/js/data.js';
-import {sheetByReason,sheetExample} from '../../website/assets/js/sheet-formulas.js';
+import {sheetRows,sheetReasonId,sheetExample} from '../../website/assets/js/sheet-formulas.js';
 import {planRow} from '../assets/js/plane-proof.js';
 import {checkExamProof} from '../assets/js/exam-proof.js';
 const reason='triangle_area_two_angles';
@@ -14,7 +14,7 @@ async function exam(id,label) {
   return problem;
 }
 const jan=await exam('035581-2022-1-q5','ג');
-const menuRows=[...sheetByReason.keys()].map(reason=>({text:sheetExample(reason,jan),reason,refs:[]}));
+const menuRows=sheetRows.map(r=>sheetReasonId(r.id)).map(reason=>({text:sheetExample(reason,jan),reason,refs:[]}));
 assert.equal(menuRows.length,26);
 assert(checkExamProof(geo,[jan],menuRows).results.every(row=>row.ok));
 const claim='S△AFD=AD²*sin∢FAD*sin∢ADF/(2*sin∢AFD)';

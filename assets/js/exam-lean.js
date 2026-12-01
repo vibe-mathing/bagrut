@@ -80,8 +80,10 @@ export function examLean(geo, problems, host) {
       ? message('הפתרון התקבל בבודק המשחק. אין עדיין תעודת Lean ליעד הזה.', 'The game checker accepted the proof. No Lean certificate is available for this goal yet.')
       : message('הסעיף נבדק בבודק הבגרות המובנה.', 'This part was checked by the exam checker.');
     const plans = problems.map((problem, i) => planPart(geo, problem, rows, res.checks[i]));
-    const required = problems.map(problem => new Map(rows.flatMap((row,i) =>
-      row.reason === 'triangle_area_two_angles' ? [[i,planRow(geo,problem,rows,i)]] : [])));
+    const required = problems.map(problem => new Map(rows.flatMap((row,i) => {
+      const plan=row.reason==='triangle_area_two_angles' && planRow(geo,problem,rows,i);
+      return plan?.source ? [[i,plan]] : [];
+    })));
     const audit = citationAudit(geo,problems,rows,res.checks);
     const jobs = [...audit.jobs,...plans.flatMap((goals, part) =>
       goals

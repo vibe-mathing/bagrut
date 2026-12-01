@@ -92,12 +92,7 @@ export async function mountPlayer(host, question, labels, onProved) {
   try { M = await leangame(); } catch (e) { host.innerHTML = `<p class="note">${esc(L(W.loadErr))}</p>`; return; }
   const { geo, diagram, i18n, data } = M;
   const problems = question.parts.map(part => prepare(geo, data, part.record));
-  const sheetChoices = [...M.sheet.sheetByReason].filter(([, formula]) =>
-    !question.level || formula.units.includes(Number(question.level)));
-  const allowedFormulas = new Set(sheetChoices.map(([id]) => id));
-  for (const problem of problems) {
-    problem.allowed = problem.allowed.filter(id => !M.sheet.sheetByReason.has(id) || allowedFormulas.has(id));
-  }
+  const sheetChoices = [...M.sheet.sheetByReason];
   const opening = question.figure?.drawing ? await openingDiagram(question.figure.drawing) : problems[0];
   if (!host.isConnected) return;
   const { shared, compatible } = examDrawing(opening, problems);
@@ -115,7 +110,7 @@ export async function mountPlayer(host, question, labels, onProved) {
     return `<optgroup label="${esc(s || 'בסיס')}">${list.map(([id, r]) =>
       `<option value="${esc(id)}" title="${esc(labels[id]?.name || L(r.name))}">${r.listNumbers?.length ? esc(r.listNumbers.join(', ')+' · ') : ''}${esc(labels[id]?.short || L(r.short))}</option>`
     ).join('')}</optgroup>`;
-  }).join('') + `<optgroup label="${esc(L({he:'נוסחאון · טריגונומטריה וגאומטריה',en:'Formula sheet · Trigonometry and geometry'}))}">${sheetChoices.map(([id,r])=>
+  }).join('') + `<optgroup label="${esc(L({he:'כל הנוסחאות',en:'All formulas'}))}">${sheetChoices.map(([id,r])=>
     `<option value="${esc(id)}" title="${esc(r.formula)}">${esc(L(r.title))}</option>`).join('')}</optgroup>`;
   const msg = (m) => {
     if (!m) return '';
@@ -174,7 +169,8 @@ export async function mountPlayer(host, question, labels, onProved) {
     const example = M.sheet.sheetExample(el.querySelector('[data-f="reason"]').value,p);
     const hint = el.querySelector('[data-formula-example]');
     hint.hidden = !example;
-    hint.textContent = example;
+    const premises=M.sheet.sheetPremises?.(el.querySelector('[data-f="reason"]').value) || [];
+    hint.textContent = premises.length ? example+' · '+L({he:'אסמכתאות לדוגמה',en:'Example premises'})+' '+premises.join(', ') : example;
   };
   const setRows = (rows) => {
     rows = geo.restoreReasonRows(rows, [p, ...problems.filter(other => other && other !== p)]);

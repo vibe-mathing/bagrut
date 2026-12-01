@@ -1,4 +1,5 @@
 import {planRow} from './plane-proof.js';
+import {citedAlgebra} from './cited-algebra.js';
 
 // A certificate for a school-rule application is an implication. Its inputs
 // are usable only if the actual earlier rows were established in this part.
@@ -34,8 +35,12 @@ export function citationAudit(geo, problems, rows, checks) {
         entry.given = !deps.length && given.has(key(row.text));
         return;
       }
-      const referenced = refs.map(n => ({n,claim:geo.parseClaim(rows[n-1].text,context).claim}));
-      let job = entry.listed && geo.curriculumApplication(geo,context,row,referenced);
+      if(!deps.length && context.givens?.some(g=>g.also?.includes(row.reason) && key(row.text) && key(g.claim)===key(row.text))){
+        entry.given=true;
+        return;
+      }
+      const referenced = refs.map(n => ({n,text:rows[n-1].text,claim:geo.parseClaim(rows[n-1].text,context).claim}));
+      let job = geo.curriculumApplication(geo,context,row,referenced) || citedAlgebra(geo,context,row,referenced);
       // The coordinate proof elaborator can cover additional notations and
       // algebraic rearrangements. It recursively proves its cited rows.
       if (!job) {
