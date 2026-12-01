@@ -309,6 +309,7 @@ details.aside h4 { margin: 10px 0 4px; font-size: .95rem; }
 [data-theme="dark"] .g-msg { color: #FF9C9C; }
 .g-row[data-state="other"] :is(.g-status, .g-msg) { color: var(--muted); }
 .g-msg:empty { display: none; }
+.g-row [data-formula-example] { grid-column: 2 / -1; color: var(--muted); overflow-wrap: anywhere; }
 .g-trig-steps { color: var(--ink); }
 .g-trig-steps summary { cursor: pointer; }
 .row-method { display: inline-block; padding: .08em .45em; border-radius: .3em; background: var(--code-bg); color: var(--muted); font-size: .76rem; line-height: 1.45; }

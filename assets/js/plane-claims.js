@@ -21,7 +21,7 @@ function expressionKey(s) {
   }
   return s;
 }
-function equation(source, allowed, school) {
+function equation(source, allowed, school, areaFormula = false) {
   const halves = source.split('=');
   if (halves.length !== 2 || !halves.every(Boolean)) return null;
   const triangles = [],
@@ -34,7 +34,7 @@ function equation(source, allowed, school) {
       const t = tokens[i++];
       let v;
       const fn = {COS:'cosine',SIN:'sine',TAN:'tangent'}[t?.slice(0,3)];
-      if (fn && fn !== 'cosine' && !school) throw 0;
+      if (fn && fn !== 'cosine' && !school && !areaFormula) throw 0;
       if (t?.startsWith('S△') || t?.startsWith('S□') || fn) {
         const letters = t.slice(fn ? 4 : 2);
         if (![...letters].every((x) => allowed.has(x)) || new Set(letters).size !== letters.length) throw 0;
@@ -78,7 +78,8 @@ function equation(source, allowed, school) {
         if (
           op === '/' &&
           !(/^\d+(?:\.\d+)?$/.test(right) && Number(right) > 0) &&
-          !/^\(?len p[A-Z] p[A-Z](?: \^ 2\))?$/.test(right)
+          !/^\(?len p[A-Z] p[A-Z](?: \^ 2\))?$/.test(right) &&
+          !(areaFormula && /^\(\d+ \* (?:sine p[A-Z] p[A-Z] p[A-Z]|\(\(sine .+ \* cosine .+\) \+ \(cosine .+ \* sine .+\)\))\)$/.test(right))
         )
           throw 0;
         v = '(' + v + ' ' + op + ' ' + right + ')';
@@ -117,16 +118,20 @@ function equation(source, allowed, school) {
     return null;
   }
 }
-export function planeClaim(geo, problem, text) {
+export function planeClaim(geo, problem, text, areaFormula = false) {
   if (typeof text !== 'string' || text.length > 250) return null;
   const pts = new Set(Object.keys(problem.points).filter((x) => /^[A-Z]$/.test(x)));
-  const raw = text
+  let raw = text
     .trim()
     .replace(/\s/g, '')
     .replace(/[·×]/g, '*')
     .replace(/[−–]/g, '-')
     .replace(/²/g, '^2')
     .toUpperCase();
+  if (areaFormula) {
+    raw = raw.replace(/(SIN|COS)\(([∢∠][A-Z]{3})\)/g,'$1$2')
+      .replace(/SIN\(([∢∠][A-Z]{3})\+([∢∠][A-Z]{3})\)/g,'(SIN$1*COS$2+COS$1*SIN$2)');
+  }
   const pair = raw.split('=');
   if (pair.length === 2) {
     const angles = pair.map((x) => /^[∢∠]([A-Z]{3})$/.exec(x)?.[1]);
@@ -158,7 +163,7 @@ export function planeClaim(geo, problem, text) {
       }
       return null;
     }
-    return equation(raw, pts, problem.schoolGeometry);
+    return equation(raw, pts, problem.schoolGeometry, areaFormula);
   }
   const c = geo.parseClaim(text, problem)?.claim;
   if (c?.diameter) {

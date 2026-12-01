@@ -146,6 +146,22 @@ theorem areaSine (a v b : Pt) (ha : 0 < len a v) (hb : 0 < len b v) :
     area3 a v b = len a v * len b v * sine a v b / 2 := by
   unfold sine
   field_simp [ha.ne',hb.ne'] <;> ring
+theorem areaTwoAngles (a v b : Pt) (ht : turn a v b ≠ 0)
+    (hav : 0 < len a v) (hvb : 0 < len v b) (hab : 0 < len a b) :
+    area3 a v b = len a b ^ 2 * sine v a b * sine a b v / (2 * sine a v b) := by
+  have hS : area3 a v b ≠ 0 := by
+    unfold area3
+    exact div_ne_zero (abs_ne_zero.mpr ht) (by norm_num)
+  have h1 : area3 v a b = area3 a v b := areaFirst v a b
+  have h2 : area3 a b v = area3 a v b := areaLast a b v
+  simp only [sine, h1, h2, lenSymmetry v a, lenSymmetry b v, lenSymmetry b a]
+  field_simp [hS, hav.ne', hvb.ne', hab.ne'] <;> ring
+theorem sineSumAtEnds (a v b : Pt) (hav : 0 < len a v) (hvb : 0 < len v b) (hab : 0 < len a b) :
+    sine v a b * cosine a b v + cosine v a b * sine a b v = sine a v b := by
+  have h1 : area3 v a b = area3 a v b := areaFirst v a b
+  have h2 : area3 a b v = area3 a v b := areaLast a b v
+  simp only [sine, cosine, h1, h2, lenSymmetry v a, lenSymmetry b v, lenSymmetry b a]
+  field_simp [hav.ne', hvb.ne', hab.ne'] <;> ring
 theorem rightRatios (r v o : Pt) (h : rightAt v r o) (ha : 0 < len r v) (hh : 0 < len o v) :
     sine r v o = len r o / len o v ∧ cosine r v o = len r v / len o v ∧
     tangent r v o = len r o / len r v := by

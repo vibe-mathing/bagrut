@@ -174,6 +174,26 @@ function rowStep(problem, row, c, refs, givens) {
     const det=(v[0]-u[0])*(w[1]-u[1])-(v[1]-u[1])*(w[0]-u[0]);
     return Math.abs(det)>1e-7?fact(at('turn',a,b,c)+' ≠ 0'):null;
   }
+  if (row.reason === 'triangle_area_two_angles' && c.kind === 'eq' && c.triangles.length === 1) {
+    const triangle = c.triangles[0];
+    const square = /\(len p([A-Z]) p([A-Z]) \^ 2\)/.exec(c.prop);
+    const opposite = /\/ \(\d+ \* sine p([A-Z]) p[A-Z] p([A-Z])\)/.exec(c.prop);
+    const side = square || opposite;
+    if (!side || ![side[1], side[2]].every(x => triangle.includes(x))) return bad();
+    const [a,b] = side.slice(1), v = [...triangle].find(x => x !== a && x !== b);
+    const turn = triangleDet(a,v,b);
+    if (!turn) return bad();
+    const positive = (x,y) => fact('0 < '+at('len',x,y));
+    const sides=[positive(a,v),positive(v,b),positive(a,b)].join(' ');
+    const lemma='areaTwoAngles '+names(a,v,b)+' '+turn+' '+sides;
+    const proof=['  have hx := '+lemma];
+    if (c.cosines.length) proof.push('  have ht := sineSumAtEnds '+names(a,v,b)+' '+sides);
+    proof.push('  simp only [areaFirst, areaLast, lenSymmetry, sineFlip, cosFlip] at *');
+    if (c.cosines.length) proof.push('  try rw [show _ = _ from ht]','  try simp only [mul_comm, add_comm] at ht ⊢','  try rw [ht]');
+    if(refs.length)proof.push('  try simp only ['+refs.map((_,i)=>'h'+i).join(',')+'] at hx ⊢');
+    proof.push('  first | exact hx | exact hx.symm | (ring_nf at * <;> assumption)');
+    return {facts,code:proof.join('\n')};
+  }
   if(row.reason==='circle_3pts' && c.kind==='uniqueCircle' && !refs.length) {
     const det=triangleDet(...c.triangle);
     return det?exact('uniqueCircumcircle '+names(...c.triangle)+' '+det):null;
@@ -817,10 +837,12 @@ function candidate(geo, problem, rows, statement, number, parsed, givens) {
 // cancel a sound proof, and a carried or unsupported step never becomes a Lean premise.
 export function planPart(geo, problem, rows, checks) {
   const parse = (text) => planeClaim(geo, problem, text);
-  const parsed = rows.map((row) => parse(row.text)),
+  const parsed = rows.map((row) => row.reason === 'triangle_area_two_angles'
+    ? planeClaim(geo, problem, geo.expandNames(row.text, problem), true) : parse(row.text)),
     givens = problem.givens.map((g) => ({ ...g, c: parse(g.claim) }));
   return [problem.goal, ...(problem.additionalGoals || [])].map((goal, j) => {
-    const target = parse(goal);
+    const target = parse(goal) || (rows.some(row => row.reason === 'triangle_area_two_angles') &&
+      planeClaim(geo, problem, geo.expandNames(goal, problem), true));
     const attempts = [];
     rows.forEach((row, i) => {
       if (problem.schoolGeometry && problem.stage === 'L01' && matchesGoal(checks[i], j)) {
@@ -854,7 +876,8 @@ export function planRow(geo, problem, rows, i) {
     const plan = bearingPlan(geo, problem, rows, geo.checkProof(problem, rows).results, i, rows[i].text);
     if (plan) return plan;
   }
-  const parsed = rows.map((r) => planeClaim(geo, problem, r.text)),
+  const parsed = rows.map((r) => r.reason === 'triangle_area_two_angles'
+    ? planeClaim(geo, problem, geo.expandNames(r.text, problem), true) : planeClaim(geo, problem, r.text)),
     claim = parsed[i];
   if (!claim || rows[i].reason === 'given') return null;
   const givens = problem.givens.map((g) => ({ ...g, c: planeClaim(geo, problem, g.claim) }));

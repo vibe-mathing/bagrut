@@ -60,6 +60,8 @@ export function examLean(geo, problems, host) {
       ? message('הפתרון התקבל בבודק המשחק. אין עדיין תעודת Lean ליעד הזה.', 'The game checker accepted the proof. No Lean certificate is available for this goal yet.')
       : message('הסעיף נבדק בבודק הבגרות המובנה.', 'This part was checked by the exam checker.');
     const plans = problems.map((problem, i) => planPart(geo, problem, rows, res.checks[i]));
+    const required = problems.map(problem => new Map(rows.flatMap((row,i) =>
+      row.reason === 'triangle_area_two_angles' ? [[i,planRow(geo,problem,rows,i)]] : [])));
     const jobs = plans.flatMap((goals, part) =>
       goals
         .flat()
@@ -67,10 +69,45 @@ export function examLean(geo, problems, host) {
         .map((job) => ({ ...job, part }))
     );
     const current = () => host.isConnected && version === token;
+    const permissions = new Map();
+    function certified(part, i) {
+      if (!permissions.has(part)) {
+        const allowed = [];
+        for (const [index, row] of rows.entries()) {
+          const plan = required[part].get(index);
+          const verified = !required[part].has(index) ||
+            (res.checks[part][index].ok && plan?.source && cache.get(plan.source) === 'verified');
+          allowed.push(verified && (row.refs || []).every(n => n > 0 && n <= index && allowed[n - 1]));
+        }
+        permissions.set(part, allowed);
+      }
+      return permissions.get(part)[i];
+    }
+    function paintRequired() {
+      if (!required[focus].size) return;
+      const elements=host.querySelectorAll('.g-row');
+      rows.forEach((row,i)=>{
+        const el=elements[i];
+        if(!el || !res.checks[focus][i]?.ok) return;
+        if(certified(focus,i)) {
+          if(required[focus].has(i)){
+            el.dataset.state='ok'; el.dataset.scoped='true';
+            el.querySelector('.g-status').textContent='✓';
+            el.querySelector('.g-msg').textContent=message('ההצבה אומתה ב־Lean','Substitution verified by Lean');
+          }
+        } else {
+          el.dataset.state=''; el.dataset.scoped='false';
+          el.querySelector('.g-status').textContent='…';
+          el.querySelector('.g-msg').textContent=message('דרוש אימות ההצבה ב־Lean','The substitution needs Lean verification');
+        }
+      });
+    }
     function outcomes() {
       return plans.map((goals, part) =>
         goals.every((attempts, j) => {
-          const local = res.checks[part].some((r) => r.ok && (j ? r.goalMatches?.includes(j) : r.goal));
+          const eligible = i => !required[part].size || certified(part,i);
+          attempts = attempts.filter(a=>eligible(a.witness));
+          const local = res.checks[part].some((r,i) => r.ok && eligible(i) && (j ? r.goalMatches?.includes(j) : r.goal));
           if (!attempts.length) return local;
           if (school && attempts.some(a => a.source))
             return attempts.some(a => a.source && cache.get(a.source) === 'verified');
@@ -78,6 +115,7 @@ export function examLean(geo, problems, host) {
         })
       );
     }
+    paintRequired();
     apply(outcomes());
     if (!explicit) return;
     const last = rows.length - 1;
@@ -86,6 +124,9 @@ export function examLean(geo, problems, host) {
       !jobs.some((j) => j.part === focus && j.witness === last) &&
       planRow(geo, problems[focus], rows, last);
     if (interim?.source) jobs.push({ ...interim, part: focus, intermediate: true });
+    for (const [i,plan] of required[focus]) {
+      if(plan?.source && !jobs.some(j=>j.source===plan.source))jobs.push({...plan,part:focus,witness:i,intermediate:true});
+    }
     if (!jobs.length) {
       if (interim?.invalid || plans[focus].flat().some((p) => p.invalid))
         show(
@@ -131,13 +172,13 @@ export function examLean(geo, problems, host) {
           continue;
         }
         cache.set(job.source, accepted(result) ? 'verified' : 'unproved');
+        permissions.clear();
       }
     } catch {
       unavailable = true;
     }
     if (!current()) return;
     const completed = outcomes();
-    apply(completed);
     const elements = host.querySelectorAll('.g-row');
     for (const job of jobs.filter((j) => j.part === focus && cache.get(j.source) === 'unproved')) {
       const el = elements[job.witness];
@@ -154,12 +195,15 @@ export function examLean(geo, problems, host) {
       for (const n of job.rows) {
         const el = elements[n];
         if (!el) continue;
+        if(required[focus].size && !certified(focus,n))continue;
         el.dataset.state = 'ok';
         el.dataset.scoped = 'true';
         el.querySelector('.g-status').textContent = '✓';
         el.querySelector('.g-msg').textContent = message('אומת ב־Lean', 'Verified by Lean');
       }
     }
+    paintRequired();
+    apply(completed);
     if (unavailable) {
       show(
         'unavailable',

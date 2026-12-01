@@ -13,8 +13,8 @@ const BASE = location.hostname.endsWith('github.io')
 let mods = null;
 export async function leangame() {
   if (!mods) {
-    mods = Promise.all(['geo.js', 'diagram.js', 'i18n.js', 'data.js', 'diagram-variables.js', 'trig-substitution.js'].map((f) => import(BASE + f)))
-      .then(([geo, diagram, i18n, data, variables, trig]) => ({ geo, diagram, i18n, data, variables, trig }));
+    mods = Promise.all(['geo.js', 'diagram.js', 'i18n.js', 'data.js', 'diagram-variables.js', 'trig-substitution.js','sheet-formulas.js'].map((f) => import(BASE + f)))
+      .then(([geo, diagram, i18n, data, variables, trig, sheet]) => ({ geo, diagram, i18n, data, variables, trig, sheet }));
   }
   return mods;
 }
@@ -92,6 +92,12 @@ export async function mountPlayer(host, question, labels, onProved) {
   try { M = await leangame(); } catch (e) { host.innerHTML = `<p class="note">${esc(L(W.loadErr))}</p>`; return; }
   const { geo, diagram, i18n, data } = M;
   const problems = question.parts.map(part => prepare(geo, data, part.record));
+  const sheetChoices = [...M.sheet.sheetByReason].filter(([, formula]) =>
+    !question.level || formula.units.includes(Number(question.level)));
+  const allowedFormulas = new Set(sheetChoices.map(([id]) => id));
+  for (const problem of problems) {
+    problem.allowed = problem.allowed.filter(id => !M.sheet.sheetByReason.has(id) || allowedFormulas.has(id));
+  }
   const opening = question.figure?.drawing ? await openingDiagram(question.figure.drawing) : problems[0];
   if (!host.isConnected) return;
   const { shared, compatible } = examDrawing(opening, problems);
@@ -104,12 +110,13 @@ export async function mountPlayer(host, question, labels, onProved) {
   const model = examModel(question.parts);
   const stages = [...new Set(Object.values(R).map((r) => r.stage))];
   const options = stages.map((s) => {
-    const list = Object.entries(R).filter(([id, r]) => r.stage === s && playableReason(id, r));
+    const list = Object.entries(R).filter(([id, r]) => r.stage === s && playableReason(id, r) && !M.sheet.sheetByReason.has(id));
     if (!list.length) return '';
     return `<optgroup label="${esc(s || 'בסיס')}">${list.map(([id, r]) =>
       `<option value="${esc(id)}" title="${esc(labels[id]?.name || L(r.name))}">${r.listNumbers?.length ? esc(r.listNumbers.join(', ')+' · ') : ''}${esc(labels[id]?.short || L(r.short))}</option>`
     ).join('')}</optgroup>`;
-  }).join('');
+  }).join('') + `<optgroup label="${esc(L({he:'נוסחאון · טריגונומטריה וגאומטריה',en:'Formula sheet · Trigonometry and geometry'}))}">${sheetChoices.map(([id,r])=>
+    `<option value="${esc(id)}" title="${esc(r.formula)}">${esc(L(r.title))}</option>`).join('')}</optgroup>`;
   const msg = (m) => {
     if (!m) return '';
     const vars = { ...(m.vars || {}) };
@@ -159,11 +166,15 @@ export async function mountPlayer(host, question, labels, onProved) {
     <select data-f="reason" aria-label="${esc(L(W.reason))} ${n}"><option value="">${esc(L(W.pick))}</option>${options}</select>
     <input class="g-cite" data-f="refs" dir="ltr" value="${esc(r.refsText ?? (r.refs || []).join(', '))}" aria-label="${esc(L(W.refs))} ${n}">
     <span class="g-status-wrap"><span class="g-status"></span></span>
-    <div class="g-msg"></div></div>`;
+    <div class="g-msg"></div><small data-formula-example hidden dir="ltr"></small></div>`;
   const setConstructionInput = (el) => {
     const segment = el.querySelector('[data-f="reason"]').value === 'cons_segment';
     el.querySelector('[data-f="claim"]').placeholder = segment ? L(W.endpoints) : '';
     el.querySelector('[data-f="refs"]').disabled = segment;
+    const example = M.sheet.sheetExample(el.querySelector('[data-f="reason"]').value,p);
+    const hint = el.querySelector('[data-formula-example]');
+    hint.hidden = !example;
+    hint.textContent = example;
   };
   const setRows = (rows) => {
     rows = geo.restoreReasonRows(rows, [p, ...problems.filter(other => other && other !== p)]);
@@ -333,6 +344,7 @@ export async function mountPlayer(host, question, labels, onProved) {
     if (showingModel) { lean.reset(); result.replaceChildren(); return; }
     save();
     void lean.check(rows, res, explicit === true, focus, checked => {
+      updateCitationButtons();
       const proved = checked.map((done,i) => conclusions[i] ? conclusions[i].check(done, done && geo.expressionWitness(problems[i],res.checks[i],rows)) && done : done);
       result.innerHTML = proved.every(Boolean) ? `<div class="g-solved"><b>${esc(L({he:'פתרתם את כל השאלה!',en:'You solved the whole question!'}))}</b></div>` : '';
       onProved(proved);
