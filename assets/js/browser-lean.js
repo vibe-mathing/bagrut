@@ -69,6 +69,8 @@ async function boot() {
   // using the same static worker. Keep the student's original editor intact.
   frame.remove();
   frame = null;
+  const appVersion = Number(/\bLEANgameApp\/(\d+)/.exec(navigator.userAgent)?.[1]);
+  if (appVersion >= 4) throw new Error('android-webview-needs-update');
   // The Android shell opens non-school URLs in a different browser profile.
   // A separate-tab BroadcastChannel cannot reach that browser from this WebView.
   if (/\bLEANgameApp\/\d/.test(navigator.userAgent) && document.querySelector('[data-android-proof]')) {

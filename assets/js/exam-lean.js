@@ -230,9 +230,9 @@ export function examLean(geo, problems, host) {
           ' The first download is up to about ' + megabytes + ' MB…'
       )
     );
-    let unavailable = false, needsBrowser = false;
+    let unavailable = false, needsBrowser = false, needsWebView = false;
     try {
-      const { runLean } = await import('./browser-lean.js');
+      const { runLean } = await import('./browser-lean.js?v=android-in-app-2');
       for (const job of jobs) {
         if (!current()) return;
         if (cache.has(job.source)) continue;
@@ -255,6 +255,7 @@ export function examLean(geo, problems, host) {
     } catch (error) {
       unavailable = true;
       needsBrowser = error?.message === 'school-proof-needs-browser';
+      needsWebView = error?.message === 'android-webview-needs-update';
     }
     if (!current()) return;
     permissions.clear();
@@ -293,7 +294,9 @@ export function examLean(geo, problems, host) {
       }
       show(
         'unavailable',
-        message('Lean לא השלים את הבדיקה. ההוכחה נשמרה. ', 'Lean could not finish. Your draft is saved. ')
+        needsWebView
+          ? message('הטיוטה נשמרה. כדי לבדוק אותה כאן, עדכנו את Android System WebView בחנות Play ופתחו שוב את האפליקציה.', 'Your draft is saved. Update Android System WebView in the Play Store and reopen the app to check it here.')
+          : message('Lean לא השלים את הבדיקה. ההוכחה נשמרה. ', 'Lean could not finish. Your draft is saved. ')
       );
       const retry = document.createElement('button');
       retry.type = 'button';
