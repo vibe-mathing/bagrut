@@ -28,13 +28,13 @@ function deadline(start, ms) {
 }
 async function boot() {
   const folder = new URL('../../lean/', import.meta.url);
-  const registration = await navigator.serviceWorker.register(new URL('isolate.js', folder), {
+  const registration = await deadline(navigator.serviceWorker.register(new URL('isolate.js', folder), {
     scope: folder.pathname
-  });
+  }), 20000);
   const worker = registration.installing || registration.waiting || registration.active;
   if (!worker) throw new Error('Lean frame unavailable');
   if (worker.state !== 'activated')
-    await new Promise((resolve, reject) => {
+    await deadline(new Promise((resolve, reject) => {
       const changed = () => {
         if (worker.state === 'activated' || worker.state === 'redundant') {
           worker.removeEventListener('statechange', changed);
@@ -44,7 +44,7 @@ async function boot() {
       };
       worker.addEventListener('statechange', changed);
       changed();
-    });
+    }), 20000);
   frame = document.createElement('iframe');
   frame.hidden = true;
   frame.title = 'Lean';
@@ -69,6 +69,11 @@ async function boot() {
   // using the same static worker. Keep the student's original editor intact.
   frame.remove();
   frame = null;
+  // The Android shell opens non-school URLs in a different browser profile.
+  // A separate-tab BroadcastChannel cannot reach that browser from this WebView.
+  if (/\bLEANgameApp\/\d/.test(navigator.userAgent) && document.querySelector('[data-android-proof]')) {
+    throw new Error('school-proof-needs-browser');
+  }
   const token = crypto.randomUUID();
   channel = new BroadcastChannel('bagrut-lean-' + token);
   launchButton = document.createElement('button');

@@ -7,7 +7,7 @@ async function proofLibrary(core) {
   if (!libraries.has(file))
     libraries.set(
       file,
-      fetch(new URL('../../lean/' + file, import.meta.url))
+      fetch(new URL('../../lean/' + file, import.meta.url), {signal:globalThis.AbortSignal?.timeout?.(45000)})
         .then((r) => {
           if (!r.ok) throw new Error('Geometry unavailable');
           return r.text();
@@ -230,12 +230,19 @@ export function examLean(geo, problems, host) {
           ' The first download is up to about ' + megabytes + ' MB…'
       )
     );
-    let unavailable = false;
+    let unavailable = false, needsBrowser = false;
     try {
       const { runLean } = await import('./browser-lean.js');
       for (const job of jobs) {
         if (!current()) return;
         if (cache.has(job.source)) continue;
+        if (school && Number.isInteger(job.witness)) {
+          const row = job.witness + 1;
+          const prefix = message('Lean בודק את שורה '+row+' ואת ההפניות שלה. ', 'Lean is checking row '+row+' and its citations. ');
+          show('checking',prefix + (checkingGoal
+            ? message('הגעת ליעד. מש״ל יופיע בסיום האימות.', 'You reached the goal. QED will appear when verification finishes.')
+            : message('אפשר להמשיך לכתוב בהוכחה.', 'You can continue working on the proof.')));
+        }
         const verdict = await verify(job, runLean);
         if (!current()) return;
         if (!verdict) {
@@ -245,8 +252,9 @@ export function examLean(geo, problems, host) {
         permissions.clear();
         if (school) update();
       }
-    } catch {
+    } catch (error) {
       unavailable = true;
+      needsBrowser = error?.message === 'school-proof-needs-browser';
     }
     if (!current()) return;
     permissions.clear();
@@ -278,6 +286,11 @@ export function examLean(geo, problems, host) {
     }
     update();
     if (unavailable) {
+      if (needsBrowser) {
+        show('unavailable',message('כדי ש־Lean יאמת את השורות במכשיר הזה, לחצו על ״המשך עם ההוכחה שלי בדפדפן״. השורות וההפניות יועתקו מהטבלה.',
+          'To verify these rows on this device, choose “Continue with my proof in the browser”. Your claims and citations will be copied.'));
+        return;
+      }
       show(
         'unavailable',
         message('Lean לא השלים את הבדיקה. ההוכחה נשמרה. ', 'Lean could not finish. Your draft is saved. ')

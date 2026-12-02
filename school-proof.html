@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>פתיחת ההוכחה · LEANgame</title>
+<p><a href="../LEANgame/">חזרה למשחק · Back to LEANgame</a></p>
+<script>
+  // This path opens in the system browser in the installed Android app.
+  // Only a school geometry route can be forwarded. Fragments stay on the device.
+  if (/^#\/hs\/geometry\/L\d{2}\/\d+(?:\/[345])?\?fromAndroid=/.test(location.hash)) {
+    const player = new URL('../LEANgame/',location.href);
+    player.search = '?phoneProof=1';
+    player.hash = location.hash;
+    location.replace(player.href);
+  }
+</script>
+</html>
